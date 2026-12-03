@@ -100,7 +100,7 @@
                                     @csrf
                                     <input type="number" name="cantidad" min="1" value="5" required 
                                         class="w-16 bg-[#181a20] border border-[#2d3038] text-white p-1 text-center rounded focus:border-[#588157] focus:outline-none">
-                                    <button type="submit" class="px-3 py-1 bg-[#252830] hover:bg-[#588157] text-white font-bold rounded uppercase text-[10px] transition-colors inline-flex items-center gap-1">
+                                    <button type="submit" style="color: #ffffff;" class="px-3 py-1 bg-[#588157] hover:bg-[#466845] !text-white font-bold rounded uppercase text-[10px] transition-colors inline-flex items-center gap-1 shadow-sm">
                                         <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
                                         <span>SUMAR</span>
                                     </button>
@@ -181,7 +181,7 @@
                                     @csrf
                                     <input type="number" name="cantidad" min="1" value="1" required 
                                         class="w-16 bg-[#181a20] border border-[#2d3038] text-white p-1 text-center rounded focus:border-[#588157] focus:outline-none">
-                                    <button type="submit" class="px-3 py-1 bg-[#252830] hover:bg-[#588157] text-white font-bold rounded uppercase text-[10px] transition-colors inline-flex items-center gap-1">
+                                    <button type="submit" style="color: #ffffff;" class="px-3 py-1 bg-[#588157] hover:bg-[#466845] !text-white font-bold rounded uppercase text-[10px] transition-colors inline-flex items-center gap-1 shadow-sm">
                                         <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
                                         <span>SUMAR</span>
                                     </button>
