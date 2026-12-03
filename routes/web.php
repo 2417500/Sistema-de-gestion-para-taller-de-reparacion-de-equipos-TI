@@ -1326,6 +1326,39 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // PERFIL DE PERSONAL INTERNO (ADMIN, RECEPCIÓN, TÉCNICO, ALMACÉN)
+    Route::get('/perfil', function () {
+        return view('perfil.index');
+    })->name('perfil.index');
+
+    Route::put('/perfil', function (\Illuminate\Http\Request $request) {
+        $user = \Illuminate\Support\Facades\Auth::user();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', \Illuminate\Validation\Rule::unique('users', 'email')->ignore($user->id)],
+            'telefono' => ['required', 'digits:10'],
+        ], [
+            'name.required' => 'El nombre completo es obligatorio.',
+            'email.required' => 'El correo electrónico es obligatorio.',
+            'email.email' => 'Ingresa un formato de correo electrónico válido.',
+            'email.unique' => 'Este correo ya está registrado por otro usuario en el sistema.',
+            'telefono.required' => 'El número telefónico es obligatorio.',
+            'telefono.digits' => 'El número telefónico debe contener exactamente 10 dígitos numéricos.',
+        ]);
+
+        \Illuminate\Support\Facades\DB::table('users')
+            ->where('id', $user->id)
+            ->update([
+                'name' => trim($validated['name']),
+                'email' => trim($validated['email']),
+                'telefono' => $validated['telefono'],
+                'updated_at' => now(),
+            ]);
+
+        return back()->with('success', 'Tus datos personales (nombre, correo y teléfono) se actualizaron correctamente.');
+    })->name('perfil.update');
 });
 
 require __DIR__.'/auth.php';
