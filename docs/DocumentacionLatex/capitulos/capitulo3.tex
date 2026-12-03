@@ -1,6 +1,6 @@
 \chapter{Desarrollo}
 
-En este capítulo se describe el proceso seguido para desarrollar el sistema de gestión del taller de reparación de equipos de Tecnologías de la Información (TI). Se presentan la metodología de trabajo, el análisis de requerimientos y reglas de negocio, el diseño de la solución, la implementación de sus módulos y la configuración del entorno para las pruebas y el despliegue. La descripción se basa en el acta constitutiva, el cronograma del proyecto, la especificación del sistema y la estructura implementada en Laravel. Las capturas de pantalla se integrarán posteriormente.
+En este capítulo se describe el proceso seguido para desarrollar el sistema de gestión del taller de reparación de equipos de Tecnologías de la Información (TI). Se presentan la metodología de trabajo, el análisis de requerimientos y reglas de negocio, el diseño de la solución, la implementación de sus módulos y la configuración del entorno para las pruebas y el despliegue. La descripción se basa en el acta constitutiva, el cronograma del proyecto, la especificación del sistema y la estructura implementada en Laravel. También se incluyen evidencias del cronograma, las reuniones de seguimiento, el repositorio y las interfaces del sistema.
 
 \section{Metodología de desarrollo y organización del proyecto}
 
@@ -10,7 +10,7 @@ El proyecto se organizó mediante la metodología ágil Scrum, apoyada por un ta
 
 Scrum se utilizó como marco de trabajo iterativo para construir el sistema en incrementos funcionales. Al inicio se identificaron las necesidades del taller y se establecieron los requerimientos prioritarios; posteriormente, el equipo trabajó en ciclos de planificación, desarrollo, revisión y ajuste. Cada incremento atendió componentes relacionados, como la estructura de datos, la autenticación, las vistas por perfil y los módulos operativos.
 
-El equipo coordinó las actividades mediante reuniones y revisiones periódicas del avance. En estas sesiones se identificaron bloqueos, se acordaron las tareas siguientes y se verificó que los cambios respondieran a las necesidades descritas en el acta constitutiva. La especificación del proyecto confirma el uso de Sprints, aunque no establece una duración o una cantidad fija; por ello, el cronograma se presenta por fases y periodos, sin atribuirles una numeración o duración que no esté documentada.
+El equipo coordinó las actividades mediante reuniones y revisiones periódicas del avance. En estas sesiones se revisó el funcionamiento del sistema, se plantearon mejoras y se verificó que los cambios respondieran a las necesidades descritas en el acta constitutiva. El cronograma contempla la planeación de Sprints y actividades distribuidas por semana; las reuniones descritas más adelante se presentan como sesiones de seguimiento y no se confunden con la duración de esos ciclos.
 
 \subsection{Organización de roles y responsabilidades del equipo}
 
@@ -26,11 +26,20 @@ Las responsabilidades se asignaron de acuerdo con las funciones descritas en el 
 
 El acta define estas funciones de trabajo, pero no asigna formalmente los papeles de Product Owner y Scrum Master. Por ello, en esta memoria se describen las responsabilidades efectivamente documentadas y no se atribuyen cargos adicionales.
 
+La \textbf{acta constitutiva del proyecto} establece el propósito y los objetivos del sistema, su alcance, los principales entregables y las responsabilidades de los integrantes. También describe la solución prevista con Laravel, MVC y control de acceso basado en roles, así como el uso de Scrum, GitHub y un tablero Kanban para organizar el trabajo. Este documento se utilizó como referencia para delimitar los módulos y contrastar el avance con los compromisos iniciales; las fechas de las fases generales se presentan de acuerdo con su cronograma de alto nivel.
+
 \subsection{Planificación de actividades y distribución de los Sprints}
 
-El cronograma establece tres fases principales. La fase de inicio y planificación se programó del 13 al 23 de octubre de 2026 e incluyó el levantamiento de requerimientos, las reglas de negocio, la elaboración del acta, la creación del proyecto Laravel y del repositorio, y el diseño inicial de la base de datos. La fase de diseño e implementación se estableció del 26 de octubre al 16 de noviembre e incluyó migraciones, modelos, seeders, diseño de interfaces, middleware RBAC, servicios, controladores, vistas y pruebas. La fase de cierre y entrega se programó del 17 al 30 de noviembre e incluye pruebas de usuario, despliegue, documentación y entrega final.
+El acta constitutiva organiza el proyecto en tres fases de alto nivel: \textit{Inicio y planificación}, del 30 de septiembre al 24 de octubre de 2026; \textit{Diseño y funcionalidad}, del 25 de octubre al 6 de noviembre; y \textit{Cierre y entrega}, del 6 de noviembre al 24 de diciembre. El cronograma detallado complementa esta distribución con actividades, responsables y fechas específicas: por ejemplo, el levantamiento de requerimientos se programó del 13 al 15 de octubre; la integración de módulos, del 5 al 6 de noviembre; las pruebas de funcionamiento, del 6 al 7 de noviembre; el despliegue local con Docker, del 12 al 17 de noviembre; y el despliegue en Hostinger, del 30 de noviembre al 12 de diciembre. También se programaron actividades de seguimiento del tablero y revisión del cronograma hasta el 24 de diciembre, así como la documentación técnica hasta el 20 de diciembre y la presentación y entrega final del 17 al 24 de diciembre.
 
-El cronograma de actividades distribuye el trabajo de manera progresiva: primero se prepara el entorno y se definen los requerimientos; después se construyen la base de datos y los componentes funcionales; finalmente se integran los módulos, se ejecutan pruebas y se prepara la puesta en operación. Los Sprints se utilizaron como ciclos de trabajo del equipo dentro de esa planificación. Debido a que el documento fuente no indica fechas de inicio y fin para cada Sprint, la distribución que se presenta corresponde a las fases oficiales del cronograma.
+Las fechas de fase son hitos generales del acta, mientras que el cronograma detalla la duración de cada actividad. Algunas actividades —como las correcciones, las pruebas de seguridad, la documentación y el seguimiento— continúan después del cierre previsto para la fase de diseño; por ello, se conservan las fechas particulares del cronograma y no se interpretan los hitos generales como fechas de término de todas las tareas. La Figura~\ref{fig:cronograma-proyecto} presenta el documento completo, que permite consultar las actividades y sus periodos con mayor claridad.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/cronograma-proyecto.pdf}
+    \caption{Cronograma detallado del proyecto, con actividades, responsables, fechas y distribución semanal.}
+    \label{fig:cronograma-proyecto}
+\end{figure}
 
 \subsection{Seguimiento del proyecto mediante el tablero Kanban}
 
@@ -38,11 +47,54 @@ El tablero Kanban complementa la planificación de Scrum al mostrar el estado de
 
 Las tareas del tablero abarcan, entre otras, el análisis de requerimientos, el diseño entidad-relación, la creación de migraciones y seeders, la elaboración de vistas Blade, la implementación de servicios y middleware, las pruebas funcionales, la documentación y el despliegue. La actualización del tablero permite relacionar el avance diario con las fechas y entregables del cronograma.
 
+\subsection{Reuniones de seguimiento y evidencias}
+
+Durante noviembre se realizaron cuatro reuniones de seguimiento para revisar el sistema y coordinar las actividades del proyecto. En la primera, el 3 de noviembre de 2026, se revisó el funcionamiento general del sistema. En la segunda, el 7 de noviembre, se conversó sobre mejoras relacionadas con su funcionamiento. La tercera, el 21 de noviembre, se centró en el flujo del sistema y en nuevas mejoras, principalmente en los módulos de Almacén y Técnico, además de cambios de color en las interfaces. En la cuarta reunión, el 22 de noviembre, se revisó la presentación preparada para exponer los avances del proyecto y se realizó la segunda revisión de las actividades del cronograma y del tablero Kanban.
+
+Las Figuras~\ref{fig:reunion-1}--\ref{fig:reunion-4} reúnen las evidencias visuales proporcionadas por el equipo. Las capturas muestran la sesión y el contenido compartido durante cada reunión; los temas y las fechas se describen conforme al registro de actividades informado por el equipo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/reunion-1-3-noviembre.jpeg}
+    \caption{Primera reunión de seguimiento, realizada el 3 de noviembre de 2026; se revisó el funcionamiento del sistema.}
+    \label{fig:reunion-1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/reunion-2-7-noviembre.jpeg}
+    \caption{Segunda reunión de seguimiento, realizada el 7 de noviembre de 2026; se revisaron mejoras para el funcionamiento del sistema.}
+    \label{fig:reunion-2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/reunion-3-21-noviembre.jpeg}
+    \caption{Tercera reunión de seguimiento, realizada el 21 de noviembre de 2026; se revisaron el flujo del sistema, mejoras en Almacén y Técnico y cambios de color en las interfaces.}
+    \label{fig:reunion-3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/reunion-4-22-noviembre.jpeg}
+    \caption{Cuarta reunión de seguimiento, realizada el 22 de noviembre de 2026; se revisó la presentación de avances y se efectuó la segunda revisión del cronograma y del tablero Kanban.}
+    \label{fig:reunion-4}
+\end{figure}
+
 \subsection{Control de versiones y trabajo colaborativo con Git y GitHub}
 
 Git se empleó para registrar la evolución del código mediante cambios versionados, de modo que fuera posible revisar las modificaciones y conservar un historial del desarrollo. GitHub se utilizó como repositorio remoto para centralizar el proyecto y facilitar la colaboración entre los integrantes.
 
 El repositorio contiene el código de Laravel, las migraciones, las vistas, las pruebas y los archivos de configuración necesarios para construir la aplicación. La coordinación del repositorio permite que los cambios de cada integrante se integren al proyecto común y que el equipo pueda relacionar los avances del software con las tareas del tablero y los entregables establecidos.
+
+La Figura~\ref{fig:repositorio-github} muestra el repositorio del proyecto en GitHub, donde se observan la estructura de carpetas, la rama principal y el historial de cambios. Esta evidencia ilustra el uso del repositorio remoto para centralizar el código y dar seguimiento a sus actualizaciones.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/repositorio-github.png}
+    \caption{Repositorio del proyecto en GitHub, con la estructura del código y el historial de cambios.}
+    \label{fig:repositorio-github}
+\end{figure}
 
 \section{Análisis y especificación del sistema}
 
@@ -51,6 +103,15 @@ El análisis se realizó a partir de la problemática del taller y de las necesi
 \subsection{Identificación de requerimientos funcionales}
 
 Los requerimientos funcionales especifican las acciones que la aplicación debe permitir. La especificación del sistema identifica los siguientes grupos:
+
+Como complemento a esta lista, la Figura~\ref{fig:requerimientos-generales} presenta la captura del documento de requerimientos generales, donde se resumen el propósito del sistema, los perfiles de usuario, las funciones mínimas, el flujo de atención y los reportes previstos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/requerimientos-generales.jpeg}
+    \caption{Evidencia de los requerimientos generales del sistema: roles, funciones, flujo de trabajo y reportes.}
+    \label{fig:requerimientos-generales}
+\end{figure}
 
 \begin{itemize}
     \item \textbf{RF-01, gestión de usuarios.} Permitir el registro, inicio y cierre de sesión, recuperación de contraseñas mediante token, asignación de roles y administración de cuentas internas.
@@ -137,7 +198,44 @@ Los modelos Eloquent proporcionan el acceso de la aplicación a las entidades. L
 
 Las interfaces se organizaron en una sección pública y vistas privadas asociadas con el perfil autenticado. La parte pública presenta información del taller y ofrece acceso a las funciones de consulta y registro de clientes. Después de la autenticación, la navegación conduce a las funciones permitidas para Administración, Recepción, Técnico, Almacén o Cliente.
 
-Las vistas Blade presentan formularios para capturar clientes, equipos, diagnósticos, cotizaciones, pagos y movimientos de inventario, además de listados y paneles para consultar el avance. La estructura visual se implementa con recursos de frontend compilados mediante Vite y estilos responsivos para facilitar su uso desde distintos tamaños de pantalla. Las capturas de estas interfaces se agregarán en una etapa posterior.
+Las vistas privadas presentan paneles y opciones de navegación de acuerdo con las funciones de cada perfil. Las Figuras~\ref{fig:vista-administrador}--\ref{fig:vista-tecnico} muestran, respectivamente, las vistas de Administrador, Recepción y Técnico. En ellas se observan indicadores operativos, la cola de órdenes y los accesos disponibles para cada rol.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/vista-administrador.png}
+    \caption{Vista de Administrador: panel de estado operativo, cola de órdenes y accesos a módulos de gestión.}
+    \label{fig:vista-administrador}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/vista-recepcion.png}
+    \caption{Vista de Recepción: panel de órdenes y accesos a recepción de equipos, cotizaciones y garantías.}
+    \label{fig:vista-recepcion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/vista-tecnico.png}
+    \caption{Vista de Técnico: panel operativo con accesos al banco técnico, petición de herramientas y garantías.}
+    \label{fig:vista-tecnico}
+\end{figure}
+
+Las vistas Blade presentan formularios para capturar clientes, equipos, diagnósticos, cotizaciones, pagos y movimientos de inventario, además de listados y paneles para consultar el avance. La estructura visual se implementa con recursos de frontend compilados mediante Vite y estilos responsivos para facilitar su uso desde distintos tamaños de pantalla. La Figura~\ref{fig:vista-publica} muestra la portada pública del sistema y la Figura~\ref{fig:navegacion-sistema} presenta las opciones disponibles en su navegación pública.
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/vista-publica.png}
+   \caption{Vista pública del proyecto, con información general y opciones de consulta y acceso.}
+   \label{fig:vista-publica}
+\end{figure}
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/navegacion-sistema.png}
+   \caption{Apartados de la navegación pública: Taller, Seguimiento, Horarios, Políticas y Ubicación, además de las opciones de apariencia y acceso al sistema.}
+   \label{fig:navegacion-sistema}
+\end{figure}
 
 \subsection{Diseño del control de acceso basado en roles (RBAC)}
 
@@ -154,6 +252,15 @@ La implementación se organizó en módulos relacionados con el flujo de atenci�
 El sitio público presenta la información general del taller y sirve como punto de entrada para las funciones disponibles a visitantes y clientes. El sistema incorpora procesos de registro, inicio y cierre de sesión, verificación de identidad y administración de sesiones. El registro desde el portal asigna el perfil Cliente, mientras que las cuentas internas se administran conforme a los permisos del sistema.
 
 La recuperación de contraseña mediante token se encuentra contemplada como un flujo simulado para el correo o teléfono, de acuerdo con las limitaciones especificadas en el acta. La autenticación y las rutas privadas se complementan con controles de acceso en el servidor.
+
+La Figura~\ref{fig:acceso-sistema} muestra la pantalla de acceso, con campos de identificación y contraseña, la opción para recordar la terminal, el enlace de recuperación y el acceso al registro de cuenta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/acceso-sistema.png}
+    \caption{Pantalla de acceso al sistema, con opciones para iniciar sesión, recuperar la contraseña y registrar una cuenta.}
+    \label{fig:acceso-sistema}
+\end{figure}
 
 \subsection{Gestión de usuarios y clientes}
 
@@ -229,4 +336,4 @@ Antes de publicarlo será necesario revisar la compatibilidad de la versión de 
 
 La validación final integra los módulos en un flujo completo: registro del cliente y recepción del equipo, generación de la orden y folio, diagnóstico, emisión y respuesta a la cotización, autorización y anticipo, asignación de recursos, reparación, pruebas finales, liquidación, entrega y emisión de garantía. En cada etapa se comprueba que el estado de la orden, los datos relacionados y los permisos de usuario sean consistentes.
 
-La revisión de cierre también considera el funcionamiento de los reportes, las notificaciones y la bitácora, además de la ejecución de las pruebas automatizadas y funcionales. De acuerdo con el cronograma, estas actividades se desarrollan en la fase del 17 al 30 de noviembre de 2026, junto con la preparación del alojamiento y la entrega de la memoria técnica. Las evidencias visuales de las pruebas y de las interfaces se incorporarán posteriormente.
+La revisión de cierre también considera el funcionamiento de los reportes, las notificaciones y la bitácora, además de la ejecución de las pruebas automatizadas y funcionales. De acuerdo con el cronograma, las actividades de cierre y entrega están previstas entre el 6 de noviembre y el 24 de diciembre de 2026; el despliegue en Hostinger se programó del 30 de noviembre al 12 de diciembre, y la presentación y entrega final del 17 al 24 de diciembre. Las evidencias incorporadas en este capítulo corresponden al cronograma y a las reuniones de seguimiento; las pruebas y las interfaces requerirán sus propias evidencias cuando se realicen.
