@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Portal Público') | TecnoFix Solutions - SoporTec v4.2</title>
+    <title>@yield('title', 'Portal Público') | TecnoFix Solutions - SoporTec</title>
 
     <!-- Prevención de destello de tema (Anti-Flicker Script) -->
     <script>
@@ -244,7 +244,7 @@
                 </div>
                 <div>
                     <span class="text-headline-md font-headline-md font-bold tracking-wider text-primary-container uppercase">TecnoFix Solutions</span>
-                    <span class="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[9px] font-label-sm uppercase bg-surface-container-high text-primary border border-outline-variant">SoporTec v4.2</span>
+                    <span class="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[9px] font-label-sm uppercase bg-surface-container-high text-primary border border-outline-variant">SoporTec</span>
                 </div>
             </a>
 
@@ -311,7 +311,7 @@
                     <span class="font-headline-md text-white font-bold text-sm tracking-wider uppercase">TecnoFix Solutions</span>
                 </div>
                 <p class="font-body-sm text-on-surface-variant text-xs leading-relaxed mb-3">
-                    Plataforma integral SoporTec v4.2 para el diagnóstico, reparación, control de refacciones y gestión del ciclo de vida de hardware informático.
+                    Plataforma integral SoporTec para el diagnóstico, reparación, control de refacciones y gestión del ciclo de vida de hardware informático.
                 </p>
                 <span class="text-[10px] text-primary-container uppercase font-mono">Atmósfera Technical Noir // Cero Tolerancia al Error</span>
             </div>
@@ -346,7 +346,7 @@
         </div>
 
         <div class="border-t border-outline-variant/60 py-4 px-4 lg:px-8 text-center text-[11px] font-mono flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto">
-            <span>&copy; {{ date('Y') }} TecnoFix Solutions. Todos los derechos reservados. SoporTec Architecture v4.2</span>
+            <span>&copy; {{ date('Y') }} TecnoFix Solutions. Todos los derechos reservados. SoporTec Architecture</span>
             <span class="text-primary-container mt-2 sm:mt-0">[SEC-LEVEL: CERTIFIED NOIR BENCH]</span>
         </div>
     </footer>

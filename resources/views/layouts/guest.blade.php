@@ -190,7 +190,7 @@
                     </div>
                     <div class="text-left">
                         <span class="font-titulos font-bold tracking-wider dynamic-title uppercase block text-base leading-none">TecnoFix Solutions</span>
-                        <span class="badge-terminal text-[9px] font-subtitulos uppercase bg-[#344e41] text-[#a3b18a] px-1.5 py-0.5 border border-[#588157] rounded inline-block mt-1">SoporTec v4.2 // Terminal</span>
+                        <span class="badge-terminal text-[9px] font-subtitulos uppercase bg-[#344e41] text-[#a3b18a] px-1.5 py-0.5 border border-[#588157] rounded inline-block mt-1">SoporTec // Terminal</span>
                     </div>
                 </a>
             </div>
