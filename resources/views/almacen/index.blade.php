@@ -24,7 +24,7 @@
     <div class="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-[#2d3038]">
         <div>
             <h2 class="text-sm font-bold text-white uppercase tracking-wider">PANEL DE ALMACÉN & INVENTARIO MULTI-CATÁLOGO</h2>
-            <p class="text-[#8a8e9b] text-[11px]">Control de stock de herramientas de taller y catálogo de refacciones.</p>
+            <p class="text-[#8a8e9b] text-[11px]">Control preventivo de stock por umbral mínimo individual para herramientas y refacciones.</p>
         </div>
         
         <button type="button" onclick="document.getElementById('modal-nuevo-item').classList.remove('hidden')" 
@@ -51,38 +51,49 @@
                         <th class="p-2">ÍTEM / REFACCIÓN</th>
                         <th class="p-2 text-center">VALOR / PRECIO UNITARIO</th>
                         <th class="p-2 text-center">STOCK ACTUAL</th>
+                        <th class="p-2 text-center">ESTADO DEL STOCK</th>
                         <th class="p-2 text-right">REABASTECER STOCK</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#2d3038]/50">
                     @forelse ($refacciones as $item)
+                        @php
+                            $minimo = max(1, intval($item->stock_minimo ?? 2));
+                            $enRiesgo = intval($item->stock_actual) <= $minimo;
+                        @endphp
                         <tr class="hover:bg-[#181a20] transition-colors">
                             <td class="p-2 font-bold">{{ $item->nombre }}</td>
                             <td class="p-2 text-center text-[#a3b18a] font-bold">${{ number_format($item->precio_unitario, 2) }}</td>
                             <td class="p-2 text-center">
                                 <div class="inline-flex items-center justify-center gap-2">
-                                    @if($item->stock_actual <= 2)
-                                        <span class="px-2 py-0.5 bg-rose-950/80 border border-rose-500/50 text-rose-300 font-extrabold rounded uppercase text-[10px]">
-                                            {{ $item->stock_actual }} (CRÍTICO)
-                                        </span>
-                                    @else
-                                        <span class="px-2 py-0.5 bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 font-bold rounded text-[10px]">
-                                            {{ $item->stock_actual }} pzs
-                                        </span>
-                                    @endif
+                                    <span class="px-2 py-0.5 {{ $enRiesgo ? 'bg-rose-950/80 border border-rose-500/50 text-rose-300 font-extrabold' : 'bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 font-bold' }} rounded text-[10px]">
+                                        {{ $item->stock_actual }} pzs
+                                    </span>
 
                                     <button type="button"
                                         data-id="{{ $item->id }}"
                                         data-nombre="{{ $item->nombre }}"
                                         data-precio="{{ $item->precio_unitario }}"
+                                        data-minimo="{{ $minimo }}"
                                         data-tipo="refaccion"
                                         onclick="abrirModalEditar(this)"
                                         class="px-2 py-0.5 bg-[#588157]/30 hover:bg-[#588157] border border-[#588157] text-white font-bold rounded uppercase text-[10px] transition-colors inline-flex items-center gap-1"
-                                        title="Editar nombre y valor de refacción">
+                                        title="Editar nombre, precio y stock mínimo de alerta">
                                         <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                                         <span>EDITAR</span>
                                     </button>
                                 </div>
+                            </td>
+                            <td class="p-2 text-center">
+                                @if($enRiesgo)
+                                    <span class="px-2.5 py-0.5 bg-rose-600 text-white font-extrabold rounded uppercase text-[10px] inline-flex items-center gap-1 shadow">
+                                        EN RIESGO (Mín: {{ $minimo }})
+                                    </span>
+                                @else
+                                    <span class="px-2.5 py-0.5 bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 font-bold rounded uppercase text-[10px]">
+                                        NORMAL (Mín: {{ $minimo }})
+                                    </span>
+                                @endif
                             </td>
                             <td class="p-2 text-right">
                                 <form action="{{ route('almacen.reabastecer', $item->id) }}" method="POST" class="inline-flex items-center gap-2">
@@ -98,7 +109,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="p-4 text-center text-[#8a8e9b]">No hay refacciones registradas.</td>
+                            <td colspan="5" class="p-4 text-center text-[#8a8e9b]">No hay refacciones registradas.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -122,37 +133,48 @@
                     <tr class="border-b border-[#2d3038] text-[#8a8e9b] uppercase text-[10px]">
                         <th class="p-2">HERRAMIENTA</th>
                         <th class="p-2 text-center">DISPONIBLE EN STOCK</th>
+                        <th class="p-2 text-center">ESTADO DEL STOCK</th>
                         <th class="p-2 text-right">REABASTECER STOCK</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#2d3038]/50">
                     @forelse ($herramientas as $item)
+                        @php
+                            $minimoH = max(1, intval($item->stock_minimo ?? 2));
+                            $enRiesgoH = intval($item->stock_actual) <= $minimoH;
+                        @endphp
                         <tr class="hover:bg-[#181a20] transition-colors">
                             <td class="p-2 font-bold">{{ $item->nombre }}</td>
                             <td class="p-2 text-center">
                                 <div class="inline-flex items-center justify-center gap-2">
-                                    @if($item->stock_actual == 0)
-                                        <span class="px-2 py-0.5 bg-rose-950/80 border border-rose-500/50 text-rose-300 font-extrabold rounded uppercase text-[10px]">
-                                            AGOTADO (0)
-                                        </span>
-                                    @else
-                                        <span class="px-2 py-0.5 bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 font-bold rounded text-[10px]">
-                                            {{ $item->stock_actual }} disponibles
-                                        </span>
-                                    @endif
+                                    <span class="px-2 py-0.5 {{ $enRiesgoH ? 'bg-rose-950/80 border border-rose-500/50 text-rose-300 font-extrabold' : 'bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 font-bold' }} rounded text-[10px]">
+                                        {{ $item->stock_actual }} disponibles
+                                    </span>
 
                                     <button type="button"
                                         data-id="{{ $item->id }}"
                                         data-nombre="{{ $item->nombre }}"
                                         data-precio="0"
+                                        data-minimo="{{ $minimoH }}"
                                         data-tipo="herramienta"
                                         onclick="abrirModalEditar(this)"
                                         class="px-2 py-0.5 bg-[#588157]/30 hover:bg-[#588157] border border-[#588157] text-white font-bold rounded uppercase text-[10px] transition-colors inline-flex items-center gap-1"
-                                        title="Editar nombre de herramienta">
+                                        title="Editar nombre y stock mínimo de herramienta">
                                         <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                                         <span>EDITAR</span>
                                     </button>
                                 </div>
+                            </td>
+                            <td class="p-2 text-center">
+                                @if($enRiesgoH)
+                                    <span class="px-2.5 py-0.5 bg-rose-600 text-white font-extrabold rounded uppercase text-[10px] inline-flex items-center gap-1 shadow">
+                                        EN RIESGO (Mín: {{ $minimoH }})
+                                    </span>
+                                @else
+                                    <span class="px-2.5 py-0.5 bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 font-bold rounded uppercase text-[10px]">
+                                        NORMAL (Mín: {{ $minimoH }})
+                                    </span>
+                                @endif
                             </td>
                             <td class="p-2 text-right">
                                 <form action="{{ route('almacen.reabastecer', $item->id) }}" method="POST" class="inline-flex items-center gap-2">
@@ -168,7 +190,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" class="p-4 text-center text-[#8a8e9b]">No hay herramientas registradas.</td>
+                            <td colspan="4" class="p-4 text-center text-[#8a8e9b]">No hay herramientas registradas.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -185,7 +207,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- HERRAMIENTAS PARA ENVIAR A TÉCNICOS -->
                 <div>
                     <h4 class="text-[#a3b18a] font-bold uppercase text-[11px] mb-2">Herramientas Autorizadas por Admin:</h4>
                     <div class="space-y-2">
@@ -208,7 +229,6 @@
                     </div>
                 </div>
 
-                <!-- REFACCIONES AUTORIZADAS PARA ORDENES -->
                 <div>
                     <h4 class="text-[#a3b18a] font-bold uppercase text-[11px] mb-2">Refacciones Solicitadas por Técnico:</h4>
                     <div class="space-y-2">
@@ -263,7 +283,7 @@
 
             <div>
                 <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Nombre del Producto / Herramienta *</label>
-                <input type="text" name="nombre" required placeholder="Ej: Pantalla LED 15.6, Multímetro Digital..." 
+                <input type="text" name="nombre" required placeholder="Ej: Tornillos M2.5, Pantalla LED 15.6..." 
                     class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
             </div>
 
@@ -274,11 +294,17 @@
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                 </div>
 
-                <div id="wrapper_precio_unitario">
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Costo / Valor ($) *</label>
-                    <input type="number" step="0.01" name="precio_unitario" id="modal_precio_unitario" value="0.00" placeholder="0.00"
+                <div>
+                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Stock Mínimo de Alerta *</label>
+                    <input type="number" name="stock_minimo" min="1" value="3" required 
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                 </div>
+            </div>
+
+            <div id="wrapper_precio_unitario">
+                <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Costo / Valor Unitario ($) *</label>
+                <input type="number" step="0.01" name="precio_unitario" id="modal_precio_unitario" value="0.00" placeholder="0.00"
+                    class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
             </div>
 
             <div class="flex justify-end gap-3 pt-3 border-t border-[#2d3038]">
@@ -318,6 +344,13 @@
                     class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
             </div>
 
+            <div>
+                <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Stock Mínimo de Alerta (Preventivo) *</label>
+                <input type="number" min="1" name="stock_minimo" id="edit_minimo_item" required
+                    class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
+                <span class="text-[10px] text-[#8a8e9b] block mt-1">Si el stock actual es igual o menor a este valor, aparecerá EN RIESGO en todos los menús.</span>
+            </div>
+
             <div id="wrapper_edit_precio">
                 <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Valor / Precio Unitario ($) *</label>
                 <input type="number" step="0.01" min="0" name="precio_unitario" id="edit_precio_item"
@@ -354,6 +387,7 @@ function abrirModalEditar(btn) {
     const id = btn.getAttribute('data-id');
     const nombre = btn.getAttribute('data-nombre');
     const precio = btn.getAttribute('data-precio');
+    const minimo = btn.getAttribute('data-minimo') || 2;
     const tipo = btn.getAttribute('data-tipo');
 
     const form = document.getElementById('form-editar-item');
@@ -361,6 +395,7 @@ function abrirModalEditar(btn) {
 
     document.getElementById('edit_tipo_item').value = tipo;
     document.getElementById('edit_nombre_item').value = nombre;
+    document.getElementById('edit_minimo_item').value = minimo;
 
     const wrapperPrecio = document.getElementById('wrapper_edit_precio');
     const inputPrecio = document.getElementById('edit_precio_item');
@@ -368,13 +403,13 @@ function abrirModalEditar(btn) {
     const labelNombre = document.getElementById('label_edit_nombre');
 
     if (tipo === 'herramienta') {
-        titulo.textContent = 'EDITAR NOMBRE DE HERRAMIENTA';
+        titulo.textContent = 'EDITAR HERRAMIENTA Y STOCK MÍNIMO';
         labelNombre.textContent = 'Nombre de la Herramienta *';
         wrapperPrecio.classList.add('hidden');
         inputPrecio.required = false;
         inputPrecio.value = '0.00';
     } else {
-        titulo.textContent = 'EDITAR REFACCIÓN Y VALOR';
+        titulo.textContent = 'EDITAR REFACCIÓN, VALOR Y STOCK MÍNIMO';
         labelNombre.textContent = 'Ítem / Refacción *';
         wrapperPrecio.classList.remove('hidden');
         inputPrecio.required = true;

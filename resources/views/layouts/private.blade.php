@@ -247,6 +247,20 @@
         [class*="border-[#ffb"], [class*="border-amber-"], [class*="border-yellow-"] {
             border-color: #588157 !important;
         }
+    
+        /* CONTRASTE ALTO PARA BADGE PENDIENTE APROBACI?N EN MODO CLARO Y OSCURO (PALETA VERDE) */
+        .badge-pendiente-verde {
+            background-color: #344e41 !important;
+            color: #dad7cd !important;
+            border: 1.5px solid #588157 !important;
+            font-weight: 800 !important;
+        }
+        html.light-mode .badge-pendiente-verde {
+            background-color: #344e41 !important;
+            color: #dad7cd !important;
+            border: 1.5px solid #3a5a40 !important;
+            font-weight: 800 !important;
+        }
     </style>
 </head>
 <body class="min-h-screen antialiased flex">
@@ -287,6 +301,14 @@
         $isRecepcion = in_array($userRole, ['recepcion', 'recepcionista']);
         $isTecnico   = in_array($userRole, ['tecnico']);
         $isAlmacen   = in_array($userRole, ['almacen']);
+
+        $itemsEnRiesgo = collect();
+        if ($isAdmin || $isAlmacen) {$itemsEnRiesgo = \Illuminate\Support\Facades\DB::table('inventario')
+                ->whereColumn('stock_actual', '<=', 'stock_minimo')
+                ->orderBy('stock_actual', 'asc')
+                ->get();
+        }
+        $totalItemsEnRiesgo =$itemsEnRiesgo->count();
     @endphp
 
     <!-- BARRA LATERAL NAVEGACIÓN CON ICONOS SVG POR ROL -->
@@ -299,7 +321,7 @@
                 </div>
                 <div>
                     <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
-                    <span class="text-[10px] font-subtitulos uppercase dynamic-muted">SOPORTEC V4.2</span>
+                    <span class="text-[10px] font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
                 </div>
             </div>
 
@@ -368,7 +390,14 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zm-1 6H5v-4h14v4zM20 3H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zm-1 6H5V5h14v4z"/></svg>
                             <span>Almacén & Stock</span>
                         </div>
-                        <span class="px-1.5 py-0.5 bg-[#18261f] text-[#a3b18a] text-[9px] font-mono rounded">SKU</span>
+                        <div class="flex items-center gap-1.5">
+                            @if($totalItemsEnRiesgo > 0)
+                                <span class="px-1.5 py-0.5 bg-rose-600 text-white text-[9px] font-mono font-extrabold rounded-full animate-pulse">
+                                    {{ $totalItemsEnRiesgo }}
+                                </span>
+                            @endif
+                            <span class="px-1.5 py-0.5 bg-[#18261f] text-[#a3b18a] text-[9px] font-mono rounded">SKU</span>
+                        </div>
                     </a>
                 @endif
 
@@ -448,6 +477,22 @@
         </header>
 
         <!-- CONTENIDO DE CADA MÓDULO -->
+        @if(($isAdmin || $isAlmacen) &&$totalItemsEnRiesgo > 0)
+            <div class="bg-rose-950/90 border-b border-rose-500/70 px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-rose-200">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 fill-current text-rose-400 shrink-0 animate-bounce" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                    <span>
+                        <strong class="text-white uppercase">ALERTA DE INVENTARIO:</strong>
+                        {{ $totalItemsEnRiesgo }} {{$totalItemsEnRiesgo === 1 ? 'ítem con stock en riesgo' : 'ítems con stock en riesgo' }}
+                        ({{ $itemsEnRiesgo->pluck('nombre')->take(3)->implode(', ') }}{{$totalItemsEnRiesgo > 3 ? '...' : '' }})
+                    </span>
+                </div>
+                <a href="{{ url('/almacen') }}" class="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white font-bold uppercase text-[10px] rounded transition-colors shrink-0">
+                    VER EN ALMACÉN →
+                </a>
+            </div>
+        @endif
+
         <main class="p-6 flex-grow">
             @yield('content')
         </main>
