@@ -47,6 +47,15 @@ El tablero Kanban complementa la planificación de Scrum al mostrar el estado de
 
 Las tareas del tablero abarcan, entre otras, el análisis de requerimientos, el diseño entidad-relación, la creación de migraciones y seeders, la elaboración de vistas Blade, la implementación de servicios y middleware, las pruebas funcionales, la documentación y el despliegue. La actualización del tablero permite relacionar el avance diario con las fechas y entregables del cronograma.
 
+La Figura~\ref{fig:tablero-kanban} muestra el tablero utilizado para organizar las tareas en las columnas Por hacer, En progreso, Hecho y Aprobado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/tablero-kanban.png}
+    \caption{Tablero Kanban del proyecto con las tareas distribuidas según su estado.}
+    \label{fig:tablero-kanban}
+\end{figure}
+
 \subsection{Reuniones de seguimiento y evidencias}
 
 Durante noviembre se realizaron cuatro reuniones de seguimiento para revisar el sistema y coordinar las actividades del proyecto. En la primera, el 3 de noviembre de 2026, se revisó el funcionamiento general del sistema. En la segunda, el 7 de noviembre, se conversó sobre mejoras relacionadas con su funcionamiento. La tercera, el 21 de noviembre, se centró en el flujo del sistema y en nuevas mejoras, principalmente en los módulos de Almacén y Técnico, además de cambios de color en las interfaces. En la cuarta reunión, el 22 de noviembre, se revisó la presentación preparada para exponer los avances del proyecto y se realizó la segunda revisión de las actividades del cronograma y del tablero Kanban.
@@ -330,10 +339,26 @@ Para el perfil Cliente se verifica la propiedad de los recursos consultados, con
 
 El despliegue local mediante Docker ya forma parte del entorno de trabajo y permite iniciar la aplicación, el servidor Nginx y la base de datos MySQL en conjunto. La preparación para Hostinger se contempla en la fase de cierre del cronograma, pero aún no se presenta como un despliegue realizado.
 
+La Figura~\ref{fig:docker-contenedores-local} presenta el grupo del proyecto en Docker Desktop. En esta captura los contenedores aparecen detenidos, por lo que documenta su configuración en la herramienta, no su ejecución. La Figura~\ref{fig:docker-despliegue-local} muestra otra ejecución con los servicios de Nginx, la aplicación y MySQL activos y sus registros. En estos últimos se observa una respuesta HTTP 500 para la ruta \texttt{/almacen}; por ello, la captura evidencia que los servicios se iniciaron, pero no confirma el funcionamiento correcto de todos los módulos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{imagenes/evidencias/docker-contenedores-local.png}
+    \caption{Grupo de contenedores del proyecto en Docker Desktop, mostrado en estado detenido.}
+    \label{fig:docker-contenedores-local}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{imagenes/evidencias/docker-despliegue-local.png}
+    \caption{Ejecución local en Docker Desktop con Nginx, la aplicación y MySQL; los registros muestran una respuesta HTTP 500 en \texttt{/almacen}.}
+    \label{fig:docker-despliegue-local}
+\end{figure}
+
 Antes de publicarlo será necesario revisar la compatibilidad de la versión de PHP y sus extensiones, preparar las variables de entorno y credenciales, configurar el directorio público de Laravel y respaldar los datos. El acta considera MariaDB para el alojamiento, por lo que también se deberá validar la migración desde MySQL 8.4 y probar las consultas, relaciones y restricciones de la base de datos en el nuevo entorno.
 
 \subsection{Integración y validación final del sistema}
 
 La validación final integra los módulos en un flujo completo: registro del cliente y recepción del equipo, generación de la orden y folio, diagnóstico, emisión y respuesta a la cotización, autorización y anticipo, asignación de recursos, reparación, pruebas finales, liquidación, entrega y emisión de garantía. En cada etapa se comprueba que el estado de la orden, los datos relacionados y los permisos de usuario sean consistentes.
 
-La revisión de cierre también considera el funcionamiento de los reportes, las notificaciones y la bitácora, además de la ejecución de las pruebas automatizadas y funcionales. De acuerdo con el cronograma, las actividades de cierre y entrega están previstas entre el 6 de noviembre y el 24 de diciembre de 2026; el despliegue en Hostinger se programó del 30 de noviembre al 12 de diciembre, y la presentación y entrega final del 17 al 24 de diciembre. Las evidencias incorporadas en este capítulo corresponden al cronograma y a las reuniones de seguimiento; las pruebas y las interfaces requerirán sus propias evidencias cuando se realicen.
+La revisión de cierre también considera el funcionamiento de los reportes, las notificaciones y la bitácora, además de la ejecución de las pruebas automatizadas y funcionales. De acuerdo con el cronograma, las actividades de cierre y entrega están previstas entre el 6 de noviembre y el 24 de diciembre de 2026; el despliegue en Hostinger se programó del 30 de noviembre al 12 de diciembre, y la presentación y entrega final del 17 al 24 de diciembre. Este capítulo incluye evidencias del cronograma, las reuniones, el tablero Kanban, las interfaces y el entorno local Docker. Las pruebas automatizadas y funcionales deberán documentarse con sus propios resultados cuando se realicen.
