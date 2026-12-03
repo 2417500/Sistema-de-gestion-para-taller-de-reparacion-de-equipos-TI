@@ -263,7 +263,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen antialiased flex">
+<body class="antialiased flex">
 
     @php
         $authUser = Auth::user();
@@ -312,7 +312,7 @@
     @endphp
 
     <!-- BARRA LATERAL NAVEGACIÓN CON ICONOS SVG POR ROL -->
-    <aside class="admin-sidebar w-64 border-r min-h-screen flex flex-col justify-between p-4 flex-shrink-0">
+    <aside class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 sticky top-0 h-screen overflow-y-auto shrink-0">
         <div class="space-y-6">
             <!-- LOGO / ENCABEZADO SISTEMA -->
             <div class="flex items-center gap-3 pb-4 border-b border-[#588157]">
@@ -360,7 +360,7 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
                             <span>Recepción / Nueva Orden</span>
                         </div>
-                        <span class="px-1.5 py-0.5 bg-[#18261f] text-[#a3b18a] text-[9px] font-mono rounded">IN</span>
+                        
                     </a>
                 @endif
 
@@ -371,7 +371,7 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.4-2.4c.4-.4.4-1 0-1.3z"/></svg>
                             <span>Banco Técnico</span>
                         </div>
-                        <span class="px-1.5 py-0.5 bg-[#18261f] text-[#a3b18a] text-[9px] font-mono rounded">FIX</span>
+                        
                     </a>
 
                     <a href="{{ url('/banco-tecnico/herramientas') }}" class="flex items-center justify-between px-3 py-2.5 rounded transition-colors {{ request()->is('*herramientas*') ? 'bg-[#588157] text-white font-bold' : 'dynamic-title hover:bg-[#588157]/40' }}">
@@ -379,7 +379,7 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
                             <span>Petición Herramientas</span>
                         </div>
-                        <span class="px-1.5 py-0.5 bg-[#18261f] text-[#a3b18a] text-[9px] font-mono rounded">TOOL</span>
+                        
                     </a>
                 @endif
 
@@ -396,7 +396,7 @@
                                     {{ $totalItemsEnRiesgo }}
                                 </span>
                             @endif
-                            <span class="px-1.5 py-0.5 bg-[#18261f] text-[#a3b18a] text-[9px] font-mono rounded">SKU</span>
+                            
                         </div>
                     </a>
                 @endif
@@ -418,7 +418,7 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg>
                             <span>Garantias</span>
                         </div>
-                        <span class="px-1.5 py-0.5 bg-[#18261f] text-[#a3b18a] text-[9px] font-mono rounded">GAR</span>
+                        
                     </a>
                 @endif
 
@@ -431,6 +431,17 @@
                         </div>
                     </a>
                 @endif
+                            <!-- ACCESO UNIVERSAL A PERFIL DE USUARIO -->
+                <div class="pt-3 mt-3 border-t border-[#2d3038]">
+                    <a href="{{ route('perfil.index') }}"
+                        class="flex items-center justify-between px-3 py-2.5 rounded transition-colors {{ request()->routeIs('perfil.*') ? 'bg-[#588157] text-white font-bold' : 'text-[#8a8e9b] hover:bg-[#181a20] hover:text-white' }}">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            <span>Mi Perfil</span>
+                        </div>
+                        
+                    </a>
+                </div>
             </nav>
         </div>
 
@@ -449,7 +460,7 @@
     </aside>
 
     <!-- ÁREA DE CONTENIDO PRINCIPAL -->
-    <div class="flex-grow flex flex-col min-h-screen overflow-x-hidden">
+    <div class="flex-grow flex flex-col overflow-x-hidden">
         
         <!-- HEADER SUPERIOR -->
         <header class="admin-sidebar border-b px-6 py-3 flex items-center justify-between gap-4">
