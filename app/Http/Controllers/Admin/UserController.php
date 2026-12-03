@@ -46,7 +46,8 @@ class UserController extends Controller
             $q->whereIn('nombre', ['Recepcion', 'Tecnico', 'Almacen']);
         })->with('role')->get();
 
-        return view('admin.personal', compact('empleados'));
+        $roles = Role::whereIn('nombre', ['Recepcion', 'Tecnico', 'Almacen'])->get();
+        return view('admin.personal', compact('empleados', 'roles'));
     }
 
     // INTERRUPTOR DE ESTADO (ACTIVAR / DAR DE BAJA)
@@ -61,5 +62,25 @@ class UserController extends Controller
         $estadoTexto = $empleado->activo ? 'ACTIVADA' : 'DADA DE BAJA';
 
         return back()->with('success', "La cuenta del empleado {$empleado->name} ha sido {$estadoTexto} correctamente.");
+    }
+
+    // CAMBIAR ROL DE UN EMPLEADO (EJ. RECEPCION -> TECNICO)
+    public function cambiarRol(Request $request, $id)
+    {
+        $request->validate([
+            'role_id' => 'required|exists:roles,id',
+        ]);
+
+        $empleado = User::findOrFail($id);
+        $nuevoRol = Role::findOrFail($request->role_id);
+
+        if (!in_array($nuevoRol->nombre, ['Recepcion', 'Tecnico', 'Almacen'])) {
+            return back()->with('error', 'Rol no permitido para personal operativo.');
+        }
+
+        $empleado->role_id = $nuevoRol->id;
+        $empleado->save();
+
+        return back()->with('success', "El rol de {$empleado->name} fue actualizado a {$nuevoRol->nombre} correctamente.");
     }
 }

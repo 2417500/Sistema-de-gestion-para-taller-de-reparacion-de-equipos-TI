@@ -41,9 +41,20 @@
                             <td class="p-3 font-bold">{{ $emp->name }}</td>
                             <td class="p-3 text-[#8a8e9b]">{{ $emp->email }}</td>
                             <td class="p-3">
-                                <span class="px-2 py-0.5 text-[10px] font-bold border rounded uppercase bg-[#1d212b] border-sky-500/40 text-sky-400">
-                                    {{ $emp->role->nombre ?? 'Sin Rol' }}
-                                </span>
+                                <form action="{{ route('admin.personal.rol', $emp->id) }}" method="POST" class="flex flex-wrap items-center gap-2">
+                                    @csrf
+                                    @method('PATCH')
+                                    <select name="role_id" class="bg-[#16241d] border border-[#588157] text-[#dad7cd] text-[11px] font-bold uppercase px-2.5 py-1 rounded focus:outline-none">
+                                        @foreach (($roles ?? []) as $rolOption)
+                                            <option value="{{ $rolOption->id }}" {{ $emp->role_id == $rolOption->id ? 'selected' : '' }}>
+                                                {{ strtoupper($rolOption->nombre) }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="px-2.5 py-1 bg-[#588157] text-[#dad7cd] hover:bg-[#3a5a40] border border-[#a3b18a] font-extrabold uppercase rounded text-[10px] transition-colors cursor-pointer">
+                                        GUARDAR ROL
+                                    </button>
+                                </form>
                             </td>
                             <td class="p-3 text-[#8a8e9b]">{{ $emp->created_at ? $emp->created_at->format('d/m/Y') : 'N/A' }}</td>
                             <td class="p-3">
