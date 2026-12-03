@@ -69,11 +69,11 @@
                                 @endif
                             </td>
                             <td class="p-3 text-right">
-                                <form action="{{ route('admin.personal.toggle', $emp->id) }}" method="POST" class="inline" onsubmit="return confirm('¿Deseas cambiar el estado operacional de esta cuenta?');">
+                                <form id="form-toggle-{{ $emp->id }}" action="{{ route('admin.personal.toggle', $emp->id) }}" method="POST" class="inline">
                                     @csrf
                                     @method('PATCH')
                                     @if(boolval($emp->activo))
-                                        <button type="submit" class="px-3 py-1 bg-rose-600/20 border border-rose-500 text-rose-400 hover:bg-rose-600 hover:text-white font-bold uppercase rounded transition-colors text-[10px]">
+                                        <button type="button" onclick="abrirModalConfirmacionEstado('form-toggle-{{ $emp->id }}', '{{ $emp->name }}', {{ $emp->activo ? 'true' : 'false' }})" class="px-3 py-1 bg-rose-600/20 border border-rose-500 text-rose-400 hover:bg-rose-600 hover:text-white font-bold uppercase rounded transition-colors text-[10px]">
                                             DAR DE BAJA
                                         </button>
                                     @else
@@ -94,4 +94,57 @@
         </div>
     </div>
 </div>
+
+<!-- MODAL INTERNO DE CONFIRMACIÓN DE ESTADO OPERACIONAL (SIN ALERTAS DEL NAVEGADOR) -->
+<div id="modal-confirmar-estado" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="noir-card bg-[#111318] border border-[#2d3038] p-6 max-w-md w-full space-y-4 font-mono text-xs rounded text-white shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-[#2d3038]">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 fill-current text-amber-400" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                <h3 class="text-sm font-bold uppercase tracking-wider">CONFIRMAR CAMBIO OPERACIONAL</h3>
+            </div>
+            <button type="button" onclick="cerrarModalConfirmacionEstado()" class="text-[#8a8e9b] hover:text-white">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+        </div>
+
+        <p id="texto-confirmar-estado" class="text-[#c5c8d4] leading-relaxed">
+            ¿Deseas cambiar el estado operacional de esta cuenta?
+        </p>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-[#2d3038]">
+            <button type="button" onclick="cerrarModalConfirmacionEstado()"
+                class="px-4 py-2 bg-[#181a20] border border-[#2d3038] text-white rounded hover:bg-[#252830] uppercase font-bold">
+                CANCELAR
+            </button>
+            <button type="button" id="btn-ejecutar-confirmacion" style="color: #ffffff;"
+                class="px-5 py-2 bg-[#588157] !text-white font-extrabold uppercase rounded hover:bg-[#a3b18a] hover:text-[#1d2e26] transition-colors">
+                CONFIRMAR CAMBIO
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+let formularioPendienteId = null;
+
+function abrirModalConfirmacionEstado(formId, nombreEmpleado, estaActivo) {
+    formularioPendienteId = formId;
+    const accion = estaActivo ? 'DAR DE BAJA (suspender acceso)' : 'REACTIVAR (restaurar acceso)';
+    document.getElementById('texto-confirmar-estado').innerHTML =
+        'Estás a punto de <strong class="text-white">' + accion + '</strong> la cuenta operativa de <strong class="text-[#a3b18a]">' + nombreEmpleado + '</strong>. ¿Deseas continuar?';
+    document.getElementById('modal-confirmar-estado').classList.remove('hidden');
+}
+
+function cerrarModalConfirmacionEstado() {
+    formularioPendienteId = null;
+    document.getElementById('modal-confirmar-estado').classList.add('hidden');
+}
+
+document.getElementById('btn-ejecutar-confirmacion').addEventListener('click', function() {
+    if (formularioPendienteId) {
+        document.getElementById(formularioPendienteId).submit();
+    }
+});
+</script>
 @endsection

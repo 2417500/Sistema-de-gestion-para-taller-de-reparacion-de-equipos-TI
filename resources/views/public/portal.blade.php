@@ -521,7 +521,15 @@
 
     function handleAuthSubmit(e, type) {
         e.preventDefault();
-        alert('Solicitud de cuenta registrada. Un asesor técnico verificará su registro.');
+        let toast = document.getElementById('soportec-internal-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'soportec-internal-toast';
+                toast.className = 'fixed top-5 right-5 z-50 max-w-md bg-emerald-950/95 border border-emerald-500 text-emerald-200 px-5 py-4 rounded shadow-2xl font-mono text-xs flex items-center gap-3';
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = '<svg class="w-5 h-5 fill-current text-emerald-400 shrink-0" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span>Solicitud de cuenta registrada. Un asesor técnico verificará su registro.</span>';
+            setTimeout(() => toast.remove(), 5000);
     }
 </script>
 @endpush

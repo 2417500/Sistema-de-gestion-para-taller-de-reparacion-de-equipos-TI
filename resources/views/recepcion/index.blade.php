@@ -189,7 +189,7 @@
         <!-- BOT?N DE PROCESAR -->
         <div class="flex justify-end pt-2">
             <button type="submit" class="px-6 py-3 bg-[#588157] text-[#dad7cd] border border-[#a3b18a] font-extrabold uppercase rounded hover:bg-[#3a5a40] transition-colors flex items-center gap-2 shadow-lg cursor-pointer">
-                <span>REGISTRAR & IMPRIMIR TICKET DE RECEPCI?N</span>
+                <span>REGISTRAR & IMPRIMIR TICKET DE RECEPCIÓN</span>
             </button>
         </div>
     </form>
