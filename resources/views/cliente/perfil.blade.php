@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="flex min-h-screen">
         <!-- BARRA LATERAL PORTAL CLIENTE -->
-        <aside class="admin-sidebar w-64 border-r min-h-screen flex flex-col justify-between p-4 flex-shrink-0">
+        <aside class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 sticky top-0 h-screen overflow-y-auto">
             <div class="space-y-6">
                 <!-- LOGO / ENCABEZADO SISTEMA -->
                 <div class="flex items-center gap-3 pb-4 border-b border-[#588157]">
@@ -69,7 +69,7 @@
         </aside>
 
         <!-- ÁREA PRINCIPAL -->
-        <div class="flex-grow flex flex-col min-h-screen overflow-x-hidden">
+        <div class="flex-grow flex flex-col overflow-x-hidden">
             <!-- HEADER SUPERIOR -->
             <header class="admin-sidebar border-b px-6 py-3 flex items-center justify-between gap-4">
                 <form action="{{ url('/seguimiento') }}" method="GET" class="flex items-center gap-2 flex-grow max-w-lg">
