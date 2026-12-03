@@ -4,18 +4,20 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Cronograma detallado del proyecto, con actividades, responsables, fechas y distribución semanal.}}{45}{figure.caption.7}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Tablero Kanban del proyecto con las tareas distribuidas según su estado.}}{46}{figure.caption.8}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Primera reunión de seguimiento, realizada el 3 de noviembre de 2026; se revisó el funcionamiento del sistema.}}{47}{figure.caption.9}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Segunda reunión de seguimiento, realizada el 7 de noviembre de 2026; se revisaron mejoras para el funcionamiento del sistema.}}{48}{figure.caption.10}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Tercera reunión de seguimiento, realizada el 21 de noviembre de 2026; se revisaron el flujo del sistema, mejoras en Almacén y Técnico y cambios de color en las interfaces.}}{49}{figure.caption.11}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Cuarta reunión de seguimiento, realizada el 22 de noviembre de 2026; se revisó la presentación de avances y se efectuó la segunda revisión del cronograma y del tablero Kanban.}}{50}{figure.caption.12}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Repositorio del proyecto en GitHub, con la estructura del código y el historial de cambios.}}{51}{figure.caption.13}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Evidencia de los requerimientos generales del sistema: roles, funciones, flujo de trabajo y reportes.}}{52}{figure.caption.14}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Vista de Administrador: panel de estado operativo, cola de órdenes y accesos a módulos de gestión.}}{57}{figure.caption.15}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Vista de Recepción: panel de órdenes y accesos a recepción de equipos, cotizaciones y garantías.}}{58}{figure.caption.16}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Vista de Técnico: panel operativo con accesos al banco técnico, petición de herramientas y garantías.}}{58}{figure.caption.17}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Vista pública del proyecto, con información general y opciones de consulta y acceso.}}{59}{figure.caption.18}%
-\contentsline {figure}{\numberline {3.13}{\ignorespaces Apartados de la navegación pública: Taller, Seguimiento, Horarios, Políticas y Ubicación, además de las opciones de apariencia y acceso al sistema.}}{59}{figure.caption.19}%
-\contentsline {figure}{\numberline {3.14}{\ignorespaces Pantalla de acceso al sistema, con opciones para iniciar sesión, recuperar la contraseña y registrar una cuenta.}}{61}{figure.caption.20}%
-\contentsline {figure}{\numberline {3.15}{\ignorespaces Grupo de contenedores del proyecto en Docker Desktop, mostrado en estado detenido.}}{65}{figure.caption.21}%
-\contentsline {figure}{\numberline {3.16}{\ignorespaces Ejecución local en Docker Desktop con Nginx, la aplicación y MySQL; los registros muestran una respuesta HTTP 500 en \texttt {/almacen}.}}{65}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Primer seguimiento del tablero Kanban, realizado el 9 de noviembre de 2026.}}{46}{figure.caption.9}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Segundo seguimiento del tablero Kanban, realizado el 23 de noviembre de 2026.}}{47}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Primera reunión de seguimiento, realizada el 3 de noviembre de 2026; se revisó el funcionamiento del sistema.}}{48}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Segunda reunión de seguimiento, realizada el 7 de noviembre de 2026; se revisaron mejoras para el funcionamiento del sistema.}}{49}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Tercera reunión de seguimiento, realizada el 21 de noviembre de 2026; se revisaron el flujo del sistema, mejoras en Almacén y Técnico y cambios de color en las interfaces.}}{50}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Cuarta reunión de seguimiento, realizada el 22 de noviembre de 2026; se revisó la presentación de avances y se efectuó la segunda revisión del cronograma y del tablero Kanban.}}{51}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Repositorio del proyecto en GitHub, con la estructura del código y el historial de cambios.}}{52}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Evidencia de los requerimientos generales del sistema: roles, funciones, flujo de trabajo y reportes.}}{53}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Vista de Administrador: panel de estado operativo, cola de órdenes y accesos a módulos de gestión.}}{58}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Vista de Recepción: panel de órdenes y accesos a recepción de equipos, cotizaciones y garantías.}}{59}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Vista de Técnico: panel operativo con accesos al banco técnico, petición de herramientas y garantías.}}{59}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Vista pública del proyecto, con información general y opciones de consulta y acceso.}}{60}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Apartados de la navegación pública: Taller, Seguimiento, Horarios, Políticas y Ubicación, además de las opciones de apariencia y acceso al sistema.}}{60}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Pantalla de acceso al sistema, con opciones para iniciar sesión, recuperar la contraseña y registrar una cuenta.}}{62}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Grupo de contenedores del proyecto en Docker Desktop, mostrado en estado detenido.}}{66}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Ejecución local en Docker Desktop con Nginx, la aplicación y MySQL; los registros muestran una respuesta HTTP 500 en \texttt {/almacen}.}}{66}{figure.caption.24}%
 \addvspace {10\p@ }
