@@ -11,7 +11,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - SoporTec v4.2 (Sistema Multitenant & Control Técnico)
+| Web Routes - SoporTec (Sistema Multitenant & Control Técnico)
 |--------------------------------------------------------------------------
 */
 
@@ -104,6 +104,9 @@ Route::post('/cotizacion/responder', function () {
 
 // IMPRESIÓN DE TICKET DE RECEPCIÓN
 Route::get('/recepcion/imprimir/{id}', function ($id) {
+    if (!Auth::check()) { return redirect()->route('login'); }
+    $rImp = strtolower(trim(Auth::user()->role->nombre ?? ''));
+    if (!in_array($rImp, ['admin', 'administrador', 'recepcion', 'tecnico', 'almacen'])) { return redirect()->route('home'); }
     $orden = DB::table('orden_servicios')
         ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
         ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
@@ -263,6 +266,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // BÚSQUEDA AUTOMÁTICA DE CLIENTES PARA RECEPCIÓN (AJAX)
     Route::get('/recepcion/buscar-cliente', function () {
+        return response()->json([]);
         $term = trim(request('term'));
 
         if (strlen($term) < 2) {
@@ -397,7 +401,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('almacen.index');
 
     // REABASTECER STOCK DE UN ÍTEM EXISTENTE EN ALMACÉN
-    Route::post('/almacen/reabastecer/{id}', function ($id) {
+    Route::post('/almacen/reabastecer/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
         $cantidad = intval(request('cantidad', 0));
         
         if ($cantidad <= 0) {
@@ -410,11 +415,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('almacen.reabastecer');
 
     // REGISTRAR NUEVO ÍTEM EN ALMACÉN (REFACCIÓN CON PRECIO / HERRAMIENTA SIN PRECIO)
-    Route::post('/almacen/nuevo-item', function () {
+    Route::post('/almacen/nuevo-item', function () use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
         request()->validate([
             'nombre' => 'required|string|max:255',
             'tipo' => 'required|string',
             'stock_actual' => 'required|integer|min:1',
+            'stock_minimo' => 'required|integer|min:1',
             'precio_unitario' => 'nullable|numeric|min:0',
         ]);
 
@@ -425,6 +432,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             'nombre' => request('nombre'),
             'tipo' => $tipo,
             'stock_actual' => intval(request('stock_actual')),
+            'stock_minimo' => intval(request('stock_minimo')),
             'precio_unitario' => $precio,
             'created_at' => now(),
             'updated_at' => now(),
@@ -466,7 +474,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('almacen.editarItem');
 
     // ALMACÉN ENVÍA HERRAMIENTA Y DESCUENTA STOCK
-    Route::post('/almacen/herramientas/enviar/{id}', function ($id) {
+    Route::post('/almacen/herramientas/enviar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
         $prestamo = DB::table('prestamos_herramientas')->where('id', $id)->first();
         if ($prestamo) {
             $item = DB::table('inventario')->where('id', $prestamo->item_id)->first();
@@ -484,7 +493,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('almacen.herramientas.enviar');
 
     // ENTREGAR REFACCIONES EN ALMACÉN
-    Route::post('/almacen/despachar/{orden_id}', function ($orden_id) {
+    Route::post('/almacen/despachar/{orden_id}', function ($orden_id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
         $solicitudes = DB::table('solicitudes_repuestos')
             ->where('orden_id', $orden_id)
             ->where('estado', 'APROBADO')
@@ -507,7 +517,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('almacen.despachar');
 
     // REGRESAR HERRAMIENTA A ALMACÉN
-    Route::post('/almacen/devolver/{id}', function ($id) {
+    Route::post('/almacen/devolver/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
         $sol = DB::table('solicitudes_repuestos')->where('id', $id)->first();
         if ($sol) {
             DB::table('inventario')->where('id', $sol->item_id)->increment('stock_actual', $sol->cantidad);
@@ -564,7 +575,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('aprobaciones.index');
 
     // APROBAR O RECHAZAR HERRAMIENTAS DESDE ADMIN
-    Route::post('/aprobaciones/herramientas/aprobar/{id}', function ($id) {
+    Route::post('/aprobaciones/herramientas/aprobar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Administrador.'); }
         DB::table('prestamos_herramientas')->where('id', $id)->update([
             'estado' => 'AUTORIZADO_ADMIN',
             'updated_at' => now()
@@ -572,7 +584,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return back()->with('success', 'Petición de Herramienta APROBADA por el Administrador. Notificación enviada a Almacén.');
     })->name('aprobaciones.herramientas.aprobar');
 
-    Route::post('/aprobaciones/herramientas/rechazar/{id}', function ($id) {
+    Route::post('/aprobaciones/herramientas/rechazar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Administrador.'); }
         DB::table('prestamos_herramientas')->where('id', $id)->update([
             'estado' => 'RECHAZADO',
             'updated_at' => now()
@@ -581,7 +594,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('aprobaciones.herramientas.rechazar');
 
     // APROBAR REFACCIONES DESDE ADMIN
-    Route::post('/aprobaciones/aprobar/{orden_id}', function ($orden_id) {
+    Route::post('/aprobaciones/aprobar/{orden_id}', function ($orden_id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Administrador.'); }
         $solicitudes = DB::table('solicitudes_repuestos')
             ->where('orden_id', $orden_id)
             ->where('estado', 'PENDIENTE')
@@ -601,7 +615,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('aprobaciones.aprobar');
 
     // RECHAZAR REFACCIONES DE UNA MISMA ORDEN
-    Route::post('/aprobaciones/rechazar/{orden_id}', function ($orden_id) {
+    Route::post('/aprobaciones/rechazar/{orden_id}', function ($orden_id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Administrador.'); }
         DB::table('solicitudes_repuestos')
             ->where('orden_id', $orden_id)
             ->where('estado', 'PENDIENTE')
@@ -669,12 +684,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('entrega.pdf');
 
     // MÓDULOS DE RECEPCIÓN (REGISTRO / INGRESO DE NUEVA ORDEN)
-    Route::get('/recepcion', function () {
-        return view('recepcion.index');
+    Route::get('/recepcion', function () use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
+        $clientesExistentes = DB::table('users')
+            ->join('roles', 'users.role_id', '=', 'roles.id')
+            ->whereRaw('LOWER(roles.nombre) LIKE ?', ['%client%'])
+            ->whereRaw('LOWER(roles.nombre) NOT IN (?, ?, ?, ?, ?)', ['admin', 'administrador', 'recepcion', 'tecnico', 'almacen'])
+            ->where('users.email', 'not like', '%@soportec.com')
+            ->select('users.id', 'users.name', 'users.email', 'users.telefono')
+            ->distinct()
+            ->orderBy('users.name', 'asc')
+            ->get();
+
+        return view('recepcion.index', compact('clientesExistentes'));
     })->name('recepcion.index');
 
     // GUARDADO DE RECEPCIÓN (CON VALIDACIÓN DE FECHA MÍNIMA)
-    Route::post('/recepcion', function () {
+    Route::post('/recepcion', function () use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
         try {
             $fechaLimite = request('fecha_limite');
             $hoy = date('Y-m-d');
@@ -707,11 +734,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     ]);
                 } else {
                     $userId = $userCliente->id;
-                    DB::table('users')->where('id', $userId)->update([
-                        'name' => $nombre,
-                        'telefono' => $telefono,
-                        'updated_at' => now()
-                    ]);
+                    if (request('cliente_existente_flag') !== '1') {
+                        DB::table('users')->where('id', $userId)->update([
+                            'name' => $nombre,
+                            'telefono' => $telefono,
+                            'updated_at' => now()
+                        ]);
+                    }
                 }
 
                 // 2. Expediente en la tabla clientes
@@ -1078,7 +1107,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('banco.finalizar');
 
     // MÓDULO COTIZACIONES & LISTADO
-    Route::get('/cotizaciones', function () {
+    Route::get('/cotizaciones', function () use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
         $cotizaciones = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
@@ -1097,7 +1127,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('cotizaciones.index', compact('cotizaciones'));
     })->name('cotizaciones.index');
 
-    Route::get('/cotizaciones/revisar/{id}', function ($id) {
+    Route::get('/cotizaciones/revisar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
         $orden = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
@@ -1119,7 +1150,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('cotizaciones.show');
 
     // RECEPCIÓN COBRA ANTICIPO
-    Route::post('/recepcion/cobrar-anticipo/{id}', function ($id) {
+    Route::post('/recepcion/cobrar-anticipo/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
         DB::table('orden_servicios')->where('id', $id)->update([
             'estado' => 'En_Proceso',
             'updated_at' => now(),
@@ -1129,7 +1161,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('recepcion.cobrar');
 
     // RECEPCIÓN LIQUIDA Y ENTREGA EL EQUIPO AL CLIENTE
-    Route::post('/recepcion/entregar/{id}', function ($id) {
+    Route::post('/recepcion/entregar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
         DB::table('orden_servicios')->where('id', $id)->update([
             'estado' => 'Entregado',
             'updated_at' => now(),
@@ -1281,6 +1314,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         }
         return app(AdminUserController::class)->toggleEstado($id);
     })->name('admin.personal.toggle');
+
+    Route::patch('/admin/personal/{id}/rol', function (\Illuminate\Http\Request $request, $id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador'])) {
+            return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Administrador.');
+        }
+        return app(AdminUserController::class)->cambiarRol($request, $id);
+    })->name('admin.personal.rol');
 
     // RUTAS DE PERFIL GENERAL
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

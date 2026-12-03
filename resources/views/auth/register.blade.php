@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6 border-b border-[#588157] pb-3">
         <h2 class="text-base font-bold uppercase tracking-wider dynamic-title font-titulos">Registro de Cuenta de Cliente</h2>
-        <p class="dynamic-muted text-[11px] font-subtitulos mt-1">Crea tu cuenta pública para dar seguimiento a tus equipos en SoporTec v4.2.</p>
+        <p class="dynamic-muted text-[11px] font-subtitulos mt-1">Crea tu cuenta pública para dar seguimiento a tus equipos en SoporTec.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">

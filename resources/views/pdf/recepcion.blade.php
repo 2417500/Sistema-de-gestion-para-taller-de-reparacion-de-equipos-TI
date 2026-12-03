@@ -123,7 +123,7 @@
 <body>
 
     <div class="header">
-        <div class="title">TECNOFIX SOLUTIONS // SOPORTEC V4.2</div>
+        <div class="title">TECNOFIX SOLUTIONS // SOPORTEC</div>
         <div class="subtitle">COMPROBANTE OFICIAL DE INGRESO A TALLER</div>
         <div class="codigo-box">CÓDIGO: {{ $orden->codigo_servicio }}</div>
         <div class="subtitle">FECHA REGISTRO: {{ $orden->created_at ?? date('Y-m-d H:i') }}</div>

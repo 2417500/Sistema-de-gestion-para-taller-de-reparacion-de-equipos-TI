@@ -41,7 +41,7 @@
                             <td class="p-3 text-[#ffb800] font-bold">{{ $h->herramienta_nombre }}</td>
                             <td class="p-3 font-bold">{{ $h->cantidad }} pza(s)</td>
                             <td class="p-3">
-                                <span class="px-2 py-0.5 bg-amber-950/60 border border-amber-500/50 text-amber-400 text-[10px] uppercase font-bold rounded">
+                                <span class="badge-pendiente-verde px-2.5 py-1 bg-[#344e41] border border-[#588157] text-[#dad7cd] text-[10px] uppercase font-extrabold tracking-wider rounded shadow-sm">
                                     PENDIENTE APROBACIÓN
                                 </span>
                             </td>
@@ -100,7 +100,7 @@
                             <td class="p-3 max-w-xs truncate text-white font-bold">{{ $sol->item_nombre }}</td>
                             <td class="p-3 font-bold">{{ $sol->cantidad }}</td>
                             <td class="p-3">
-                                <span class="px-2 py-0.5 bg-amber-950/60 border border-amber-500/50 text-amber-400 text-[10px] uppercase font-bold rounded">
+                                <span class="badge-pendiente-verde px-2.5 py-1 bg-[#344e41] border border-[#588157] text-[#dad7cd] text-[10px] uppercase font-extrabold tracking-wider rounded shadow-sm">
                                     {{ $sol->estado }}
                                 </span>
                             </td>

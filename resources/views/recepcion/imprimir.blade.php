@@ -30,7 +30,7 @@
 
     <div class="max-w-3xl mx-auto bg-white border border-gray-300 p-8 shadow-sm">
         <div class="text-center border-b border-gray-400 pb-4 mb-6">
-            <h1 class="text-xl font-bold uppercase tracking-wider">TECNOFIX SOLUTIONS // SOPORTEC V4.2</h1>
+            <h1 class="text-xl font-bold uppercase tracking-wider">TECNOFIX SOLUTIONS // SOPORTEC</h1>
             <p class="text-xs text-gray-600 uppercase">Comprobante Oficial de Ingreso a Taller</p>
             <div class="mt-2 text-sm font-bold text-gray-800">CÓDIGO: {{ $orden->codigo_servicio }}</div>
             <p class="text-[10px] text-gray-500">FECHA REGISTRO: {{ $orden->created_at }}</p>

@@ -10,7 +10,7 @@
                     </div>
                     <div>
                         <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
-                        <span class="text-[10px] font-subtitulos uppercase dynamic-muted">SOPORTEC V4.2</span>
+                        <span class="text-[10px] font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
                     </div>
                 </div>
 
