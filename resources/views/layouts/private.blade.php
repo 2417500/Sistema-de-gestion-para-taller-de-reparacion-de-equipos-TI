@@ -464,13 +464,13 @@
         
         <!-- HEADER SUPERIOR -->
         <header class="admin-sidebar border-b px-6 py-3 flex items-center justify-between gap-4">
-            <form action="{{ url('/seguimiento') }}" method="GET" class="flex items-center gap-2 flex-grow max-w-lg">
-                <div class="relative w-full">
-                    <svg class="w-4 h-4 fill-current absolute left-3 top-2.5 opacity-50 dynamic-title" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                    <input type="text" name="codigo" placeholder="BUSCAR POR SERIAL, IMEI O CÓDIGO (ST-2026-XXXX)..." class="w-full pl-9 pr-3 py-1.5 rounded text-xs outline-none uppercase font-mono">
-                </div>
-                <button type="submit" class="px-3 py-1.5 bg-[#588157] text-white font-bold text-xs rounded hover:bg-[#a3b18a] hover:text-[#1d2e26] transition-colors">ENTER</button>
-            </form>
+            <div class="flex items-center gap-2.5 font-mono text-xs">
+    <span class="text-[#588157] font-bold uppercase tracking-wider">SOPORTEC</span>
+    <span class="dynamic-muted">/</span>
+    <span class="font-bold uppercase tracking-wider dynamic-title text-sm">
+        @yield('page-title', 'Panel Operativo')
+    </span>
+</div>
 
             <div class="flex items-center gap-4">
                 <div class="text-right font-mono text-xs">
