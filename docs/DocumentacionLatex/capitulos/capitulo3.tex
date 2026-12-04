@@ -28,6 +28,13 @@ El acta define estas funciones de trabajo, pero no asigna formalmente los papele
 
 La \textbf{acta constitutiva del proyecto} establece el propósito y los objetivos del sistema, su alcance, los principales entregables y las responsabilidades de los integrantes. También describe la solución prevista con Laravel, MVC y control de acceso basado en roles, así como el uso de Scrum, GitHub y un tablero Kanban para organizar el trabajo. Este documento se utilizó como referencia para delimitar los módulos y contrastar el avance con los compromisos iniciales; las fechas de las fases generales se presentan de acuerdo con su cronograma de alto nivel.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.24\textwidth]{imagenes/evidencias/qr-acta-constitutiva.png}
+    \caption{Código QR para consultar el acta constitutiva del proyecto.}
+    \label{fig:qr-acta-constitutiva}
+\end{figure}
+
 \subsection{Planificación de actividades y distribución de los Sprints}
 
 El acta constitutiva organiza el proyecto en tres fases de alto nivel: \textit{Inicio y planificación}, del 30 de septiembre al 24 de octubre de 2026; \textit{Diseño y funcionalidad}, del 25 de octubre al 6 de noviembre; y \textit{Cierre y entrega}, del 6 de noviembre al 24 de diciembre. El cronograma detallado complementa esta distribución con actividades, responsables y fechas específicas: por ejemplo, el levantamiento de requerimientos se programó del 13 al 15 de octubre; la integración de módulos, del 5 al 6 de noviembre; las pruebas de funcionamiento, del 6 al 7 de noviembre; el despliegue local con Docker, del 12 al 17 de noviembre; y el despliegue en Hostinger, del 30 de noviembre al 12 de diciembre. También se programaron actividades de seguimiento del tablero y revisión del cronograma hasta el 24 de diciembre, así como la documentación técnica hasta el 20 de diciembre y la presentación y entrega final del 17 al 24 de diciembre.
@@ -355,23 +362,21 @@ Para el perfil Cliente se verifica la propiedad de los recursos consultados, con
 
 El despliegue local mediante Docker ya forma parte del entorno de trabajo y permite iniciar la aplicación, el servidor Nginx y la base de datos MySQL en conjunto. La preparación para Hostinger se contempla en la fase de cierre del cronograma, pero aún no se presenta como un despliegue realizado.
 
-La Figura~\ref{fig:docker-contenedores-local} presenta el grupo del proyecto en Docker Desktop. En esta captura los contenedores aparecen detenidos, por lo que documenta su configuración en la herramienta, no su ejecución. La Figura~\ref{fig:docker-despliegue-local} muestra otra ejecución con los servicios de Nginx, la aplicación y MySQL activos y sus registros. En estos últimos se observa una respuesta HTTP 500 para la ruta \texttt{/almacen}; por ello, la captura evidencia que los servicios se iniciaron, pero no confirma el funcionamiento correcto de todos los módulos.
+La Figura~\ref{fig:docker-contenedores-local} presenta la vista de contenedores del proyecto en Docker Desktop. En ella aparecen los contenedores \texttt{nginx}, \texttt{mysql} y \texttt{sistema\_tsu\_geti}, junto con el uso de CPU y memoria registrado por el entorno. La Figura~\ref{fig:docker-despliegue-local} muestra la aplicación \texttt{sistema\_tsu\_geti} abierta en Docker Desktop, con sus servicios \texttt{nginx}, \texttt{app} y \texttt{db} activos. En el panel derecho se observan los registros de inicialización de PHP-FPM y de los procesos \textit{worker}, que muestran que los componentes iniciaron su ejecución local.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{imagenes/evidencias/docker-contenedores-local.png}
-    \caption{Grupo de contenedores del proyecto en Docker Desktop, mostrado en estado detenido.}
+    \caption{Vista de contenedores del proyecto en Docker Desktop y uso de recursos durante la ejecución local.}
     \label{fig:docker-contenedores-local}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{imagenes/evidencias/docker-despliegue-local.png}
-    \caption{Ejecución local en Docker Desktop con Nginx, la aplicación y MySQL; los registros muestran una respuesta HTTP 500 en \texttt{/almacen}.}
+    \caption{Servicios \texttt{nginx}, \texttt{app} y \texttt{db} del proyecto ejecutándose en Docker Desktop y registros de inicialización.}
     \label{fig:docker-despliegue-local}
 \end{figure}
-
-Antes de publicarlo será necesario revisar la compatibilidad de la versión de PHP y sus extensiones, preparar las variables de entorno y credenciales, configurar el directorio público de Laravel y respaldar los datos. El acta considera MariaDB para el alojamiento, por lo que también se deberá validar la migración desde MySQL 8.4 y probar las consultas, relaciones y restricciones de la base de datos en el nuevo entorno.
 
 \subsection{Integración y validación final del sistema}
 
