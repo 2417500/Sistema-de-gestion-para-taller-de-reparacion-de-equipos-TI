@@ -73,7 +73,7 @@
                                     @csrf
                                     @method('PATCH')
                                     @if(boolval($emp->activo))
-                                        <button type="button" onclick="abrirModalConfirmacionEstado('form-toggle-{{ $emp->id }}', '{{ $emp->name }}', {{ $emp->activo ? 'true' : 'false' }})" class="px-3 py-1 bg-rose-600/20 border border-rose-500 text-rose-400 hover:bg-rose-600 hover:text-white font-bold uppercase rounded transition-colors text-[10px]">
+                                        <button type="button" data-form-id="form-toggle-{{ $emp->id }}" data-nombre="{{ $emp->name }}" data-activo="{{ $emp->activo ? '1' : '0' }}" onclick="abrirModalConfirmacionEstado(this)" class="px-3 py-1 bg-rose-600/20 border border-rose-500 text-rose-400 hover:bg-rose-600 hover:text-white font-bold uppercase rounded transition-colors text-[10px]">
                                             DAR DE BAJA
                                         </button>
                                     @else
@@ -128,11 +128,22 @@
 <script>
 let formularioPendienteId = null;
 
-function abrirModalConfirmacionEstado(formId, nombreEmpleado, estaActivo) {
-    formularioPendienteId = formId;
+function abrirModalConfirmacionEstado(btn) {
+    formularioPendienteId = btn.dataset.formId;
+    const nombreEmpleado = btn.dataset.nombre || '';
+    const estaActivo = btn.dataset.activo === '1';
     const accion = estaActivo ? 'DAR DE BAJA (suspender acceso)' : 'REACTIVAR (restaurar acceso)';
-    document.getElementById('texto-confirmar-estado').innerHTML =
-        'Estás a punto de <strong class="text-white">' + accion + '</strong> la cuenta operativa de <strong class="text-[#a3b18a]">' + nombreEmpleado + '</strong>. ¿Deseas continuar?';
+    const contenedor = document.getElementById('texto-confirmar-estado');
+    contenedor.textContent = '';
+    contenedor.append('Estás a punto de ');
+    const strongAccion = document.createElement('strong');
+    strongAccion.className = 'text-white';
+    strongAccion.textContent = accion;
+    contenedor.append(strongAccion, ' la cuenta operativa de ');
+    const strongNombre = document.createElement('strong');
+    strongNombre.className = 'text-[#a3b18a]';
+    strongNombre.textContent = nombreEmpleado;
+    contenedor.append(strongNombre, '. ¿Deseas continuar?');
     document.getElementById('modal-confirmar-estado').classList.remove('hidden');
 }
 
