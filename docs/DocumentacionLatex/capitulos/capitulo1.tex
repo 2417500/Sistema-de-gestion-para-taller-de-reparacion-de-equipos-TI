@@ -1,12 +1,12 @@
 \chapter{Marco de Referencia}
 
-En el panorama actual de la sociedad de la información y el conocimiento, las Tecnologías de la Información (TI) constituyen un pilar indispensable para el desarrollo de actividades cotidianas, educativas y productivas. El uso generalizado de equipos de cómputo, tales como computadoras de escritorio, computadoras portátiles, impresoras y diversos dispositivos periféricos, demanda servicios especializados de mantenimiento preventivo, diagnóstico y reparación técnica para asegurar su funcionamiento continuo y prolongar su vida útil. En este contexto, los talleres de soporte técnico representan unidades de servicio estratégicas cuya eficiencia, organización y confiabilidad resultan determinantes para la continuidad de las actividades de personas y organizaciones.
+Las Tecnologías de la Información (TI) forman parte de muchas actividades cotidianas, educativas y laborales. Por ello, computadoras, impresoras y otros dispositivos necesitan mantenimiento, diagnóstico y reparación para seguir funcionando. Los talleres de soporte técnico atienden estas necesidades y requieren organizar sus servicios y comunicarse con sus clientes.
 
-No obstante, una proporción considerable de micro, pequeñas y medianas empresas (MiPyMEs) dedicadas a la reparación y mantenimiento de equipos opera mediante métodos administrativos tradicionales, basados en registros manuales en libretas, formatos impresos en papel o herramientas ofimáticas independientes. Esta gestión fragmentada dificulta el control centralizado de las operaciones, la consulta ágil de los registros y el seguimiento oportuno de cada servicio. Como resultado, suelen presentarse problemas recurrentes como la pérdida de datos, la falta de control en las refacciones, retrasos en los tiempos de entrega y deficiencias en la comunicación con los clientes, lo que debilita la confianza en el servicio recibido.
+Algunos talleres registran sus actividades en libretas, formatos impresos o archivos separados. Cuando la información está dispersa, puede ser más difícil encontrar los datos de un servicio, controlar las refacciones y mantener informado al cliente. Esto puede ocasionar errores, retrasos o pérdida de información.
 
-Frente a esta situación, la ingeniería de software y el desarrollo de aplicaciones web proporcionan alternativas sólidas para transformar la administración de los talleres de soporte técnico. La implementación de un sistema de información moderno permite estructurar flujos de trabajo claros, centralizar la información operativa, gestionar eficientemente los recursos disponibles y garantizar la trazabilidad de cada servicio en tiempo real. Esto facilita que cada usuario acceda únicamente a las funciones correspondientes a su perfil y permite ofrecer a los clientes un seguimiento transparente sobre el estado de sus equipos.
+Una aplicación web puede ayudar a organizar la información del taller en un solo sistema. El personal puede registrar los equipos, las órdenes de servicio, los diagnósticos, los pagos y los movimientos de inventario. Los permisos por perfil limitan las funciones disponibles para cada usuario, y el cliente puede consultar la información relacionada con su servicio.
 
-Con base en lo anterior, el presente proyecto plantea el desarrollo de un sistema web integral para la gestión de un taller de reparación de equipos de TI, fundamentado en el framework Laravel (PHP 8+) y el patrón arquitectónico Modelo-Vista-Controlador (MVC). En este primer capítulo se exponen los fundamentos referenciales de la investigación: se analizan los antecedentes académicos y tecnológicos que sustentan la propuesta, se formulan el objetivo general y los objetivos específicos, se delimitan el alcance funcional y las limitaciones operativas, y se detallan la problemática identificada y la justificación formal del desarrollo del sistema.
+Con base en esta necesidad, el proyecto desarrolla un sistema web para administrar un taller de reparación de equipos de TI. Está construido con Laravel y PHP 8.4, y organiza el código mediante el patrón Modelo-Vista-Controlador (MVC). Este capítulo presenta los antecedentes, los objetivos, las funciones incluidas, las limitaciones y las razones para desarrollar el sistema.
 
 \section{Antecedentes}
 
@@ -18,7 +18,7 @@ Por su parte, Ramírez Silva~\cite{ramirez2020desarrollo}, en el Tecnológico Na
 
 Asimismo, Vargas Muñoz~\cite{vargas2023sistema}, en su investigación de posgrado presentada en el Tecnológico Nacional de México (Tecnológico de Estudios Superiores de Cuautitlán Izcalli), diseñó un sistema automatizado de gestión de calidad sustentado en los principios de la norma internacional ISO 9001:2015. El autor subraya que la calidad en la prestación de servicios tecnológicos no depende únicamente de la habilidad técnica del personal al momento de reparar un equipo, sino también de la estandarización documental, el control riguroso de versiones en cotizaciones y acuerdos, la inmutabilidad de los registros de trazabilidad y el tratamiento formal de las no conformidades. En el entorno de un taller de TI, estas no conformidades se manifiestan en fallas no previstas durante la reparación, piezas defectuosas o el reingreso de equipos por garantías.
 
-A partir del análisis de estos antecedentes, el presente proyecto se concibe como una solución integral desarrollada con el framework Laravel que integra y amplía los principios identificados en la literatura académica. La plataforma supera las limitaciones de las herramientas aisladas al articular, en un entorno seguro y accesible, la recepción de equipos con evidencias fotográficas, el diagnóstico técnico estructurado, la emisión de cotizaciones versionadas, la autorización formal del cliente, el control de inventario con reserva exclusiva de refacciones, el préstamo registrado de herramientas, la aplicación de anticipos obligatorios para proteger la viabilidad financiera, el control de calidad previo a la entrega, la gestión formal de garantías y una bitácora de auditoría para el registro de operaciones críticas.
+A partir de estos antecedentes, el proyecto reúne en una aplicación web las funciones principales del taller. El sistema permite registrar equipos y evidencias de recepción, documentar diagnósticos y cotizaciones, registrar la respuesta del cliente, controlar refacciones y herramientas, anotar pagos y documentar pruebas finales, entregas y garantías. También conserva un historial de acciones relacionadas con las órdenes.
 
 \section{Objetivo General}
 
@@ -34,42 +34,42 @@ Desarrollar un sistema web para el control y la administración de un taller de 
 
 \section{Alcance}
 
-El proyecto comprende el análisis, diseño e implementación de una aplicación web integral bajo el patrón Modelo-Vista-Controlador (MVC), desarrollada con Laravel y PHP, con una base de datos relacional y un despliegue mediante contenedores Docker. La plataforma organiza las actividades administrativas y operativas del taller mediante cinco perfiles de usuario: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil dispone únicamente de las funciones relacionadas con sus responsabilidades.
+El proyecto comprende el análisis, diseño e implementación de una aplicación web con Laravel, PHP 8.4 y una base de datos relacional. El entorno local se ejecuta con contenedores Docker. El sistema incluye cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil tiene acceso a las funciones relacionadas con su trabajo.
 
 \subsection{Dentro del alcance}
 
 \begin{itemize}
     \item \textbf{Sitio público e información general.} Se incluye una sección pública que presenta los servicios técnicos, horarios de atención, ubicación, medios de contacto y políticas operativas del taller.
 
-    \item \textbf{Gestión de usuarios y control de acceso.} El sistema contempla autenticación segura, recuperación simulada de cuentas mediante tokens temporales y administración diferenciada de permisos según los cinco perfiles establecidos. Los clientes podrán crear sus propias cuentas desde el portal público.
+    \item \textbf{Gestión de usuarios y acceso.} El sistema permite iniciar sesión y asigna permisos según el perfil. Los clientes pueden crear una cuenta desde el portal o recibir ayuda de Recepción para registrarse. La recuperación personalizada genera un código temporal, pero no lo envía por correo ni por SMS.
 
     \item \textbf{Registro de clientes y recepción de equipos.} Se administra el historial y la antigüedad de los clientes, así como el ingreso de computadoras, impresoras y periféricos. Cada equipo se registra mediante un folio único que incluye datos técnicos, número de serie cuando esté disponible, accesorios entregados, condición física y evidencias fotográficas.
 
-    \item \textbf{Órdenes de servicio y asignación técnica.} El sistema crea órdenes clasificadas por prioridad y permite asignarlas a uno o varios técnicos. Se registran avances, tiempos, observaciones, incidencias y cambios de estado durante el proceso de reparación.
+    \item \textbf{Órdenes de servicio y asignación técnica.} El sistema crea órdenes con prioridad y permite asignar un técnico a cada orden. Se registran avances, observaciones, incidencias y cambios de estado durante la reparación.
 
-    \item \textbf{Diagnóstico y cotizaciones versionadas.} Los técnicos documentan fallas, pruebas y recomendaciones. Las cotizaciones conservan el historial de sus versiones, indican su periodo de vigencia y requieren la aprobación o rechazo formal del cliente antes de iniciar la intervención.
+    \item \textbf{Diagnóstico y cotizaciones.} El personal técnico documenta fallas, pruebas y recomendaciones. El sistema registra las cotizaciones y la respuesta del cliente antes de iniciar la reparación.
 
-    \item \textbf{Control de almacén, herramientas y proveedores.} El sistema administra el catálogo de proveedores, refacciones y herramientas, así como los movimientos de entrada y salida, existencias mínimas y solicitudes internas. Las piezas aprobadas pueden reservarse y vincularse con una orden de servicio.
+    \item \textbf{Control de almacén y herramientas.} El sistema administra refacciones y herramientas, registra movimientos de inventario y solicitudes internas, y permite reservar piezas para una orden de servicio.
 
-    \item \textbf{Gestión financiera, entregas y garantías.} Se registran anticipos obligatorios del 50\,\%, pagos parciales, liquidaciones y descuentos por lealtad o antigüedad. También se emiten comprobantes internos, se valida el control técnico previo a la entrega y se generan garantías foliadas asociadas a la orden original.
+    \item \textbf{Pagos, entregas y garantías.} El sistema registra anticipos, pagos parciales, saldos y descuentos. Como regla general, solicita un anticipo del 50\,\% antes de iniciar la reparación; el Administrador puede autorizar excepciones. También permite registrar pruebas finales, documentar la entrega y asociar la garantía con la orden original.
 
-    \item \textbf{Portal de clientes, reportes y auditoría.} Los clientes pueden consultar desde cualquier dispositivo el estado de sus equipos, diagnósticos, cotizaciones, pagos y garantías. Además, se generan reportes operativos y administrativos y una bitácora registra las acciones relevantes realizadas por los usuarios.
+    \item \textbf{Consulta de servicios e historial.} Los clientes pueden consultar la información de sus órdenes, diagnósticos, cotizaciones, pagos y garantías. El sistema también conserva un historial de acciones relacionadas con las órdenes.
 \end{itemize}
 
-El desarrollo se administra mediante la metodología ágil Scrum y el control de versiones distribuido en GitHub. El progreso se visualiza con un tablero Kanban organizado en fases de planificación, diseño, implementación, pruebas y entrega.
+El desarrollo se organizó con Scrum y el código se administró con Git y GitHub. El tablero Kanban muestra el avance del trabajo en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
 
 \section{Limitaciones}
 
-El sistema se limita a la administración, trazabilidad y seguimiento de los procesos del taller. Su funcionamiento depende de la información registrada por los usuarios y de la disponibilidad de la infraestructura utilizada.
+El sistema ayuda a administrar y consultar los procesos del taller. La información depende de los datos que registran los usuarios y de la disponibilidad del servidor. El entorno local se encuentra configurado con Docker; el despliegue en Hostinger todavía está pendiente.
 
 \subsection{Fuera del alcance}
 
 \begin{itemize}
     \item \textbf{Venta de productos o accesorios adicionales.} La plataforma no incluye un punto de venta, comercialización de productos ni ventas extra de artículos como fundas, ratones o teclados.
 
-    \item \textbf{Creación interna de cuentas de clientes.} Únicamente el propio cliente podrá registrar su cuenta en el portal. El personal no crea cuentas a nombre de los usuarios.
+    \item \textbf{Asignación de perfiles privilegiados por parte del cliente.} El registro público asigna el perfil Cliente. El usuario no puede asignarse un perfil de Administrador, Recepción, Técnico o Almacén.
 
-    \item \textbf{Recuperación externa de contraseñas.} El envío de tokens por correo electrónico o SMS se realiza únicamente de forma simulada dentro del proyecto.
+    \item \textbf{Envío externo del código de recuperación personalizado.} El flujo personalizado genera un código temporal, pero no lo envía por correo electrónico ni por SMS.
 
     \item \textbf{Diagnóstico automático de hardware.} El sistema no ejecuta pruebas físicas ni telemetría. La evaluación y decisión técnica dependen del personal especializado.
 
@@ -77,7 +77,7 @@ El sistema se limita a la administración, trazabilidad y seguimiento de los pro
 
     \item \textbf{Comprobantes fiscales digitales.} Los documentos generados son comprobantes internos y no cuentan con timbrado fiscal ni integración con autoridades tributarias.
 
-    \item \textbf{Compras externas automatizadas.} El almacén administra proveedores y existencias, pero las negociaciones, cotizaciones y compras físicas no se realizan mediante integraciones externas.
+    \item \textbf{Compras y gestión de proveedores.} El sistema no procesa órdenes de compra ni integra negociaciones con proveedores.
 
     \item \textbf{Asignación automatizada por inteligencia artificial.} Las prioridades se definen según las políticas del taller y no mediante algoritmos inteligentes.
 
@@ -86,32 +86,32 @@ El sistema se limita a la administración, trazabilidad y seguimiento de los pro
 
 \section{Problemática}
 
-Los talleres dedicados al soporte técnico y a la reparación de equipos de cómputo requieren centralizar y controlar cada etapa del servicio. Sin embargo, una proporción de estos establecimientos continúa utilizando libretas, formatos impresos, hojas de cálculo independientes y aplicaciones de mensajería para registrar sus operaciones. Esta gestión fragmentada dificulta la integración de los datos, la consulta del historial y la toma de decisiones.
+Los talleres de reparación necesitan organizar la información de cada servicio. Cuando los datos se guardan en libretas, formatos impresos, hojas de cálculo y aplicaciones distintas, puede ser difícil consultar el historial y coordinar el trabajo.
 
-Durante la recepción se omiten frecuentemente detalles como el número de serie, los daños físicos preexistentes y los accesorios entregados. Sin evidencias fotográficas ni folios únicos, el taller no cuenta con elementos objetivos para resolver reclamaciones sobre pérdidas o daños ocurridos antes o después del ingreso del equipo.
+Durante la recepción pueden omitirse datos como el número de serie, los daños que ya tenía el equipo y los accesorios entregados. Si no se documenta esta información, resulta más difícil aclarar posibles reclamos.
 
-En el diagnóstico y la cotización suele faltar información formal sobre la mano de obra, las refacciones, la vigencia del presupuesto y las modificaciones realizadas. Cuando se descubren fallas adicionales, una reparación puede iniciarse sin autorización documentada del cliente. Esto genera discrepancias económicas, cobros inesperados, inconformidades y pérdidas económicas. Además, la ausencia de control de versiones impide consultar con precisión el acuerdo aprobado y sus modificaciones.
+En el diagnóstico y la cotización se necesita registrar la mano de obra, las refacciones y los cambios realizados. Si se detectan fallas adicionales, el taller necesita informar al cliente y registrar su respuesta antes de ampliar el trabajo. El sistema registra la cotización y la respuesta, pero no conserva un historial estructurado de versiones anteriores.
 
-El control de inventario presenta riesgos cuando las refacciones se apartan informalmente o las herramientas se prestan sin registro de custodia. Una pieza reservada puede utilizarse en otra orden, ocasionando desabasto y retrasos, mientras que los recursos no localizados interrumpen las reparaciones. Los talleres también presentan dificultades para controlar proveedores, movimientos de entrada y salida y niveles mínimos de existencias.
+El control de inventario también requiere atención. Si no se registran las reservas, los movimientos de refacciones y los préstamos de herramientas, el personal puede desconocer qué recursos están disponibles para cada orden.
 
-En el ámbito financiero, la falta de políticas sistemáticas permite iniciar intervenciones sin un anticipo obligatorio. Como resultado, el taller puede asumir los costos de componentes y mano de obra en caso de abandono o falta de pago del equipo. Además, el cálculo de anticipos, pagos parciales y saldos pendientes suele realizarse de manera manual, al igual que la aplicación de descuentos por lealtad o antigüedad.
+En el área financiera, el registro manual de anticipos, pagos y saldos puede provocar errores. También es necesario aplicar los descuentos de acuerdo con las reglas del taller y conservar el importe registrado.
 
-Respecto a la comunicación, el cliente desconoce el avance de su equipo y debe realizar llamadas o acudir físicamente al taller. Esta situación provoca incertidumbre y sobrecarga del personal de recepción. Asimismo, la falta de pruebas técnicas documentadas y garantías vinculadas a la orden dificulta comprobar la calidad del servicio y atender reclamos posteriores.
+Para conocer el avance de una reparación, el cliente puede tener que llamar o acudir al taller. Además, si las pruebas finales y la garantía no se relacionan con la orden, es más difícil consultar qué se hizo y qué condiciones aplican.
 
-Finalmente, la dispersión de la información impide supervisar las operaciones y atribuir las acciones realizadas. Sin cuentas diferenciadas ni una bitácora de auditoría, no es posible identificar quién realizó modificaciones, autorizó descuentos, aprobó cotizaciones o registró movimientos de inventario. Por ello se requiere una solución web centralizada que estandarice los procesos, conserve evidencias y permita consultar de manera transparente el estado de los servicios.
+La información dispersa también dificulta saber quién registró un cambio o una operación. Por esta razón, el proyecto reúne en una aplicación las órdenes, sus documentos y el historial de acciones relacionadas con cada servicio.
 
 \section{Justificación}
 
-El desarrollo e implementación del sistema se justifica por su impacto tecnológico, operativo, económico y social en la gestión del taller.
+El sistema se desarrolla para reunir en un solo lugar la información que el taller necesita para atender y dar seguimiento a sus servicios.
 
-Desde el punto de vista tecnológico, la solución utiliza Laravel y PHP bajo el patrón Modelo-Vista-Controlador (MVC), lo que facilita la separación de responsabilidades, el mantenimiento y la incorporación futura de nuevas funciones. La aplicación también incorpora mecanismos de seguridad, autenticación, cifrado de contraseñas y Control de Acceso Basado en Roles (RBAC). Estos controles permiten que los perfiles de Administrador, Recepción, Técnico, Almacén y Cliente accedan solamente a las operaciones correspondientes a sus responsabilidades.
+El sistema utiliza Laravel y PHP 8.4 con el patrón Modelo-Vista-Controlador (MVC). Las contraseñas se guardan mediante hash y los permisos se organizan por perfil: Administrador, Recepción, Técnico, Almacén y Cliente.
 
-Desde el punto de vista operativo, el sistema sustituye registros dispersos por una fuente centralizada de información. La recepción formal con folios únicos y evidencias fotográficas reduce ambigüedades sobre las condiciones iniciales del equipo. Los diagnósticos estructurados y las cotizaciones con control de versiones permiten conservar los acuerdos económicos y exigir la aprobación del cliente antes de reparar. Además, las pruebas técnicas previas a la entrega y las garantías vinculadas a la orden original aportan trazabilidad y respaldo ante reparaciones posteriores.
+En el área operativa, el sistema permite registrar órdenes con un folio, datos del equipo y evidencias de recepción. También conserva diagnósticos y cotizaciones, registra la respuesta del cliente y vincula pagos, pruebas finales y garantías con la orden correspondiente.
 
-Desde el punto de vista administrativo y económico, la plataforma protege la sostenibilidad del taller mediante el registro de anticipos obligatorios del 50\,\%, pagos parciales y liquidaciones finales. El control de inventario permite reservar refacciones para órdenes autorizadas, registrar movimientos y identificar existencias mínimas. Esto reduce compras de emergencia, pérdidas de materiales y tiempos de espera. Asimismo, los descuentos por lealtad o antigüedad pueden aplicarse bajo reglas controladas y registradas.
+En el área administrativa, el sistema registra anticipos, pagos parciales, saldos y descuentos. También permite revisar existencias y registrar reservas y movimientos de refacciones. Estas funciones ayudan al personal a consultar la información del servicio y de los recursos utilizados.
 
-Desde el punto de vista metodológico, el proyecto utiliza Scrum para organizar el trabajo en iteraciones con reuniones periódicas, roles definidos y entregables verificables. GitHub conserva la trazabilidad del código fuente y el tablero Kanban permite visualizar las tareas pendientes, en progreso y completadas. Las pruebas funcionales y el despliegue mediante contenedores Docker contribuyen a verificar el funcionamiento y facilitar la puesta en producción.
+El equipo organizó el desarrollo con Scrum, Git y GitHub, y utilizó un tablero Kanban para dar seguimiento a las tareas. Docker se usa para ejecutar el sistema en el entorno local. El despliegue en Hostinger está previsto, pero aún no se ha realizado.
 
-Desde el punto de vista social y de experiencia del usuario, el portal de autoservicio permite consultar el estado de las órdenes desde cualquier dispositivo con conexión. Esta función reduce llamadas reiteradas, mejora la comunicación y ofrece transparencia sobre diagnósticos, cotizaciones, pagos y garantías.
+El portal permite que los clientes consulten información de sus servicios por medio de un navegador. Así, pueden revisar el estado de sus órdenes y los documentos asociados sin depender únicamente de una consulta presencial.
 
-En conclusión, el sistema responde a necesidades administrativas, técnicas y financieras del taller al mejorar la organización, reducir riesgos operativos y económicos, fortalecer la comunicación con los clientes y proporcionar herramientas para la supervisión y la toma de decisiones.
+En conjunto, el sistema reúne información de clientes, equipos, órdenes, inventario y pagos. Esto facilita que el personal consulte el historial del servicio y que los clientes revisen la información relacionada con sus equipos.

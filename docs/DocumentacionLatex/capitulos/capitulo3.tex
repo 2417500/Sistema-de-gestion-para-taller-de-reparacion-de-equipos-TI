@@ -1,16 +1,16 @@
 \chapter{Desarrollo}
 
-En este capítulo se describe el proceso seguido para desarrollar el sistema de gestión del taller de reparación de equipos de Tecnologías de la Información (TI). Se presentan la metodología de trabajo, el análisis de requerimientos y reglas de negocio, el diseño de la solución, la implementación de sus módulos y la configuración del entorno para las pruebas y el despliegue. La descripción se basa en el acta constitutiva, el cronograma del proyecto, la especificación del sistema y la estructura implementada en Laravel. También se incluyen evidencias del cronograma, las reuniones de seguimiento, el repositorio y las interfaces del sistema.
+Este capítulo presenta cómo se organizó y desarrolló el sistema para el taller de reparación de equipos de TI. Describe las fases del proyecto, las funciones del sistema, su diseño, los módulos implementados y el entorno local. También incluye evidencias del cronograma, las reuniones, el repositorio y las interfaces.
 
 \section{Metodología de desarrollo y organización del proyecto}
 
-El proyecto se organizó mediante la metodología ágil Scrum, apoyada por un tablero Kanban para visualizar las tareas y por Git y GitHub para administrar los cambios del código fuente. Esta combinación permitió ordenar el trabajo por prioridades, distribuir responsabilidades entre los integrantes y dar seguimiento a las actividades de análisis, diseño, implementación, pruebas y documentación.
+El equipo utilizó Scrum para organizar el trabajo, un tablero Kanban para consultar el avance de las tareas y Git y GitHub para conservar los cambios del código. El cronograma del proyecto divide el trabajo en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
 
 \subsection{Aplicación de la metodología Scrum}
 
-Scrum se utilizó como marco de trabajo iterativo para construir el sistema en incrementos funcionales. Al inicio se identificaron las necesidades del taller y se establecieron los requerimientos prioritarios; posteriormente, el equipo trabajó en ciclos de planificación, desarrollo, revisión y ajuste. Cada incremento atendió componentes relacionados, como la estructura de datos, la autenticación, las vistas por perfil y los módulos operativos.
+Scrum se utilizó para organizar el desarrollo en ciclos de planificación, construcción y revisión. El equipo identificó las necesidades del taller y trabajó en funciones como la estructura de datos, el acceso por perfil y los módulos operativos.
 
-El equipo coordinó las actividades mediante reuniones y revisiones periódicas del avance. En estas sesiones se revisó el funcionamiento del sistema, se plantearon mejoras y se verificó que los cambios respondieran a las necesidades descritas en el acta constitutiva. El cronograma contempla la planeación de Sprints y actividades distribuidas por semana; las reuniones descritas más adelante se presentan como sesiones de seguimiento y no se confunden con la duración de esos ciclos.
+El equipo realizó reuniones para revisar el sistema, proponer mejoras y dar seguimiento a las tareas del cronograma.
 
 \subsection{Organización de roles y responsabilidades del equipo}
 
@@ -24,9 +24,7 @@ Las responsabilidades se asignaron de acuerdo con las funciones descritas en el 
     \item \textbf{Equipo de proyecto.} Participa en las actividades colaborativas, en la elaboración del modelo entidad-relación y en la revisión de los incrementos.
 \end{itemize}
 
-El acta define estas funciones de trabajo, pero no asigna formalmente los papeles de Product Owner y Scrum Master. Por ello, en esta memoria se describen las responsabilidades efectivamente documentadas y no se atribuyen cargos adicionales.
-
-La \textbf{acta constitutiva del proyecto} establece el propósito y los objetivos del sistema, su alcance, los principales entregables y las responsabilidades de los integrantes. También describe la solución prevista con Laravel, MVC y control de acceso basado en roles, así como el uso de Scrum, GitHub y un tablero Kanban para organizar el trabajo. Este documento se utilizó como referencia para delimitar los módulos y contrastar el avance con los compromisos iniciales; las fechas de las fases generales se presentan de acuerdo con su cronograma de alto nivel.
+La \textbf{acta constitutiva del proyecto} describe los objetivos, el alcance, los entregables y las responsabilidades del equipo. También establece el uso de Laravel, MVC, Scrum, GitHub y un tablero Kanban.
 
 \begin{figure}[H]
     \centering
@@ -35,11 +33,11 @@ La \textbf{acta constitutiva del proyecto} establece el propósito y los objetiv
     \label{fig:qr-acta-constitutiva}
 \end{figure}
 
-\subsection{Planificación de actividades y distribución de los Sprints}
+\subsection{Planificación de actividades por fases}
 
-El acta constitutiva organiza el proyecto en tres fases de alto nivel: \textit{Inicio y planificación}, del 30 de septiembre al 24 de octubre de 2026; \textit{Diseño y funcionalidad}, del 25 de octubre al 6 de noviembre; y \textit{Cierre y entrega}, del 6 de noviembre al 24 de diciembre. El cronograma detallado complementa esta distribución con actividades, responsables y fechas específicas: por ejemplo, el levantamiento de requerimientos se programó del 13 al 15 de octubre; la integración de módulos, del 5 al 6 de noviembre; las pruebas de funcionamiento, del 6 al 7 de noviembre; el despliegue local con Docker, del 12 al 17 de noviembre; y el despliegue en Hostinger, del 30 de noviembre al 12 de diciembre. También se programaron actividades de seguimiento del tablero y revisión del cronograma hasta el 24 de diciembre, así como la documentación técnica hasta el 20 de diciembre y la presentación y entrega final del 17 al 24 de diciembre.
+El proyecto se organizó en tres fases: \textit{Inicio y planificación}, del 30 de septiembre al 24 de octubre de 2026; \textit{Diseño y funcionalidad}, del 25 de octubre al 6 de noviembre; y \textit{Cierre y entrega}, del 6 de noviembre al 24 de diciembre. El cronograma detalla actividades dentro de estas fases. Entre ellas están el levantamiento de requerimientos, la integración de módulos, las pruebas de funcionamiento, la preparación del entorno local con Docker, la documentación y la entrega final. El despliegue en Hostinger está programado, pero todavía no se ha realizado.
 
-Las fechas de fase son hitos generales del acta, mientras que el cronograma detalla la duración de cada actividad. Algunas actividades —como las correcciones, las pruebas de seguridad, la documentación y el seguimiento— continúan después del cierre previsto para la fase de diseño; por ello, se conservan las fechas particulares del cronograma y no se interpretan los hitos generales como fechas de término de todas las tareas. La Figura~\ref{fig:cronograma-proyecto} presenta el documento completo, que permite consultar las actividades y sus periodos con mayor claridad.
+La Figura~\ref{fig:cronograma-proyecto} muestra las actividades y sus fechas en el cronograma.
 
 \begin{figure}[H]
     \centering
@@ -136,27 +134,27 @@ El análisis se realizó a partir de la problemática del taller y de las necesi
 
 Los requerimientos funcionales especifican las acciones que la aplicación debe permitir. La especificación del sistema identifica los siguientes grupos:
 
-Como complemento a esta lista, la Figura~\ref{fig:requerimientos-generales} presenta la captura del documento de requerimientos generales, donde se resumen el propósito del sistema, los perfiles de usuario, las funciones mínimas, el flujo de atención y los reportes previstos.
+La Figura~\ref{fig:requerimientos-generales} muestra el documento de requerimientos generales, con el propósito, los perfiles, las funciones y el flujo de atención previstos.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/requerimientos-generales.jpeg}
-    \caption{Evidencia de los requerimientos generales del sistema: roles, funciones, flujo de trabajo y reportes.}
+    \caption{Requerimientos generales del sistema: perfiles, funciones y flujo de atención.}
     \label{fig:requerimientos-generales}
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{RF-01, gestión de usuarios.} Permitir el registro, inicio y cierre de sesión, recuperación de contraseñas mediante token, asignación de roles y administración de cuentas internas.
+    \item \textbf{RF-01, gestión de usuarios.} Permitir el registro, inicio y cierre de sesión, asignación de perfiles y administración de cuentas internas. La recuperación personalizada genera un código temporal, que el sistema no envía por correo.
     \item \textbf{RF-02, gestión de clientes.} Registrar y actualizar información, consultar el historial de órdenes, reconocer la antigüedad y relacionar los equipos recibidos con su propietario.
     \item \textbf{RF-03, recepción de equipos.} Registrar computadoras, impresoras y periféricos, sus características, accesorios, condición física y evidencias fotográficas, generando un folio único para cada orden.
-    \item \textbf{RF-04 y RF-05, diagnóstico y cotizaciones.} Documentar fallas, pruebas y recomendaciones; generar cotizaciones con conceptos, importes, descuentos, vigencia e historial de versiones.
-    \item \textbf{RF-06, aprobaciones.} Registrar la aceptación o el rechazo de las cotizaciones, su versión, la fecha y, cuando corresponda, el motivo. La reparación requiere las autorizaciones establecidas.
-    \item \textbf{RF-07, seguimiento de reparaciones.} Asignar técnicos y registrar tareas, tiempos, refacciones utilizadas, incidencias y cambios de estado.
+    \item \textbf{RF-04 y RF-05, diagnóstico y cotizaciones.} Documentar fallas, pruebas y recomendaciones; registrar cotizaciones con conceptos, importes y descuentos.
+    \item \textbf{RF-06, aprobaciones.} Registrar la aceptación o el rechazo de la cotización, la fecha y, cuando corresponda, el motivo. La reparación requiere las autorizaciones establecidas.
+    \item \textbf{RF-07, seguimiento de reparaciones.} Asignar un técnico a las órdenes y registrar tareas, tiempos, refacciones utilizadas, incidencias y cambios de estado.
     \item \textbf{RF-08, control de almacén.} Administrar refacciones y herramientas, movimientos de entrada y salida, existencias mínimas, reservas y avisos de faltantes.
     \item \textbf{RF-09, gestión de pagos.} Registrar anticipos, pagos parciales autorizados, liquidaciones, saldos pendientes, descuentos y comprobantes internos.
     \item \textbf{RF-10, entregas y garantías.} Registrar las pruebas finales, la fecha y responsables de la entrega, el pago correspondiente y la garantía asociada con la orden original.
     \item \textbf{RF-11, consulta del cliente.} Permitir que cada cliente revise sus órdenes, diagnósticos, cotizaciones, pagos y garantías, además de responder a los presupuestos.
-    \item \textbf{RF-12, reportes y bitácora.} Generar reportes operativos y financieros y registrar las acciones importantes realizadas por los usuarios.
+    \item \textbf{RF-12, panel e historial de acciones.} Mostrar las órdenes en el panel de control y conservar un historial de acciones relacionadas con las órdenes.
 \end{itemize}
 
 \subsection{Identificación de requerimientos no funcionales}
@@ -171,8 +169,8 @@ Los requerimientos no funcionales describen las características de calidad y op
     \item \textbf{RNF-05, usabilidad.} Presentar interfaces claras, en español, que faciliten la captura y consulta de información.
     \item \textbf{RNF-06, compatibilidad.} Permitir el uso desde navegadores modernos en computadoras, tabletas y teléfonos.
     \item \textbf{RNF-07, rendimiento.} Responder en tiempos adecuados a las consultas y operaciones habituales.
-    \item \textbf{RNF-08, respaldo.} Establecer copias de seguridad de la base de datos y procedimientos para recuperar la información.
-    \item \textbf{RNF-09, trazabilidad.} Conservar el usuario responsable y el momento de los cambios relevantes.
+    \item \textbf{RNF-08, respaldo.} El sistema no genera ni restaura copias de seguridad. Estas tareas deben configurarse en el entorno donde se aloje.
+    \item \textbf{RNF-09, trazabilidad.} Registrar al usuario responsable y la fecha de las acciones que se guardan en el historial.
     \item \textbf{RNF-10, mantenibilidad.} Mantener módulos separados y código organizado para facilitar futuras modificaciones.
 \end{itemize}
 
@@ -181,10 +179,10 @@ Los requerimientos no funcionales describen las características de calidad y op
 Las reglas de negocio formalizan las condiciones que deben cumplirse durante la atención de una orden. Entre las principales se encuentran:
 
 \begin{itemize}
-    \item Los usuarios que se registran desde el portal reciben el rol Cliente y no pueden asignarse otros roles. La administración puede crear y gestionar las cuentas internas.
+    \item Los usuarios que se registran desde el portal reciben el perfil Cliente y no pueden asignarse otro perfil. Recepción también puede registrar cuentas de clientes; la Administración gestiona las cuentas internas.
     \item Cada equipo recibido se relaciona con una orden de servicio y un folio único. Recepción registra sus características, accesorios, estado físico y evidencias disponibles.
-    \item Las cotizaciones indican fecha, versión, vigencia, servicios, refacciones, descuentos e importe. Toda modificación de precio, alcance, mano de obra o piezas genera una versión nueva y conserva las anteriores.
-    \item El cliente acepta o rechaza la versión vigente. Una reparación no inicia hasta contar con la aceptación, las autorizaciones internas que apliquen y el anticipo requerido. Si se detectan trabajos adicionales, se documentan y se solicita autorización antes de ejecutarlos.
+    \item Las cotizaciones registran los servicios, las refacciones, los descuentos y el importe. El sistema guarda la respuesta del cliente, pero no conserva un historial estructurado de las versiones anteriores de la cotización.
+    \item El cliente acepta o rechaza la cotización. Una reparación no inicia hasta contar con la aceptación, las autorizaciones internas que apliquen y el anticipo requerido. Si se detectan trabajos adicionales, se documentan y se solicita autorización antes de ejecutarlos.
     \item Las refacciones reservadas para una orden no se asignan a otra si no existe disponibilidad. Si la orden se cancela antes de utilizarlas, las reservas se liberan. El almacén registra entradas, salidas, entregas y faltantes.
     \item El anticipo ordinario corresponde al 50\,\% del importe autorizado, salvo una excepción aprobada por el Administrador. Antes de entregar el equipo se verifica la liquidación y el registro de las pruebas finales.
     \item Los descuentos se aplican de acuerdo con las políticas de antigüedad y fidelidad, se registra el importe autorizado y no se acumulan automáticamente.
@@ -197,11 +195,11 @@ Las reglas de negocio formalizan las condiciones que deben cumplirse durante la 
 El análisis identificó cinco perfiles con responsabilidades diferenciadas:
 
 \begin{itemize}
-    \item \textbf{Administrador.} Configura servicios, permisos, políticas y garantías; administra usuarios internos; autoriza excepciones; supervisa operaciones y consulta reportes.
+    \item \textbf{Administrador.} Configura servicios y permisos, administra usuarios internos, autoriza excepciones y consulta el panel de órdenes.
     \item \textbf{Recepción.} Registra clientes y equipos, captura evidencias, genera órdenes, consulta su estado y formaliza la entrega.
     \item \textbf{Técnico.} Revisa los equipos, documenta diagnósticos, cotizaciones, tareas, tiempos e incidencias; realiza reparaciones autorizadas y registra pruebas finales.
     \item \textbf{Almacén.} Controla las existencias, registra movimientos, reserva y entrega refacciones, administra herramientas y comunica faltantes.
-    \item \textbf{Cliente.} Se registra, consulta únicamente sus órdenes y documentos, revisa y responde cotizaciones, consulta pagos y verifica las condiciones de garantía.
+    \item \textbf{Cliente.} Puede registrarse, consultar sus órdenes y documentos, responder cotizaciones y revisar pagos y garantías.
 \end{itemize}
 
 \section{Diseño de la solución}
@@ -218,7 +216,7 @@ En el flujo típico, el navegador envía una solicitud HTTP, Laravel identifica 
 
 El modelo entidad-relación representa las entidades del taller y las asociaciones necesarias para seguir cada servicio. Entre las entidades centrales se encuentran Usuario, Rol, Cliente, Equipo y Orden de Servicio. El cliente se vincula con sus equipos, y cada equipo recibido se documenta mediante una orden que conserva su estado e historial.
 
-Alrededor de la orden se organizan los diagnósticos, las cotizaciones y sus versiones, los detalles de mano de obra y refacciones, las aprobaciones, las reparaciones, las incidencias, las pruebas finales, los pagos, las entregas y las garantías. El inventario se relaciona con refacciones, solicitudes y reservas; las herramientas se relacionan con sus préstamos; y las notificaciones y acciones de auditoría identifican a los usuarios y procesos involucrados.
+Alrededor de la orden se organizan los diagnósticos, las cotizaciones, los detalles de mano de obra y refacciones, las aprobaciones, las reparaciones, las incidencias, las pruebas finales, los pagos, las entregas y las garantías. El inventario se relaciona con refacciones, solicitudes y reservas; las herramientas se relacionan con sus préstamos; y las notificaciones y acciones de auditoría identifican a los usuarios y procesos involucrados.
 
 \subsection{Diseño de la base de datos y sus relaciones}
 
@@ -228,9 +226,9 @@ Los modelos Eloquent proporcionan el acceso de la aplicación a las entidades. L
 
 \subsection{Diseño de interfaces y navegación del sistema}
 
-Las interfaces se organizaron en una sección pública y vistas privadas asociadas con el perfil autenticado. La parte pública presenta información del taller y ofrece acceso a las funciones de consulta y registro de clientes. Después de la autenticación, la navegación conduce a las funciones permitidas para Administración, Recepción, Técnico, Almacén o Cliente.
+Las interfaces se organizaron en una sección pública y vistas privadas según el perfil del usuario. La parte pública presenta información del taller y permite consultar servicios y registrarse. Después de iniciar sesión, cada perfil accede a las funciones disponibles para Administración, Recepción, Técnico, Almacén o Cliente.
 
-Las vistas privadas presentan paneles y opciones de navegación de acuerdo con las funciones de cada perfil. Las Figuras~\ref{fig:vista-administrador}--\ref{fig:vista-tecnico} muestran, respectivamente, las vistas de Administrador, Recepción y Técnico. En ellas se observan indicadores operativos, la cola de órdenes y los accesos disponibles para cada rol.
+Las vistas privadas muestran opciones según las funciones de cada perfil. Las Figuras~\ref{fig:vista-administrador}--\ref{fig:vista-tecnico} presentan las interfaces de Administrador, Recepción y Técnico.
 
 \begin{figure}[H]
     \centering
@@ -253,7 +251,7 @@ Las vistas privadas presentan paneles y opciones de navegación de acuerdo con l
     \label{fig:vista-tecnico}
 \end{figure}
 
-Las vistas Blade presentan formularios para capturar clientes, equipos, diagnósticos, cotizaciones, pagos y movimientos de inventario, además de listados y paneles para consultar el avance. La estructura visual se implementa con recursos de frontend compilados mediante Vite y estilos responsivos para facilitar su uso desde distintos tamaños de pantalla. La Figura~\ref{fig:vista-publica} muestra la portada pública del sistema y la Figura~\ref{fig:navegacion-sistema} presenta las opciones disponibles en su navegación pública.
+Las vistas Blade incluyen formularios y listados para registrar clientes, equipos, diagnósticos, cotizaciones, pagos y movimientos de inventario. Los recursos de interfaz se compilan con Vite y Tailwind. La Figura~\ref{fig:vista-publica} muestra la portada pública, y la Figura~\ref{fig:navegacion-sistema} presenta su menú.
 
 \begin{figure}[H]
    \centering
@@ -283,7 +281,7 @@ La implementación se organizó en módulos relacionados con el flujo de atenci�
 
 El sitio público presenta la información general del taller y sirve como punto de entrada para las funciones disponibles a visitantes y clientes. El sistema incorpora procesos de registro, inicio y cierre de sesión, verificación de identidad y administración de sesiones. El registro desde el portal asigna el perfil Cliente, mientras que las cuentas internas se administran conforme a los permisos del sistema.
 
-La recuperación de contraseña mediante token se encuentra contemplada como un flujo simulado para el correo o teléfono, de acuerdo con las limitaciones especificadas en el acta. La autenticación y las rutas privadas se complementan con controles de acceso en el servidor.
+El formulario personalizado de recuperación genera un código temporal, pero no lo envía por correo ni por SMS. El sistema también incluye las rutas estándar de recuperación de Laravel, que dependen de la configuración de correo del entorno.
 
 La Figura~\ref{fig:acceso-sistema} muestra la pantalla de acceso, con campos de identificación y contraseña, la opción para recordar la terminal, el enlace de recuperación y el acceso al registro de cuenta.
 
@@ -314,9 +312,9 @@ Cuando se presenta una interrupción o una falla adicional, el técnico document
 
 \subsection{Diagnósticos técnicos y gestión de cotizaciones}
 
-El técnico documenta las fallas detectadas, las pruebas realizadas y las posibles soluciones. A partir del diagnóstico se genera una cotización con los conceptos de servicio y refacciones, mano de obra, descuentos, importe total y vigencia. Cada modificación que afecte el precio o el alcance se conserva como una nueva versión para mantener el historial de los acuerdos.
+El técnico documenta las fallas detectadas, las pruebas realizadas y las posibles soluciones. A partir del diagnóstico se registra una cotización con los conceptos de servicio y refacciones, mano de obra, descuentos e importe total.
 
-El cliente puede aceptar o rechazar la cotización vigente. El sistema registra la respuesta y su relación con la versión correspondiente. La reparación no debe comenzar sin la aprobación requerida y el anticipo establecido; si durante el trabajo se requiere una intervención adicional, esta se documenta y se solicita autorización antes de realizarla.
+El cliente puede aceptar o rechazar la cotización. El sistema registra la respuesta asociada con la orden. La reparación no debe comenzar sin la aprobación requerida y el anticipo establecido; si durante el trabajo se requiere una intervención adicional, esta se documenta y se solicita autorización antes de realizarla.
 
 \subsection{Administración de almacén, refacciones y herramientas}
 
@@ -326,19 +324,19 @@ También se registra el préstamo y devolución de herramientas, así como los f
 
 \subsection{Gestión de pagos, entregas y garantías}
 
-El módulo financiero registra anticipos, pagos parciales, liquidaciones, saldos y comprobantes internos. Como regla general, antes de iniciar la reparación debe cubrirse un anticipo equivalente al 50\,\% del importe autorizado, salvo que el Administrador apruebe una excepción. Los descuentos por antigüedad o fidelidad se registran conforme a las políticas del taller.
+El módulo financiero registra anticipos, pagos, saldos y comprobantes internos. Como regla general, antes de iniciar la reparación se requiere un anticipo del 50\,\% del importe aprobado, aunque el Administrador puede autorizar una excepción. Los descuentos se calculan según las reglas de antigüedad o fidelidad del taller.
 
 Antes de la entrega, el Técnico registra las pruebas finales del equipo. Recepción confirma los datos de entrega y el pago del saldo pendiente. La garantía generada conserva su folio, vigencia y condiciones, y se vincula con la orden original para facilitar la atención de un posible reingreso.
 
-\subsection{Portal de clientes, reportes y bitácora de actividades}
+\subsection{Portal de clientes e historial de actividades}
 
-El portal permite que cada cliente consulte el estado de sus órdenes, revise diagnósticos y cotizaciones, responda a los presupuestos y consulte pagos y garantías. Las consultas están limitadas a los servicios asociados con su propia cuenta. Las notificaciones informan eventos relevantes, como la disponibilidad de una cotización o el avance de una orden.
+El portal permite que el cliente consulte información de sus órdenes, revise diagnósticos y cotizaciones, responda cotizaciones y consulte pagos y garantías. El sistema genera notificaciones internas sobre algunos eventos, como una cotización, un pago o un cambio de estado.
 
-El módulo administrativo consolida reportes de órdenes por estado y técnico, tiempos de reparación, cotizaciones, consumo de refacciones, pagos y reingresos por garantía. La bitácora registra acciones críticas, como cambios de estado, aprobaciones, rechazos, modificaciones de cotización, pagos y movimientos de inventario, junto con el usuario responsable y el momento de la operación.
+El panel administrativo muestra la cola de órdenes y algunos indicadores de estado. El historial registra acciones asociadas a las órdenes, como cambios de estado y movimientos relevantes.
 
 \section{Configuración del entorno, pruebas y despliegue}
 
-La última fase contempla integrar los módulos, verificar los controles de acceso y ejecutar las pruebas funcionales antes de preparar el despliegue. El sistema ya cuenta con un entorno local basado en Docker; el despliegue en Hostinger y la transición a MariaDB quedan sujetos a la etapa de cierre establecida en el cronograma.
+La fase de cierre contempla integrar los módulos, revisar los controles de acceso y preparar el despliegue. El sistema ya cuenta con un entorno local basado en Docker. El despliegue en Hostinger y la transición a MariaDB están pendientes.
 
 \subsection{Configuración del entorno de desarrollo con Docker}
 
@@ -348,15 +346,15 @@ Los servicios se conectan mediante una red interna y utilizan volúmenes para co
 
 \subsection{Implementación de pruebas funcionales y automatizadas}
 
-El proyecto incorpora pruebas automatizadas con Pest y PHPUnit. La configuración de PHPUnit utiliza SQLite en memoria para aislar las pruebas de la base de datos de desarrollo. Entre los componentes cubiertos por pruebas se encuentran autenticación, registro de usuarios, servicios de órdenes, cotizaciones, diagnósticos, reparaciones, inventario, préstamos de herramientas, pagos, descuentos, notificaciones y bitácora.
+El proyecto incluye pruebas automatizadas con Pest y PHPUnit. La configuración de pruebas utiliza SQLite en memoria. Hay pruebas para autenticación, registro de usuarios, órdenes, cotizaciones, diagnósticos, reparaciones, inventario, herramientas, pagos, descuentos, notificaciones e historial.
 
-Las pruebas funcionales verifican condiciones importantes del negocio, como impedir una reparación sin cotización aceptada o anticipo, evitar una entrega con saldo pendiente o sin prueba final, conservar los movimientos de inventario y asignar el rol Cliente al registro público. El resultado de cada ejecución deberá registrarse como evidencia durante la validación del cierre.
+Las pruebas verifican reglas como requerir una cotización aceptada y un anticipo antes de iniciar la reparación, impedir la entrega con saldo pendiente o sin prueba final, y asignar el perfil Cliente durante el registro público. La última ejecución registró fallos en el registro público y en la visualización de algunas páginas; estos casos requieren corrección.
 
 \subsection{Verificación de permisos y seguridad}
 
-La verificación de seguridad considera la autenticación, el almacenamiento de contraseñas mediante hash, la protección de sesiones y la aplicación de middleware para limitar el acceso según el rol. También se comprueba que las rutas que modifican información validen los datos en el servidor y que las operaciones que afectan cotizaciones, pagos, órdenes e inventario requieran las autorizaciones previstas.
+El sistema almacena las contraseñas mediante hash y utiliza middleware para restringir el acceso según el perfil. Las rutas que modifican información deben validar los datos en el servidor y limitar las operaciones a los perfiles autorizados.
 
-Para el perfil Cliente se verifica la propiedad de los recursos consultados, con el fin de evitar el acceso a órdenes pertenecientes a otras cuentas. Las pruebas deben confirmar que un usuario no pueda ejecutar funciones asignadas a otro rol y que las acciones críticas queden asociadas con el usuario que las realizó.
+El middleware de propiedad permite comprobar que algunos recursos consultados por un Cliente estén asociados con su cuenta. Las pruebas de acceso deben confirmar que cada perfil solo pueda utilizar las funciones que le corresponden.
 
 \subsection{Despliegue local y preparación del entorno de alojamiento}
 
@@ -380,6 +378,6 @@ La Figura~\ref{fig:docker-contenedores-local} presenta la vista de contenedores 
 
 \subsection{Integración y validación final del sistema}
 
-La validación final integra los módulos en un flujo completo: registro del cliente y recepción del equipo, generación de la orden y folio, diagnóstico, emisión y respuesta a la cotización, autorización y anticipo, asignación de recursos, reparación, pruebas finales, liquidación, entrega y emisión de garantía. En cada etapa se comprueba que el estado de la orden, los datos relacionados y los permisos de usuario sean consistentes.
+La validación final debe revisar el flujo completo: registro y recepción, creación de la orden, diagnóstico, cotización, respuesta del cliente, anticipo, asignación de recursos, reparación, pruebas finales, pago, entrega y garantía.
 
-La revisión de cierre también considera el funcionamiento de los reportes, las notificaciones y la bitácora, además de la ejecución de las pruebas automatizadas y funcionales. De acuerdo con el cronograma, las actividades de cierre y entrega están previstas entre el 6 de noviembre y el 24 de diciembre de 2026; el despliegue en Hostinger se programó del 30 de noviembre al 12 de diciembre, y la presentación y entrega final del 17 al 24 de diciembre. Este capítulo incluye evidencias del cronograma, las reuniones, el tablero Kanban, las interfaces y el entorno local Docker. Las pruebas automatizadas y funcionales deberán documentarse con sus propios resultados cuando se realicen.
+La revisión de cierre debe considerar las notificaciones, el historial y los resultados de las pruebas. Las actividades de cierre y entrega están previstas del 6 de noviembre al 24 de diciembre de 2026. El despliegue en Hostinger está programado del 30 de noviembre al 12 de diciembre, y la presentación y entrega final, del 17 al 24 de diciembre. Las evidencias de este capítulo muestran el cronograma, las reuniones, el tablero Kanban, las interfaces y el entorno local de Docker.

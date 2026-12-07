@@ -2424,7 +2424,6 @@
     <bcf:citekey order="38" intorder="1">docker_php</bcf:citekey>
     <bcf:citekey order="39" intorder="1">laravel_doc</bcf:citekey>
     <bcf:citekey order="40" intorder="1">overleaf_latex</bcf:citekey>
-    <bcf:citekey order="41" intorder="1">overleaf_latex</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
