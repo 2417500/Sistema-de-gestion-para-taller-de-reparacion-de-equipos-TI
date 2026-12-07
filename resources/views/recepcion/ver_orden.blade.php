@@ -4,10 +4,10 @@
 @section('page-title', 'Expediente de Servicio - ' . ($orden->codigo_servicio ?? 'ST-2026'))
 
 @section('content')
-<div class="max-w-5xl mx-auto space-y-6 font-mono text-xs">
+<div class="max-w-5xl mx-auto space-y-6 font-mono text-sm">
 
     <!-- BOTÓN REGRESAR Y ESTATUS -->
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-[#181a20] border border-[#2d3038] text-white rounded hover:bg-[#252830] transition-colors flex items-center gap-2">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             <span>VOLVER AL DASHBOARD</span>
@@ -23,7 +23,7 @@
 
     <!-- 1. INFORMACIÓN DEL CLIENTE & TICKET -->
     <div class="noir-card bg-[#111318] border border-[#2d3038] p-6 space-y-4 rounded">
-        <div class="flex items-center justify-between pb-3 border-b border-[#2d3038]">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#2d3038]">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-[#ffb800]">person</span>
                 <h2 class="text-sm font-bold text-white uppercase tracking-wider">DATOS DEL CLIENTE Y REGISTRO</h2>
@@ -33,15 +33,15 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white">
             <div>
-                <span class="block text-[#8a8e9b] uppercase text-[10px] font-bold">Cliente</span>
+                <span class="block text-[#8a8e9b] uppercase text-sm font-bold">Cliente</span>
                 <p class="text-sm font-bold">{{ $orden->cliente_nombre ?? 'Sin Registro' }}</p>
             </div>
             <div>
-                <span class="block text-[#8a8e9b] uppercase text-[10px] font-bold">Correo Electrónico</span>
+                <span class="block text-[#8a8e9b] uppercase text-sm font-bold">Correo Electrónico</span>
                 <p class="text-sm font-bold">{{ $orden->cliente_email ?? 'N/A' }}</p>
             </div>
             <div>
-                <span class="block text-[#8a8e9b] uppercase text-[10px] font-bold">Teléfono Contacto</span>
+                <span class="block text-[#8a8e9b] uppercase text-sm font-bold">Teléfono Contacto</span>
                 <p class="text-sm font-bold">{{ $orden->cliente_telefono ?? 'N/A' }}</p>
             </div>
         </div>
@@ -56,25 +56,25 @@
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white">
             <div>
-                <span class="block text-[#8a8e9b] uppercase text-[10px] font-bold">Tipo Equipo</span>
+                <span class="block text-[#8a8e9b] uppercase text-sm font-bold">Tipo Equipo</span>
                 <p class="font-bold">{{ $orden->tipo_equipo ?? 'N/A' }}</p>
             </div>
             <div>
-                <span class="block text-[#8a8e9b] uppercase text-[10px] font-bold">Marca / Modelo</span>
+                <span class="block text-[#8a8e9b] uppercase text-sm font-bold">Marca / Modelo</span>
                 <p class="font-bold">{{ $orden->marca ?? '' }} {{ $orden->modelo ?? '' }}</p>
             </div>
             <div>
-                <span class="block text-[#8a8e9b] uppercase text-[10px] font-bold">Número de Serie / IMEI</span>
+                <span class="block text-[#8a8e9b] uppercase text-sm font-bold">Número de Serie / IMEI</span>
                 <p class="font-bold text-[#ffb800]">{{ $orden->numero_serie ?? 'N/A' }}</p>
             </div>
             <div>
-                <span class="block text-[#8a8e9b] uppercase text-[10px] font-bold">Prioridad</span>
+                <span class="block text-[#8a8e9b] uppercase text-sm font-bold">Prioridad</span>
                 <p class="font-bold uppercase text-amber-400">{{ $orden->prioridad ?? 'NORMAL' }}</p>
             </div>
         </div>
 
         <div class="pt-3 border-t border-[#2d3038]/60">
-            <span class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Falla Reportada & Observaciones</span>
+            <span class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Falla Reportada & Observaciones</span>
             <div class="bg-[#181a20] border border-[#2d3038] p-4 text-white rounded whitespace-pre-line leading-relaxed">
                 {{ $orden->falla_reportada ?? 'Sin reporte inicial.' }}
             </div>
@@ -111,8 +111,8 @@
 
             @if(count($fotosEquipo) > 0)
                 <div class="space-y-2">
-                    <span class="text-white font-bold uppercase text-[11px] block">Fotos del Equipo:</span>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <span class="text-white font-bold uppercase text-[13px] block">Fotos del Equipo:</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 md:grid-cols-4 gap-4">
                         @foreach($fotosEquipo as $foto)
                             <div class="border border-[#2d3038] p-1 bg-[#181a20] rounded">
                                 <img src="{{ asset('storage/' . trim(str_replace('\\', '/', $foto))) }}" class="w-full h-32 object-cover rounded">
@@ -124,8 +124,8 @@
 
             @if(count($fotosExtras) > 0)
                 <div class="space-y-2 pt-2">
-                    <span class="text-white font-bold uppercase text-[11px] block">Accesorios / Extras:</span>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <span class="text-white font-bold uppercase text-[13px] block">Accesorios / Extras:</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 md:grid-cols-4 gap-4">
                         @foreach($fotosExtras as $foto)
                             <div class="border border-[#2d3038] p-1 bg-[#181a20] rounded">
                                 <img src="{{ asset('storage/' . trim(str_replace('\\', '/', $foto))) }}" class="w-full h-32 object-cover rounded">

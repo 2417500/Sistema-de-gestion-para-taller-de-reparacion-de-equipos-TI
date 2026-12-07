@@ -312,21 +312,27 @@
     @endphp
 
     <!-- BARRA LATERAL NAVEGACIÓN CON ICONOS SVG POR ROL -->
-    <aside class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 sticky top-0 h-screen overflow-y-auto shrink-0">
+    <!-- OVERLAY OSCURO PARA MENÚ EN CELULAR -->
+    <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden transition-opacity"></div>
+
+    <aside id="mobile-sidebar" class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 fixed inset-y-0 left-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:sticky md:top-0 md:translate-x-0 h-screen overflow-y-auto shrink-0">
         <div class="space-y-6">
             <!-- LOGO / ENCABEZADO SISTEMA -->
-            <div class="flex items-center gap-3 pb-4 border-b border-[#588157]">
-                <div class="w-10 h-10 bg-[#588157] text-white font-bold flex items-center justify-center rounded text-sm shadow">
-                    SF
+            <div class="flex items-center justify-between pb-4 border-b border-[#588157]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-[#588157] text-white font-bold flex items-center justify-center rounded text-sm shadow">
+                        SF
+                    </div>
+                    <div>
+                        <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
+                        <span class="text-sm font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
-                    <span class="text-[10px] font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
-                </div>
+                <button type="button" id="btn-open-mobile-sidebar" onclick="window.toggleMobileSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0 cursor-pointer relative z-50" aria-label="Abrir menú"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             </div>
 
             <!-- ETIQUETA LIMPIA DEL ROL ACTUAL -->
-            <div class="px-2 py-1.5 bg-[#18261f] text-[#a3b18a] text-[10px] font-mono border border-[#588157] rounded text-center font-bold uppercase">
+            <div class="px-2 py-1.5 bg-[#18261f] text-[#a3b18a] text-sm font-mono border border-[#588157] rounded text-center font-bold uppercase">
                 ESTADO OPERATIVO // ROL: {{ $roleDisplay }}
             </div>
 
@@ -392,7 +398,7 @@
                         </div>
                         <div class="flex items-center gap-1.5">
                             @if($totalItemsEnRiesgo > 0)
-                                <span class="px-1.5 py-0.5 bg-rose-600 text-white text-[9px] font-mono font-extrabold rounded-full animate-pulse">
+                                <span class="px-1.5 py-0.5 bg-rose-600 text-white text-xs font-mono font-extrabold rounded-full animate-pulse">
                                     {{ $totalItemsEnRiesgo }}
                                 </span>
                             @endif
@@ -447,12 +453,12 @@
 
         <!-- CONTROLES INFERIORES SIDENAV -->
         <div class="pt-4 border-t border-[#588157] space-y-3">
-            <button onclick="toggleTheme()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded text-xs font-subtitulos dynamic-title hover:bg-[#588157]/30 transition-colors">
+            <button onclick="toggleTheme()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm font-subtitulos dynamic-title hover:bg-[#588157]/30 transition-colors">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 18c4.42 0 8-3.58 8-8s-3.58-8-8-8v16z"/></svg>
                 <span>CAMBIAR MODO</span>
             </button>
 
-            <div class="text-[10px] font-mono dynamic-muted">
+            <div class="text-sm font-mono dynamic-muted">
                 <div>HARDWARE PROTOCOL: <span class="text-emerald-400 font-bold">ACTIVE</span></div>
                 <div>BUFFER DE SERVICIO: <span class="dynamic-title">ST-NOIR-OK</span></div>
             </div>
@@ -460,36 +466,48 @@
     </aside>
 
     <!-- ÁREA DE CONTENIDO PRINCIPAL -->
-    <div class="flex-grow flex flex-col overflow-x-hidden">
+    <div class="flex-grow flex flex-col min-w-0 w-full overflow-x-hidden">
         
         <!-- HEADER SUPERIOR -->
-        <header class="admin-sidebar border-b px-6 py-3 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5 font-mono text-xs">
-    <span class="text-[#588157] font-bold uppercase tracking-wider">SOPORTEC</span>
-    <span class="dynamic-muted">/</span>
-    <span class="font-bold uppercase tracking-wider dynamic-title text-sm">
-        @yield('page-title', 'Panel Operativo')
-    </span>
-</div>
+        <header class="min-h-[4rem] border-b border-[#588157] px-3 sm:px-6 py-2 flex items-center justify-between gap-2 admin-sidebar sticky top-0 z-30">
+    <!-- IZQUIERDA: BOTÓN MENÚ MÓVIL + RUTA -->
+    <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-sm min-w-0">
+        <button type="button" id="btn-open-mobile-sidebar" onclick="window.toggleMobileSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0 cursor-pointer" aria-label="Abrir menú">
+            <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="font-bold text-[#a3b18a] truncate">SOPORTEC</span>
+        <span class="hidden sm:inline text-[#588157]">//</span>
+        <span class="hidden md:inline font-bold dynamic-title truncate">@yield('header_title', 'WORKBENCH DE CONTROL')</span>
+    </div>
 
-            <div class="flex items-center gap-4">
-                <div class="text-right font-mono text-xs">
-                    <div class="font-bold uppercase dynamic-title">{{ Auth::user()->name ?? 'USUARIO SISTEMA' }}</div>
-                    <div class="text-[10px] dynamic-muted">{{ Auth::user()->email ?? '' }}</div>
-                </div>
+    <!-- DERECHA: NOTIFICACIONES (SI APLICA) + USUARIO + SALIR -->
+    <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        @if(($isAdmin || $isAlmacen) && $totalItemsEnRiesgo > 0)
+            <a href="{{ url('/almacen') }}" title="Stock bajo en almacén" class="px-2 py-1 rounded border border-amber-500/60 bg-amber-950/60 text-amber-300 text-xs font-mono font-bold flex items-center gap-1">
+                <span>⚠</span>
+                <span>{{ $totalItemsEnRiesgo }}</span>
+            </a>
+        @endif
 
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="p-2 text-rose-400 hover:text-rose-600 transition-colors" title="Cerrar Sesión">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
-                    </button>
-                </form>
-            </div>
-        </header>
+        <div class="text-right min-w-0 max-w-[110px] sm:max-w-[200px]">
+            <p class="text-[13px] sm:text-sm font-bold dynamic-title truncate leading-tight">
+                {{ Auth::user()->name }}
+            </p>
+            <p class="text-sm font-mono text-[#a3b18a] uppercase truncate leading-tight">
+                {{ $roleDisplay }}
+            </p>
+        </div>
+
+        <form method="POST" action="{{ route('logout') }}" class="m-0 flex-shrink-0">
+            @csrf
+            <button type="submit" title="Cerrar sesión" class="p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-red-900/70 hover:text-white hover:border-red-500 transition-colors cursor-pointer"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg></button>
+        </form>
+    </div>
+</header>
 
         <!-- CONTENIDO DE CADA MÓDULO -->
         @if(($isAdmin || $isAlmacen) &&$totalItemsEnRiesgo > 0)
-            <div class="bg-rose-950/90 border-b border-rose-500/70 px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-rose-200">
+            <div class="bg-rose-950/90 border-b border-rose-500/70 px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-sm text-rose-200">
                 <div class="flex items-center gap-2.5">
                     <svg class="w-4 h-4 fill-current text-rose-400 shrink-0 animate-bounce" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
                     <span>
@@ -498,7 +516,7 @@
                         ({{ $itemsEnRiesgo->pluck('nombre')->take(3)->implode(', ') }}{{$totalItemsEnRiesgo > 3 ? '...' : '' }})
                     </span>
                 </div>
-                <a href="{{ url('/almacen') }}" class="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white font-bold uppercase text-[10px] rounded transition-colors shrink-0">
+                <a href="{{ url('/almacen') }}" class="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white font-bold uppercase text-xs rounded transition-colors shrink-0">
                     VER EN ALMACÉN →
                 </a>
             </div>
@@ -522,5 +540,22 @@
             document.documentElement.classList.add('light-mode');
         }
     </script>
+<script>
+window.toggleMobileSidebar = function () {
+    var sb = document.getElementById('mobile-sidebar');
+    var bd = document.getElementById('mobile-sidebar-backdrop');
+    if (!sb || !bd) return;
+    var isHidden = sb.classList.contains('-translate-x-full');
+    if (isHidden) {
+        sb.classList.remove('-translate-x-full');
+        sb.classList.add('translate-x-0');
+        bd.classList.remove('hidden');
+    } else {
+        sb.classList.add('-translate-x-full');
+        sb.classList.remove('translate-x-0');
+        bd.classList.add('hidden');
+    }
+};
+</script>
 </body>
 </html>

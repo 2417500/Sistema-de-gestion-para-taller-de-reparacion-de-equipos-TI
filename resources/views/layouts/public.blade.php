@@ -244,7 +244,7 @@
                 </div>
                 <div>
                     <span class="text-headline-md font-headline-md font-bold tracking-wider text-primary-container uppercase">TecnoFix Solutions</span>
-                    <span class="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[9px] font-label-sm uppercase bg-surface-container-high text-primary border border-outline-variant">SoporTec</span>
+                    <span class="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-xs font-label-sm uppercase bg-surface-container-high text-primary border border-outline-variant">SoporTec</span>
                 </div>
             </a>
 
@@ -260,7 +260,7 @@
 
         <!-- Acciones Trailing: Consulta Rápida de Ticket, Cambio de Tema & Login -->
         <div class="flex items-center gap-3">
-            <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 bg-surface-container border border-outline-variant font-label-sm text-xs text-on-surface-variant">
+            <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 bg-surface-container border border-outline-variant font-label-sm text-sm text-on-surface-variant">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>TALLER OPERATIVO</span>
             </div>
@@ -286,12 +286,12 @@
     </header>
 
     <!-- FRANJA DE TELEMETRÍA / AVISO INDUSTRIAL -->
-    <div class="mt-16 bg-surface-container-low border-b border-outline-variant px-4 lg:px-8 py-1.5 flex items-center justify-between text-xs font-label-sm text-on-surface-variant">
+    <div class="mt-16 bg-surface-container-low border-b border-outline-variant px-4 lg:px-8 py-1.5 flex items-center justify-between text-sm font-label-sm text-on-surface-variant">
         <div class="flex items-center gap-3 overflow-hidden text-ellipsis whitespace-nowrap">
             <span class="text-primary-container font-bold">[LAB-DIAG]</span>
             <span>Mesa de trabajo de hardware especializada // Diagnósticos sin costo garantizados en 24-48 hrs</span>
         </div>
-        <div class="hidden md:flex items-center gap-4 text-primary font-mono text-[11px]">
+        <div class="hidden md:flex items-center gap-4 text-primary font-mono text-[13px]">
             <span>TEL: (55) 8920-TECH</span>
             <span>POLÍTICA: 15% DCTO EN >5 EQUIPOS</span>
         </div>
@@ -307,17 +307,17 @@
         <div class="max-w-7xl mx-auto px-4 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
                 <div class="flex items-center gap-2 mb-3">
-                    <div class="w-6 h-6 bg-noir-blue border border-primary-container flex items-center justify-center font-bold text-primary-container text-xs">SF</div>
+                    <div class="w-6 h-6 bg-noir-blue border border-primary-container flex items-center justify-center font-bold text-primary-container text-sm">SF</div>
                     <span class="font-headline-md text-white font-bold text-sm tracking-wider uppercase">TecnoFix Solutions</span>
                 </div>
-                <p class="font-body-sm text-on-surface-variant text-xs leading-relaxed mb-3">
+                <p class="font-body-sm text-on-surface-variant text-sm leading-relaxed mb-3">
                     Plataforma integral SoporTec para el diagnóstico, reparación, control de refacciones y gestión del ciclo de vida de hardware informático.
                 </p>
-                <span class="text-[10px] text-primary-container uppercase font-mono">Atmósfera Technical Noir // Cero Tolerancia al Error</span>
+                <span class="text-sm text-primary-container uppercase font-mono">Atmósfera Technical Noir // Cero Tolerancia al Error</span>
             </div>
 
             <div>
-                <span class="text-white font-bold uppercase tracking-wider text-xs block mb-3 border-b border-outline-variant pb-1">Horarios de Taller</span>
+                <span class="text-white font-bold uppercase tracking-wider text-sm block mb-3 border-b border-outline-variant pb-1">Horarios de Taller</span>
                 <ul class="space-y-1.5 text-xs font-mono">
                     <li class="flex justify-between"><span>Lunes a Viernes:</span> <span class="text-white">08:00 - 19:00</span></li>
                     <li class="flex justify-between"><span>Sábados:</span> <span class="text-white">09:00 - 15:00</span></li>
@@ -326,7 +326,7 @@
             </div>
 
             <div>
-                <span class="text-white font-bold uppercase tracking-wider text-xs block mb-3 border-b border-outline-variant pb-1">Políticas de Servicio</span>
+                <span class="text-white font-bold uppercase tracking-wider text-sm block mb-3 border-b border-outline-variant pb-1">Políticas de Servicio</span>
                 <ul class="space-y-1.5 text-xs">
                     <li>• Diagnóstico inicial sin costo ni compromiso.</li>
                     <li>• Garantía de 90 días naturales en toda reparación.</li>
@@ -336,7 +336,7 @@
             </div>
 
             <div>
-                <span class="text-white font-bold uppercase tracking-wider text-xs block mb-3 border-b border-outline-variant pb-1">Ubicación de Laboratorio</span>
+                <span class="text-white font-bold uppercase tracking-wider text-sm block mb-3 border-b border-outline-variant pb-1">Ubicación de Laboratorio</span>
                 <address class="not-italic space-y-1.5 text-xs font-mono">
                     <p class="text-white">Av. Tecnológica 1024, Edificio Alfa, Lab 3B</p>
                     <p>Mesa de Control: soporte@tecnofix.local</p>
@@ -345,7 +345,7 @@
             </div>
         </div>
 
-        <div class="border-t border-outline-variant/60 py-4 px-4 lg:px-8 text-center text-[11px] font-mono flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto">
+        <div class="border-t border-outline-variant/60 py-4 px-4 lg:px-8 text-center text-[13px] font-mono flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto">
             <span>&copy; {{ date('Y') }} TecnoFix Solutions. Todos los derechos reservados. SoporTec Architecture</span>
             <span class="text-primary-container mt-2 sm:mt-0">[SEC-LEVEL: CERTIFIED NOIR BENCH]</span>
         </div>

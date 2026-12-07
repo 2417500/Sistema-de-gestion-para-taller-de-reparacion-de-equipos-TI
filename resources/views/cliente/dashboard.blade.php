@@ -1,7 +1,8 @@
 <x-app-layout>
     <div class="flex min-h-screen">
         <!-- BARRA LATERAL PORTAL CLIENTE -->
-        <aside class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 sticky top-0 h-screen overflow-y-auto">
+        <div id="client-sidebar-backdrop" onclick="toggleClientSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden"></div>
+        <aside id="client-sidebar" class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 fixed inset-y-0 left-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:sticky md:top-0 md:translate-x-0 h-screen overflow-y-auto">
             <div class="space-y-6">
                 <!-- LOGO / ENCABEZADO SISTEMA -->
                 <div class="flex items-center gap-3 pb-4 border-b border-[#588157]">
@@ -10,12 +11,12 @@
                     </div>
                     <div>
                         <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
-                        <span class="text-[10px] font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
+                        <span class="text-sm font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
                     </div>
                 </div>
 
                 <!-- ETIQUETA DE ROL -->
-                <div class="px-2 py-1.5 bg-[#18261f] text-[#a3b18a] text-[10px] font-mono border border-[#588157] rounded text-center font-bold uppercase">
+                <div class="px-2 py-1.5 bg-[#18261f] text-[#a3b18a] text-sm font-mono border border-[#588157] rounded text-center font-bold uppercase">
                     PORTAL CLIENTE // SEGUIMIENTO
                 </div>
 
@@ -54,14 +55,14 @@
             <!-- CONTROLES INFERIORES SIDENAV -->
             <div class="pt-4 border-t border-[#588157] space-y-3">
                 <div class="p-3 admin-box rounded space-y-1">
-                    <span class="text-[10px] dynamic-muted uppercase block">SESIÓN ACTIVA</span>
-                    <span class="text-xs dynamic-title font-bold block truncate">{{ Auth::user()->name }}</span>
-                    <span class="text-[10px] text-emerald-400 font-bold uppercase flex items-center gap-1.5">
+                    <span class="text-sm dynamic-muted uppercase block">SESIÓN ACTIVA</span>
+                    <span class="text-sm dynamic-title font-bold block truncate">{{ Auth::user()->name }}</span>
+                    <span class="text-sm text-emerald-400 font-bold uppercase flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> CLIENTE AUTORIZADO
                     </span>
                 </div>
 
-                <button type="button" onclick="toggleTheme()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded text-xs font-subtitulos dynamic-title hover:bg-[#588157]/30 transition-colors">
+                <button type="button" onclick="toggleTheme()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm font-subtitulos dynamic-title hover:bg-[#588157]/30 transition-colors">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 18c4.42 0 8-3.58 8-8s-3.58-8-8-8v16z"/></svg>
                     <span>CAMBIAR MODO</span>
                 </button>
@@ -71,17 +72,17 @@
         <!-- ÁREA PRINCIPAL -->
         <div class="flex-grow flex flex-col overflow-x-hidden">
             <!-- HEADER SUPERIOR -->
-            <header class="admin-sidebar border-b px-6 py-3 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 font-mono text-xs">
+            <header class="admin-sidebar border-b px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 gap-4">
+                <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-sm min-w-0"><button type="button" onclick="toggleClientSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0" aria-label="Abrir menú"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <span class="text-[#588157] font-bold uppercase tracking-wider">PORTAL CLIENTE</span>
     <span class="dynamic-muted">/</span>
     <span class="font-bold uppercase tracking-wider dynamic-title text-sm">Resumen de Mis Equipos</span>
 </div>
 
                 <div class="flex items-center gap-4">
-                    <div class="text-right font-mono text-xs">
+                    <div class="text-right font-mono text-sm">
                         <div class="font-bold uppercase dynamic-title">{{ Auth::user()->name }}</div>
-                        <div class="text-[10px] dynamic-muted">{{ Auth::user()->email }}</div>
+                        <div class="text-sm dynamic-muted">{{ Auth::user()->email }}</div>
                     </div>
 
                     <form method="POST" action="{{ route('logout') }}">
@@ -98,7 +99,7 @@
                 <div class="admin-card p-6 rounded border-l-4 border-[#588157] flex flex-wrap justify-between items-center gap-4">
                     <div>
                         <h1 class="dynamic-title text-lg font-bold uppercase tracking-wider font-titulos">Estado Actual de sus Dispositivos // {{ Auth::user()->name }}</h1>
-                        <p class="dynamic-muted text-xs mt-1">Seguimiento en tiempo real de todas las órdenes activas en taller de reparación.</p>
+                        <p class="dynamic-muted text-sm mt-1">Seguimiento en tiempo real de todas las órdenes activas en taller de reparación.</p>
                     </div>
                     @if(isset($ordenes) && $ordenes->count() > 0)
                         <div class="px-4 py-2 admin-box rounded font-bold font-mono">
@@ -128,20 +129,20 @@
                     <div class="admin-card p-6 rounded space-y-6">
                         <div class="flex flex-wrap justify-between items-center border-b border-[#588157]/50 pb-3 gap-2">
                             <div>
-                                <span class="dynamic-muted block text-[10px] font-subtitulos">CÓDIGO DE ORDEN ACTIVA</span>
+                                <span class="dynamic-muted block text-sm font-subtitulos">CÓDIGO DE ORDEN ACTIVA</span>
                                 <div class="flex items-center gap-3">
                                     <span class="dynamic-title text-base font-bold font-mono">{{ $orden->codigo_servicio }}</span>
                                     @if($esCancelado)
-                                        <span class="px-2.5 py-0.5 bg-rose-950/80 border border-rose-500 text-rose-400 rounded text-[10px] font-bold uppercase">ORDEN CANCELADA</span>
+                                        <span class="px-2.5 py-0.5 bg-rose-950/80 border border-rose-500 text-rose-400 rounded text-xs font-bold uppercase">ORDEN CANCELADA</span>
                                     @elseif($estado === 'Cotizado')
-                                        <a href="{{ route('cliente.cotizaciones') }}" class="px-2.5 py-0.5 bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500 hover:text-black rounded text-[10px] font-bold uppercase transition-colors">
+                                        <a href="{{ route('cliente.cotizaciones') }}" class="px-2.5 py-0.5 bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500 hover:text-black rounded text-xs font-bold uppercase transition-colors">
                                             COTIZACIÓN LISTA → REVISAR AHORA
                                         </a>
                                     @endif
                                 </div>
                             </div>
                             <div class="text-right">
-                                <span class="dynamic-muted block text-[10px] font-subtitulos">EQUIPO REGISTRADO</span>
+                                <span class="dynamic-muted block text-sm font-subtitulos">EQUIPO REGISTRADO</span>
                                 <span class="dynamic-title font-bold uppercase">{{ $orden->marca }} {{ $orden->modelo }} ({{ $orden->numero_serie }})</span>
                             </div>
                         </div>
@@ -150,19 +151,19 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                             <!-- PASO 1: RECEPCIÓN -->
                             <div class="relative p-4 rounded border {{ $paso1_ok ? 'border-emerald-500 bg-emerald-950/25 text-emerald-400' : ($esCancelado ? 'border-rose-500/60 bg-rose-950/20 text-rose-400' : 'admin-box opacity-60') }}">
-                                <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider {{ $paso1_ok ? 'text-emerald-400' : ($esCancelado ? 'text-rose-400' : 'dynamic-muted') }}">
+                                <span class="absolute top-3 right-3 text-sm font-bold uppercase tracking-wider {{ $paso1_ok ? 'text-emerald-400' : ($esCancelado ? 'text-rose-400' : 'dynamic-muted') }}">
                                     {{ $paso1_ok ? 'LISTO' : ($esCancelado ? 'CANCELADO' : 'AUN NO REALIZADO') }}
                                 </span>
                                 <div class="mb-2">
                                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>
                                 </div>
                                 <span class="font-bold block text-sm font-subtitulos">1. RECEPCIÓN</span>
-                                <span class="text-[11px] block mt-1 opacity-90">Registro formal de la orden e ingreso al taller.</span>
+                                <span class="text-[13px] block mt-1 opacity-90">Registro formal de la orden e ingreso al taller.</span>
                             </div>
 
                             <!-- PASO 2: TÉCNICO -->
                             <div class="relative p-4 rounded border {{ $paso2_ok ? 'border-emerald-500 bg-emerald-950/25 text-emerald-400' : ($paso2_cotizado ? 'border-amber-400 bg-amber-950/25 text-amber-300' : ($paso2_pend ? 'border-[#a3b18a] bg-[#588157]/25 dynamic-title' : ($esCancelado ? 'border-rose-500/60 bg-rose-950/20 text-rose-400' : 'admin-box opacity-60'))) }}">
-                                <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider {{ $paso2_ok ? 'text-emerald-400' : ($paso2_cotizado ? 'text-amber-300' : ($paso2_pend ? 'text-[#a3b18a]' : ($esCancelado ? 'text-rose-400' : 'dynamic-muted'))) }}">
+                                <span class="absolute top-3 right-3 text-sm font-bold uppercase tracking-wider {{ $paso2_ok ? 'text-emerald-400' : ($paso2_cotizado ? 'text-amber-300' : ($paso2_pend ? 'text-[#a3b18a]' : ($esCancelado ? 'text-rose-400' : 'dynamic-muted'))) }}">
                                     @if($paso2_ok)
                                         LISTO
                                     @elseif($paso2_cotizado)
@@ -183,19 +184,19 @@
                                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.4-2.4c.4-.4.4-1 0-1.3z"/></svg>
                                 </div>
                                 <span class="font-bold block text-sm font-subtitulos">2. TÉCNICO</span>
-                                <span class="text-[11px] block mt-1 opacity-90">Diagnóstico, cotización de piezas y ensamblado.</span>
+                                <span class="text-[13px] block mt-1 opacity-90">Diagnóstico, cotización de piezas y ensamblado.</span>
                             </div>
 
                             <!-- PASO 3: RECEPCIÓN & CAJA -->
                             <div class="relative p-4 rounded border {{ $paso3_ok ? 'border-emerald-500 bg-emerald-950/25 text-emerald-400' : ($paso3_pend ? 'border-amber-400 bg-amber-950/25 text-amber-300' : 'admin-box opacity-60') }}">
-                                <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider {{ $paso3_ok ? 'text-emerald-400' : ($paso3_pend ? 'text-amber-300' : 'dynamic-muted') }}">
+                                <span class="absolute top-3 right-3 text-sm font-bold uppercase tracking-wider {{ $paso3_ok ? 'text-emerald-400' : ($paso3_pend ? 'text-amber-300' : 'dynamic-muted') }}">
                                     {{ $paso3_ok ? 'ENTREGADO' : ($paso3_pend ? 'LISTO PARA RETIRO' : 'AUN NO REALIZADO') }}
                                 </span>
                                 <div class="mb-2">
                                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-6v11c0 1.1-.9 2-2 2H4v-2h17V7h2z"/></svg>
                                 </div>
                                 <span class="font-bold block text-sm font-subtitulos">3. RECEPCIÓN & CAJA</span>
-                                <span class="text-[11px] block mt-1 opacity-90">Finiquito de liquidación, entrega física y ticket final.</span>
+                                <span class="text-[13px] block mt-1 opacity-90">Finiquito de liquidación, entrega física y ticket final.</span>
                             </div>
                         </div>
                     </div>

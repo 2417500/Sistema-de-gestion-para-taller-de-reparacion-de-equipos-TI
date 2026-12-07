@@ -4,7 +4,7 @@
 @section('page-title', 'Módulo de Cotizaciones & Presupuestos')
 
 @section('content')
-<div class="max-w-6xl mx-auto space-y-6 font-mono text-xs">
+<div class="max-w-6xl mx-auto space-y-6 font-mono text-sm">
     
     @if (session('success'))
         <div class="bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 p-4 rounded flex items-center gap-2">
@@ -27,7 +27,7 @@
                 <h2 class="text-lg font-bold text-white uppercase tracking-wider">
                     Historial de Cotizaciones y Estados de Pago
                 </h2>
-                <p class="text-xs text-[#8a8e9b]">
+                <p class="text-sm text-[#8a8e9b]">
                     Revisión de presupuestos de reparación, diagnóstico y decisiones del cliente.
                 </p>
             </div>
@@ -55,7 +55,7 @@
                             <td class="p-3 font-bold text-white">${{ number_format($cot->costo_total ?? 0, 2) }}</td>
                             <td class="p-3 text-emerald-400 font-bold">${{ number_format(($cot->costo_total ?? 0) * 0.5, 2) }}</td>
                             <td class="p-3">
-                                <span class="px-2 py-1 bg-[#1d212b] border border-[#ffb800]/30 text-[#ffb800] rounded uppercase text-[10px] font-bold">
+                                <span class="px-2 py-1 bg-[#1d212b] border border-[#ffb800]/30 text-[#ffb800] rounded uppercase text-xs font-bold">
                                     {{ str_replace('_', ' ', $cot->estado) }}
                                 </span>
                             </td>
@@ -63,16 +63,16 @@
                                 <div class="flex items-center justify-end gap-2">
                                     @if(in_array(strtoupper($cot->estado), ['TERMINADO', 'EN_PROCESO', 'COTIZACION_ENVIADA', 'PENDIENTE']))
                                         <a href="{{ route('cotizaciones.show', $cot->id) }}" 
-                                           class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded transition-colors inline-block text-[10px] uppercase">
+                                           class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded transition-colors inline-block text-xs uppercase">
                                             ENTREGAR Y LIQUIDAR
                                         </a>
                                     @elseif(strtoupper($cot->estado) === 'ENTREGADO')
                                         <a href="{{ route('cotizaciones.show', $cot->id) }}" 
-                                           class="px-2.5 py-1.5 bg-[#1d212b] text-[#8a8e9b] hover:text-white border border-[#2d3038] font-bold rounded transition-colors text-[10px] uppercase">
+                                           class="px-2.5 py-1.5 bg-[#1d212b] text-[#8a8e9b] hover:text-white border border-[#2d3038] font-bold rounded transition-colors text-xs uppercase">
                                             VER DETALLE
                                         </a>
                                         <a href="{{ route('entrega.pdf', $cot->id) }}" 
-                                           class="px-3 py-1.5 bg-[#ffb800] text-[#0d0f12] hover:bg-white font-bold rounded transition-colors inline-block text-[10px] uppercase">
+                                           class="px-3 py-1.5 bg-[#ffb800] text-[#0d0f12] hover:bg-white font-bold rounded transition-colors inline-block text-xs uppercase">
                                             📄 PDF ENTREGA
                                         </a>
                                     @endif

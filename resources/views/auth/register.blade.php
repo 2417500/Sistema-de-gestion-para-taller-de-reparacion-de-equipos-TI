@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6 border-b border-[#588157] pb-3">
         <h2 class="text-base font-bold uppercase tracking-wider dynamic-title font-titulos">Registro de Cuenta de Cliente</h2>
-        <p class="dynamic-muted text-[11px] font-subtitulos mt-1">Crea tu cuenta pública para dar seguimiento a tus equipos en SoporTec.</p>
+        <p class="dynamic-muted text-[13px] font-subtitulos mt-1">Crea tu cuenta pública para dar seguimiento a tus equipos en SoporTec.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
@@ -50,11 +50,11 @@
         </div>
 
         <div class="pt-4 flex items-center justify-between border-t border-[#588157]">
-            <a href="{{ route('login') }}" class="text-xs font-bold uppercase dynamic-muted hover:text-[#588157] transition-colors">
+            <a href="{{ route('login') }}" class="text-sm font-bold uppercase dynamic-muted hover:text-[#588157] transition-colors">
                 ¿Ya registrado? Iniciar Sesión
             </a>
 
-            <button type="submit" class="px-5 py-2.5 bg-[#a3b18a] text-[#344e41] font-bold text-xs uppercase tracking-wider rounded hover:bg-[#588157] hover:text-white transition-colors shadow">
+            <button type="submit" class="px-5 py-2.5 bg-[#a3b18a] text-[#344e41] font-bold text-sm uppercase tracking-wider rounded hover:bg-[#588157] hover:text-white transition-colors shadow">
                 Crear Cuenta
             </button>
         </div>

@@ -1,7 +1,8 @@
 <x-app-layout>
     <div class="flex min-h-screen">
         <!-- BARRA LATERAL PORTAL CLIENTE -->
-        <aside class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 sticky top-0 h-screen overflow-y-auto">
+        <div id="client-sidebar-backdrop" onclick="toggleClientSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden"></div>
+        <aside id="client-sidebar" class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 fixed inset-y-0 left-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:sticky md:top-0 md:translate-x-0 h-screen overflow-y-auto">
             <div class="space-y-6">
                 <!-- LOGO / ENCABEZADO SISTEMA -->
                 <div class="flex items-center gap-3 pb-4 border-b border-[#588157]">
@@ -10,12 +11,12 @@
                     </div>
                     <div>
                         <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
-                        <span class="text-[10px] font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
+                        <span class="text-sm font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
                     </div>
                 </div>
 
                 <!-- ETIQUETA DE ROL -->
-                <div class="px-2 py-1.5 bg-[#18261f] text-[#a3b18a] text-[10px] font-mono border border-[#588157] rounded text-center font-bold uppercase">
+                <div class="px-2 py-1.5 bg-[#18261f] text-[#a3b18a] text-sm font-mono border border-[#588157] rounded text-center font-bold uppercase">
                     PORTAL CLIENTE // SEGUIMIENTO
                 </div>
 
@@ -54,14 +55,14 @@
             <!-- CONTROLES INFERIORES SIDENAV -->
             <div class="pt-4 border-t border-[#588157] space-y-3">
                 <div class="p-3 admin-box rounded space-y-1">
-                    <span class="text-[10px] dynamic-muted uppercase block">SESIÓN ACTIVA</span>
-                    <span class="text-xs dynamic-title font-bold block truncate">{{ Auth::user()->name }}</span>
-                    <span class="text-[10px] text-emerald-400 font-bold uppercase flex items-center gap-1.5">
+                    <span class="text-sm dynamic-muted uppercase block">SESIÓN ACTIVA</span>
+                    <span class="text-sm dynamic-title font-bold block truncate">{{ Auth::user()->name }}</span>
+                    <span class="text-sm text-emerald-400 font-bold uppercase flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> CLIENTE AUTORIZADO
                     </span>
                 </div>
 
-                <button type="button" onclick="toggleTheme()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded text-xs font-subtitulos dynamic-title hover:bg-[#588157]/30 transition-colors">
+                <button type="button" onclick="toggleTheme()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded text-sm font-subtitulos dynamic-title hover:bg-[#588157]/30 transition-colors">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 18c4.42 0 8-3.58 8-8s-3.58-8-8-8v16z"/></svg>
                     <span>CAMBIAR MODO</span>
                 </button>
@@ -71,17 +72,17 @@
         <!-- ÁREA PRINCIPAL -->
         <div class="flex-grow flex flex-col overflow-x-hidden">
             <!-- HEADER SUPERIOR -->
-            <header class="admin-sidebar border-b px-6 py-3 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 font-mono text-xs">
+            <header class="admin-sidebar border-b px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 gap-4">
+                <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-sm min-w-0"><button type="button" onclick="toggleClientSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0" aria-label="Abrir menú"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <span class="text-[#588157] font-bold uppercase tracking-wider">PORTAL CLIENTE</span>
     <span class="dynamic-muted">/</span>
     <span class="font-bold uppercase tracking-wider dynamic-title text-sm">Historial de Servicios</span>
 </div>
 
                 <div class="flex items-center gap-4">
-                    <div class="text-right font-mono text-xs">
+                    <div class="text-right font-mono text-sm">
                         <div class="font-bold uppercase dynamic-title">{{ Auth::user()->name }}</div>
-                        <div class="text-[10px] dynamic-muted">{{ Auth::user()->email }}</div>
+                        <div class="text-sm dynamic-muted">{{ Auth::user()->email }}</div>
                     </div>
 
                     <form method="POST" action="{{ route('logout') }}">
@@ -98,7 +99,7 @@
                 <div class="admin-card p-6 rounded border-l-4 border-[#588157] flex flex-wrap justify-between items-center gap-4">
                     <div>
                         <h1 class="dynamic-title text-lg font-bold uppercase tracking-wider font-titulos">Historial de Mis Pedidos y Servicios</h1>
-                        <p class="dynamic-muted text-xs mt-1">Listado histórico de todos los equipos ingresados a Soporte Técnico.</p>
+                        <p class="dynamic-muted text-sm mt-1">Listado histórico de todos los equipos ingresados a Soporte Técnico.</p>
                     </div>
                     <div class="px-4 py-2 admin-box rounded font-bold font-mono">
                         TOTAL REGISTRADO: {{ $ordenes->count() }} EQUIPO(S)
@@ -108,7 +109,7 @@
                 <div class="admin-card p-4 rounded overflow-x-auto">
                     <table class="w-full text-left">
                         <thead>
-                            <tr class="text-[11px] uppercase font-subtitulos">
+                            <tr class="text-[13px] uppercase font-subtitulos">
                                 <th class="py-3 px-3">Código</th>
                                 <th class="py-3 px-3">Equipo / Modelo</th>
                                 <th class="py-3 px-3">Serie</th>
@@ -124,7 +125,7 @@
                                     <td class="py-3 px-3 dynamic-title">{{ $ord->marca }} {{ $ord->modelo }}</td>
                                     <td class="py-3 px-3 dynamic-muted font-mono">{{ $ord->numero_serie ?? 'N/A' }}</td>
                                     <td class="py-3 px-3">
-                                        <span class="px-2.5 py-0.5 rounded border text-[10px] font-bold uppercase
+                                        <span class="px-2.5 py-0.5 rounded border text-xs font-bold uppercase
                                             {{ $ord->estado === 'Terminado' ? 'border-emerald-400 text-emerald-400 bg-emerald-950/30' : '' }}
                                             {{ $ord->estado === 'En_Proceso' ? 'border-[#a3b18a] text-[#a3b18a] bg-[#588157]/20' : '' }}
                                             {{ $ord->estado === 'Pendiente' ? 'border-blue-400 text-blue-400 bg-blue-950/30' : '' }}

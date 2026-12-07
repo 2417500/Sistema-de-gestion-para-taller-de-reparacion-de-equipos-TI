@@ -4,7 +4,7 @@
 @section('page-title', 'Recepción // Cobro & Entrega de Dispositivo')
 
 @section('content')
-<div class="max-w-5xl mx-auto space-y-6 font-mono text-xs">
+<div class="max-w-5xl mx-auto space-y-6 font-mono text-sm">
     
     {{-- ALERTAS DE SISTEMA (ÉXITO / ERROR) --}}
     @if(session('success'))
@@ -12,7 +12,7 @@
             <span class="material-symbols-outlined text-xl">check_circle</span>
             <div>
                 <h4 class="font-bold uppercase text-sm">Operación Exitosa</h4>
-                <p class="text-xs text-emerald-300/80">{{ session('success') }}</p>
+                <p class="text-sm text-emerald-300/80">{{ session('success') }}</p>
             </div>
         </div>
     @endif
@@ -22,7 +22,7 @@
             <span class="material-symbols-outlined text-xl">warning</span>
             <div>
                 <h4 class="font-bold uppercase text-sm">Error en el Proceso</h4>
-                <p class="text-xs text-red-300/80">{{ session('error') }}</p>
+                <p class="text-sm text-red-300/80">{{ session('error') }}</p>
             </div>
         </div>
     @endif
@@ -39,14 +39,14 @@
                         ORDEN DE SERVICIO: {{ $orden->codigo_servicio }}
                     </h2>
                 </div>
-                <p class="text-[#8a8e9b] text-xs">
+                <p class="text-[#8a8e9b] text-sm">
                     DISPOSITIVO: <span class="text-white font-bold">{{ $orden->marca }} {{ $orden->modelo }}</span> | 
                     N° SERIE: <span class="text-white font-bold">{{ $orden->numero_serie }}</span>
                 </p>
             </div>
             
             <div class="flex items-center gap-2">
-                <span class="text-[10px] text-[#8a8e9b] uppercase font-bold">ESTADO OPERATIVO:</span>
+                <span class="text-sm text-[#8a8e9b] uppercase font-bold">ESTADO OPERATIVO:</span>
                 <span class="px-3 py-1.5 bg-[#1d212b] border border-[#ffb800]/40 text-[#ffb800] font-bold rounded uppercase tracking-wide text-xs">
                     {{ str_replace('_', ' ', $orden->estado) }}
                 </span>
@@ -93,12 +93,12 @@
 
         <!-- SECCIÓN 3: DESGLOSE FINANCIERO Y RESUMEN DE LIQUIDACIÓN -->
         <div class="bg-[#1d212b] p-5 rounded-lg border border-[#ffb800]/30 space-y-4 shadow-inner">
-            <div class="flex justify-between items-center border-b border-[#ffb800]/20 pb-2">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#ffb800]/20 pb-2">
                 <h3 class="text-[#ffb800] uppercase font-bold text-sm flex items-center gap-2">
                     <span class="material-symbols-outlined text-base">payments</span>
                     Desglose Financiero y Cuenta Final
                 </h3>
-                <span class="text-[10px] text-[#8a8e9b] uppercase font-bold">Moneda Nacional (MXN)</span>
+                <span class="text-sm text-[#8a8e9b] uppercase font-bold">Moneda Nacional (MXN)</span>
             </div>
             
             <div class="space-y-2">
