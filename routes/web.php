@@ -474,6 +474,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         request()->validate([
             'nombre' => 'required|string|max:255',
             'tipo' => 'required|string|in:refaccion,herramienta',
+            'stock_minimo' => 'required|integer|min:1',
             'precio_unitario' => 'nullable|numeric|min:0',
         ]);
 
@@ -484,6 +485,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         $datosActualizar = [
             'nombre' => trim(request('nombre')),
+            'stock_minimo' => max(1, intval(request('stock_minimo'))),
             'updated_at' => now(),
         ];
 
