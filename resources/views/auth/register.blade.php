@@ -36,7 +36,7 @@
             <x-text-input id="password" class="block w-full px-3 py-2.5 rounded text-xs outline-none focus:border-[#588157]"
                             type="password"
                             name="password"
-                            required autocomplete="new-password" placeholder="••••••••" />
+                            required autocomplete="new-password" placeholder="Mínimo 8 caracteres (letras, números o signos)" />
             <x-input-error :messages="$errors->get('password')" class="mt-1 text-xs text-rose-400 font-mono" />
         </div>
 

@@ -29,34 +29,64 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(Request $request): RedirectResponse
+        public function store(Request $request): RedirectResponse
     {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'telefono' => ['required', 'string', 'max:20'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        $emailInput = trim((string) $request->input('email', ''));
+        $telefonoLimpio = preg_replace('/\D+/', '', (string) $request->input('telefono', ''));
+
+        $request->merge([
+            'name' => trim((string) $request->input('name', '')),
+            'email' => $emailInput,
+            'telefono' => $telefonoLimpio,
         ]);
 
-        // Obtener el rol de Cliente o asignarlo por omisión
-        $rolCliente = Role::where('nombre', 'Cliente')->first();
-        $roleId = $rolCliente ? $rolCliente->id : 4;
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                function ($attribute, $value, $fail) {
+                    $existe = \Illuminate\Support\Facades\DB::table('users')
+                        ->whereRaw('LOWER(email) = ?', [strtolower($value)])
+                        ->exists();
+                    if ($existe) {
+                        $fail('Este correo electrónico ya se encuentra registrado en el sistema.');
+                    }
+                },
+            ],
+            'telefono' => ['required', 'digits:10'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'name.required' => 'El nombre completo o razón social es obligatorio.',
+            'name.max' => 'El nombre no puede exceder los 255 caracteres.',
+            'email.required' => 'El correo electrónico es obligatorio.',
+            'email.email' => 'Ingresa un formato de correo electrónico válido (ejemplo: Usuario_1@dominio.com).',
+            'telefono.required' => 'El número telefónico es obligatorio.',
+            'telefono.digits' => 'El teléfono debe contener exactamente 10 dígitos numéricos.',
+            'password.required' => 'Debes ingresar una contraseña de acceso.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres (puede incluir mayúsculas, minúsculas, números y signos).',
+            'password.confirmed' => 'La confirmación de contraseña no coincide.',
+        ]);
+
+        $roleCliente = \Illuminate\Support\Facades\DB::table('roles')
+            ->whereRaw('LOWER(nombre) LIKE ?', ['%client%'])
+            ->first();
 
         $user = User::create([
             'name' => $request->name,
-            'email' => $request->email,
-            'telefono' => $request->telefono,
-            'role_id' => $roleId,
+            'email' => $emailInput,
+            'telefono' => $telefonoLimpio,
             'password' => Hash::make($request->password),
-            'activo' => 1,
+            'role_id' => $roleCliente->id ?? 5,
+            'activo' => true,
         ]);
 
-        // Crear el expediente del cliente en la tabla clientes
-        DB::table('clientes')->insert([
-            'user_id' => $user->id,
-            'created_at' => now(),
-            'updated_at' => now()
-        ]);
+        \Illuminate\Support\Facades\DB::table('clientes')->updateOrInsert(
+            ['user_id' => $user->id],
+            ['created_at' => now(), 'updated_at' => now()]
+        );
 
         event(new Registered($user));
 

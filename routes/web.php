@@ -76,6 +76,20 @@ Route::get('/seguimiento', function () {
 
 // ACEPTAR O RECHAZAR COTIZACIÓN POR PARTE DEL CLIENTE
 Route::post('/cotizacion/responder', function () {
+    if (!Auth::check()) {
+        return redirect()->route('login')->with('error', 'Debes iniciar sesión para responder una cotización.');
+    }
+    $ordenId = intval(request('orden_id'));
+    $ordenCheck = DB::table('orden_servicios')
+        ->join('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
+        ->join('clientes', 'equipos.cliente_id', '=', 'clientes.id')
+        ->where('orden_servicios.id', $ordenId)
+        ->select('clientes.user_id')
+        ->first();
+    $rolActual = strtolower(trim(Auth::user()->role->nombre ?? ''));
+    if (!$ordenCheck || ($ordenCheck->user_id !== Auth::id() && !in_array($rolActual, ['admin', 'administrador', 'recepcion']))) {
+        abort(403, 'No tienes autorización para responder esta cotización.');
+    }
     $ordenId = request('orden_id');
     $accion = request('accion');
     $nota = request('nota_cliente');
@@ -152,20 +166,19 @@ Route::post('/forgot-password-custom/send', function () {
 
     $codigo = str_pad(rand(100000, 999999), 6, '0', STR_PAD_LEFT);
 
+    \Illuminate\Support\Facades\Log::info("SOPORTEC_RESET_CODE user_id={$user->id} code={$codigo}");
+
     session([
         'reset_user_id' => $user->id,
-        'reset_codigo' => $codigo,
+        'reset_codigo' => Hash::make($codigo),
+        'reset_expires_at' => now()->addMinutes(10)->timestamp,
+        'reset_attempts' => 0,
         'reset_metodo' => $metodo,
         'reset_contacto' => $contacto
     ]);
 
-    if ($metodo === 'sms') {
-        return redirect()->route('password.custom.verify')
-            ->with('simulated_sms', "Código de recuperación simulado enviado al ({$contacto}): {$codigo}");
-    } else {
-        return redirect()->route('password.custom.verify')
-            ->with('success', "Se ha enviado el código a tu correo {$contacto}. (Código simulado para pruebas: {$codigo})");
-    }
+    return redirect()->route('password.custom.verify')
+        ->with('success', "Si los datos coinciden con una cuenta activa, hemos enviado un código de verificación válido por 10 minutos.");
 })->middleware('guest')->name('password.custom.send');
 
 Route::get('/forgot-password-custom/verify', function () {
@@ -183,7 +196,17 @@ Route::post('/forgot-password-custom/reset', function () {
     $codigoGuardado = session('reset_codigo');
     $userId = session('reset_user_id');
 
-    if ($codigoIngresado !== $codigoGuardado) {
+    $expiresAt = session('reset_expires_at', 0);
+    $attempts = intval(session('reset_attempts', 0));
+
+    if (now()->timestamp > $expiresAt || $attempts >= 5) {
+        session()->forget(['reset_user_id', 'reset_codigo', 'reset_expires_at', 'reset_attempts', 'reset_metodo', 'reset_contacto']);
+        return redirect()->route('password.custom.request')
+            ->with('error', 'El código ha expirado o superaste el límite de 5 intentos. Solicita uno nuevo.');
+    }
+
+    if (!$codigoGuardado || !Hash::check($codigoIngresado, $codigoGuardado)) {
+        session(['reset_attempts' => $attempts + 1]);
         return back()->with('error', 'El código de 6 dígitos ingresado es incorrecto.');
     }
 
@@ -725,7 +748,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     $userId = DB::table('users')->insertGetId([
                         'name' => $nombre,
                         'email' => $email,
-                        'password' => Hash::make('12345678'),
+                        'password' => Hash::make(Str::random(16)),
                         'role_id' => $roleId,
                         'telefono' => $telefono,
                         'activo' => 1,
@@ -788,6 +811,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 // 5. Subida de Fotos
                 $rutasFotosEquipo = [];
                 if (request()->hasFile('fotos_equipo')) {
+            request()->validate(['fotos_equipo.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120']);
                     foreach (request()->file('fotos_equipo') as $foto) {
                         $rutasFotosEquipo[] = $foto->store('recepcion/equipo', 'public');
                     }
@@ -795,6 +819,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
                 $rutasFotosExtras = [];
                 if (request()->hasFile('fotos_extras')) {
+            request()->validate(['fotos_extras.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120']);
                     foreach (request()->file('fotos_extras') as $foto) {
                         $rutasFotosExtras[] = $foto->store('recepcion/extras', 'public');
                     }
@@ -866,6 +891,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->where('orden_servicios.id', $id)
             ->first();
 
+        if (!$orden) {
+            abort(404);
+        }
+        $rolVer = $obtenerRolNormalizado();
+        if (str_contains($rolVer, 'client') && $orden->cliente_email !== Auth::user()->email) {
+            abort(403, 'No tienes permiso para consultar órdenes de otro cliente.');
+        }
         return view('recepcion.ver_orden', compact('orden'));
     })->name('ordenes.show');
 
@@ -962,7 +994,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('banco.herramientas.devolver');
 
     // VISTA DIAGNÓSTICO TÉCNICO
-    Route::get('/banco-tecnico/diagnosticar/{id}', function ($id) {
+    Route::get('/banco-tecnico/diagnosticar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal técnico.'); }
+        
         $orden = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->select('orden_servicios.*', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie')
@@ -979,7 +1013,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('banco.diagnosticar');
 
     // GUARDAR COTIZACIÓN DE BANCO TÉCNICO
-    Route::post('/banco-tecnico/cotizar/{id}', function ($id) {
+    Route::post('/banco-tecnico/cotizar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal técnico.'); }
+        
         $manoObra = floatval(request('costo_mano_obra', 0));
         $refaccionesCosto = floatval(request('costo_refacciones', 0));
         
@@ -1018,6 +1054,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Guardar evidencias fotogr?ficas subidas por el t?cnico
         $rutasFotosDiagnostico = [];
         if (request()->hasFile('fotos_diagnostico')) {
+            request()->validate(['fotos_diagnostico.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120']);
             foreach (request()->file('fotos_diagnostico') as $foto) {
                 $rutasFotosDiagnostico[] = $foto->store('diagnostico', 'public');
             }
@@ -1080,9 +1117,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('banco.cotizar');
 
     // TÉCNICO SUBE FOTOS DE SALIDA DESDE BANCO TÉCNICO
-    Route::post('/banco-tecnico/subir-fotos/{id}', function ($id) {
+    Route::post('/banco-tecnico/subir-fotos/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal técnico.'); }
+        
         $rutasFotosEntrega = [];
         if (request()->hasFile('fotos_entrega')) {
+            request()->validate(['fotos_entrega.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120']);
             foreach (request()->file('fotos_entrega') as $foto) {
                 $path = $foto->store('entrega', 'public');
                 $rutasFotosEntrega[] = $path;
@@ -1097,7 +1137,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('banco.subirFotosEntrega');
 
     // TÉCNICO MARCA COMO TERMINADO
-    Route::post('/banco-tecnico/finalizar/{id}', function ($id) {
+    Route::post('/banco-tecnico/finalizar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal técnico.'); }
+        
         DB::table('orden_servicios')->where('id', $id)->update([
             'estado' => 'Terminado',
             'updated_at' => now(),
@@ -1231,7 +1273,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('garantias.index', compact('garantias', 'q'));
     })->name('garantias.index');
 
-    Route::post('/garantias/{id}/reclamar', function ($id) {
+    Route::post('/garantias/{id}/reclamar', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal autorizado.'); }
+        
         $garantia = DB::table('garantias')->where('id', $id)->first();
         if (!$garantia) {
             return back()->with('error', 'P\u{00F3}liza de garant\u{00ED}a no encontrada.');
@@ -1262,7 +1306,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return back()->with('success', "Reclamo de garant\u{00ED}a registrado ({$garantia->folio}) y equipo reasignado a Banco T\u{00E9}cnico.");
     })->name('garantias.reclamar');
 
-    Route::post('/garantias/{id}/resolver', function ($id) {
+    Route::post('/garantias/{id}/resolver', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal autorizado.'); }
+        
         $garantia = DB::table('garantias')->where('id', $id)->first();
         if (!$garantia) {
             return back()->with('error', 'P\u{00F3}liza no encontrada.');

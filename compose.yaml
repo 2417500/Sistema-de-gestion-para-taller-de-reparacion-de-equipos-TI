@@ -10,14 +10,14 @@ services:
     environment:
       APP_NAME: "SoporTec V4.2"
       APP_ENV: local
-      APP_DEBUG: "true"
+      APP_DEBUG: "${APP_DEBUG:-false}"
       APP_URL: http://localhost:8000
       DB_CONNECTION: mysql
       DB_HOST: db
       DB_PORT: 3306
       DB_DATABASE: soportec_db
       DB_USERNAME: soportec_user
-      DB_PASSWORD: SoporTec_User_2026!
+      DB_PASSWORD: ${DB_PASSWORD}
       SESSION_DRIVER: file
       CACHE_STORE: file
       QUEUE_CONNECTION: sync
@@ -56,11 +56,11 @@ services:
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
       MYSQL_DATABASE: soportec_db
       MYSQL_USER: soportec_user
-      MYSQL_PASSWORD: SoporTec_User_2026!
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "soportec_user", "-pSoporTec_User_2026!"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "soportec_user", "-p${DB_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 10
