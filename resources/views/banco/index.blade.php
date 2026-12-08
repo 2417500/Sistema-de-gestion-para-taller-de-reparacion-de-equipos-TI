@@ -11,6 +11,38 @@
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.4-2.4c.4-.4.4-1 0-1.3z"/></svg>
                 <span>PANEL DE DIAGNÓSTICO & TRABAJO TÉCNICO</span>
             </h2>
+
+            @php
+    $uAuth = Auth::user();
+    $rRaw = $uAuth->role ?? $uAuth->rol ?? null;
+    $rNom = is_object($rRaw) ? ($rRaw->nombre ?? $rRaw->name ?? '') : (is_array($rRaw) ? ($rRaw['nombre'] ?? $rRaw['name'] ?? '') : (string) $rRaw);
+    if ($rNom === '') {
+        $mapRoles = [1 => 'administrador', 2 => 'recepcion', 3 => 'tecnico', 4 => 'almacen', 5 => 'cliente'];
+        $rNom = $mapRoles[$uAuth->role_id ?? $uAuth->rol_id ?? 5] ?? '';
+    }
+    $esAdminVista = in_array(strtolower(trim($rNom)), ['admin', 'administrador']);
+@endphp
+            @if($esAdminVista)
+                <div class="w-full sm:w-72 md:w-80 relative flex items-center">
+                    <svg class="w-4 h-4 text-[#a3b18a] absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                    </svg>
+                    <input type="text"
+                        id="buscador-codigo-banco"
+                        oninput="filtrarTablaPorCodigo('buscador-codigo-banco', 'tbody-banco-tecnico', 'btn-limpiar-banco', 'vacio-banco')"
+                        placeholder="Buscar por código (Ej: ST-2026-6255)..."
+                        autocomplete="off"
+                        class="w-full pl-9 pr-8 py-1.5 bg-[#181a20] border border-[#588157] text-white placeholder-[#8a8e9b] text-sm font-mono rounded focus:outline-none focus:border-[#a3b18a] transition-colors">
+                    <button type="button"
+                        id="btn-limpiar-banco"
+                        onclick="limpiarFiltroCodigo('buscador-codigo-banco', 'tbody-banco-tecnico', 'btn-limpiar-banco', 'vacio-banco')"
+                        title="Limpiar búsqueda"
+                        class="hidden absolute right-2.5 text-[#a3b18a] hover:text-white text-xs font-bold cursor-pointer">
+                        ✕
+                    </button>
+                </div>
+            @endif
+
             <span class="text-sm text-[#8a8e9b] uppercase">GESTIÓN DE EQUIPOS ASIGNADOS EN BANCO TÉCNICO</span>
         </div>
 
@@ -41,7 +73,7 @@
                         <th class="p-3 text-right">ACCIÓN</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#2d3038]">
+                <tbody id="tbody-banco-tecnico" class="divide-y divide-[#2d3038]">
                     @forelse($ordenes as $orden)
                         <tr class="hover:bg-[#16181f]/50 transition-colors">
                             <td class="p-3 font-bold text-[#a3b18a]">{{ $orden->codigo_servicio }}</td>
@@ -112,9 +144,46 @@
                             </td>
                         </tr>
                     @endforelse
-                </tbody>
+                <tr id="vacio-banco" class="hidden"><td colspan="7" class="p-6 text-center text-[#8a8e9b] font-mono text-sm">No se encontró ninguna orden en Banco Técnico con ese Código de Servicio.</td></tr>
+</tbody>
             </table>
         </div>
     </div>
 </div>
+<script>
+function filtrarTablaPorCodigo(inputId, tbodyId, btnId, emptyId) {
+    const input = document.getElementById(inputId);
+    const filtro = input ? input.value.trim().toUpperCase() : '';
+    const btn = document.getElementById(btnId);
+    if (btn) btn.classList.toggle('hidden', filtro.length === 0);
+
+    const tbody = document.getElementById(tbodyId);
+    if (!tbody) return;
+    const filas = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.id !== emptyId && tr.querySelectorAll('td').length > 1);
+    let visibles = 0;
+
+    filas.forEach(function (fila) {
+        const celdaCodigo = fila.querySelector('td:first-child');
+        const codigo = celdaCodigo ? celdaCodigo.textContent.trim().toUpperCase() : '';
+        if (filtro === '' || codigo.includes(filtro)) {
+            fila.classList.remove('hidden');
+            visibles++;
+        } else {
+            fila.classList.add('hidden');
+        }
+    });
+
+    const filaVacia = document.getElementById(emptyId);
+    if (filaVacia) filaVacia.classList.toggle('hidden', visibles > 0 || filas.length === 0);
+}
+
+function limpiarFiltroCodigo(inputId, tbodyId, btnId, emptyId) {
+    const input = document.getElementById(inputId);
+    if (input) {
+        input.value = '';
+        filtrarTablaPorCodigo(inputId, tbodyId, btnId, emptyId);
+        input.focus();
+    }
+}
+</script>
 @endsection
