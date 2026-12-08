@@ -334,26 +334,31 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('cliente.perfil');
 
     Route::put('/cliente/perfil', function () {
-        $userPerfil = Auth::user();
-        $nuevoEmail = trim((string)request('email', $userPerfil->email));
-        if (strtolower($nuevoEmail) !== strtolower($userPerfil->email)) {
-            request()->validate(['current_password' => 'required|current_password']);
-            DB::table('users')->where('id', $userPerfil->id)->update(['email_verified_at' => null]);
-        }
         $user = Auth::user();
+        $nuevoEmail = trim((string)request('email', $user->email));
+        $cambioEmail = strtolower($nuevoEmail) !== strtolower($user->email);
 
-        request()->validate([
+        $rules = [
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'telefono' => 'required|string|max:20',
-        ]);
+        ];
+        if ($cambioEmail) {
+            $rules['current_password'] = 'required|current_password';
+        }
+        request()->validate($rules);
 
-        DB::table('users')->where('id', $user->id)->update([
+        $datosUpdate = [
             'name' => request('name'),
-            'email' => request('email'),
+            'email' => $nuevoEmail,
             'telefono' => request('telefono'),
             'updated_at' => now(),
-        ]);
+        ];
+        if ($cambioEmail) {
+            $datosUpdate['email_verified_at'] = null;
+        }
+
+        DB::table('users')->where('id', $user->id)->update($datosUpdate);
 
         DB::table('clientes')->where('user_id', $user->id)->update([
             'updated_at' => now(),
@@ -812,6 +817,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/recepcion', function () use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
         try {
+            request()->validate([
+                'cliente_name' => 'required|string|max:255',
+                'cliente_email' => 'required|email|max:255',
+                'cliente_telefono' => 'required|string|max:25',
+                'fecha_limite' => 'required|date',
+                'falla_reportada' => 'required|string|max:5000',
+            ]);
+
             $fechaLimite = request('fecha_limite');
             $hoy = date('Y-m-d');
 
@@ -824,8 +837,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 $nombre = request('cliente_name');
                 $telefono = request('cliente_telefono');
 
-                $rol = DB::table('roles')->where('nombre', 'Cliente')->first();
-                $roleId = $rol ? $rol->id : 4;
+                $rol = DB::table('roles')->whereRaw('LOWER(nombre) = ?', ['cliente'])->first();
+                $roleId = $rol ? $rol->id : 5;
 
                 // 1. Vincular o crear usuario base
                 $userCliente = DB::table('users')->where('email', $email)->first();
@@ -842,6 +855,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
                         'updated_at' => now()
                     ]);
                 } else {
+                    $rolExistente = DB::table('roles')->where('id', $userCliente->role_id)->value('nombre');
+                    if (strtolower((string)$rolExistente) !== 'cliente') {
+                        throw new \RuntimeException('CORREO_PERSONAL_INTERNO');
+                    }
                     $userId = $userCliente->id;
 
                     if (request('cliente_existente_flag') !== '1') {
@@ -937,25 +954,34 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             return redirect()->route('recepcion.imprimir', $ordenId);
 
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
-            return back()->with('error', 'Error al procesar la orden: ' . $e->getMessage())->withInput();
+            if ($e->getMessage() === 'CORREO_PERSONAL_INTERNO') {
+                return back()->with('error', 'El correo ingresado pertenece a una cuenta del personal interno.')->withInput();
+            }
+            if ($e->getMessage() === 'EQUIPO_OTRO_CLIENTE') {
+                return back()->with('error', 'El número de serie ingresado ya está registrado a nombre de otro cliente.')->withInput();
+            }
+            return back()->with('error', 'Ocurrió un error al procesar la orden. Verifica los datos e intenta nuevamente.')->withInput();
         }
     })->name('recepcion.store');
 
     // CONCURRENCIA Y VER ORDEN EN DASHBOARD TÉCNICO
     Route::post('/ordenes/{id}/atender', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }
-        $orden = DB::table('orden_servicios')->where('id', $id)->first();
+        $tomada = DB::table('orden_servicios')
+            ->where('id', $id)
+            ->whereNull('tecnico_id')
+            ->update([
+                'tecnico_id' => Auth::id(),
+                'estado' => 'Pendiente',
+                'updated_at' => now(),
+            ]);
 
-        if ($orden && $orden->tecnico_id !== null) {
-            return back()->with('error', 'Esta orden ya fue reclamada por otro técnico.');
+        if (!$tomada) {
+            return back()->with('error', 'Esta orden ya fue reclamada por otro técnico o no existe.');
         }
-
-        DB::table('orden_servicios')->where('id', $id)->update([
-            'tecnico_id' => Auth::id(),
-            'estado' => 'Pendiente',
-            'updated_at' => now(),
-        ]);
 
         return back()->with('success', 'Has tomado la orden correctamente. Ya aparece en tu Banco Técnico para diagnosticar.');
     })->name('ordenes.atender');
@@ -1102,7 +1128,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         $inventario = DB::table('inventario')->where('tipo', '!=', 'herramienta')->get();
 
-        if ($orden && !$orden->tecnico_id) {
+        if ($orden && !$orden->tecnico_id && $obtenerRolNormalizado() === 'tecnico') {
             DB::table('orden_servicios')->where('id', $id)->update(['tecnico_id' => Auth::id()]);
         }
 
@@ -1333,6 +1359,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // RECEPCIÓN LIQUIDA Y ENTREGA EL EQUIPO AL CLIENTE
     Route::post('/recepcion/entregar/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
+        $ordenCheckEnt = DB::table('orden_servicios')->where('id', $id)->first();
+        if (!$ordenCheckEnt || strtolower($ordenCheckEnt->estado) !== 'terminado') {
+            return back()->with('error', 'Solo se pueden liquidar y entregar equipos cuyo servicio esté marcado como Terminado.');
+        }
         DB::table('orden_servicios')->where('id', $id)->update([
             'estado' => 'Entregado',
             'updated_at' => now(),

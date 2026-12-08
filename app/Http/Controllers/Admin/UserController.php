@@ -13,6 +13,11 @@ class UserController extends Controller
 {
     private const ROLES_OPERATIVOS = ['Recepcion', 'Tecnico', 'Almacen'];
 
+    public function personal()
+    {
+        return $this->index();
+    }
+
     public function index()
     {
         $usuarios = User::with('role')->orderBy('id', 'desc')->get();
@@ -50,7 +55,7 @@ class UserController extends Controller
         $user->activo = true;
         $user->save();
 
-        return redirect()->route('admin.usuarios.index')
+        return redirect()->route('admin.personal')
             ->with('success', 'Cuenta de personal creada exitosamente.');
     }
 

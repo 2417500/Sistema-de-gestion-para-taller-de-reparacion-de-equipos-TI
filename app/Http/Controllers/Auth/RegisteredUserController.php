@@ -74,14 +74,14 @@ class RegisteredUserController extends Controller
             ->whereRaw('LOWER(nombre) LIKE ?', ['%client%'])
             ->first();
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $emailInput,
-            'telefono' => $telefonoLimpio,
-            'password' => Hash::make($request->password),
-            'role_id' => $roleCliente->id ?? 5,
-            'activo' => true,
-        ]);
+        $user = new User();
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->telefono = $request->telefono;
+        $user->password = Hash::make($request->password);
+        $user->role_id = $roleId;
+        $user->activo = true;
+        $user->save();
 
         \Illuminate\Support\Facades\DB::table('clientes')->updateOrInsert(
             ['user_id' => $user->id],

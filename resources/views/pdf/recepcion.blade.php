@@ -175,7 +175,7 @@
             if (!is_string($fotoPath) || empty(trim($fotoPath))) return null;
             $fotoLimpia = trim(str_replace('\\', '/', $fotoPath));
             
-            $pathApp = storage_path('app/public/' . $fotoLimpia);
+            $pathApp = (function($f) { $base = realpath(storage_path('app/public')); $real = ($base && is_string($f)) ? realpath($base . DIRECTORY_SEPARATOR . ltrim($f, '/\')) : false; return ($real && str_starts_with($real, $base . DIRECTORY_SEPARATOR) && in_array(@mime_content_type($real), ['image/jpeg', 'image/png', 'image/webp', 'image/gif'], true)) ? $real : ''; })($fotoLimpia);
             $pathPublic = public_path('storage/' . $fotoLimpia);
             $pathDirect = public_path($fotoLimpia);
 

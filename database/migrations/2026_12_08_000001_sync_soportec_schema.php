@@ -56,10 +56,13 @@ return new class extends Migration
         if (!Schema::hasTable('garantias')) {
             Schema::create('garantias', function (Blueprint $table) {
                 $table->id();
+                $table->string('folio', 50)->unique();
                 $table->unsignedBigInteger('orden_id');
-                $table->string('codigo_garantia', 50)->unique();
+                $table->unsignedBigInteger('cliente_id')->nullable();
+                $table->unsignedBigInteger('equipo_id')->nullable();
+                $table->integer('dias_garantia')->default(30);
                 $table->date('fecha_inicio');
-                $table->date('fecha_vencimiento');
+                $table->date('fecha_fin');
                 $table->string('estado', 40)->default('ACTIVA');
                 $table->text('motivo_reclamo')->nullable();
                 $table->text('resolucion')->nullable();

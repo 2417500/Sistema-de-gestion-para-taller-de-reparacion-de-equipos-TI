@@ -123,7 +123,7 @@
             <div class="grid-fotos">
                 @foreach($fotosSalida as $foto)
                     @php
-                        $path = storage_path('app/public/' . $foto);
+                        $path = (function($f) { $base = realpath(storage_path('app/public')); $real = ($base && is_string($f)) ? realpath($base . DIRECTORY_SEPARATOR . ltrim($f, '/\')) : false; return ($real && str_starts_with($real, $base . DIRECTORY_SEPARATOR) && in_array(@mime_content_type($real), ['image/jpeg', 'image/png', 'image/webp', 'image/gif'], true)) ? $real : ''; })($foto);
                         $base64 = '';
                         if (file_exists($path)) {
                             $type = pathinfo($path, PATHINFO_EXTENSION);
