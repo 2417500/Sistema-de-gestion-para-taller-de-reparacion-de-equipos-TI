@@ -77,27 +77,27 @@
         <!-- ÁREA PRINCIPAL -->
         <div class="flex-grow flex flex-col overflow-x-hidden">
             <!-- HEADER SUPERIOR -->
-            <header class="admin-header px-3 py-2.5 sm:px-6 sm:py-4 flex items-center justify-between gap-2 border-b border-[#588157]/50">
-                <div class="flex items-center gap-2 sm:gap-3">
+            <header class="admin-header px-3 py-2.5 sm:px-5 sm:py-3.5 flex items-center justify-between gap-2 border-b border-[#588157]/50 min-w-0">
+                <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                     <button type="button" onclick="toggleClientSidebar()" class="md:hidden shrink-0 p-2 rounded border border-[#588157] text-[#a3b18a] hover:bg-[#588157] hover:text-white cursor-pointer" aria-label="Abrir menú">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
-                    <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider font-titulos whitespace-nowrap">
-                        <span class="hidden md:inline text-[#a3b18a]">PORTAL CLIENTE /</span>
-                        <span class="sm:hidden dynamic-title">HISTORIAL</span>
-                        <span class="hidden sm:inline dynamic-title">HISTORIAL DE PEDIDOS</span>
+                    <div class="flex items-center gap-1.5 text-xs lg:text-sm font-bold uppercase tracking-wider font-titulos min-w-0">
+                        <span class="hidden xl:inline text-[#a3b18a] shrink-0">PORTAL CLIENTE /</span>
+                        <span class="lg:hidden dynamic-title truncate">HISTORIAL</span>
+                        <span class="hidden lg:inline dynamic-title truncate">HISTORIAL DE PEDIDOS</span>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <div class="text-right leading-tight whitespace-nowrap">
-                        <span class="sm:hidden block text-xs font-bold uppercase dynamic-title">{{ explode(' ', trim(Auth::user()->name))[0] }}</span>
-                        <span class="hidden sm:block text-sm font-bold uppercase dynamic-title">{{ Auth::user()->name }}</span>
-                        <span class="hidden sm:block text-xs dynamic-muted">{{ Auth::user()->email }}</span>
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 max-w-[48%]">
+                    <div class="text-right leading-tight min-w-0">
+                        <span class="lg:hidden block text-xs font-bold uppercase dynamic-title truncate">{{ explode(' ', trim(Auth::user()->name))[0] }}</span>
+                        <span class="hidden lg:block text-sm font-bold uppercase dynamic-title truncate">{{ Auth::user()->name }}</span>
+                        <span class="hidden xl:block text-xs dynamic-muted truncate">{{ Auth::user()->email }}</span>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                    <form method="POST" action="{{ route('logout') }}" class="m-0 shrink-0">
                         @csrf
                         <button type="submit" title="Cerrar Sesión" class="p-2 rounded border border-rose-500/40 bg-rose-950/30 text-rose-400 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
