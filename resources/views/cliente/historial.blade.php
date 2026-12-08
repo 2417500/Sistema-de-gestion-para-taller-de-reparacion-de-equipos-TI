@@ -171,7 +171,7 @@
                                     </td>
                                     <td class="py-3 px-3 font-bold dynamic-title font-mono">${{ number_format($ord->costo_total ?? 0, 2) }}</td>
                                     <td class="py-3 px-3 text-center">
-                                        <a href="{{ route('recepcion.imprimir', $ord->id) }}" target="_blank" class="px-3 py-1.5 rounded admin-box dynamic-title hover:bg-[#588157] hover:text-white transition-colors inline-flex items-center gap-1.5 font-bold">
+                                        <a href="{{ strtoupper($ord->estado) === 'ENTREGADO' ? route('entrega.pdf', $ord->id) : route('recepcion.pdf', $ord->id) }}" download="Ticket_{{ $ord->codigo_servicio }}.pdf" class="px-3 py-1.5 rounded admin-box dynamic-title hover:bg-[#588157] hover:text-white transition-colors inline-flex items-center gap-1.5 font-bold">
                                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
                                             <span>Ver Ticket</span>
                                         </a>
