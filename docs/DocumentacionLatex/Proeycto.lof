@@ -23,3 +23,4 @@
 \contentsline {figure}{\numberline {3.19}{\ignorespaces Vista de contenedores del proyecto en Docker Desktop y uso de recursos durante la ejecución local.}}{54}{figure.caption.25}%
 \contentsline {figure}{\numberline {3.20}{\ignorespaces Servicios \texttt {nginx}, \texttt {app} y \texttt {db} del proyecto ejecutándose en Docker Desktop y registros de inicialización.}}{54}{figure.caption.26}%
 \addvspace {10\p@ }
+\addvspace {10\p@ }
