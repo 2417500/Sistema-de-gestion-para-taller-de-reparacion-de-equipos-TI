@@ -503,35 +503,59 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // ALMACÉN ENVÍA HERRAMIENTA Y DESCUENTA STOCK
     Route::post('/almacen/herramientas/enviar/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
-        $prestamo = DB::table('prestamos_herramientas')->where('id', $id)->where('estado', 'PENDIENTE_ADMIN')->first();
-        if ($prestamo) {
-            $item = DB::table('inventario')->where('id', $prestamo->item_id)->first();
-            if ($item && ($item->stock_actual - $prestamo->cantidad) >= 0) {
+        try {
+            DB::transaction(function () use ($id) {
+                $prestamo = DB::table('prestamos_herramientas')
+                    ->where('id', $id)
+                    ->where('estado', 'AUTORIZADO_ADMIN')
+                    ->lockForUpdate()
+                    ->first();
+                if (!$prestamo) {
+                    throw new \RuntimeException('PRESTAMO_NO_VALIDO');
+                }
+                $item = DB::table('inventario')->where('id', $prestamo->item_id)->lockForUpdate()->first();
+                if (!$item || ($item->stock_actual - $prestamo->cantidad) < 0) {
+                    throw new \RuntimeException('STOCK_INSUFICIENTE');
+                }
                 DB::table('inventario')->where('id', $item->id)->decrement('stock_actual', $prestamo->cantidad);
                 DB::table('prestamos_herramientas')->where('id', $id)->update([
                     'estado' => 'ENVIADO_TECNICO',
                     'updated_at' => now()
                 ]);
-                return back()->with('success', 'Herramienta ENVIADA al Técnico. Stock actualizado en Almacén.');
-            }
-            return back()->with('error', 'No hay suficiente stock en Almacén para enviar esta herramienta.');
+            });
+            return back()->with('success', 'Herramienta ENVIADA al Técnico. Stock actualizado en Almacén.');
+        } catch (\RuntimeException $e) {
+            $msg = $e->getMessage() === 'STOCK_INSUFICIENTE'
+                ? 'No hay suficiente stock en Almacén para enviar esta herramienta.'
+                : 'La solicitud de herramienta ya fue procesada o no está autorizada.';
+            return back()->with('error', $msg);
         }
-        return back()->with('error', 'Registro de préstamo no encontrado.');
     })->name('almacen.herramientas.enviar');
 
-    // ENTREGAR REFACCIONES EN ALMACÉN
-    Route::post('/almacen/despachar/{orden_id}', function ($orden_id) use ($obtenerRolNormalizado) {
+    // ENTREGAR REFACCIÓN INDIVIDUAL EN ALMACÉN (Y DESCONTAR SU STOCK)
+    Route::post('/almacen/despachar/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
-        $solicitudes = DB::table('solicitudes_repuestos')
-            ->where('orden_id', $orden_id)
-            ->where('estado', 'APROBADO')
-            ->get();
-
-        if ($solicitudes->isEmpty()) {
-            return back()->with('error', 'No hay solicitudes aprobadas pendientes de despacho para esta orden.');
-        }
         try {
-            DB::transaction(function () use ($solicitudes) {
+            DB::transaction(function () use ($id) {
+                // Primero buscar solicitud individual por su ID; si no existe, respaldar por orden_id
+                $solIndividual = DB::table('solicitudes_repuestos')
+                    ->where('id', $id)
+                    ->where('estado', 'APROBADO')
+                    ->lockForUpdate()
+                    ->first();
+
+                $solicitudes = $solIndividual
+                    ? collect([$solIndividual])
+                    : DB::table('solicitudes_repuestos')
+                        ->where('orden_id', $id)
+                        ->where('estado', 'APROBADO')
+                        ->lockForUpdate()
+                        ->get();
+
+                if ($solicitudes->isEmpty()) {
+                    throw new \RuntimeException('SIN_PENDIENTES');
+                }
+
                 foreach ($solicitudes as $sol) {
                     $item = DB::table('inventario')->where('id', $sol->item_id)->lockForUpdate()->first();
                     if (!$item || ($item->stock_actual - $sol->cantidad) < 0) {
@@ -545,10 +569,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 }
             });
         } catch (\RuntimeException $e) {
-            return back()->with('error', "Stock insuficiente en Almac\u{00E9}n para despachar las refacciones.");
+            $msg = $e->getMessage() === 'STOCK_INSUFICIENTE'
+                ? "Stock insuficiente en Almac\u{00E9}n para despachar esta refacci\u{00F3}n."
+                : 'La refacción ya fue despachada o no está aprobada.';
+            return back()->with('error', $msg);
         }
 
-        return back()->with('success', "Refacciones ENTREGADAS al T\u{00E9}cnico y stock descontado del Almac\u{00E9}n correctamente.");
+        return back()->with('success', "Refacci\u{00F3}n ENTREGADA al T\u{00E9}cnico y stock descontado del Almac\u{00E9}n correctamente.");
     })->name('almacen.despachar');
 
     // REGRESAR HERRAMIENTA A ALMACÉN
