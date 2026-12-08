@@ -104,6 +104,17 @@
                         </div>
                     @endif
 
+                                        @if ($errors->any())
+                        <div class="bg-rose-950/80 border border-rose-500/50 text-rose-300 p-4 rounded space-y-1">
+                            <div class="font-bold uppercase text-sm">Restricción de Validación:</div>
+                            <ul class="list-disc list-inside pl-4 text-sm">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <div class="admin-card p-8 rounded">
                         <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[#588157]/50">
                             <svg class="w-7 h-7 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
@@ -144,6 +155,55 @@
                             <div class="pt-4 border-t border-[#588157]/50 flex justify-end">
                                 <button type="submit" class="px-6 py-3 rounded bg-[#588157] text-white font-bold font-subtitulos uppercase tracking-wider hover:bg-[#a3b18a] hover:text-[#1d2e26] transition-colors">
                                     Actualizar Mis Datos
+                                </button>
+                            </div>
+                                                </form>
+                    </div>
+
+                    <!-- CAMBIO DE CONTRASEÑA CLIENTE -->
+                    <div class="admin-card p-8 rounded">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[#588157]/50">
+                            <svg class="w-6 h-6 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                            <div>
+                                <h2 class="text-lg font-bold dynamic-title uppercase tracking-wider font-titulos">
+                                    Cambiar Contraseña
+                                </h2>
+                                <p class="text-sm dynamic-muted">
+                                    Actualiza tu contraseña de acceso (mínimo 8 caracteres; acepta letras, números y signos).
+                                </p>
+                            </div>
+                        </div>
+
+                        <form action="{{ route('perfil.password.update') }}" method="POST" class="space-y-4">
+                            @csrf
+                            @method('PUT')
+
+                            <div>
+                                <label class="block font-subtitulos uppercase dynamic-muted mb-2">Contraseña Actual *</label>
+                                <input type="password" name="current_password" required autocomplete="current-password"
+                                    placeholder="Ingresa tu contraseña actual"
+                                    class="w-full rounded p-3 outline-none">
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-subtitulos uppercase dynamic-muted mb-2">Nueva Contraseña *</label>
+                                    <input type="password" name="password" required minlength="8" autocomplete="new-password"
+                                        placeholder="Mínimo 8 caracteres"
+                                        class="w-full rounded p-3 outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block font-subtitulos uppercase dynamic-muted mb-2">Confirmar Nueva Contraseña *</label>
+                                    <input type="password" name="password_confirmation" required minlength="8" autocomplete="new-password"
+                                        placeholder="Repite la nueva contraseña"
+                                        class="w-full rounded p-3 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-[#588157]/50 flex justify-end">
+                                <button type="submit" class="px-6 py-3 rounded bg-[#588157] text-white font-bold font-subtitulos uppercase tracking-wider hover:bg-[#a3b18a] hover:text-[#1d2e26] transition-colors">
+                                    Actualizar Contraseña
                                 </button>
                             </div>
                         </form>

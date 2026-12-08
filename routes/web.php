@@ -1407,6 +1407,34 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         return back()->with('success', 'Tus datos personales (nombre, correo y teléfono) se actualizaron correctamente.');
     })->name('perfil.update');
+
+    // CAMBIO DE CONTRASEÑA DESDE EL PERFIL (TODOS LOS ROLES)
+    Route::put('/perfil/password', function (\Illuminate\Http\Request $request) {
+        $user = \Illuminate\Support\Facades\Auth::user();
+
+        $request->validate([
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'current_password.required' => 'Debes ingresar tu contraseña actual.',
+            'password.required' => 'Debes ingresar una nueva contraseña.',
+            'password.min' => 'La nueva contraseña debe tener al menos 8 caracteres (puedes combinar letras, números y signos).',
+            'password.confirmed' => 'La confirmación de la nueva contraseña no coincide.',
+        ]);
+
+        if (!\Illuminate\Support\Facades\Hash::check($request->input('current_password'), $user->password)) {
+            return back()->withErrors(['current_password' => 'La contraseña actual ingresada es incorrecta.']);
+        }
+
+        \Illuminate\Support\Facades\DB::table('users')
+            ->where('id', $user->id)
+            ->update([
+                'password' => \Illuminate\Support\Facades\Hash::make($request->input('password')),
+                'updated_at' => now(),
+            ]);
+
+        return back()->with('success', '¡Tu contraseña ha sido actualizada exitosamente!');
+    })->name('perfil.password.update');
 });
 
 require __DIR__.'/auth.php';
