@@ -171,33 +171,35 @@
         $fotosEquipoValidas = [];
         $fotosExtrasValidas = [];
 
-                function obtenerBase64SiExiste($fotoPath) {
-            if (!is_string($fotoPath) || empty(trim($fotoPath))) return null;
-            $fotoLimpia = ltrim(trim(str_replace('\', '/', $fotoPath)), '/');
-            $base = realpath(storage_path('app/public'));
-            if (!$base) return null;
+        if (!function_exists('obtenerBase64SiExiste')) {
+            function obtenerBase64SiExiste($fotoPath) {
+                if (!is_string($fotoPath) || empty(trim($fotoPath))) return null;
+                $fotoLimpia = ltrim(trim(str_replace('\', '/', $fotoPath)), '/');
+                $base = realpath(storage_path('app/public'));
+                if (!$base) return null;
 
-            $real = realpath($base . DIRECTORY_SEPARATOR . $fotoLimpia);
-            if (!$real || !is_file($real) || !str_starts_with($real, $base . DIRECTORY_SEPARATOR)) {
+                $real = realpath($base . DIRECTORY_SEPARATOR . $fotoLimpia);
+                if (!$real || !is_file($real) || !str_starts_with($real, $base . DIRECTORY_SEPARATOR)) {
+                    return null;
+                }
+
+                $mime = @mime_content_type($real);
+                $mimesPermitidos = [
+                    'image/jpeg' => 'jpeg',
+                    'image/png'  => 'png',
+                    'image/webp' => 'webp',
+                    'image/gif'  => 'gif',
+                ];
+                if (!isset($mimesPermitidos[$mime])) {
+                    return null;
+                }
+
+                $data = @file_get_contents($real);
+                if ($data !== false && strlen($data) > 0) {
+                    return 'data:' . $mime . ';base64,' . base64_encode($data);
+                }
                 return null;
             }
-
-            $mime = @mime_content_type($real);
-            $mimesPermitidos = [
-                'image/jpeg' => 'jpeg',
-                'image/png'  => 'png',
-                'image/webp' => 'webp',
-                'image/gif'  => 'gif',
-            ];
-            if (!isset($mimesPermitidos[$mime])) {
-                return null;
-            }
-
-            $data = @file_get_contents($real);
-            if ($data !== false && strlen($data) > 0) {
-                return 'data:' . $mime . ';base64,' . base64_encode($data);
-            }
-            return null;
         }
 
         if (is_array($fotosRaw)) {
