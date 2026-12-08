@@ -21,7 +21,8 @@ class UserController extends Controller
     public function index()
     {
         $usuarios = User::with('role')->orderBy('id', 'desc')->get();
-        return view('admin.usuarios.index', compact('usuarios'));
+        $roles = Role::all();
+        return view('admin.personal', compact('usuarios', 'roles'));
     }
 
     public function create()
