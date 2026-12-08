@@ -270,6 +270,34 @@ document.addEventListener('DOMContentLoaded', function () {
             btnLimpiar.classList.add('hidden');
         });
     }
+
+    // Búsqueda dinámica de cliente registrado mediante fetch() al endpoint JSON autorizado
+    if (inputEmail) {
+        inputEmail.addEventListener('blur', function () {
+            const term = this.value.trim();
+            if (this.readOnly || term.length < 5 || !term.includes('@')) return;
+
+            fetch(`{{ route('recepcion.buscarCliente') }}?term=${encodeURIComponent(term)}`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.ok ? response.json() : null)
+            .then(data => {
+                if (data && data.encontrado) {
+                    inputEmail.value = data.email || term;
+                    inputEmail.readOnly = true;
+                    if (inputNombre) { inputNombre.value = data.name || ''; inputNombre.readOnly = true; }
+                    if (inputTelefono) { inputTelefono.value = data.telefono || ''; inputTelefono.readOnly = true; }
+                    if (flag) flag.value = '1';
+                    if (statusTag) statusTag.classList.remove('hidden');
+                    if (btnLimpiar) btnLimpiar.classList.remove('hidden');
+                }
+            })
+            .catch(() => {});
+        });
+    }
 });
 </script>
 @endsection
