@@ -287,9 +287,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('dashboard', compact('ordenes'));
     })->name('dashboard');
 
-    // BÚSQUEDA AUTOMÁTICA DE CLIENTES PARA RECEPCIÓN (AJAX)
-    Route::get('/recepcion/buscar-cliente', function () {
-        return response()->json([]);
+    // BÚSQUEDA AUTOMÁTICA DE CLIENTES PARA RECEPCIÓN (JSON + FETCH)
+    Route::get('/recepcion/buscar-cliente', function () use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion', 'recepcionista'])) {
+            return response()->json(['error' => 'No autorizado'], 403);
+        }
         $term = trim(request('term'));
 
         if (strlen($term) < 2) {

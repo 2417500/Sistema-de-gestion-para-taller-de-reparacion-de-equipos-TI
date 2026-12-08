@@ -472,9 +472,9 @@
                 </ul>
             </div>
 
-            <!-- COLUMNA 4: UBICACIÓN DE LABORATORIO -->
-            <div id="ubicacion" class="space-y-3">
-                <h4 class="font-bold dynamic-title uppercase font-subtitulos tracking-wider">UBICACIÓN DE LABORATORIO</h4>
+            <!-- COLUMNA 4: CONTACTO Y UBICACIÓN DE LABORATORIO -->
+            <div id="contacto" class="space-y-3">
+                <h4 class="font-bold dynamic-title uppercase font-subtitulos tracking-wider">CONTACTO Y UBICACIÓN DE LABORATORIO</h4>
                 <p class="dynamic-title text-[13px] leading-relaxed">
                     Av. Tecnológica 1024, Edificio Alfa, Lab 3B
                 </p>

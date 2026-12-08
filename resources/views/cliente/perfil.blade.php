@@ -5,14 +5,19 @@
         <aside id="client-sidebar" class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 fixed inset-y-0 left-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:sticky md:top-0 md:translate-x-0 h-screen overflow-y-auto">
             <div class="space-y-6">
                 <!-- LOGO / ENCABEZADO SISTEMA -->
-                <div class="flex items-center gap-3 pb-4 border-b border-[#588157]">
-                    <div class="w-10 h-10 bg-[#588157] text-white font-bold flex items-center justify-center rounded text-sm shadow">
-                        SF
+                <div class="flex items-center justify-between gap-2 pb-4 border-b border-[#588157]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-[#588157] text-white font-bold flex items-center justify-center rounded text-sm shadow">
+                            SF
+                        </div>
+                        <div>
+                            <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
+                            <span class="text-sm font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
+                        </div>
                     </div>
-                    <div>
-                        <h1 class="text-sm font-bold uppercase leading-none font-titulos dynamic-title">TECNOFIX</h1>
-                        <span class="text-sm font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
-                    </div>
+                    <button type="button" onclick="toggleClientSidebar()" class="md:hidden p-1.5 rounded border border-[#588157] text-[#a3b18a] hover:bg-[#588157] hover:text-white cursor-pointer" aria-label="Cerrar menú">
+                        ✕
+                    </button>
                 </div>
 
                 <!-- ETIQUETA DE ROL -->
