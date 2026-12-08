@@ -150,7 +150,7 @@
             </a>
 
             <div class="w-full sm:w-auto flex items-center justify-end">
-                @if(in_array(strtoupper($orden->estado), ['Terminado', 'TERMINADO', 'Cotizado', 'COTIZADO', 'En_Proceso', 'EN_PROCESO']))
+                @if(in_array(strtoupper($orden->estado), ['Terminado', 'TERMINADO']))
                     {{-- ACCIÓN DE LIQUIDAR Y ENTREGAR --}}
                     <form action="{{ route('recepcion.entregar', $orden->id) }}" method="POST" class="w-full sm:w-auto">
                         @csrf
