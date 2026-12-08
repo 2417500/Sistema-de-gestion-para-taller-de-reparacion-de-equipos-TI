@@ -88,7 +88,11 @@ class RegisteredUserController extends Controller
             ['created_at' => now(), 'updated_at' => now()]
         );
 
-        event(new Registered($user));
+        try {
+            event(new Registered($user));
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Fallo envio correo verificacion: ' . $e->getMessage());
+        }
 
         Auth::login($user);
 
