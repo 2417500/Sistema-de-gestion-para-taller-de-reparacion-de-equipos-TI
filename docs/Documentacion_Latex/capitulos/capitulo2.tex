@@ -1,826 +1,505 @@
-\chapter{Marco Teorico.}
+\chapter{Marco Teórico}
 
-\section{Digitalización de Documentos}
-\textbf{2.1.1 Definicón}
+Este capítulo presenta los conceptos y las tecnologías relacionados con el sistema para el taller de reparación de equipos de Tecnologías de la Información (TI). Incluye los sistemas de información, la gestión de talleres, el desarrollo web, las bases de datos, la seguridad y las herramientas utilizadas en el proyecto.
 
-La capacidad de despegue y aterrizaje vertical (VTOL) es muy apreciada en los vehículos aéreos no tripulados (UAV) y tripulados (MAV), siempre que se alcance un rendimiento de vuelo comparable.\cite{ticportal2025} La tecnología VTOL no solo resulta muy adecuada para los UAV debido a los requisitos de misión y la necesidad de ocultación, sino que también es de gran importancia para los MAV, tanto en aplicaciones militares como civiles, debido a las ventajas que ofrece, como una menor o incluso nula dependencia de aeropuertos o campos de aviación.
+Los conceptos teóricos explican las decisiones utilizadas para construir el sistema. Las características descritas como parte del proyecto se contrastan con el código y con el entorno disponible; los conceptos generales no significan que todas las funciones mencionadas estén implementadas.
 
-\textbf{2.1.2 Importancia de la digitalización }
+\section{Sistemas de información}
 
-En México, la gestión de documentos enfrenta dificultades considerables debido al uso general de los métodos tradicionales. Según el Instituto Nacional de Estadística y Geografía (INEGI), más del 70 \%
-del uso de archivos físicos muestra un alto costo y baja eficiencia operativa. \cite{aefp2025} Digital se forma como una solución que promueve la modernización y la sostenibilidad de la institución al reducir la intoxicación por papel. 
+Un sistema de información reúne personas, procedimientos, datos y tecnología para registrar y compartir información. Ayuda a organizar las actividades diarias y a tomar decisiones con base en los datos disponibles~\cite{laudon2020management, stair2018principles}.
 
-\section{Clasificación documental} 
-\textbf{2.2.1 Definición}
+En un taller, un sistema de información puede ayudar a coordinar las tareas de Recepción, el personal Técnico y Almacén. En este proyecto, los usuarios registran y consultan los datos de las órdenes desde las funciones disponibles para su perfil.
 
-Es el conjunto de acciones técnicas y administrativas que nos permiten agrupar los documentos relacionados de forma jerárquica, con criterios funcionales u orgánicos para encontrar el contenido.\cite{definicion2020} Es decir, en función de algunas características preestablecidas, independientemente del origen, destino, soporte, etc. 
+\subsection{Definición}
 
-La clasificación es el punto de partida para la gestión eficiente de los documentos de una organización.\cite{innovafiles2025} Es un proceso central en la gestión documental que consiste en la identificación y organización de los documentos generados por una institución en el transcurso de su gestión. 
+Un sistema de información recibe datos, los procesa, los almacena y presenta resultados a sus usuarios. También puede usar la información obtenida para revisar o ajustar los procesos de una organización~\cite{laudon2020management, stair2018principles}.
 
-La clasificación el primer paso del conjunto de procesos destinados a la organización de archivos tendientes a controlar, recuperar y conservar la información contenida en los documentos para su utilización administrativa, jurídica y científica, para clasificar los documentos es necesario identificar su procedencia, estructura y funciones, además de tener en cuenta el formato y el uso del documento. 
+En el sistema del taller, Recepción registra los datos del cliente y del equipo. El sistema crea una orden y conserva su folio, mientras que el personal autorizado agrega diagnósticos y actualiza la información del servicio. Los usuarios consultan esos datos desde las pantallas del sistema.
 
- 
+\subsection{Características y componentes}
 
-\textbf{2.2.2 ¿Cómo realizar una clasificación documental? }
+Un sistema de información puede incluir personas, procedimientos, datos, programas y equipos. Estos elementos trabajan en conjunto para registrar y consultar la información de una organización~\cite{laudon2020management, stair2018principles}.
 
- 
+En este proyecto, las personas registran la información mediante las interfaces disponibles y la aplicación la guarda en una base de datos. El sistema conserva datos como las órdenes, sus estados y las acciones relacionadas, que pueden consultarse según los permisos del usuario.
+
+\subsection{Importancia}
+
+Los sistemas de información reúnen datos y facilitan su consulta. En un taller, esto puede ayudar a encontrar la información de una orden y conocer su estado sin depender de varios registros separados~\cite{laudon2020management, stair2018principles}.
+
+En el sistema del taller, las órdenes reúnen información de los equipos y las actividades realizadas. El personal puede consultar los datos registrados y los clientes pueden revisar la información disponible sobre sus servicios.
+
+\section{Sistemas de gestión}
+
+Un sistema de gestión reúne políticas, objetivos, procesos y recursos que una organización utiliza para coordinar su trabajo y alcanzar sus metas. Sus procesos pueden relacionarse: el resultado de una actividad puede ser el punto de partida de otra~\cite{iso9001_2015}.
+
+En un taller, un sistema de gestión puede ayudar a establecer pasos comunes para recibir equipos, registrar diagnósticos y atender garantías. El sistema del proyecto permite guardar información de estas actividades, pero no sustituye los procedimientos ni las decisiones del personal.
+
+\subsection{Concepto}
+
+Un sistema de gestión ayuda a definir cómo se realiza el trabajo, quién es responsable y cómo se revisan los resultados. En un taller, por ejemplo, puede establecer pasos para recibir equipos, registrar diagnósticos y atender garantías~\cite{iso9001_2015}.
+
+Cada proceso tiene una finalidad y una serie de actividades. En este sistema, la atención de una orden puede incluir el registro del equipo, el diagnóstico, la cotización, la reparación, las pruebas finales y la entrega. El personal realiza las tareas técnicas; la aplicación registra la información asociada.
+
+\subsection{Características y automatización de procesos}
+
+Un sistema de gestión puede definir responsabilidades, conservar documentos y registrar el avance de las actividades. En el proyecto, la aplicación genera folios, guarda cambios de estado y crea notificaciones internas para algunos eventos~\cite{laudon2020management, iso9001_2015}.
+
+La aplicación registra información de las operaciones, pero el personal sigue siendo responsable de evaluar los equipos, decidir las reparaciones y atender a los clientes.
+
+\subsection{Beneficios}
+
+Un sistema de gestión puede facilitar el registro de las actividades, el seguimiento de materiales y la consulta del historial de un servicio~\cite{laudon2020management, iso9001_2015}.
+
+En el proyecto, las funciones de órdenes, inventario e historial reúnen información relacionada con cada reparación. No se han medido cambios en los tiempos de atención ni en la satisfacción de los clientes.
+
+\section{Gestión de talleres de reparación de equipos TI}
+
+La gestión de un taller de reparación incluye actividades técnicas y administrativas, como recibir equipos, diagnosticar fallas, organizar reparaciones, controlar materiales y entregar los dispositivos. El sistema del proyecto registra información de estas etapas.
+
+Cuando la información se registra en herramientas separadas, puede ser más difícil consultar el historial de un servicio. Una aplicación como la del proyecto reúne estos datos en órdenes de servicio.
+
+\subsection{Concepto de taller de reparación}
+
+Un taller de reparación atiende equipos que presentan fallas de hardware o software. Además del trabajo técnico, debe registrar la información del cliente, el equipo, las refacciones y las actividades del servicio. El sistema del proyecto ayuda a mantener esos registros.
+
+El historial de las órdenes permite consultar los datos que el personal registró sobre cada servicio y equipo.
+
+\subsection{Recepción y registro de equipos}
+
+Durante la recepción se registran los datos del cliente, el tipo de equipo, su marca y modelo, el número de serie cuando está disponible y el problema reportado.
+
+El sistema permite registrar la condición del equipo, los accesorios entregados y fotografías de recepción. Estos datos sirven como referencia durante el seguimiento de la orden.
+
+\subsection{Diagnóstico y reparación}
+
+El diagnóstico técnico consiste en revisar el equipo y registrar la falla detectada, las pruebas realizadas y las posibles soluciones. El sistema permite guardar esta información y asociarla con una orden.
+
+La reparación física la realiza el personal técnico. En la aplicación se pueden registrar el trabajo realizado, las refacciones utilizadas, las incidencias y las pruebas finales.
+
+\subsection{Órdenes de servicio}
+
+La orden de servicio reúne información del cliente, el equipo, la recepción y las actividades relacionadas con la reparación. También conserva el técnico asignado, los cambios de estado y los datos de diagnóstico y cotización disponibles.
+
+Cada orden tiene un folio y puede registrar una prioridad. El folio permite localizar el servicio en las pantallas que tienen acceso a esa orden.
+
+\subsection{Control de inventario y refacciones}
+
+El módulo de inventario registra refacciones, existencias y movimientos de entrada y salida. También permite consultar los artículos que alcanzan el nivel mínimo configurado.
+
+El sistema permite asociar refacciones con una orden y registrar solicitudes de materiales. La compra de piezas y la comunicación con proveedores se realizan fuera de la aplicación.
+
+\subsection{Seguimiento y entrega}
+
+El sistema guarda el estado de cada orden y permite consultarlo desde las pantallas correspondientes. La información se actualiza al realizar operaciones en el sistema; no se presenta como una transmisión en tiempo real.
+
+Antes de registrar una entrega, el sistema requiere que exista una prueba final y que el saldo esté liquidado. La prueba y la garantía se registran en la aplicación; el personal entrega físicamente el equipo al cliente.
+
+\section{Desarrollo de aplicaciones web}
+
+El desarrollo de aplicaciones web es la disciplina de la ingeniería de software orientada a concebir, programar, probar y mantener sistemas informáticos que residen en servidores remotos y cuyos servicios se consumen a través de navegadores web conectados a una red de comunicaciones. Gracias a la universalidad de los estándares web, estas aplicaciones eliminan la necesidad de distribuir e instalar programas ejecutables en cada uno de los dispositivos cliente, facilitando su adopción inmediata.
+
+En el ámbito empresarial, las aplicaciones web han adquirido un papel protagónico al permitir que una única instancia del software sirva a múltiples usuarios simultáneamente con interfaces adaptadas a sus necesidades específicas. Para un taller de soporte técnico, esta tecnología brinda la posibilidad de que recepcionistas, técnicos y directivos trabajen sobre una misma fuente centralizada de datos desde computadoras de escritorio o dispositivos móviles dentro del taller, al tiempo que los clientes consultan sus servicios desde sus hogares.
+
+\subsection{Página web}
+
+Una página web es un documento electrónico identificado por una dirección URL y presentado por un navegador. Su contenido puede incluir texto, imágenes, enlaces, formularios y elementos multimedia. Normalmente se estructura con HTML y se complementa con hojas de estilo CSS y, cuando se requiere interactividad en el navegador, con JavaScript~\cite{mdn_web_dev}.
+
+En el sistema del taller, cada pantalla que presenta información o permite realizar una operación constituye una página web, como la vista de recepción de equipos, el panel de inventario o la consulta de cotizaciones.
+
+\subsection{Sitio web}
+
+Un sitio web es un conjunto organizado de páginas y recursos relacionados, publicados bajo un dominio o dirección común y enlazados entre sí mediante mecanismos de navegación. Puede ofrecer contenido informativo, servicios interactivos o ambos. La página de inicio suele funcionar como punto de entrada, pero cada página puede tener una dirección propia dentro del sitio.
+
+El proyecto reúne páginas públicas e internas bajo una misma aplicación. El portal público presenta información del taller y permite el acceso al seguimiento de servicios, mientras que las páginas internas ofrecen funciones según el perfil autenticado.
+
+\subsection{Aplicación web}
+
+Una aplicación web es un programa informático que se utiliza a través del navegador y permite a los usuarios realizar acciones, enviar datos y obtener respuestas dinámicas desde un servidor. A diferencia de un sitio compuesto únicamente por contenido informativo, una aplicación web incorpora lógica de negocio, interacción con datos y control de acceso.
+
+Al estar alojada centralmente, sus actualizaciones y correcciones se realizan en el servidor y quedan disponibles para los usuarios sin instalar el programa en cada dispositivo. En el taller, esta característica permite que recepción, técnicos, almacén, administración y clientes accedan a las funciones que les corresponden desde computadoras o dispositivos móviles.
+
+\subsection{Sistema web}
+
+Un sistema web es una solución más amplia que integra una aplicación web con sus componentes de software, datos, usuarios, procesos, reglas de negocio y servicios de infraestructura. Su propósito es apoyar un conjunto de actividades organizacionales y no solamente mostrar páginas o ejecutar una función aislada.
+
+El sistema del taller es una solución web de gestión porque relaciona clientes, equipos, órdenes de servicio, diagnósticos, cotizaciones, inventario, pagos y garantías en un mismo flujo operativo. Laravel procesa las solicitudes, MySQL conserva la información y los perfiles de usuario controlan las operaciones disponibles.
+
+\subsection{URL y sus componentes}
+
+Una URL (\textit{Uniform Resource Locator}) es la dirección que permite localizar un recurso en una red e indica el protocolo que se utilizará para solicitarlo. Su estructura puede representarse de forma general como \texttt{protocolo://servidor:puerto/recurso?consulta\#fragmento}. El esquema indica el protocolo; el servidor identifica el anfitrión; el puerto señala el servicio de red; y la ruta identifica el recurso solicitado. Los parámetros de consulta se ubican después del signo de interrogación y el fragmento, después del símbolo numeral. Este último identifica una sección del documento y normalmente es interpretado por el navegador.
+
+En el proyecto, las rutas de Laravel asocian las solicitudes recibidas con la pantalla o acción que corresponde. Docker Compose publica el servicio web para que los usuarios puedan acceder a la aplicación desde un navegador, sin que este capítulo incluya direcciones de acceso al sistema.
+
+\subsection{Protocolo HTTP y métodos de solicitud}
+
+HTTP (\textit{Hypertext Transfer Protocol}) es el protocolo de comunicación mediante el cual un cliente, generalmente el navegador, solicita recursos o envía información a un servidor web. Cada solicitud incluye un método, una dirección y, cuando corresponde, encabezados y datos. El servidor procesa la petición y devuelve una respuesta con un código de estado y contenido, por ejemplo HTML.
+
+Los métodos HTTP expresan la intención de la solicitud. Los más utilizados en las operaciones web del sistema son:
+
 \begin{itemize}
-    \item Identificación de la oficina productora: Identifique las agrupaciones documentales como son fondo, sección y subsección.
-    \item Estructura orgánica: Para poder identificar las secciones y subsecciones es necesario recopilar actos administrativos donde se legalizan los cambios estructurales de la organización y así establecer la estructura orgánica para identificar los niveles de las dependencias.
-    \item Series documentales y asuntos: Las series documentales se identifican con las funciones y actividades desarrolladas por las áreas o dependencias de cada organización para dar cumplimiento de los objetivos propuestos.
+    \item \textbf{GET.} Solicita información sin pretender modificarla. Se utiliza para mostrar páginas, consultar órdenes, revisar cotizaciones y obtener listados.
+    \item \textbf{POST.} Envía datos al servidor para crear un registro o ejecutar una operación. En el sistema se emplea, por ejemplo, al registrar equipos, enviar cotizaciones o aceptar una respuesta del cliente.
+    \item \textbf{PUT.} Solicita actualizar un recurso identificado por una ruta. Se utiliza en operaciones como la actualización de datos del perfil o de un artículo del inventario.
+    \item \textbf{DELETE.} Solicita eliminar un recurso. En las aplicaciones se recomienda restringir esta operación a usuarios autorizados y conservar registros cuando sea necesario mantener el historial. Laravel incluye rutas DELETE, por ejemplo, para la eliminación de un perfil.
 \end{itemize}
 
- 
+Los formularios HTML admiten de manera nativa los métodos GET y POST. Para enviar solicitudes PUT o DELETE desde formularios, Laravel permite incluir un campo oculto de suplantación del método, generado en Blade con la directiva \texttt{@method('PUT')} o \texttt{@method('DELETE')}. El enrutador interpreta este valor y ejecuta la ruta correspondiente. En el sistema se definen rutas en \texttt{routes/web.php} y \texttt{routes/auth.php}, donde cada método se vincula con una función o controlador. Las solicitudes que modifican datos deben además incluir las medidas de protección contra falsificación de peticiones, como el token CSRF de Laravel~\cite{mdn_web_dev, laravel_doc}.
 
-\textbf{2.2.3 Clasificación de documentos }
+\subsection{Arquitectura cliente-servidor}
+
+La arquitectura cliente-servidor distribuye el trabajo entre un cliente, que solicita información, y un servidor, que la procesa y responde. En una aplicación web, el navegador envía solicitudes HTTP o HTTPS al servidor y recibe páginas o datos.
+
+En el sistema del taller, el navegador muestra las interfaces y el servidor ejecuta la aplicación Laravel y consulta la base de datos. El servidor también aplica controles de acceso a las rutas protegidas.
+
+\subsection{Frontend y backend}
+
+En la ingeniería de software web contemporánea, el desarrollo se divide funcionalmente en dos capas colaborativas: el \textit{frontend} y el \textit{backend}. El \textit{frontend} corresponde a la capa de presentación visual y experiencia de usuario que se ejecuta directamente en el navegador web; su cometido es presentar la información de forma clara, estética y amigable, capturar las acciones del usuario y ofrecer una navegación intuitiva y responsiva.
+
+Por el contrario, el \textit{backend} constituye el motor lógico y operativo que se ejecuta en el servidor. Es el responsable de procesar las transacciones comerciales, verificar la autenticación del usuario, gestionar las sesiones de trabajo, aplicar las reglas del taller y comunicarse de forma segura con la base de datos. Ambas capas deben coordinarse estrechamente para que los formularios completados por el recepcionista o el técnico se transformen en registros persistentes y coherentes en el sistema.
+
+\subsection{Funcionamiento de una aplicación web}
+
+El ciclo operativo de una aplicación web comienza cuando un usuario realiza una acción en la interfaz, como autenticarse en el sistema o buscar una orden por folio. El navegador empaqueta esta instrucción en una solicitud HTTP/HTTPS y la transmite a través de la red hacia el servidor; al recibirla, el servidor web enruta la petición hacia la capa de la aplicación, la cual valida los datos de entrada, ejecuta la lógica pertinente y realiza las consultas requeridas sobre la base de datos relacional.
+
+Una vez que el servidor procesa la información y obtiene los resultados, genera una respuesta codificada, habitualmente en forma de documento HTML estructurado o datos en formato JSON, y la envía de vuelta al navegador del cliente. Este último interpreta el contenido y actualiza la pantalla del usuario en cuestión de fracciones de segundo, garantizando un flujo interactivo ágil y seguro siempre que se mantengan controles estrictos de validación en el servidor para evitar peticiones maliciosas.
+
+\subsection{Diseño responsivo y accesibilidad}
+
+El diseño web responsivo es una técnica de desarrollo que garantiza que las páginas e interfaces de una aplicación adapten fluidamente su disposición, dimensiones y tipografías a las características de la pantalla desde la cual se accede, ya sea una computadora de escritorio con monitor amplio, una tableta en el área de almacén o un teléfono inteligente utilizado por un cliente. Para lograrlo, se utilizan sistemas de cuadrículas flexibles, dimensiones relativas y hojas de estilo basadas en \textit{media queries}.
+
+Por su parte, la accesibilidad web se orienta a diseñar sistemas informáticos que puedan ser percibidos, comprendidos, navegados e interactuados por todas las personas, independientemente de sus capacidades físicas, visuales o cognitivas. Aplicar directrices de accesibilidad, tales como contrastes de color adecuados, jerarquías visuales claras, navegación integral mediante teclado y textos descriptivos en botones y controles, mejora la experiencia de uso general y facilita una adopción rápida del sistema por parte del personal del taller.
+
+\section{Arquitectura de software}
+
+La arquitectura de software constituye el mapa fundamental que describe la estructura organizativa de un sistema computacional, definiendo sus módulos componentes, las propiedades visibles de los mismos y las relaciones e interfaces que permiten su interacción armónica. Lejos de constituir un aspecto puramente estético o secundario, las decisiones arquitectónicas condicionan profundamente la estabilidad, la capacidad de crecimiento, la seguridad y el costo de mantenimiento de un proyecto de software a mediano y largo plazo.
+
+Una arquitectura de software cuidadosamente concebida actúa como un andamio que guía a los desarrolladores durante la construcción del sistema, evitando que el código de la aplicación se vuelva caótico y difícil de interpretar. En un sistema de gestión empresarial, una sólida arquitectura asegura que la lógica de negocio se conserve aislada de la capa visual y de la tecnología de base de datos elegida, protegiendo la inversión de desarrollo ante futuras evoluciones tecnológicas.
+
+\subsection{Concepto}
+
+La arquitectura de software describe cómo se organizan los componentes de una aplicación y cómo se relacionan entre sí. Estas decisiones ayudan a atender las funciones del sistema y a facilitar su mantenimiento.
+
+En este proyecto, Laravel organiza las rutas, los modelos, los servicios y las vistas que participan en las funciones del taller. Los cambios pueden requerir ajustes en más de un componente, según la operación.
+
+\subsection{Modelo vista controlador (MVC)}
+
+El patrón Modelo-Vista-Controlador (MVC) separa una aplicación en tres partes. El Modelo trabaja con los datos, la Vista presenta la información y el Controlador coordina las solicitudes del usuario~\cite{laravel_doc}.
+
+Laravel utiliza componentes de este patrón. Por ejemplo, al consultar una orden, el sistema obtiene los datos necesarios y los muestra en una vista Blade en el navegador.
+
+\subsection{Separación de responsabilidades}
+
+La separación de responsabilidades consiste en organizar el código para que cada componente atienda una función concreta. Así, las consultas de datos, las reglas de operación y la presentación de las pantallas pueden mantenerse en componentes distintos.
+
+Esta organización facilita encontrar el código relacionado con una función. Un cambio en una pantalla puede requerir también ajustes en las rutas o en la lógica que procesa sus datos.
+
+\subsection{Ventajas de MVC}
+
+MVC separa la gestión de datos, la presentación y la atención de las solicitudes. En este proyecto, Laravel usa modelos, vistas Blade y controladores; algunas operaciones también se definen directamente en las rutas~\cite{laravel_doc}.
+
+Esta separación organiza el código y facilita localizar las partes que atienden cada función. No garantiza por sí sola el rendimiento ni la ausencia de errores; estos aspectos dependen del código y de las pruebas realizadas.
+
+\section{Tecnologías de desarrollo web}
+
+Una aplicación web combina lenguajes y herramientas para presentar información, procesar solicitudes y guardar datos. En este proyecto se utilizan tecnologías para el navegador, Laravel y PHP en el servidor, y una base de datos relacional.
+
+En el presente proyecto se ha seleccionado un conjunto de tecnologías de amplia adopción en la industria de las tecnologías de la información, combinando lenguajes estándar de la web con el ecosistema de desarrollo estructurado que ofrece el lenguaje PHP y su framework líder, Laravel. A continuación, se detallan las características y el rol de cada una de estas herramientas.
+
+\subsection{HTML5}
+
+HTML5 (\textit{HyperText Markup Language}, en su quinta versión) constituye el lenguaje estándar de marcado utilizado universalmente para estructurar y organizar el contenido de los documentos que se publican en la web. Mediante una jerarquía clara de etiquetas, elementos y atributos, HTML5 permite definir el significado semántico de cada parte de una página web, distinguiendo encabezados, párrafos, tablas de datos, formularios interactivos y contenedores estructurales~\cite{mdn_web_dev}.
+
+La semántica enriquecida de HTML5 aporta ventajas decisivas en términos de accesibilidad y claridad en la interpretación del contenido por parte de navegadores y herramientas de asistencia. En el sistema de gestión del taller, este estándar se emplea para modelar formularios limpios y accesibles que guían al personal en la captura de información de clientes, el registro de fallas de equipos y la consulta organizada de expedientes de servicio.
+
+\subsection{Formularios HTML}
+
+Un formulario HTML es un componente de una página web que permite capturar y enviar datos del usuario al servidor. Se define mediante el elemento \texttt{form}, que agrupa controles como campos de texto, selectores, casillas de verificación y botones. Sus atributos principales son \texttt{action}, que indica la URL destinataria de los datos, y \texttt{method}, que define el método HTTP utilizado para enviarlos. Cada control debe contar con un atributo \texttt{name} para que su valor pueda identificarse en la solicitud.
+
+En la interfaz del taller, los formularios se utilizan para iniciar sesión, registrar clientes y equipos, documentar diagnósticos, preparar cotizaciones, capturar pagos y actualizar información del inventario. Las vistas Blade combinan HTML con las directivas de Laravel, como \texttt{@csrf} para incluir el token contra falsificación de solicitudes y \texttt{@method} para indicar métodos de actualización o eliminación. El servidor valida nuevamente los datos antes de procesarlos, pues la validación del navegador por sí sola no es suficiente para proteger la aplicación.
+
+\subsection{CSS3}
+
+CSS3 (\textit{Cascading Style Sheets}, versión 3) es el lenguaje de diseño visual empleado para especificar la apariencia gráfica, el formateo tipográfico, la paleta cromática y la distribución espacial de los documentos construidos con HTML. Gracias a CSS3, es posible separar totalmente la estructura del documento de su estilo visual, permitiendo modificar radicalmente la estética del sistema sin alterar la jerarquía de los datos subyacentes~\cite{mdn_web_dev}.
+
+Las hojas de estilo determinan la apariencia de las páginas. El proyecto utiliza Tailwind CSS para definir colores, tamaños, espacios y la disposición de las vistas.
+
+\subsection{JavaScript}
+
+JavaScript permite agregar interacciones a las páginas web desde el navegador.
+
+En este proyecto se utiliza Alpine.js para algunas interacciones de la interfaz. Las reglas de negocio y la validación principal se ejecutan en el servidor.
+
+\subsection{PHP}
+
+PHP (\textit{Hypertext Preprocessor}) es un lenguaje que se ejecuta en el servidor. Puede procesar solicitudes, consultar bases de datos y preparar el contenido que recibe el navegador. Este proyecto usa PHP para ejecutar Laravel.
+
+El proyecto utiliza PHP 8.4 para ejecutar Laravel en el servidor. La versión requerida por Composer es PHP 8.3 o posterior.
+
+\subsection{Laravel}
+
+Laravel es un framework de desarrollo web de código abierto para PHP que implementa el patrón de arquitectura Modelo-Vista-Controlador (MVC), destacándose por una sintaxis elegante, expresiva y diseñada para maximizar la productividad y la calidad del código. Proporciona de fábrica soluciones integrales para los desafíos más habituales en la ingeniería de software web, incluyendo un sistema de enrutamiento robusto, el motor de plantillas Blade y mecanismos avanzados de seguridad~\cite{laravel_doc}.
+
+Laravel incluye Eloquent, que permite consultar y modificar datos mediante modelos relacionados con las tablas de la base de datos. Las migraciones describen los cambios en la estructura de esas tablas y ayudan a aplicarlos en los entornos del proyecto.
+
+\subsection{Estructura de un proyecto Laravel y aplicación al sistema}
+
+La estructura de un proyecto Laravel organiza el código por responsabilidades para facilitar su mantenimiento, pruebas y crecimiento. El framework proporciona directorios para las funciones comunes y permite agregar otros cuando las necesidades de la aplicación lo requieren~\cite{laravel_doc, norvic_estructura_laravel}. En el sistema del taller, cada directorio concentra componentes relacionados con una función específica:
 
 \begin{itemize}
-    \item Documentos digitales
-Son aquellos que son generados o almacenados en dispositivos electrónicos. 
-    \item Documentos sin validez legal.
-    Estos documentos no tienen mayor uso que el de ser consultados o de servir como base para generar documentos que después serán firmados y almacenados de forma física.
-    
-    \item Documentos oficiales generados digitalmente.
-    Estos se encuentran certificados y validados a través de nuevas tecnologías, como la firma electrónica, de igual manera, es importante realizar un respaldo de estos, incluso después de que los hayas generado.
-    
-    \item Documentos originales que serán utilizados para consulta y como prueba.
-    Fotografías y grabaciones de audio y video, pero también puede incluir los reportes generados por cualquier dispositivo. Debido a que su veracidad puede ser sometida a escrutinio por parte de una autoridad.
-    \item Documentos físicos
-     Los documentos físicos podemos encontrar los que son generados solamente para consulta, los que son de carácter oficial y los de valor probatorio.
-    \item Los documentos oficiales deben guardarse en ubicaciones que garanticen su preservación en el tiempo evitando deterioro, extravío, modificación o eliminación. Recuerda que alterarlos constituye un delito. Si por algún motivo llegasen a sufrir algún daño, tendrás que solicitar su reposición con la autoridad que los emitió.
+    \item \textbf{\texttt{app/Models/}.} Contiene modelos Eloquent para consultar y modificar datos. En el proyecto se utilizan modelos como \texttt{Cliente}, \texttt{Equipo}, \texttt{OrdenServicio} y \texttt{Refaccion}.
+    \item \textbf{\texttt{app/Http/Controllers/}.} Agrupa controladores que reciben solicitudes y coordinan la lógica para devolver una vista o una respuesta. Los controladores organizan operaciones de áreas como recepción y administración; algunas rutas del proyecto también vinculan directamente una función como respuesta.
+    \item \textbf{\texttt{app/Services/}.} Organiza servicios para operaciones como órdenes, pagos, inventario, cotizaciones y notificaciones.
+    \item \textbf{\texttt{app/Http/Middleware/}.} Contiene componentes que comprueban el inicio de sesión, el perfil del usuario y el acceso a algunos recursos.
+    \item \textbf{\texttt{bootstrap/}.} Contiene archivos de arranque del framework. En particular, \texttt{bootstrap/\allowbreak app.php} configura la inicialización de la aplicación y aspectos como el registro de rutas y middleware.
+    \item \textbf{\texttt{routes/}.} Define las rutas disponibles y las vincula con controladores o funciones. \texttt{web.php} concentra rutas de la aplicación web, \texttt{auth.php} las relacionadas con autenticación y \texttt{console.php} los comandos de consola.
+    \item \textbf{\texttt{resources/views/}.} Contiene las vistas Blade, que generan las páginas HTML presentadas en el navegador. Las vistas del sistema se organizan por contexto, por ejemplo, cliente, recepción, almacén y administración.
+    \item \textbf{\texttt{database/migrations/}.} Incluye instrucciones versionadas para crear y modificar tablas. Estas migraciones permiten preparar el esquema de datos del taller de forma reproducible.
+    \item \textbf{\texttt{public/}.} Es el directorio de entrada pública de la aplicación y contiene \texttt{index.php}, además de los recursos públicos compilados.
+    \item \textbf{\texttt{config/}, \texttt{storage/} y \texttt{tests/}.} La configuración general se centraliza en \texttt{config/}; \texttt{storage/} guarda archivos generados y registros; y \texttt{tests/} contiene las pruebas automatizadas.
+    \item \textbf{Archivos y dependencias del proyecto.} \texttt{artisan} permite ejecutar comandos de Laravel; \texttt{composer.json} y \texttt{composer.lock} describen las dependencias de PHP; y \texttt{vendor/} contiene las bibliotecas instaladas por Composer. La configuración de entorno se suministra mediante variables de entorno y no debe exponerse públicamente.
 \end{itemize}
 
-\section {Gestión documental} 
+Una solicitud coincide con una ruta declarada en \texttt{routes/web.php}. Según la ruta, Laravel ejecuta una función o un controlador, consulta o modifica datos y, cuando corresponde, muestra una vista Blade. Este flujo se utiliza en las funciones de recepción, diagnóstico, cotizaciones, almacén, pagos y consulta de órdenes.
 
-\textbf{2.3.1 Definición }
+\subsection{Composer}
 
-La gestión documental es el proceso de organizar, almacenar, acceder y controlar documentos y datos dentro de una organización. Este proceso no solo se refiere al manejo físico de documentos en papel, sino que también abarca la gestión de documentos electrónicos y digitales.\cite{cuadro2019} La gestión documental implica una serie de prácticas, herramientas y estrategias diseñadas para optimizar el flujo de información y garantizar que los datos estén fácilmente accesibles cuando se necesiten. 
+Composer administra las bibliotecas que necesita una aplicación PHP. También registra sus versiones para que puedan instalarse en el entorno de desarrollo y en otros entornos del proyecto~\cite{composer_doc}.
 
-La gestión documental se basa en la creación de un sistema eficiente que permita a las organizaciones almacenar grandes volúmenes de información de manera segura y ordenada. Esto incluye la digitalización de documentos, el uso de bases de datos y sistemas de almacenamiento en la nube, así como la implementación de procesos de captura y recuperación de datos. Además, una buena gestión documental implica asegurar que los documentos cumplen con las normativas y regulaciones correspondientes, lo que resulta crucial para la protección de datos y la privacidad. 
+A través de los archivos de configuración \texttt{composer.json} y \texttt{composer.lock}, Composer garantiza que cualquier integrante del equipo o servidor de producción instale de manera idéntica y exacta las mismas versiones de las librerías utilizadas. Esto elimina discrepancias de compatibilidad y asegura que las extensiones necesarias para el funcionamiento del framework Laravel y sus dependencias operen con plena estabilidad.
 
- 
+\section{Bases de datos}
 
-\textbf{2.3.2 Elementos clave de la gestión documental} 
+Una base de datos es una colección organizada, estructurada y sistemática de información electrónica almacenada de forma persistente en un sistema computacional, de modo que pueda ser consultada, administrada y actualizada rápidamente por uno o múltiples usuarios concurrentes. Los datos representan el activo más valioso de cualquier organización, y su correcta estructuración constituye la base sobre la cual descansan todos los módulos funcionales de una aplicación empresarial~\cite{elmasri2016fundamentals}.
 
-\begin{itemize}
-    \item Registro de documentos: Consiste en la identificación y clasificación de documentos y archivos desde su creación.
-    \item Almacenamiento seguro: Se refiere a la utilización de sistemas que aseguran la protección física y digital de los documentos.
-    \item Acceso controlado: Es fundamental establecer quién puede acceder a qué documentos y en qué condiciones, garantizando así la privacidad y la seguridad.
-    \item Auditoría y seguimiento: Se deben implementar mecanismos para rastrear el uso de los documentos y asegurar su integridad a lo largo del tiempo.
-    \item Destrucción y reciclaje de documentos: Al final del ciclo de vida de un documento, debe existir un proceso claro para su destrucción segura.
-\end{itemize}
+Para gestionar de forma segura y eficiente esta información se emplean los Sistemas Gestores de Bases de Datos (SGBD), herramientas de software especializadas que intermedian entre las aplicaciones y los archivos físicos en disco. En un taller de reparación, el SGBD garantiza que los registros de clientes, los expedientes de dispositivos y el catálogo de piezas se almacenen con absoluta integridad, evitando la corrupción de datos ante cortes eléctricos o accesos simultáneos.
 
- 
+\subsection{Concepto}
 
-\textbf{2.3.3 La importancia de la gestión documental en las organizaciones} 
+Una base de datos relacional organiza información en tablas y establece vínculos entre ellas. En el sistema, estos vínculos permiten consultar los datos asociados con clientes, equipos y órdenes~\cite{elmasri2016fundamentals}.
 
-En un mundo donde la información es uno de los activos más valiosos, la gestión documental se torna crucial para el éxito de las organizaciones. Un sistema de gestión documental eficiente ofrece múltiples beneficios que van más allá de la simple organización de documentos. Por un lado, fomenta la eficiencia operativa al reducir el tiempo que los empleados dedican a buscar información. Por otro lado, optimiza los recursos, evitando duplicidades y errores que pueden resultar costosos. 
+El sistema del taller utiliza una base de datos relacional para vincular clientes, equipos, órdenes, diagnósticos, cotizaciones, refacciones, pagos y garantías.
 
-\section{Migración Digital} 
-\textbf{2.4.1 Definición} 
+\subsection{Bases de datos relacionales}
 
-La Migración Digital se refiere al proceso de trasladar una organización, sus sistemas y procesos, hacia un entorno digitalizado con el objetivo de aprovechar los beneficios y oportunidades que ofrece la tecnología moderna.\cite{mundoposgrado2025} 
+El modelo de base de datos relacional, introducido formalmente por Edgar F. Codd en 1970, organiza la información en colecciones de tablas bidimensionales denominadas relaciones. Cada tabla se encuentra estructurada mediante columnas verticales que representan atributos o características de la entidad, y filas horizontales denominadas tuplas o registros que representan elementos individuales del mundo real~\cite{elmasri2016fundamentals}.
 
-Es un cambio estratégico y planificado que implica la adopción y adaptación de soluciones digitales para mejorar la eficiencia, la productividad y la competitividad de una empresa. 
+Las bases de datos relacionales pueden aplicar las propiedades ACID para proteger transacciones. El sistema también utiliza transacciones de base de datos en operaciones que actualizan información relacionada, como el registro de pagos y movimientos de caja.
 
- 
+\subsection{Modelo entidad-relación}
 
-\textbf{2.4.2 La Migración Digital puede dividirse en varias etapas.} 
+El modelo entidad-relación (E-R) es una metodología de modelado conceptual ampliamente utilizada en la ingeniería de software para diseñar la arquitectura lógica de una base de datos antes de proceder a su implementación técnica. Mediante una representación gráfica intuitiva, este modelo identifica las entidades principales del dominio del problema, los atributos que las describen y las relaciones de asociación que existen entre ellas~\cite{elmasri2016fundamentals}.
 
-\begin{itemize}
-    \item Evaluación y Planificación: En esta etapa, se evalúa la situación actual de la organización, sus sistemas y procesos. Se identifican las necesidades y los objetivos específicos de la migración, así como los recursos disponibles. Se establece un plan estratégico que define los pasos a seguir y los plazos para la implementación.
-    \item Diseño y Selección de Tecnologías: En esta etapa, se seleccionan las tecnologías y soluciones digitales adecuadas para cumplir con los objetivos establecidos. Esto puede incluir la elección de software, hardware, plataformas en la nube, herramientas de análisis de datos y otras tecnologías relevantes.
-    \item Implementación: En esta etapa, se lleva a cabo la implementación de las soluciones digitales seleccionadas. Esto implica la instalación de hardware, la configuración de software y la integración de sistemas existentes con las nuevas tecnologías. También puede requerir la capacitación del personal para asegurar una transición fluida.
-    \item Pruebas y Ajustes: Después de la implementación, se realizan pruebas exhaustivas para garantizar que todas las soluciones digitales funcionen correctamente y cumplan con los requisitos establecidos. Se llevan a cabo ajustes y correcciones según sea necesario.
-    \item Capacitación y Adaptación: En esta etapa, se brinda capacitación y soporte al personal para asegurar una adaptación exitosa a las nuevas tecnologías. Se fomenta la adopción de nuevas habilidades y se promueve una cultura de cambio y mejora continua.
-    \item Monitoreo y Mejora: Una vez completada la migración, se instaura un proceso de monitoreo continuo para evaluar el desempeño de las soluciones digitales y realizar mejoras. Esto implica la recopilación y el análisis de datos, así como la implementación de ajustes y optimizaciones para maximizar las ventajas obtenidas.
-\end{itemize}
+El diseño de datos del sistema incluye entidades como Cliente, Equipo, Orden de Servicio, Técnico y Refacción. Sus relaciones permiten asociar cada equipo con su cliente y cada orden con el equipo atendido.
 
-\textbf{2.4.3 La migración digital y su relación con el Technology Management} 
+\subsection{Tablas, registros, campos y relaciones}
 
-La migración digital y el Technology Management están estrechamente relacionados y se complementan mutuamente en el contexto empresarial. El Technology Management se refiere a la gestión estratégica y eficiente de las tecnologías de la información y comunicación (TIC) en una organización. Su objetivo principal es maximizar el valor y el impacto de las tecnologías en la empresa. 
+En la estructura física de una base de datos relacional, la tabla constituye la unidad básica de almacenamiento dedicada a un tipo de entidad en particular, como la tabla de clientes o la de órdenes de servicio. Cada registro o fila dentro de dicha tabla almacena un elemento específico con toda su información particular, mientras que cada campo o columna delimita un dato concreto sujeto a un tipo de dato predefinido, como texto, número entero o fecha~\cite{elmasri2016fundamentals}.
 
-La migración digital, por otro lado, es un componente clave del Technology Management. Implica el despliegue estratégico de soluciones digitales en una organización para lograr la transformación empresarial y aprovechar las oportunidades que ofrece la tecnología moderna. La migración digital se enfoca en la adopción de tecnologías digitales y en su integración eficiente en los procesos y operaciones existentes de la empresa como hemos abordado antes. 
+Las relaciones representan los vínculos lógicos que conectan registros de distintas tablas mediante la correspondencia de valores comunes. Esta capacidad relacional permite consultar la información de un servicio técnico de forma integral: al consultar una orden de trabajo, la base de datos asocia instantáneamente los datos del cliente, la ficha del equipo y el nombre del técnico responsable sin necesidad de replicar innecesariamente los nombres o teléfonos en múltiples lugares.
 
-\section { Almacenamiento}  
+\subsection{Claves primarias y foráneas}
 
-\textbf{2.5.1 Definición }
+La clave primaria (\textit{Primary Key}) identifica de manera única cada registro de una tabla. Una clave foránea (\textit{Foreign Key}) permite relacionar ese registro con datos de otra tabla~\cite{elmasri2016fundamentals}.
 
-El almacenamiento es la acción de guardar o archivar cosas.\cite{economipedia2025} Es un proceso en el cual los datos, información y contenido se guardan de forma segura y organizada para su posterior uso. Existen diferentes tipos de almacenamiento, cada uno con sus propias características y usos. 
+Por su parte, la clave foránea (\textit{Foreign Key}) es un campo dentro de una tabla cuyos valores coinciden exactamente con la clave primaria de otra tabla relacionada. Este mecanismo establece la integridad referencial de la base de datos, asegurando que no puedan registrarse órdenes de servicio asociadas a un identificador de cliente ficticio, y previniendo que se borre accidentalmente un registro del cual dependen otros expedientes activos en el sistema.
 
-\textbf{2.5.2 ¿Por qué es importante el almacenamiento?} 
+\subsection{MariaDB y compatibilidad con MySQL}
 
-El almacenamiento de datos es el proceso tecnológico donde se graban, archivan y guardan bits de información que contienen imágenes, texto, video, programas, hojas de cálculo, entre otros archivos digitales de múltiples formatos. Existen diversas arquitecturas y dispositivos de almacenamiento para cumplir este propósito. 
+MariaDB es un sistema gestor de bases de datos relacional de código abierto, compatible con el protocolo y las herramientas del ecosistema MySQL. Permite definir, consultar y administrar información mediante SQL (\textit{Structured Query Language}), organiza los datos en tablas relacionadas y ofrece mecanismos para mantener su integridad y consistencia~\cite{mariadb_doc}.
 
-\textbf{2.5.3¿Cómo funciona el almacenamiento?} 
+El proyecto utilizará MariaDB en el despliegue previsto en Hostinger. El entorno Docker utilizado actualmente está configurado con MySQL 8.4; Laravel permite conectar la aplicación con ambos motores mediante el controlador MySQL de PDO. Eloquent y las migraciones administran las consultas y la estructura de tablas que almacenan clientes, equipos, órdenes, inventario, pagos y garantías. Antes del despliegue será necesario validar la compatibilidad de las migraciones y los datos entre el entorno Docker y el servicio MariaDB de alojamiento.
 
-El almacenamiento de datos se lleva a cabo en diferentes dispositivos que tienen sus propias características, tales como materiales, velocidad y capacidad. Los primeros en popularizarse fueron las cintas magnéticas, hechas de plástico con partículas de metal, las cuales iban girando y, tras recibir los impulsos de la electricidad generada en los cabezales metálicos, creaban un magnetismo específico. Y de esta forma era grababan los datos, ya sea de texto, audio o video.   
+\subsection{Operaciones CRUD}
 
-\textbf{2.5.4 ¿Cuáles son los tipos de almacenamiento?} 
+CRUD reúne cuatro operaciones habituales con datos: crear (\textit{Create}), consultar (\textit{Read}), actualizar (\textit{Update}) y eliminar (\textit{Delete}). Estas operaciones se usan, por ejemplo, para administrar clientes y órdenes.
 
-\paragraph{1. Almacenamiento de datos en la nube} 
+En el sistema, las funciones para crear, consultar y actualizar datos se utilizan en módulos como clientes, equipos, órdenes e inventario. La aplicación no conserva automáticamente los registros eliminados mediante un mecanismo general de borrado lógico.
 
-El almacenamiento de datos en la nube está en pleno auge. Su sistema consiste en resguardar datos en los servidores de un proveedor de servicios, gracias a la transmisión de datos por internet. 
+\section{Seguridad en aplicaciones web}
 
-\paragraph{2. Almacenamiento de datos en red}
+La seguridad web reúne medidas para proteger las cuentas, los datos y las funciones de una aplicación frente a accesos no autorizados y otros riesgos. Estas medidas deben considerarse desde el diseño y mantenerse durante el desarrollo.
 
- 
+En una plataforma destinada a coordinar un taller de reparación, la seguridad cobra un valor crítico debido a la naturaleza sensible de la información que se gestiona: datos de contacto de clientes, registros de dispositivos privados, diagnósticos técnicos y movimientos de cobranza. Cualquier brecha o vulnerabilidad en el sistema podría ocasionar pérdidas económicas directas, desprestigio comercial para el establecimiento o sanciones derivadas de normativas de protección de datos personales.
 
-Este tipo de almacenamiento cuenta con una gran velocidad de transmisión de datos en una red.  
+\subsection{Seguridad informática}
 
-Existen tres tipos: 
+La seguridad informática se sustenta en el modelo clásico de la tríada de la seguridad de la información, conocida por las siglas CIA: Confidencialidad, Integridad y Disponibilidad. La confidencialidad asegura que la información sensible permanezca accesible exclusivamente para las personas y perfiles debidamente autorizados; la integridad garantiza que los datos no sufran modificaciones fraudulentas, accidentales o no autorizadas; y la disponibilidad procura que los sistemas y servicios informáticos permanezcan operativos cuando los usuarios autorizados los necesiten.
 
-Storage Área Network (SAN). Consiste en un almacenamiento de la red usando varios dispositivos conectados a internet y a una unidad de control, que a su vez transmite los datos a una cabina de almacenamiento.  
+En el sistema del taller, el control de acceso busca limitar las funciones según el perfil. La disponibilidad depende del servidor y de la conexión; la aplicación no garantiza que el servicio esté siempre disponible.
 
-Network Attached Storage (NAS). También conocida como almacenamiento conectado en red, tiene un sistema operativo propio y permite el acceso a usuarios privados.  
+\subsection{Autenticación y autorización}
 
-Direct Attached Storage (DAS). Su almacenamiento se conecta con los dispositivos de forma directa para la transmisión de datos en una red privada. 
+La autenticación y la autorización son dos fases distintas pero íntimamente ligadas dentro del control de acceso de cualquier sistema informático. La autenticación es el procedimiento mediante el cual el sistema comprueba formalmente la identidad del usuario que intenta ingresar a la plataforma, comúnmente a través de un identificador único (como el correo electrónico institucional) y un secreto compartido conocido únicamente por la persona (su contraseña)~\cite{owasp_authentication, laravel_authentication}.
 
- 
+La autorización determina qué acciones puede realizar una persona después de iniciar sesión. El sistema debe comprobar estos permisos en el servidor antes de procesar cada operación~\cite{owasp_authorization}.
 
-\paragraph{3. Almacenamiento de datos de objeto} 
+\subsection{Roles y permisos}
 
-Este método de almacenamiento resguarda datos sin ningún tipo de jerarquía o clasificación por carpetas. Se encarga de procesar los datos como unidades diferenciadas u objetos en un solo nivel de agrupación. 
+El control de acceso basado en roles agrupa permisos según las funciones de cada perfil. En el sistema del taller, los perfiles son Administrador, Recepción, Técnico, Almacén y Cliente~\cite{owasp_authorization}.
 
-\paragraph{4. Almacenamiento de datos de archivo }
-Opuesto al caso anterior, este tipo de almacenamiento de datos se basa en una jerarquía de árbol, que dentro de una primera carpeta (el identificador único) incluye más carpetas. Funciona como el explorador de archivos de una computadora. 
+El sistema utiliza cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil cuenta con funciones relacionadas con su trabajo. El Administrador gestiona cuentas y configuraciones; Recepción registra clientes, equipos y órdenes; el Técnico documenta diagnósticos y reparaciones; Almacén gestiona refacciones y herramientas; y el Cliente consulta información de sus servicios.
 
+\subsection{Protección de contraseñas}
 
-\paragraph{5. Almacenamiento de datos por bloque} 
+Las contraseñas representan la primera línea de defensa para la autenticación de usuarios y, por lo tanto, nunca deben almacenarse ni transmitirse en texto legible dentro de ningún medio digital. En su lugar, las contraseñas deben procesarse mediante funciones hash criptográficas unidireccionales de alta seguridad, las cuales generan una cadena de longitud fija a partir de la contraseña original que resulta matemáticamente irreversible, impidiendo que la clave pueda reconstruirse a partir del hash almacenado~\cite{owasp_password_storage}.
 
-Consiste en dividir tus datos en grupos y cada grupo contará con un identificador único. Se usa para organizar los datos, apartados unos de otros; pero al ser solicitados por el usuario se ensamblan de nuevo sin ningún problema. 
+Laravel almacena las contraseñas mediante funciones hash. La configuración de seguridad debe mantenerse actualizada y las credenciales no deben guardarse en texto legible.
 
-\paragraph{6. Almacenamiento de datos definido por software }
+\subsection{Validación de datos}
 
-Se encarga de desvincular el software de almacenamiento de los dispositivos (SDS), lo que a su vez permite una mayor flexibilidad y escalabilidad. 
+La validación de datos comprueba que la información enviada a la aplicación tenga el formato y los valores esperados antes de procesarla o guardarla. El sistema realiza estas comprobaciones en el servidor; la validación del navegador no la sustituye.
 
-\section { Metodología programación extrema (XP)}
-\textbf{2.6.1 Definición }
+El sistema valida los datos en el servidor antes de procesar operaciones. Las validaciones en el navegador pueden ayudar al usuario, pero no sustituyen las validaciones del servidor.
 
-La programación extrema es una metodología ágil de gestión de proyectos que se centra en la velocidad y la simplicidad con ciclos de desarrollo cortos y con menos documentación.\cite{xpmetodologia2025} La estructura del proceso está determinada por 5 valores fundamentales, 5 reglas y 12 prácticas de XP, la programación extrema es un método de desarrollo de software dividido en sprints de trabajo. Los marcos ágiles siguen un proceso iterativo, en el que se completa y revisa el marco al final de cada sprint, refinándolo para adaptarlo a los requisitos cambiantes y alcanzar la eficiencia máxima. 
+\subsection{Protección de rutas y sesiones}
 
-\textbf{2.6.2 ¿Cuándo deberías implementar la programación extrema?} 
+Las rutas definen los puntos de acceso y las acciones que los usuarios pueden solicitar a la aplicación web. Para garantizar que las rutas privadas permanezcan inaccesibles para personas no autenticadas o usuarios sin los privilegios requeridos, se emplean componentes de software intermediarios denominados \textit{middlewares}, los cuales interceptan cada petición entrante, comprueban el estado de autenticación y autorizan o bloquean la ejecución antes de que la solicitud alcance el controlador correspondiente~\cite{laravel_doc, laravel_authentication}.
 
- 
+Las sesiones permiten mantener el inicio de sesión entre solicitudes. La configuración de las cookies y la duración de las sesiones dependen del entorno de Laravel.
 
-Como la programación extrema se centra en el desarrollo de software, suele ser implementada solamente por los equipos de ingeniería. Incluso los equipos de software suelen usarla únicamente para determinadas configuraciones. Para obtener el máximo beneficio de la programación extrema, recomendamos usarla en los siguientes casos: 
+\subsection{Copias de seguridad}
 
-Para gestionar un equipo más pequeño. Debido a su naturaleza altamente colaborativa, la programación extrema funciona mejor en equipos pequeños de menos de diez personas. 
+Las copias de seguridad permiten recuperar datos después de una falla o una eliminación accidental. Son importantes para proteger los registros del taller.
 
-Si estás constantemente en contacto con tus clientes. La programación extrema incorpora los requisitos de los clientes a lo largo del proceso de desarrollo y también se basa en ellos para las pruebas y aprobaciones. 
+El proyecto no automatiza copias de seguridad ni incluye un procedimiento de restauración. Estas tareas deberán configurarse en la infraestructura donde se aloje el sistema.
 
-Si trabajas con un equipo flexible que pueda aceptar el cambio (sin resentimientos). Dada su propia naturaleza, la programación extrema a menudo requerirá que todo el equipo deseche todo su arduo trabajo. Algunas reglas también permiten que algunos miembros del equipo realicen cambios en cualquier momento, lo que supondría un problema si los demás compañeros del equipo se lo toman como algo personal. 
+\section{Gestión de usuarios y control de acceso}
 
-Si dominas los aspectos técnicos de la codificación. La programación extrema no es para principiantes ya que necesitas poder trabajar e implementar cambios rápidamente. 
+La gestión de usuarios permite administrar las cuentas que acceden al sistema. El control de acceso limita las funciones disponibles según el perfil asignado a cada cuenta.
 
- 
+En el taller, estos controles distinguen las funciones de Administración, Recepción, Técnico, Almacén y Cliente.
 
-\textbf{2.6.3 Ciclo de vida de la programación extrema (XP)} 
+\subsection{Usuarios y perfiles}
 
-El ciclo de vida de XP fomenta la integración continua, ya que requiere que los miembros del equipo trabajen casi constantemente, cada hora o todos los días. Sin embargo, el ciclo de vida completo se estructura de la siguiente manera: 
+Un usuario es una persona con una cuenta para iniciar sesión. Cada cuenta tiene credenciales y un perfil que determina las funciones disponibles.
 
-\begin{itemize}
-    \item Extraer trabajos sin finalizar de las historias de usuarios
-    \item Priorizar los elementos más importantes
-    \item Comenzar con la planificación iterativa
-    \item Incorporar un plan realista
-    \item Mantener una comunicación constante con todas las partes interesadas y empoderar al equipo
-     
-    \item Presentar el trabajo
-     
-    \item Recibir comentarios
-    
-    \item Regresar a la etapa de planificación iterativa y repetir si es necesario
-    
-\end{itemize}
-\textbf{2.6.4 Los 5 valores de la programación extrema (XP)} 
+Los perfiles reúnen las funciones disponibles para cada tipo de usuario. El sistema cuenta con Administrador, Recepción, Técnico, Almacén y Cliente.
 
-\paragraph{1. Simplicidad }
+\subsection{Control de acceso basado en roles}
 
-Antes de empezar cualquier trabajo de programación extrema, debes hacerte la siguiente pregunta: ¿Cuál es el proceso más simple y que también funciona? El concepto “que también funciona” es un diferenciador clave ya que lo más simple no siempre es práctico o efectivo. En la programación extrema, tu atención se centra en realizar primero el trabajo más importante. Esto significa que debes buscar un proyecto simple que sabes que puedes lograr. 
+El control de acceso basado en roles (RBAC, por sus siglas en inglés: \textit{Role-Based Access Control}) es un estándar ampliamente reconocido en la ingeniería de software para gestionar la seguridad lógica de las aplicaciones. En lugar de asignar permisos específicos de forma individual a cada usuario del sistema, los privilegios se conceden directamente a los roles; posteriormente, a los usuarios se les asigna el rol correspondiente a sus funciones, heredando automáticamente los permisos asociados a dicho perfil~\cite{owasp_authorization}.
 
-\paragraph{2. Comunicación} 
+En el sistema, el perfil se asigna a cada cuenta y el acceso a las rutas se limita mediante controles de autorización. La asignación de un perfil no elimina la necesidad de revisar los permisos de cada operación.
 
-XP se basa en una respuesta rápida y una comunicación efectiva. Para trabajar de manera efectiva, el equipo debe ser abierto y ‌honesto entre sí. Cuando surgen problemas, se espera que todos aporten sus comentarios e ideas, ya que probablemente alguno de ellos ya tenga una solución adecuada. Y si no la tiene, podrán resolver el problema más rápidamente como grupo de lo que podrían hacerlo solos. 
+\subsection{Permisos según responsabilidades}
 
-\paragraph{3. Comentarios} 
+La configuración de permisos dentro del sistema se fundamenta en el principio de menor privilegio (\textit{Principle of Least Privilege}), el cual estipula que cada usuario debe contar únicamente con las autorizaciones estrictamente indispensables para llevar a cabo sus tareas cotidianas, ni una más. De este modo, se minimiza la superficie de ataque del sistema y se previenen modificaciones indebidas en módulos no relacionados con la función del colaborador.
 
-Al igual que otras metodologías ágiles, el método XP incorpora comentarios e historias de usuarios directamente en el proceso. El enfoque de XP es producir trabajo de forma rápida y sencilla, para luego compartir los resultados para obtener comentarios de forma casi inmediata. Por eso, los desarrolladores están en contacto casi constante con los clientes durante todo el proceso. En la programación extrema, se lanzan varias versiones con regularidad para obtener información nueva desde el primer momento y con frecuencia. Podrás adaptar el proceso (en lugar del proyecto) para incorporar los comentarios recibidos de clientes. 
+En el taller de TI, este principio se plasma de forma tangible: el personal técnico no requiere facultades para modificar datos de facturación ni crear cuentas de usuario, así como el personal de recepción no debe tener autorización para alterar diagnósticos de laboratorio ni dar de baja refacciones del almacén. La Tabla~\ref{tab:matriz_permisos} resume la distribución de permisos y responsabilidades entre los distintos perfiles de la plataforma.
 
-\paragraph{4. Valentía} 
+\begin{table}[H]
+    \centering
+    \caption{Matriz de permisos según responsabilidades del personal y clientes.}
+    \label{tab:matriz_permisos}
+    \small
+    \begin{tabularx}{\textwidth}{|X|c|c|c|c|c|}
+        \hline
+        \rowcolor{gray!15}
+        \textbf{Módulo o funcionalidad} & \textbf{Admin.} & \textbf{Recep.} & \textbf{Técn.} & \textbf{Almac.} & \textbf{Cliente} \\ \hline
+        Gestionar cuentas de usuario y permisos & Sí & No & No & No & No \\ \hline
+        Configurar parámetros generales del taller & Sí & No & No & No & No \\ \hline
+        Registrar y consultar clientes & Sí & Sí & No & No & Propio \\ \hline
+        Registrar ingreso y recepción de equipos & Sí & Sí & No & No & No \\ \hline
+        Consultar órdenes de servicio & Sí & Sí & Asignadas & Vinculadas & Propias \\ \hline
+        Registrar diagnósticos técnicos y avances & Sí & No & Sí & No & No \\ \hline
+        Solicitar refacciones y herramientas & Sí & No & Sí & No & No \\ \hline
+        Gestionar catálogo de almacén y pedidos & Sí & No & No & Sí & No \\ \hline
+        Actualizar estado operativo de la orden & Sí & Según etapa & Sí & No & No \\ \hline
+        Registrar entrega de equipos y salidas & Sí & Sí & No & No & No \\ \hline
+        Consultar estado de órdenes autorizadas & Sí & Sí & Asignadas & Vinculadas & Propias \\ \hline
+    \end{tabularx}
+\end{table}
 
-Para implementar la programación extrema, se requiere de mucha valentía. Siempre se espera que seas honesto al brindar actualizaciones al equipo sobre tu progreso, lo que puede dejarte en una posición de vulnerabilidad. Si no cumples con una fecha de entrega en la programación extrema, es probable que al líder de tu equipo no le interese analizar los motivos. En cambio, le dirías que no cumpliste con la fecha de entrega, te responsabilizarías por ello y te pondrías a trabajar nuevamente. 
+\subsection{Registro de actividades y auditoría}
 
-\paragraph{5. Respeto }
+La bitácora registra algunas acciones realizadas en el sistema, como cambios de estado y movimientos asociados con una orden. Estos registros ayudan a consultar quién realizó una acción y cuándo se registró.
 
-Teniendo en cuenta que las comunicaciones y la honestidad son prioridad en el método XP, tiene sentido que el respeto sea una virtud esencial. Para que los equipos se comuniquen y colaboren de manera efectiva, deben aprender a estar en desacuerdo. Pero hay maneras de hacerlo amablemente. El respeto es una base importante que promueve la bondad y la confianza, incluso cuando se expresan las opiniones con total honestidad. Para la programación extrema, estas son las expectativas: 
+La bitácora no reemplaza todos los documentos del servicio ni constituye un registro inalterable. Su alcance depende de las operaciones que cada módulo registra.
 
-\begin{itemize}
-    \item Respeto mutuo entre los clientes y el equipo de desarrollo.
-    
-    \item Respeto mutuo entre los miembros del equipo.
-  
-    \item El reconocimiento de que todos en el equipo aportan algo valioso al proyecto.
-    
-\end{itemize}
-\textbf{2.6.5 Las 5 reglas de la metodología de programación extrema (XP) }
+\section{Herramientas de desarrollo y control de versiones}
 
-\paragraph{1. Planificación }
+En la práctica moderna de la ingeniería de software, el desarrollo de aplicaciones web complejas no se concibe como una labor artesanal y aislada, sino como un proceso colaborativo y disciplinado que requiere el uso de herramientas especializadas para gobernar el ciclo de vida del código fuente. Estas herramientas permiten a los desarrolladores coordinar sus esfuerzos de forma ordenada, mantener un historial cronológico de cada modificación y asegurar la estabilidad de las versiones que operan en producción.
 
-Durante las etapas de planificación de la programación extrema, deberás determinar si el proyecto es viable y si se adapta al método XP. 
+El control de versiones representa la piedra angular sobre la cual se apoyan la integración continua, la detección temprana de defectos y la gestión organizada de ramas de trabajo. En el desarrollo del sistema de gestión para el taller, estas utilidades han permitido asegurar que los distintos módulos, como las interfaces, la lógica de negocio y la persistencia, se integren de manera cohesiva.
 
-\paragraph{2. Gestión }
+\subsection{Git}
 
-Uno de los elementos clave de la programación extrema es el espacio de trabajo. Los puristas de XP recomiendan usar un espacio de trabajo abierto donde todos los miembros del equipo puedan trabajar juntos. Debido a que la programación extrema es altamente colaborativa, es una ventaja contar con un espacio donde puedan reunirse todos los colaboradores físicamente. 
+Git es un sistema distribuido de control de versiones. Registra los cambios realizados en los archivos y permite consultar el historial del proyecto~\cite{git_doc}.
 
-\paragraph{3. Diseño }
+Esta naturaleza distribuida confiere a Git una alta velocidad de procesamiento, ya que casi todas las operaciones, como consultar historiales, comparar versiones o crear ramas alternativas, se realizan localmente sin depender de una conexión continua a internet. Además, ofrece protección contra pérdidas de datos, ya que cada copia de trabajo de los colaboradores actúa como un respaldo del proyecto.
 
-Si recién incursionas en la programación extrema, te recomemos empezar con el diseño más simple posible, ya que las iteraciones posteriores incrementarán su complejidad. Intenta no agregar ninguna funcionalidad temprana durante esta etapa para mantener el proceso lo más sencillo posible. Los equipos de metodología XP a menudo usan tarjetas de clase, responsabilidad y colaboración (CRC, por sus siglas en inglés) para mostrar cómo interactúa cada elemento en el diseño global. 
+\subsection{GitHub}
 
-\paragraph{4. Codificación }
+GitHub permite alojar repositorios Git y compartir el código con integrantes autorizados. En este proyecto se utiliza para centralizar el repositorio y revisar el historial de cambios~\cite{github_repos}.
 
-Uno de los aspectos clave de la programación extrema es el contacto permanente que mantendrás con el cliente durante todo el proceso de codificación 
+GitHub ofrece funciones como \textit{Pull Requests}, seguimiento de incidencias y tableros. La documentación del proyecto muestra el uso del repositorio y del tablero Kanban, pero no afirma que todas estas funciones de GitHub se hayan utilizado.
 
-\paragraph{5. Prueba }
+\subsection{Control de versiones}
 
-Deberás realizar pruebas durante todo el proceso de programación extrema. Todo el código deberá someterse a pruebas unitarias antes de su lanzamiento. 
+El control de versiones es la disciplina metodológica que consiste en registrar, documentar y administrar la evolución de los archivos que integran un proyecto de software a lo largo del tiempo. Permite a los ingenieros comprender qué cambios se efectuaron en el código, cuándo ocurrieron, quién los implementó y cuál fue la motivación técnica detrás de cada ajuste realizado~\cite{git_doc}.
 
-\section{Metodología SCRUM}
+El historial de Git permite comparar cambios y recuperar versiones anteriores del código cuando sea necesario. En este proyecto, los cambios se administran con Git y se comparten mediante GitHub.
 
-Scrum es una metodología para la gestión de proyectos complejos en los que se necesita obtener un resultado rápido en entornos muy cambiantes.\cite{imagina_scrum2024} Desarrollo de software, productos o ingeniería, también puedes aprovechar las ventajas de la metodología Scrum. Se trata de una de las metodologías de gestión de proyectos más modernas junto con Agile y el modelo Canvas. Scrum es un marco de trabajo ágil a través del cual las personas pueden abordar problemas complejos adaptativos a la vez que se entregan productos de forma eficiente y creativa con el máximo valor. Así, Scrum es una metodología que ayuda a los equipos a colaborar y realizar un trabajo de alto impacto. La metodología Scrum proporciona un plan de valores, roles y pautas para ayudar a tu equipo a concentrarse en la iteración y la mejora continua en proyectos complejos. Por otra parte, deberás saber que en Scrum se trabaja con equipos pequeños multidisciplinares en ciclos iterativos centrados en el cliente y se crea un producto de forma incremental. 
+\subsection{Repositorios y trabajo colaborativo}
 
+Un repositorio es el contenedor central donde reside la totalidad de los archivos que componen una aplicación de software, junto con sus metadatos, archivos de configuración, documentación y la base de datos histórica de todas las modificaciones realizadas. En el trabajo colaborativo, el repositorio remoto actúa como el punto de convergencia y verdad absoluta al cual concurren todos los integrantes del equipo para sincronizar su trabajo diario~\cite{git_doc, github_repos}.
 
-\textbf{2.7.1 Como funciona SCRUM} 
+Las ramas permiten trabajar en cambios separados y después integrarlos. La existencia de Git no garantiza que el código esté libre de errores; por ello, los cambios deben revisarse y probarse.
 
-La metodología Scrum se basa, como veíamos anteriormente, en tres pilares: los eventos, los roles y los artefactos. Además, en la metodología Scrum se trabaja en sprints de una duración determinada que suele fijarse entre una semana y un mes. ¿Y por qué los sprints no pueden durar más de un mes? El motivo es porque si aumenta este período también aumenta el riesgo de que tanto los requerimientos de lo que estamos desarrollando como el contexto cambien. Al final de cada sprint se genera un incremento que se suma al resto de producto desarrollado. 
+\section{Contenedores y despliegue}
 
-\textbf{2.7.2 Eventos típicos de la metodología Scrum} 
+El despliegue de software (\textit{deployment}) es el conjunto de actividades técnicas y operativas necesarias para poner una aplicación terminada a disposición de sus usuarios finales en un entorno de producción seguro, estable y accesible a través de la red. Comprende la configuración del servidor, la preparación del entorno de ejecución, la vinculación con la base de datos, la gestión de dependencias y la verificación de las variables de entorno operativas.
 
+Tradicionalmente, el despliegue presentaba numerosas fricciones debido a las disparidades entre el entorno de desarrollo utilizado por los programadores y el servidor de producción donde se alojaba el sistema. La llegada de la tecnología de contenedores ha transformado radicalmente este panorama al permitir empaquetar la aplicación junto con todas sus dependencias y configuraciones en una unidad autónoma y reproducible en cualquier servidor.
 
-\paragraph{1. Organiza tu trabajo pendiente.} Para comenzar un sprint de Scrum, el líder del equipo (también conocido como Scrum Master) identificará qué trabajo extraer de la lista de tareas pendientes, es decir, el trabajo que debe realizarse. Para llevar a cabo el mejor sprint de Scrum posible, asegúrate de que el trabajo pendiente para el producto esté claramente documentado en un solo lugar. 
+\subsection{Virtualización y contenedores}
 
-\paragraph{2. Sprint Planning. Realiza una sesión de planificación del sprint.} Antes de que puedas comenzar el sprint de Scrum, necesitas saber en qué te enfocarás. Durante tu sesión de planificación del sprint, evaluarás en qué parte del trabajo pendiente se centrará tu equipo durante este sprint de Scrum específico. 
+La virtualización permite ejecutar entornos aislados sobre un mismo equipo. Las máquinas virtuales incluyen un sistema operativo invitado; los contenedores comparten el núcleo del sistema operativo anfitrión.
 
- 
+Los contenedores aíslan procesos y dependencias, y pueden facilitar la ejecución de una aplicación en distintos entornos. No garantizan por sí solos que el comportamiento sea idéntico en todos los servidores.
 
-\paragraph{3. Comienza tu sprint de Scrum.} Por lo general, un sprint dura dos semanas, aunque puedes tener sprints más cortos o largos dependiendo de lo que funcione mejor para tu equipo.   
+\subsection{Docker}
 
- 
+Docker es una plataforma para automatizar la creación, empaquetado, distribución y ejecución de aplicaciones dentro de contenedores de software. Utiliza un archivo declarativo denominado \texttt{Dockerfile} para construir imágenes de la aplicación y herramientas como Docker Compose para coordinar múltiples contenedores que interactúan entre sí dentro de una red privada~\cite{docker_php}.
 
-\paragraph{4. Daily Stand Up: Organiza reuniones diarias de actualización de Scrum.} La Daily Stand Up es una reunión diaria para el equipo de desarrollo durante 15 minutos. Las reuniones de actualización diarias son tu oportunidad para informar con respecto al trabajo que se está realizando e identificar cualquier obstáculo inesperado que haya surgido. El objetivo fundamental de estas reuniones son planificar el trabajo de las siguientes horas e inspeccionar el avance del trabajo. 
+En la solución del taller, Docker Compose coordina los servicios definidos para la aplicación: Nginx recibe las solicitudes web y las comunica con PHP-FPM, Laravel ejecuta la lógica de la aplicación y MySQL 8.4 almacena los datos. Los volúmenes conservan la información necesaria entre ejecuciones y una red interna permite la comunicación entre contenedores. Esta configuración facilita reproducir el entorno de ejecución en diferentes equipos.
 
-\paragraph{2. Artefactos Scrum }
+\subsection{Servidores web y alojamiento}
 
-Los artefactos Scrum son herramientas imprescindibles de lo que es Scrum. En Scrum, un artefacto es algo que creas, como una herramienta para resolver un problema. Existen tres artefactos que definen qué es Scrum: la pila de producto o product backlog, la pila de sprint o sprint backlog y el incremento del producto. 
+Un servidor web es una aplicación de software, o el equipo físico que la alberga, cuya función consiste en escuchar solicitudes entrantes a través de los protocolos HTTP y HTTPS, procesarlas y devolver los recursos correspondientes hacia los navegadores de los clientes. En el caso de aplicaciones dinámicas desarrolladas en PHP, el servidor web delega la ejecución del código a un procesador de scripts antes de generar la respuesta final.
 
-\paragraph{3. Roles de Scrum} 
+Por su parte, el alojamiento web (\textit{web hosting}) constituye el servicio que provee la infraestructura tecnológica física o virtualizada, el almacenamiento en disco de alta velocidad, la dirección IP pública y la conectividad continua a internet necesarias para que la plataforma permanezca accesible las veinticuatro horas del día para los usuarios del taller y sus clientes.
 
-Al estudiar qué es Scrum es necesario comprender bien cuáles son los roles principales que la metodología Scrum identifica ya que éstos son claves a la hora de poner en práctica este proceso ágil: 
+\subsection{Despliegue de aplicaciones web}
 
-\begin{itemize}
-    \item Scrum Master
- El Scrum Master es la persona que dirige los distintos eventos de Scrum. Considéralo el gerente del proyecto y facilitador de Scrum. El Scrum Master debe promover las reuniones diarias de actualización y organizar las reuniones de planificación, revisión y análisis retrospectivo del sprint.
-    \item Equipo Scrum
-\end{itemize}
+El proceso de despliegue de una aplicación basada en Laravel demanda la ejecución metódica de diversas tareas de optimización orientadas a maximizar la seguridad y el rendimiento del sistema en producción. Esto comprende desactivar el modo de depuración visual para evitar la exposición pública de datos internos ante un error imprevisto, optimizar la carga del enrutador y compilar en caché los archivos de configuración y vistas del framework~\cite{laravel_doc}.
 
-El equipo de Scrum son todos los que están trabajando en el sprint. Los miembros del equipo deben auto-organizarse y ser colaborativos para lograr el objetivo de Scrum de mejora continua. 
+Asimismo, el despliegue formal implica ejecutar las migraciones de la base de datos para crear o actualizar las tablas sin perder la información preexistente, configurar los enlaces simbólicos de almacenamiento para los archivos fotográficos de los dispositivos recibidos y asegurar que los permisos de lectura y escritura en los directorios del servidor sean estrictamente los necesarios para salvaguardar la integridad de los archivos.
 
-\textbf{2.7.3 Principios de la metodología Scrum }
+\subsection{Alojamiento en la nube}
 
-\begin{itemize}
-    \item Existen seis principios de Scrum que ayudan a definir qué es Scrum y a aplicar la metodología Scrum para aprovechar sus beneficios. Son los siguientes:
-   
-    \item Control sobre el proceso empírico. Los equipos Scrum creen en la transparencia, la inspección y la adaptación.
-    
-    \item Autoorganización. Aunque tu equipo Scrum tendrá roles y reglas, cada miembro Scrum está facultado para asumir la responsabilidad de sus tareas y su trabajo. En Scrum se cree que la responsabilidad compartida produce equipos más creativos y dinámicos.
-     
-    \item Colaboración. Tu equipo obtendrá los mejores resultados si trabaja en conjunto durante y después del sprint de Scrum.
-    
-    \item Priorización basada en valores. El objetivo del sprint de Scrum es ofrecer el mayor valor comercial. Para hacer eso, debes dar prioridad a tu trabajo desde el inicio del proceso Scrum.
-   
-    \item Duración limitada (timeboxing). El proceso Scrum tiene varias actividades basadas en el tiempo, como el sprint en sí, las reuniones diarias de actualización y el análisis retrospectivo. Debido a que Scrum se basa en la creencia de la mejora continua, es importante establecer una duración limitada para el trabajo para pasar a la siguiente tarea y mejorar el trabajo futuro.
-     
-    \item Desarrollo iterativo. En Scrum, tu primer producto no será perfecto. Pero al construir de manera iterativa, tu equipo podrá adaptarse mejor a las necesidades del cliente y modificar el producto y sus resultados en función de la priorización basada en el valor.
-\end{itemize}
+La computación en la nube permite utilizar recursos de procesamiento, almacenamiento y redes mediante un proveedor conectado a internet.
 
-\section{ Reconocimiento óptico de caracteres (OCR)}
+El alojamiento en la nube es una alternativa de infraestructura para publicar una aplicación y permitir el acceso remoto. El proyecto contempla este tipo de alojamiento para su etapa de despliegue; sin embargo, de acuerdo con el cronograma, la publicación en el servidor todavía está pendiente. Actualmente, el sistema se ejecuta en contenedores Docker coordinados con Docker Compose.
 
-\textbf{2.8.1 Definición} 
+\subsection{Hostinger}
 
-Es una tecnología que emplea la extracción automatizada de datos para convertir rápidamente imágenes de texto en un formato legible por máquina. Un programa de OCR extrae y reutiliza datos de documentos escaneados, imágenes de cámara y PDF de solo imagen.\cite{adobeocr2025} El software de OCR selecciona letras en la imagen, las pone en palabras y luego pone las palabras en oraciones, lo que permite el acceso y la edición del contenido original. 
+Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MariaDB. Para desplegar el sistema Laravel será necesario configurar la versión compatible de PHP y sus extensiones, las variables de entorno y las credenciales de la base de datos. El directorio público del sitio deberá apuntar a \texttt{public/} para evitar que los archivos internos del proyecto queden accesibles desde el navegador.
 
-\textbf{2.8.2 ¿Cómo funciona el OCR?} 
+El despliegue del sistema en Hostinger forma parte de las actividades previstas, pero aún no se realiza, ya que el cronograma establece que se atenderá en una etapa posterior. Por lo tanto, la descripción de esta infraestructura corresponde al destino planeado y no a un despliegue ya concluido.
 
-El software OCR utiliza documentos físicos de reciclaje de escáner para texto digital variable. El software OCR se puede realizar como un programa independiente, la interfaz de programación de programación OCR basada en la web. 
+\subsection{Configuración Docker del sistema}
 
-\begin{itemize}
-    \item Adquisición de imágenes: Después de copiar todas las páginas del documento, el documento digital OCR se convierte en dos colores o versiones en blanco y negro. La imagen o mapa de la pieza escaneada se analiza buscando iluminación y partes oscuras. Luego, el programa analiza las partes oscuras que deben reconocerse, mientras que el área transparente se identifica en segundo plano.
-    
-    \item Preprocesamiento: La imagen digital está organizada para eliminar píxeles innecesarios. Este procesamiento previo puede incluir modificar la clasificación incorrecta de la imagen para el escaneo, eliminar las reglas e imágenes gráficas, que forman parte de la imagen impresa y verificando si el texto contiene. Este nivel a menudo incluye señalar personas, palabras o textos al mismo tiempo.
-    
-    \item Reconocimiento del texto: La parte oscura se procesa para encontrar caracteres analfabetos, números numéricos o símbolos. Este nivel a menudo incluye señalar personas, palabras o textos al mismo tiempo.
-    
-    \item Reconocimiento de diseño: Una aplicación completa de OCRMAS analiza la estructura de la imagen del documento. Divida la página en episodios como se muestra en bloques de texto, tabletas o imágenes. Las cadenas se dividen en palabras y se dividen en letras. Cuando se selecciona el personaje, el programa se compara con el conjunto de fotos. Después de trabajar con toda coincidencia posible, el programa devuelve el texto reconocido.
-     
-    \item Posprocesamiento: La información recopilada se almacena como un archivo digital con un formato convertible o PDF. Algunos sistemas tienen imágenes de entrada y ediciones de OCR, que tienen una comparación más simple y una gestión de documentos más completa. IBM. (2025).
-\end{itemize}
+La configuración local actual utiliza Docker Compose para iniciar la aplicación Laravel con PHP 8.4 y PHP-FPM, el servidor web Nginx y la base de datos MySQL 8.4. Nginx recibe las solicitudes web del equipo anfitrión y las dirige al servicio de la aplicación. La base de datos utiliza un volumen persistente, mientras que los servicios se comunican mediante una red interna. Esta disposición separa las responsabilidades de procesamiento, atención HTTP y persistencia de datos, y permite levantar los servicios de manera coordinada antes de preparar el despliegue posterior en Hostinger.
 
-\textbf{2.8.3 Tipos de OCR }
+\section{Herramientas de documentación}
 
-\begin{itemize}
-    \item OCR simple: El análisis es una coincidencia del patrón de caracteres después del personaje. Aquí el personaje se escanea con el glifo guardado. El tipo de documento que se puede detectar con muchas combinaciones de fuentes y lenguaje es limitado.
-    
-    \item Reconocimiento óptico de marcas (OMR): Identifique las cajas indicadas y otras marcas como encuestas o burbujas de negocios, más logotipos, símbolos y marcas de agua. Como un OCR simple, puede identificar todo haciendo coincidir la imagen almacenada.
-     
-    \item Reconocimiento inteligente de caracteres (ICR): Como se mencionó anteriormente, la potencia ICR proporciona IA. El programa OCR está aprendiendo a leer como personas usando ML o aprendizaje profundo. Ejercicio y entrenamiento continuos. El sistema nervioso encuentra características especiales como el proceso, la intersección, la línea y la posición de bucle revisaron repetidamente el texto.
-    \item Reconocimiento inteligente de palabras: Reconocimiento de palabras analíticas: este es el desarrollo natural del reconocimiento de ICR anterior, pero ahora la IA está entrenada por conocer las palabras en una imagen y más rápido.
-\end{itemize}
+La documentación técnica y académica representa un componente fundamental en todo proyecto de ingeniería de software, pues constituye el testimonio formal donde se registran los objetivos, el marco conceptual, los requerimientos del sistema, las decisiones de diseño arquitectónico y las guías de operación de la plataforma desarrollada. Una documentación clara, estructurada y profesional es indispensable para garantizar la comprensión del sistema, facilitar su mantenimiento futuro y respaldar la memoria de estadía técnica.
 
-\section{ Python }
+La memoria del proyecto se redacta con LaTeX y se compila a PDF.
 
-\textbf{2.9.1 Definición} 
+\subsection{LaTeX}
 
-Python es un lenguaje de programación informático que se utiliza a menudo para crear sitios web y software, automatizar tareas y realizar análisis de datos. ython es un lenguaje de propósito general, lo que significa que se puede utilizar para crear una variedad de programas diferentes y no está especializado en ningún problema específico.\cite{coursera2023}
+\LaTeX{} es una herramienta para preparar documentos mediante instrucciones de formato. El archivo fuente contiene el texto y las indicaciones de presentación; el compilador genera el PDF~\cite{overleaf_latex}.
 
-\textbf{2.9.2 ¿Para qué se utiliza Python?} 
-
-Python se utiliza habitualmente para el desarrollo de sitios web y software, la automatización de tareas, el análisis de datos y la visualización de datos. Como es relativamente fácil de aprender, Python ha sido adoptado por muchos no programadores, como contables y científicos, para una serie de tareas cotidianas, como organizar las finanzas. 
-
-\textbf{2.9.3¿Qué puedes hacer con Python?}  
-
-Algunas cosas incluyen: 
-
-\begin{itemize}
-    \item Análisis de datos y aprendizaje automático
-   
-    \item Desarrollo web
-    
-    \item Automatización o scripting
-    
-    \item Pruebas y prototipos de software
-    
-    \item Tareas cotidianas
-\end{itemize}
-
-\section{Visual Studio Code} 
-
-\textbf{2.10.1 Definición }
-
-Es un editor de código para programadores gratuito, de código abierto y multiplataforma.\cite{arsys2024} Está desarrollado por Microsoft, una compañía con una dilatada experiencia en la creación de IDEs (entornos de desarrollo integrados), que ha conseguido plasmar su larga tradición en el sector para ofrecer una herramienta ligera y práctica que la comunidad ha adoptado en masa. 
-
-\textbf{2.10.2 ¿Para qué sirve Visual Studio Code? }
-
-Básicamente, se trata de un editor de código. Esto quiere decir, una herramienta que nos permite editar el texto plano de los archivos de código para programación. Sin embargo, detrás de esa necesidad inicial, Visual Studio Code se puede configurar para realizar muchos tipos de tareas, incluso más allá de abrir y escribir simples archivos de texto. 
-
-Así pues, VSCode es una herramienta extremadamente versátil, capaz de facilitar muchas tareas de la programación, llegando (con las correspondientes extensiones) a funcionar casi al nivel de un IDE. Ahora resumimos algunas de sus principales funciones. 
-
-\paragraph{Edición y desarrollo de código fuente }
-
-Por supuesto, el propósito principal de Visual Studio Code es permitir a los desarrolladores escribir y editar el código fuente de sitios web y aplicaciones. Permite editar el código usando los juegos de caracteres correctos y manejando la lista de archivos que forman parte de las aplicaciones o los sitios web. Además, ofrece diversas ayudas a los programadores, como el resaltado de sintaxis o el autocompletado del código. 
-
-\paragraph{Depuración de aplicaciones y scripts} 
-
-VSCode tiene integradas herramientas para depurar el código fuente. Inicialmente funciona con Javascript pero podemos instalar diversas extensiones para poder depurar también otros lenguajes de programación, pudiendo ejecutar el código paso a paso o crear interrupciones para examinar las variables de los programas. 
-
-\paragraph{Gestión de proyectos y carpetas de trabajo }
-
-Ofrece unas sencillas herramientas para trabajar con los archivos y carpetas que forman parte de las aplicaciones o los sitios web, que están muy bien integradas con el propio editor. Además, permite organizar proyectos de una manera muy elemental, pero práctica en la mayoría de las ocasiones. 
-
-\paragraph{Integración con control de versiones (Git) }
-
-Otra de las posibilidades que trae de casa es la integración nativa con Git, el sistema de control de versiones más popular que existe, lo que permite que hagamos uso de las herramientas de este software sin salirnos de VSCode y ayudados por sus interfaces gráficas. Con ello se hace muy sencillo trabajar con repositorios y realizar operaciones de commit, pull, push o resolver conflictos. 
-
-\paragraph{Extensibilidad y uso de extensiones}
-
-También muy importantes son sus extensiones, que nos permiten adaptar VSCode para una enorme infinidad de tareas, tecnologías y lenguajes. La comunidad de desarrolladores ha creado una amplia gama de extensiones que están a nuestra disposición y podemos encontrar e instalar sin salirnos del propio editor. 
-
-\paragraph{Trabajo en colaboración con Live Share} 
-
-Existen muchas extensiones, pero si nos interesa colaborar en tiempo real en un proyecto, de modo que varios programadores puedan ver y editar el código de manera simultánea, lo podemos hacer fácilmente con Live Share. Esta extensión puede permitir prácticas como pair-programming, incluso estando en localizaciones geográficas separadas. 
-
-\paragraph{Desarrollo web y front-end }
-
-Visual Studio Code es sin duda el editor preferido por la comunidad frontend, ya que su adaptación a lenguajes como HTML, CSS y Javascript viene de casa. Cualquier persona que necesite desarrollar para la web tiene VSCode como una herramienta lista para comenzar a trabajar en instantes. Además, prácticamente la totalidad de frameworks frontend tienen extensiones para poder ampliar sus funcionalidades. 
-
-\paragraph{Programación en diversos lenguajes }
-
-Pero no se limita solo al front-end, también lo podemos usar (y de hecho se usa mucho) para el desarrollo backend, y podemos trabajar con la mayoría de los lenguajes de programación que podamos imaginar. En caso de que no tenga soporte nativo, existen extensiones especializadas casi para cualquier cosa. Por tanto, en la práctica los desarrolladores usan VS Code en múltiples lenguajes y frameworks: PHP, Python, Go, Java, NodeJS, Ruby y muchos otros. 
-
-\paragraph{Escritura y edición de documentos Markdown} 
-
-También lo podemos usar como editor de Markdown, ya que ofrece ayudas de resaltado del código y permite la visualización de los archivos editados fácilmente. 
-
-\paragraph{Automatización de tareas y flujos de trabajo }
-
-Entre muchas otras funciones de VSCode vamos a acabar resaltando el soporte para la automatización de tareas en el lado del desarrollo. Ofrece soporte para correr muchas herramientas con interfaz gráfica, pero, además, tienes el terminal integrado en el propio editor, que te permite fácilmente correr scripts en herramientas como Webpack, Rollup o Gulp.
-
-\section{ PyQt5 } 
-
-\textbf{2.11.1 Definición}  
-
-Es un binding de la biblioteca gráfica QT para el lenguaje de programación Python.\cite{unipython2025} PyQT5 nos permite crear interfaces gráficas con python de manera rápida y sencilla, la legibilidad del código de Python hace que sea una tarea sumamente sencilla realizar interfaces gráficas, además que también posee una interfaz de diseño para crear nuestras interfaces gráficas. 
-
-La flexibilidad que tiene esta biblioteca es que podemos diseñar por completo nuestras interfaces y luego comenzar a programar, esto es un punto muy importante, ya que si has utilizado Tkinter para realizar interfaces gráficas con Python sabrás de lo forzoso que es tener que ir diseñando y programando a la vez. 
-
-\section{OpenCV }
-
- 
-
-\textbf{2.12.1 Definición }
-
-OpenCV (Open Source Computer Vision Library) es una biblioteca de software de código abierto que se utiliza para desarrollar aplicaciones de visión por computadora.\cite{openwebinars2025} 
-
-Su principal objetivo es facilitar el procesamiento de imágenes y videos en tiempo real, proporcionando un conjunto amplio de algoritmos que permiten realizar tareas como la detección de objetos, el reconocimiento facial, el análisis de movimiento y muchas otras. Desde su lanzamiento inicial en el año 2000, OpenCV ha crecido para convertirse en una de las herramientas más populares y robustas dentro del campo de la visión por computadora. 
-
- 
-
-\textbf{2.12.2 Lenguajes y plataformas soportadas} 
-
- 
-
-Uno de los grandes atractivos de OpenCV es su compatibilidad con varios lenguajes de programación, lo que lo hace accesible a un mayor número de desarrolladores que programan en Python, C++, Java y MATLAB; aunque Python es el lenguaje más utilizado gracias a su simplicidad y a la extensa cantidad de recursos disponibles en la comunidad. Además de con distintos lenguajes, esta biblioteca es compatible con múltiples sistemas operativos, como Windows, macOS y Linux, lo que lo convierte en una herramienta sumamente versátil. 
-
- 
-
-\textbf{2.12.3 Características más importantes de OpenCV }
-
- 
-
-\paragraph{Amplia gama de funcionalidades }
-
-Una de las mayores ventajas de OpenCV es su amplia gama de funcionalidades. La biblioteca incluye una gran cantidad de algoritmos optimizados que cubren desde las operaciones básicas de procesamiento de imágenes, como la transformación de colores y la detección de bordes, hasta tareas más avanzadas, como la detección y reconocimiento de objetos, la reconstrucción en 3D y el análisis de movimiento. 
-
- 
-
-\paragraph{Velocidad y eficiencia} 
-
-La velocidad y la eficiencia son características clave, especialmente en aplicaciones que requieren el procesamiento en tiempo real de imágenes y videos. Gracias a su implementación en C++ altamente optimizado, puede ejecutar operaciones complejas de manera eficiente, lo que es esencial en sectores como la robótica, donde los sistemas deben procesar información visual rápidamente para tomar decisiones en tiempo real. 
-
- 
-
-\paragraph{Comunidad y soporte }
-
-Otro aspecto importante que ha contribuido al éxito de OpenCV es su comunidad activa y el fuerte soporte que ha recibido a lo largo de los años, ya que, como proyecto de código abierto, ha atraído a miles de colaboradores que continuamente añaden nuevas funcionalidades, corrigen errores y mejoran la documentación. 
-
-\section{Tesseract OCR }
-
-
-\textbf{2.13.1 Definición }
-
-Tesseract OCR (Reconocimiento Óptico de Caracteres) es un software gratuito y de código abierto que detecta texto en imágenes.\cite{updf2025} Es una de las herramientas OCR más utilizadas y se emplea para una variedad de aplicaciones. Es conocido por identificar texto escrito en varios idiomas con gran precisión. 
-
-Tesseract OCR es una herramienta potente para convertir imágenes de texto en texto legible por máquina, adecuada para una amplia gama de aplicaciones que van desde el escaneo simple de documentos hasta análisis extensos de documentos y extracción de datos. Algunas de sus funciones clave incluyen: 
-
-\begin{itemize}
-    \item Reconocer el diseño de texto en fotografías, como la disposición de párrafos, columnas y otros aspectos de formato. 
-    \item Dar soporte a fotos en varios formatos, incluidos TIFF, JPEG y PNG.
-    \item Capacidad de entrenar a Tesseract para identificar nuevas fuentes o incluso texto manuscrito, pero esto requiere tiempo y experiencia por parte del usuario. 
-    \item Mediante bindings o wrappers, Tesseract puede combinarse con lenguajes de programación comunes como Python, Java, C++ y otros. 
-    \item Tesseract no solo admite caracteres latinos normales, sino también conjuntos de letras cirílicos, árabes y asiáticos.
-    \item Tesseract admite numerosas opciones de segmentación de páginas para maximizar el reconocimiento de texto basado en el diseño de la imagen.
-\end{itemize}
-
-\section{Base de datos }
-
- 
-
-\textbf{2.14.1 Definición} 
-
-Una base de datos es una recopilación organizada de información o datos estructurados, que normalmente se almacena de forma electrónica en un sistema informático.\cite{oracle2025} Normalmente, una base de datos está controlada por un sistema de gestión de bases de datos (DBMS). Los datos de los tipos más comunes de bases de datos en funcionamiento actualmente se suelen utilizar como estructuras de filas y columnas en una serie de tablas para aumentar la eficacia del procesamiento y la consulta de datos. Así, se puede acceder, gestionar, modificar, actualizar, controlar y organizar fácilmente los datos. 
-
- 
-
-\textbf{2.14.2 ¿Qué es el lenguaje de consulta estructurada (SQL)?} 
-
-El SQL es un lenguaje de programación que utilizan casi todas las bases de datos relacionales para consultar, manipular y definir los datos, y para proporcionar control de acceso. El SQL se desarrolló por primera vez en IBM en la década de 1970 con Oracle como uno de los principales contribuyentes, lo que dio lugar a la implementación del estándar ANSI SQL. El SQL ha propiciado muchas ampliaciones de empresas como IBM, Oracle y Microsoft. Aunque el SQL se sigue utilizando mucho hoy en día, están empezando a aparecer nuevos lenguajes de programación. 
-
- 
-
-\textbf{2.14.3 Tipos de bases de datos} 
-
-Existen muchos tipos diferentes de bases de datos. La mejor base de datos para una organización específica depende de cómo pretenda la organización utilizar los datos. 
-
-\begin{enumerate}
-    \item Bases de datos relacionales :
-    Las bases de datos relacionales se hicieron predominantes en la década de 1980. Los elementos de una base de datos relacional se organizan como un conjunto de tablas con columnas y filas. La tecnología de bases de datos relacionales proporciona la forma más eficiente y flexible de acceder a información estructurada. 
-    \item Bases de datos orientadas a objetos:
-     La información de una base de datos orientada a objetos se representa en forma de objetos, como en la programación orientada a objetos.
-    \item Bases de datos distribuidas:
-    Una base de datos distribuida consta de dos o más archivos que se encuentran en sitios diferentes. La base de datos puede almacenarse en varios ordenadores, ubicarse en la misma ubicación física o repartirse en diferentes redes.
-    \item Almacenes de datos:
-     Un repositorio central de datos, un data warehouse es un tipo de base de datos diseñado específicamente para consultas y análisis rápidos.
-    \item Bases de datos NoSQL:
-    Una base de datos NoSQL, o base de datos no relacional, permite almacenar y manipular datos no estructurados y semiestructurados (a diferencia de una base de datos relacional, que define cómo se deben componer todos los datos insertados en la base de datos). Las bases de datos NoSQL se hicieron populares a medida que las aplicaciones web se volvían más comunes y complejas.
-    \item Bases de datos orientadas a grafos:
-    Una base de datos orientada a grafos almacena datos relacionados con entidades y las relaciones entre entidades.
-     
-    \item Bases de datos OLTP:
-     Una base de datos OLTP es una base de datos rápida y analítica diseñada para que muchos usuarios realicen un gran número de transacciones.
-Estas son solo algunas de las varias docenas de tipos de bases de datos que se utilizan hoy en día. Otras bases de datos menos comunes se adaptan a funciones científicas, financieras o de otro tipo muy específicas. Además de los diferentes tipos de bases de datos, los cambios en los enfoques de desarrollo tecnológico y los avances considerables, como la nube y la automatización, están impulsando a las bases de datos en direcciones completamente nuevas. Algunas de las bases de datos más recientes incluyen
-    
-    \item Bases de datos de código abierto:
-     Un sistema de base de datos de código abierto es aquel cuyo código fuente es de código abierto; tales bases de datos pueden ser bases de datos SQL o NoSQL.
-    
-    \item Bases de datos en la nube:
-    Una base de datos en la nube es una recopilación de datos, estructurados o no estructurados, que reside en una plataforma de cloud computing privada, pública o híbrida. Existen dos tipos de modelos de bases de datos en la nube: el modelo tradicional y el de base de datos como servicios (database as a service, DBaaS). Con DBaaS, un proveedor de servicios realiza las tareas administrativas y el mantenimiento.
-    
-    \item Base de datos multimodelo:
-    Las bases de datos multimodelo combinan distintos tipos de modelos de bases de datos en un único servidor integrado. Esto significa que pueden incorporar diferentes tipos de datos.
-   
-    \item Bases de datos de documentos/JSON:
-    Diseñadas para almacenar, recuperar y gestionar información orientada a los documentos, las bases de datos de documentos son una forma moderna de almacenar los datos en formato JSON en lugar de hacerlo en filas y columnas.
-     
-    \item Bases de datos de autogestión:
-    El tipo de base de datos más nuevo e innovador, las bases de datos de autogestión (también conocidas como bases de datos autónomas) están basadas en la nube y utilizan el machine learning para automatizar el ajuste de la base de datos, la seguridad, las copias de seguridad, las actualizaciones y otras tareas de gestión rutinarias que tradicionalmente realizan los administradores de bases de datos.
-\end{enumerate}
-
-\section{SQLITE }
-
- 
-
-\textbf{2.15.1 Definición }
-
-SQLite nació como un motor de bases de datos muy ligero, de código abierto y escrito en C, donde podremos guardar todo tipo de información relacionada con un programa o una app.\cite{softzone2025} Su principal ventaja es que, a diferencia de lo que ocurre con otros motores de base de datos, SQLite funciona como un servidor propio e independiente, evitando tener que realizar consultas externas en procesos separado. 
-
-SQLite hace uso de SQL, un lenguaje específico para trabajar con bases de datos.\cite{firebear2025} Por ello, las consultas y órdenes se pueden enviar a este servidor directamente en este lenguaje. 
-
-Algunos de los usos más comunes de estas bases de datos son: 
-
-\begin{itemize}
-    \item Programas de escritorio y aplicaciones móviles. 
-    \item Sitios web muy ligeros, como páginas estáticas.
-    \item Sitios o sistemas que cuenten con un número relativamente bajo de usuarios, en torno a los 100.000.
-\end{itemize}
-
- 
-
-\textbf{2.15.2 Características y uso }
-
-La primera, y una de las más importantes, es que sus versiones más recientes permiten trabajar sin problemas con bases de datos de hasta 2 TB de tamaño. Además, sus bases de datos cuentan con la mayor parte del estándar SQL-92, por lo que funcionan sin problemas con otros programas que trabajen con instrucciones SQL. También cuenta con un sistema de tipos inusual, asignando cada tipo a valores individuales. Otra característica es que permite que varios procesos o hilos consulten la misma base de datos sin problemas, lo que se traduce en una mejora considerable de rendimiento frente a otras alternativas (aunque, eso sí, las escrituras no pueden ser simultáneas). 
-
-Algunos de los lenguajes de programación que utilizan estas bases de datos ligeras son: 
-
-\begin{itemize}
-    \item Programas escritos en C/C++.
-    \item Software programado en REALbasic, ya que SQLite se encuentra embebido dentro del framework.
-    \item Programas escritos en Perl y Python.
-    \item Usando módulos adicionales, otros lenguajes son compatibles, como Visual Basic 6, Delphi, Java o .NET.
-    \item Desde la versión 5, PHP incluye SQLite. Antes, era necesario recurrir a addons.
-    \item macOS incluye el lenguaje.
-    \item Otros lenguajes y herramientas, como Bennu, AutoIt, Go (el lenguaje de Google) o BitzMax.
-\end{itemize}
-
-\section{DB Browser (SQLIite) }
-
-\textbf{2.16.1 Definición} 
-
-SQLite Browser es un gestor de base de datos que te permite usar y navegar por archivos de una base de datos que esté conformada o sea compatible con SQLite.\cite{bdsqlite2025} Esta herramienta te lleva a modificar, crear y definir elementos de una tabla de datos, así como a importar y exportar elementos desde una tabla en específico, buscar récords o editar y añadir los mismos. 
-
- 
-
-\textbf{2.16.2 Elementos de SQLite Browser} 
-
-Esta es una aplicación que te permitirá realizar una base de datos a partir de una serie variada de elementos.\cite{historiabd2025} Desde la opción «crear una nueva tabla», donde podrás establecer todos los campos; una hoja de datos que te permitirá subir cada uno de los datos que creas necesarios; una opción para editar los datos y las tablas que has subido, y una opción que se denomina «Ejecutar SQL», cuyo objetivo es permitirte ingresar manualmente a cada uno de los datos y campos por medio de comandos. 
-
-\section{Wireframe }
-
-\textbf{2.17.1 Definición} 
-
-Un wireframe es un diagrama visual que esboza el esqueleto de un proyecto o pieza tecnológica.\cite{miro_wireframe2025} A veces se conoce como esquema de la página o plano de la pantalla y muestra cómo se relacionan los elementos entre sí y cómo están estructurados. El wireframing es un proceso de alto nivel. Los diseñadores de experiencia de usuario (UX) suelen utilizarlo para trazar el diseño y la disposición de su trabajo sin entrar en demasiados detalles. Es la primera etapa del proceso de diseño, antes de que se amplíe para añadir más detalles.  
-
-Los wireframes pueden utilizarse para comunicar la estructura general de una página o aplicación de forma simplificada y crear diseños coherentes que satisfagan las necesidades del usuario. Utiliza una herramienta para hacer wireframes para crear fácilmente uno para tus próximos diseños o proyectos. 
-
-\paragraph{Estructura de la página} 
-
-Esboza la estructura de tu página o aplicación móvil. Ayuda a los diseñadores a saber dónde deben ir ciertos elementos y cómo será el diseño en general. 
-
-\paragraph{Arquitectura de la información }
-
-Dentro de la estructura, los diseñadores también tienen que planificar dónde se ubicarán los elementos de la página, lo que se conoce como arquitectura de la información. Los diseñadores pueden organizar dónde deben ir estos elementos dentro de la estructura de la página. 
-
-\paragraph{Flujo de usuarios }
-
-Los diseñadores de UX deben tener en cuenta cómo navegarán los usuarios por la página. Aquí es donde la creación de un wireframe puede ayudar. Obliga a los diseñadores a considerar el cuerpo del contenido desde la perspectiva del usuario. Como resultado, es más probable que creen una página o aplicación que sea fácil de usar. 
-
-\paragraph{Funcionalidad }
-
-Los desarrolladores utilizan un wireframe para visualizar la funcionalidad de una aplicación antes de pasar a las fases de diseño técnico. Pueden ver cómo quieren que funcione y qué recursos necesitan para hacerlo realidad. 
-
-\textbf{2.17.2 ¿Cómo se utilizan los wireframes? }
-
-Los wireframes se utilizan para esbozar tecnología y software, tienen otros fines que abarcan la gestión de proyectos y el desarrollo de productos. 
-
-\textbf{2.17.3 ¿Qué son los wireframes de baja fidelidad?} 
-
-Los wireframes de baja fidelidad son habituales en la creación de aplicaciones. Permiten a los creadores de aplicaciones y diseñadores web esbozar rápidamente sus diseños de wireframes, ayudándoles a visualizar cómo funcionan las cosas desde una perspectiva de alto nivel. Estos diagramas actúan como un plano, por lo que no incluyen grandes niveles de detalle. Si quieres crear un diagrama con más detalles, considera usar un wireframe de alta fidelidad. Un wireframe de alta fidelidad es una representación visual completa de una estructura. Tiene más detalles técnicos y normalmente se puede hacer clic y responder a las acciones del usuario. Esto da a los diseñadores una idea de cómo funcionará el diseño final para los usuarios reales, por lo que es útil para las pruebas de usuario. 
-
-
-\textbf{2.17.4 Tipos de wireframes} 
-
-\begin{enumerate}
-    \item ¿Qué es un wireframe de una aplicación?
-
-
-Un wireframe de aplicaciones muestra todos los elementos de la interfaz de la aplicación móvil. Los equipos lo utilizan durante las primeras fases del desarrollo de la aplicación para determinar el flujo, la funcionalidad y el diseño del software. Un wireframe de una aplicación suele tener características interactivas, lo que lo convierte en una gran manera de visualizar cómo los usuarios interactuarán con la propia aplicación. Al igual que un wireframe de UX, los diseñadores analizan los elementos clave desde la perspectiva del usuario. 
-
- 
-
-\item¿Qué es un wireframe de un sitio web? 
-
- 
-
-Un wireframe de un sitio web organiza los elementos visuales de cada página de un sitio web. Es más detallado que un wireframe de baja calidad y sirve de prototipo para el diseño final. Ofrece a los diseñadores la oportunidad de ver exactamente cómo será la interfaz de usuario y cómo interactuarán los usuarios con ella. También es una herramienta útil para detectar áreas de mejora. Los diseñadores pueden ver el sitio web desde la perspectiva de un visitante real, lo que les permite detectar cualquier error técnico o fallo que pueda afectar a la experiencia del usuario 
-
- 
-
-\item¿Qué es un wireframe de desarrollo de producto? 
-
- 
-
-Aunque normalmente se utilizan para mapear software y tecnología, los jefes de producto también pueden utilizarlos para mejorar sus productos. Los gestores de productos los utilizan para esbozar su visión del desarrollo del producto. Esto incluye su lógica, requisitos técnicos, recursos y nuevas características. La plantilla de podar el árbol de producto es un buen ejemplo de ello. 
-\end{enumerate}
-\section{Mockup }
-
-\textbf{2.18.1 Definición} 
-
-El mockup es un prototipo (ya sea de una página web, diseño o producto) que muestra cómo funcionaría un objeto en el mundo real.\cite{hubspot_mockup2025} Sobre todo, se emplea para mostrar una idea a los prospectos, clientes y compañeros de trabajo sin invertir mucho tiempo, dinero y esfuerzos de diseño. 
-
-\textbf{2.18.2 Para qué sirve un mockup} 
-
-Este recurso es útil en el diseño o aplicaciones web, pues contienen se componen de elementos básicos como tipografía, colores, imágenes, botones y otros más, aunque no cumplan con ninguna función aún. 
-
-\textbf{2.18.2 Qué debe incluir un mockup} 
-
-\begin{itemize}
-    \item Producto: Idea general del producto. La coherencia es algo que muchas veces se pasa por alto, pero es un factor que suma al mensaje que quieres comunicar a tu audiencia y que sirve de guía para añadir los elementos correctos que resuenen en ella.
-
-
-\item Calidad: Cuidar la resolución de la imagen o logotipo que utilizarás, usar una tipografía legible o seleccionar colores que contrasten para resaltarlo.   
-
-\item Contenido: El punto de inicio para algo más grande, sin embargo, esto no significa que debas olvidarte del contenido. Si tu prototipo es para una marca, revista, brochure o cualquier otro producto, es fundamental que su texto se acerque lo mejor posible a la versión final.
-\end{itemize}
-\section{UML}
-
- 
-
-\textbf{2.19.1 Definición} 
-
-El Lenguaje Unificado de Modelado (UML) fue creado para forjar un lenguaje de modelado visual común y semántica y sintácticamente rico para la arquitectura, el diseño y la implementación de sistemas de software complejos, tanto en estructura como en comportamiento.\cite{lucidchart_uml2025} Los diagramas UML describen los límites, la estructura y el comportamiento del sistema y los objetos que contiene. 
-
-UML no es un lenguaje de programación, pero existen herramientas que se pueden usar para generar código en diversos lenguajes usando los diagramas UML. UML guarda una relación directa con el análisis y el diseño orientados a objetos. 
-
- 
-
-\textbf{2.19.2 UML y su función en el modelado y diseño orientados a objetos} 
-
-  
-
-\begin{itemize}
-    \item Hay cuatro categorías de modelos para la resolución de problemas: lenguajes imperativos, funcionales, declarativos y orientados a objetos (OOP). En los lenguajes orientados a objetos, los algoritmos se expresan definiendo 'objetos' y haciendo que los objetos interactúen entre sí. Esos objetos son cosas que deben ser manipuladas y existen en el mundo real. Pueden ser edificios, artefactos sobre un escritorio o seres humanos. Los lenguajes orientados a objetos dominan el mundo de la programación porque modelan los objetos del mundo real. UML es una combinación de varias notaciones orientadas a objetos: Diseño orientado a objetos, técnica de modelado de objetos e ingeniería de software orientada a objetos.
-
-
-\item UML usa las fortalezas de estos tres enfoques para presentar una metodología más uniforme que sea más sencilla de usar. UML representa buenas prácticas para la construcción y documentación de diferentes aspectos del modelado de sistemas de software y de negocios.
-\end{itemize}
-\section{Entidad - Relación} 
-
- 
-
-\textbf{2.20.1 Definición} 
-
-Un diagrama entidad-relación, también conocido como modelo entidad relación o ERD, es un tipo de diagrama de flujo que ilustra cómo las "entidades", como personas, objetos o conceptos, se relacionan entre sí dentro de un sistema.\cite{lucidchart_er2025} Los diagramas ER se usan a menudo para diseñar o depurar bases de datos relacionales en los campos de ingeniería de software, sistemas de información empresarial, educación e investigación. 
-
-Los diagramas de ER se relacionan con los diagramas de estructura de datos (DSD), que se centran en las relaciones de los elementos dentro de las entidades, en lugar de las relaciones entre las entidades mismas. Los diagramas ER a menudo se combinan con los diagramas de flujo de datos (DFD), que trazan el flujo de la información para procesos o sistemas. 
-
-\textbf{2.20.2 Usos de los diagramas entidad-relación} 
-
- 
-
-\begin{itemize}
-    \item Diseño de bases de datos: los diagramas ER se usan para modelar y diseñar bases de datos relacionales, en términos de reglas de negocio y lógicas (en un modelo de datos lógicos) y en términos de la tecnología específica que se implementará (en un modelo de datos físicos). En ingeniería de software, un diagrama ER a menudo es un primer paso para determinar los requisitos de un proyecto de sistemas de información. También se usa más adelante para modelar una base de datos en particular o varias. Una base de datos relacional tiene una tabla relacional equivalente y puede expresarse así potencialmente, según sea necesario.
-
-
-\item Solución de problemas de bases de datos: los diagramas ER se usan para analizar las bases de datos existentes con el fin de hallar y resolver problemas de lógica o implementación. Al dibujar un diagrama se debería descubrir dónde está el problema. 
-
-\item Sistemas de información empresarial: los diagramas se usan para diseñar o analizar las bases de datos relacionales empleadas en procesos de negocio. Cualquier proceso de negocio que utilice datos de campo relacionados con entidades, acciones e interacción puede beneficiarse potencialmente de una base de datos relacional. Puede simplificar procesos, revelar información de forma más sencilla y mejorar los resultados. 
-
-\item Reingeniería de procesos de negocio (BPR): Los diagramas ER ayudan a analizar las bases de datos empleadas en la reingeniería de procesos de negocio y en el modelado de la configuración de una nueva base de datos. 
-
-\item Educación: las bases de datos son el método actual de almacenamiento de información relacional para propósitos educativos y la posterior recuperación. Así, los diagramas ER pueden ser útiles para la planificación de esas estructuras de datos. 
-
-\item Investigación: como hay muchas investigaciones centradas en los datos estructurados, los diagramas ER pueden desempeñar un papel fundamental en la configuración de bases de datos útiles para analizar los datos. 
-\end{itemize}
-\section{Diccionario de datos} 
-
-\textbf{2.21.1 Definición} 
-
-Un Diccionario de Datos en una Base de Datos es una herramienta crucial que sirve como guía para comprender la estructura y el significado de los datos almacenados en una base de datos.\cite{codigosql_diccionario2025} En otras palabras, es como un mapa que te ayuda a navegar a través de un mundo de información. 
-
- 
-
-\textbf{2.21.2 ¿Por qué es Importante un Diccionario de Datos en una Base de Datos?} 
-
-
-\paragraph{Claridad en la Estructura de Datos} 
-
-Imagina una biblioteca sin un catálogo. Sería una tarea desafiante encontrar un libro específico, ¿verdad? De manera similar, en una base de datos, un diccionario de datos proporciona claridad sobre la estructura de los datos. Te dice qué datos se almacenan, cómo se relacionan entre sí y cuál es su significado. 
-
-\paragraph{Facilita la Comunicación }
-
-En entornos empresariales, donde múltiples equipos interactúan con la base de datos, un diccionario de datos actúa como un lenguaje común. Permite que los desarrolladores, administradores y analistas de datos se entiendan mutuamente, evitando malentendidos y errores. 
-
-\paragraph{Mantenimiento Eficiente }
-
-Un diccionario de datos hace que el mantenimiento de la base de datos sea más eficiente. Cuando sabes exactamente qué hace cada dato, es más fácil realizar cambios sin romper otras partes del sistema. 
-
- 
-
-\textbf{2.21.3 Cómo Funciona un Diccionario de Datos en una Base de Datos} 
-
- 
-
-Ahora que entendemos su importancia, exploremos cómo funciona un diccionario de datos en una base de datos: 
-
-\begin{itemize}
-    \item Descripción de Datos: Cada elemento de datos se describe en detalle. Esto incluye su nombre, tipo (número, texto, fecha, etc.), restricciones y relaciones con otros datos.
-
-
-\item Relaciones entre Datos: Un diccionario de datos también muestra cómo se relacionan los datos entre sí. Esto es vital para comprender cómo los datos interactúan dentro de la base de datos. 
-
-\item Metadatos: Además de los detalles de los datos, un diccionario de datos puede incluir metadatos, como la fecha de creación, el autor y las actualizaciones más recientes. 
-\end{itemize}
-\section{Diagrama de flujo }
-
- 
-
-\textbf{2.22.1 Definición} 
-
- 
-
-Un diagrama de flujo es un diagrama que describe un proceso, sistema o algoritmo informático. Se usan ampliamente en numerosos campos para documentar, estudiar, planificar, mejorar y comunicar procesos que suelen ser complejos en diagramas claros y fáciles de comprender.\cite{lucidchart_diagrama2025} Los diagramas de flujo emplean rectángulos, óvalos, diamantes y otras numerosas figuras para definir el tipo de paso, junto con flechas conectoras que establecen el flujo y la secuencia. Pueden variar desde diagramas simples y dibujados a mano hasta diagramas exhaustivos creados por computadora que describen múltiples pasos y rutas. 
-
- 
-
-\textbf{2.22.2 Tipos de diagramas de flujo }
-
- 
-
-\begin{itemize}
-    \item Diagramas de flujo de documentos: Estos "tienen el propósito de mostrar los controles existentes en el flujo de documentos a través de los componentes de un sistema. (...) El diagrama se lee de izquierda a derecha y detalla el flujo de documentos a través de numerosas unidades de negocio".
-
- \item Diagramas de flujo de datos: Estos indican "los controles que rigen los flujos de datos en un sistema. (...) Los diagramas de flujo de datos se usan principalmente para mostrar los canales donde se transmiten los datos a través del sistema en lugar de como se controla el flujo". 
-
- \item Diagramas de flujo de sistemas: Estos "indican el flujo de datos que pasa hacia los componentes principales de un sistema, o a través de ellos, tales como entrada de datos, programas, medios de almacenamiento, procesadores y redes de comunicación". 
-
- \item Diagramas de flujo de programas: Estos muestran "los controles ubicados internamente en un programa dentro de un sistema". 
-
-\end{itemize} 
-
-\textbf{2.22.3 Símbolos de diagramas de flujo }
-
- 
-
-A continuación, te enseñaremos algunos de los nombres de símbolos de diagramas de flujo más comunes. Para obtener una lista más exhaustiva, accede a nuestra completa página de símbolos de diagramas de flujo. 
-
-\begin{itemize}
-    \item Terminal/Terminador,
-    \item Proceso,
-    \item Documento,
-    \item Decisión,
-    \item Datos o entrada/salida,
-    \item Datos almacenados,
-    \item Flecha de flujo,
-    \item Comentario o anotación,
-    \item Proceso predefinido,
-    \item Referencia/conector dentro de la página,
-    \item Referencia/conector fuera de la página.
-\end{itemize}
-
-\section{Diagrama de navegación }
-
- 
-
-\textbf{2.23.1 Definición} 
-
- 
-
-Un mapa de navegación web es una representación visual de las páginas que conforman un sitio web y la información que contendrán.\cite{hubspot_mapa_navegacion2025} Permite hacer una jerarquía fácilmente comprensible y facilitar que los usuarios puedan acceder a cada contenido de manera intuitiva y ordenada. 
-
- 
-
-\textbf{2.23.2 Características de un mapa de navegación web} 
-
- 
-
-Estas son las características esenciales del mapa de navegación que dará una estructura simple y accesible a tu web. 
-
- 
-
-\textbf{2.23.3 Contempla diferentes categorías de navegación} 
-
-Hay tres categorías básicas para jerarquizar un sitio web: 
-
-\begin{itemize}
-    \item Navegación por estructura: muestra la relación entre un tema principal y los subtemas o contenidos asociados que depende de este. Ejemplo: tema «Sobre nuestra empresa» con subtemas «Trabaja con nosotros» e «Historia».
-    \item Asociativa: relaciona diversas páginas que tienen contenidos similares, incluso si no están bajo la misma estructura. Ejemplo: página de blog que conecta con una landing page de producto.
-    \item Utilitaria: integra contenidos que muchas veces son independientes de la estructura jerárquica. Ejemplo: «Políticas de privacidad» y «Contacto».
-\end{itemize}
+\LaTeX{} puede numerar capítulos, figuras y tablas, y generar el índice y las referencias bibliográficas. Su uso ayuda a conservar un formato uniforme.

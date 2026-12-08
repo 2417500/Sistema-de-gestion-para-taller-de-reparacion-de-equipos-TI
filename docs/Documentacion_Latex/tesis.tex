@@ -7,6 +7,7 @@
 \newunicodechar{ }{~} % mapea el NARROW NO-BREAK SPACE a un espacio normal
 
 \usepackage{setspace}
+\usepackage{float}
 \usepackage{graphicx}
 \usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor = blue]{hyperref}
 \usepackage[left=2.54cm, right=2.54cm, top=2.54cm, bottom=2.54cm]{geometry}
@@ -29,11 +30,15 @@
 \usepackage{anyfontsize}
 \usepackage{dirtytalk}
 \usepackage{array}
+\usepackage{tabularx}
+\usepackage{csquotes}
+\usepackage{xurl}
 
 \usepackage{textcomp}
 
 \usepackage[backend=biber,style=ieee, sorting=none, style=numeric]{biblatex}
 \bibliography{Referencias}
+\AtBeginBibliography{\raggedright}
 
     
 \lstdefinestyle{mystyle}{
@@ -100,40 +105,52 @@
 \renewcommand{\tablename}{Tabla}
 
 \begin{titlepage}
-\begin{minipage}[l]{3.5cm}
-
-\includegraphics[width=5cm, height=22.0cm]{imagenes/Imagen_front_UPTex.jpg}
-\end{minipage}
-\vspace*{-3.0cm}
-\begin{minipage}[r]{13.0cm}
+\noindent
+\begin{minipage}[t]{3.8cm}
 \begin{center}
-\textbf{\LARGE{UNIVERSIDAD POLIT\'{E}CNICA }}\\
-\vspace*{0.5cm}
-\textbf{\LARGE{DE TEXCOCO}} \\
-\vspace*{2.0cm}
-\large{\textbf{Sistema de Digitalizción y Clasificación documental}\\
+\includegraphics[width=3.8cm]{imagenes/logo_Uni.jpeg}
+\vspace*{0.8cm}
 
+\textcolor{gray}{\rule{3.6cm}{1.2pt}}\\[-2pt]
+\textcolor{gray}{\rule{3.0cm}{1.2pt}}\\[-2pt]
+\textcolor{gray}{\rule{2.4cm}{1.2pt}}\\[-2pt]
+\textcolor{gray}{\rule{1.8cm}{1.2pt}}
+\vspace*{0.8cm}
+
+\begin{tabular}{@{}c@{\hspace{0.30cm}}c@{\hspace{0.30cm}}c@{\hspace{0.30cm}}c@{}}
+\textcolor{gray}{\rule{1.2pt}{11.0cm}} &
+\textcolor{gray}{\rule{1.2pt}{10.0cm}} &
+\textcolor{gray}{\rule{1.2pt}{11.0cm}} &
+\textcolor{gray}{\rule{1.2pt}{10.0cm}}
+\end{tabular}
+\end{center}
+\end{minipage}
+\hspace{0.3cm}
+\begin{minipage}[t]{12.2cm}
+\begin{center}
 \vspace*{0.5cm}
-\large{\textbf{M E M O R I A}} \\
-\vspace*{0.5cm}
-\textbf{Requisito parcial para obtener el  t\'{i}tulo de:}\\
+\large{\textbf{UNIVERSIDAD POLITÉCNICA DE TEXCOCO}}\\
+\vspace*{1.5cm}
+\Large{\textbf{Sistema de gestion para un taller de reparacion de equipos TI}}\\
+\vspace*{1.0cm}
+\large{\textbf{M E M O R I A}}\\
+\vspace*{0.8cm}
+\textbf{Requisito parcial para obtener el título de:}\\
 \textbf{TÉCNICO SUPERIOR UNIVERSITARIO}\\
 \vspace*{1.0cm}
-\textbf{P R E S E N T A:} \\
+\textbf{P R E S E N T A:}\\
 \vspace*{0.5cm}
-\textbf{Reyes Casimiro Brenda Fernanda} \\
+\textbf{Avila Vargas Angel Francisco}\\
+\textbf{Delgado Villagarcia Ana Lucia}\\
+\textbf{Fernández González José Emilio}\\
 \vspace*{1.0cm}
-\textbf{DIRECTOR DE MEMORIA} \\
+\textbf{DIRECTOR DE MEMORIA}\\
 \vspace*{0.5cm}
 \textbf{Mtro(a).}\\
-\textbf{}\\
-\vspace*{1.0cm}
-%\textbf{CODIRECTORES} \\
-\vspace*{0.5cm}
-%\textbf{GRADO, MAESTRO, DR.} \\
-%\textbf{DR. JUAN PEREZ}\\
 \vspace*{1.5cm}
-TEXCOCO, EDO. MÉX. \hspace{3cm} MAYO 2025 \\
+\rule{\textwidth}{0.8pt}\\
+\vspace*{0.5cm}
+TEXCOCO, EDO. MÉX. \hspace{2cm} MAYO 2025
 \end{center}
 \end{minipage}
 \end{titlepage}

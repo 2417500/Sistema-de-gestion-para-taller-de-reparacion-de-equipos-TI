@@ -1,229 +1,101 @@
+\chapter{Conclusiones y recomendaciones}
 
-{\chapter{Conclusiones}}
-\section{ Conclusiones y recomendaciones} 
+\section{Conclusiones generales}
 
-El desarrollo de este sistema de digitalización y clasificación documental en PyQt5 ha permitido crear una herramienta funcional y adaptable a diferentes necesidades. Se lograron los objetivos principales, como la conversión de imágenes a PDF mediante OCR, el almacenamiento en una base de datos SQLite y la clasificación automatizada de documentos. La evidencia de estos logros se encuentra en la implementación del buscador por ID y en la correcta integración de los módulos de reconocimiento óptico de caracteres. 
+\subsection*{Problemática atendida}
 
-Entre los aciertos más destacados se encuentran la estructuración del código en clases para mejorar la mantenibilidad, el diseño de una interfaz amigable y la implementación de un sistema de autenticación para el acceso seguro. Sin embargo, se identificaron áreas de oportunidad, la posibilidad de mejorar la interfaz gráfica con estilos más modernos y adaptativos. 
+La problemática atendida fue la concentración y el seguimiento insuficiente de la información que utiliza un taller de reparación de equipos de TI. Cuando los registros se encuentran en libretas, formatos independientes o herramientas separadas, resulta difícil consultar el estado de una orden, relacionar los datos del equipo y conservar la responsabilidad de cada operación. El proyecto abordó esta dificultad mediante el registro centralizado de clientes, equipos, órdenes, diagnósticos, cotizaciones, inventario, pagos, entregas y garantías.
 
-En general, este proyecto representa un avance significativo en la gestión documental, brindando una solución eficiente para la organización y consulta de documentos digitales. 
+\subsection*{Solución desarrollada}
 
-\paragraph{Recomendaciones} 
+Se desarrolló una aplicación web con Laravel y PHP mediante el patrón Modelo-Vista-Controlador. La solución dispone de cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil cuenta con funciones relacionadas con su responsabilidad, mientras que los middleware y las rutas protegidas restringen el acceso a las operaciones autorizadas.
 
-\begin{itemize}
-    \item Para futuros desarrolladores que deseen mejorar este proyecto, se sugieren las siguientes acciones:
-    \item Implementar modelos avanzados de OCR con machine learning para mejorar la detección de firmas y sellos.
-    \item Optimizar la interfaz gráfica con un diseño más intuitivo y accesible.
-    \item Integrar soporte para más formatos de documentos, como Word y Excel.
-    \item Mejorar el sistema de autenticación para mayor seguridad en el acceso a los documentos.
-\end{itemize}
- 
+La arquitectura separa la presentación con vistas Blade, la lógica de negocio en controladores y servicios, y el acceso a la información en modelos y una base de datos relacional. El entorno local integra PHP-FPM, Nginx y MySQL mediante contenedores Docker.
 
-\section{Trabajo a futuro}
+\subsection*{Beneficios obtenidos}
 
-El sistema tiene un gran potencial de continuidad y mejora. Su uso puede expandirse a diferentes sectores, como instituciones educativas, oficinas gubernamentales y empresas privadas, facilitando la gestión documental de manera eficiente y automatizada. 
+El sistema facilita la consulta de información dentro de una misma aplicación, genera folios para las órdenes y conserva el historial de cambios disponibles. Permite registrar evidencias de recepción, diagnósticos, cotizaciones, movimientos de inventario, pagos, pruebas finales y garantías asociadas con una orden.
 
-Algunas mejoras futuras incluyen: 
+El acceso por perfiles reduce las funciones disponibles para usuarios no autorizados y permite que el cliente consulte únicamente la información relacionada con sus servicios. Los servicios implementados automatizan comprobaciones importantes, como el anticipo mínimo, la liquidación antes de entregar y la disponibilidad de refacciones.
 
-\begin{itemize}
-    \item Mayor automatización en la clasificación de documentos, mediante inteligencia artificial.
-    \item Integración con servicios web para permitir el acceso desde múltiples dispositivos.
-    \item Optimización del rendimiento en el procesamiento de imágenes y documentos.
-\end{itemize}
+\subsection*{Importancia de la integración de los módulos}
 
+La integración de los módulos permitió representar el flujo completo del taller. Recepción crea la orden y registra al cliente y al equipo; Técnico realiza el diagnóstico y la cotización; Almacén controla los recursos solicitados; el Cliente responde la cotización; Recepción o Administración controlan el cobro y la entrega. Cada operación conserva su relación con la orden correspondiente.
 
+Esta integración evita que los datos operativos sean independientes y permite mantener un seguimiento más claro del servicio. También establece la base para incorporar indicadores, alertas, versiones de documentos y otros controles en trabajos futuros.
 
+\section{Cumplimiento de los objetivos}
 
-\chapter{Anexos}
-\textbf{Anexo I. Cronograma de actividades.} 
+\subsection*{Evaluación del objetivo general}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=6cm]{imagenes/cronograma.png}
-    \caption{Cronograma de Actividades.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
+El objetivo general se considera cumplido de manera parcial. Se desarrolló un sistema web funcional para administrar los principales procesos de recepción, reparación, inventario, pagos y consulta del cliente. Sin embargo, el despliegue público, las copias de seguridad automáticas y la validación completa en un taller real aún no se han concluido.
 
+Por ello, el sistema demuestra la viabilidad de la solución propuesta y cuenta con módulos utilizables en un entorno local, pero todavía requiere cerrar las actividades operativas y de seguridad necesarias antes de considerarse instalado definitivamente.
 
-\textbf{Anexo II Normativas.} 
+\subsection*{Evaluación de los objetivos específicos}
 
-\paragraph{Cifrado de documentos para cumplir con protección de datos (GDPR, LFPDPPP). }
-\begin{itemize}
-    \item GDPR: El Reglamento general de protección de datos (RGPD), que entró en vigor el 25 de mayo de 2018, es una ley integral de privacidad de datos, que establece un marco para la recopilación, el tratamiento, el almacenamiento y la transferencia de datos personales. Exige que todos los datos personales se procesen de forma segura, e incluye multas y sanciones para las empresas que no cumplan con estos requisitos.
-    \item LFPDPPP: Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Esta ley tiene por objeto regular el tratamiento de los datos personales que las empresas tienen de sus clientes, colaboradores, proveedores, etc...\cite{fiscalito_LFPDPPP2025} La ley también garantiza el derecho de las personas a acceder, rectificar, cancelar u oponerse al uso de sus datos personales.
-    \item Autenticación de usuarios para restringir acceso (ISO 27001, NIST).
-    \item La norma ISO 27001 establece buenas prácticas para implementar un sistema de gestión de seguridad de la información. Hacerlo no solo permite proteger los datos de tu organización, que son el activo más importante, sino también generar mayor confianza entre tus clientes, proveedores y empleados.\cite{globalsuite_iso27001}
-\end{itemize}
+El primer objetivo específico se cumplió al identificar los requerimientos funcionales y no funcionales, los perfiles de usuario, los procesos del taller y las reglas de negocio. El segundo objetivo se cumplió mediante el diseño del patrón MVC y del modelo relacional que representan las entidades y sus relaciones.
 
-\paragraph{OCR para extracción de texto manteniendo privacidad.\cite{ocrcomparativa2025} }
+El tercer objetivo se cumplió al implementar los módulos principales y las interfaces por perfil. El proyecto incluye páginas públicas y privadas, registro y autenticación, gestión de órdenes, módulos técnicos y de almacén, consulta del cliente y operaciones relacionadas con pagos y garantías.
 
-\paragraph{Cifrado AES para proteger la información sensible.}
+\subsection*{Resultados alcanzados}
 
-Es un cifrado de bloque simétrico, el cual puede descifrar y cifrar datos. Convierte los datos, o sea el texto que es legible, en un formato totalmente inteligible, irreconocible, llamado: texto cifrado AES.\cite{ciberseguridad_AES2025} El texto que llega al otro lado, y tiene las herramientas para ser descifrado, se convertirá en el texto original. 
+Entre los resultados alcanzados se encuentran la centralización de la información, el control de acceso por perfiles, la generación de folios, la consulta de órdenes, la conservación de historial y la integración de las operaciones principales. Las pruebas disponibles comprobaban reglas de servicios, inventario, pagos, entregas, descuentos y autenticación, aunque el último recorrido automático mostró tres pruebas fallidas que deben corregirse o ajustarse antes de una aprobación definitiva.
 
-\paragraph{Filtro por Palabra Clave en Título o Contenido }
+El uso de Scrum, Git y GitHub permitió documentar la colaboración y organizar el trabajo mediante un tablero Kanban. Docker permitió ejecutar la aplicación y sus dependencias en un entorno reproducible.
 
-Para analizar con mayor precisión los datos de las palabras clave de un dominio, SISTRIX te ofrece una serie de filtros predefinidos, así como la posibilidad de crear filtros individuales según tus necesidades.\cite{villanueva_keyword_research2025} 
+\section{Limitaciones identificadas}
 
-Ya haces esto, pero puedes extenderlo para que el usuario elija dónde buscar: 
+\subsection*{Funcionalidades pendientes}
 
-\begin{itemize}
-    \item Solo en nombre
-    \item Solo en contenido
-    \item En ambos
-\end{itemize}
+La recuperación personalizada de contraseña genera un código temporal, pero no realiza el envío real mediante correo electrónico o SMS. El sistema no cuenta con un módulo completo de reportes, indicadores gráficos ni generación de respaldos desde la aplicación.
 
+También faltan integrar mejoras de trazabilidad en las cotizaciones, como el historial estructurado de todas sus versiones y cambios. Las notificaciones internas existen, pero no se ha configurado un envío externo continuo mediante correo electrónico o mensajería.
 
-\textbf{Anexos lll Manuales. }
+\subsection*{Aspectos técnicos que requieren mejoras}
 
+Se deben revisar y corregir las pruebas automatizadas que finalizaron con fallos en el recorrido registrado. Conviene completar las pruebas de rutas por perfil, propiedad de recursos y operaciones críticas de Recepción, Técnico y Almacén.
 
-\textbf{Manual Técnico }
+Las operaciones que modifican datos requieren una revisión integral de validaciones, manejo de excepciones y consistencia entre módulos. Además, la documentación técnica debería incluir procedimientos de respaldo, restauración, despliegue y recuperación ante fallos.
 
-\textbf{1. Estructura del Código }
+\subsection*{Limitaciones del entorno de ejecución}
 
-El sistema está compuesto por: 
+El entorno documentado corresponde al entorno local ejecutado con Docker. El despliegue en Hostinger todavía no se ha completado y no se ha certificado la operación con el servidor de producción. Tampoco se han configurado ni probado automáticamente las copias de seguridad de la base de datos y las evidencias almacenadas.
 
-init_db(): Inicializa la base de datos SQLite. 
+El sistema requiere conectividad para operar porque es una aplicación web centralizada. También depende de la disponibilidad del servidor, de la base de datos y de la configuración de almacenamiento de archivos.
 
-hash_password() y verify_password(): Manejo seguro de contraseñas. 
+\subsection*{Funcionalidades que no se alcanzaron a implementar}
 
-RegisterWindow: Ventana de registro. 
+No se implementó el procesamiento electrónico de pagos mediante pasarelas bancarias. Los pagos se registran como movimientos internos y no incluyen datos de tarjetas ni terminales físicas.
 
-LoginWindow: Ventana de inicio de sesión. 
+La aplicación tampoco incluye comprobantes fiscales digitales, compras a proveedores, punto de venta, envío externo de códigos de recuperación, operación sin conexión ni diagnóstico automático mediante hardware o inteligencia artificial. Estas funciones quedaron fuera del alcance del proyecto.
 
-GestionDocumentos: Ventana principal con las funcionalidades de gestión de documentos. 
+\section{Recomendaciones y trabajos futuros}
 
-\textbf{2. Base de Datos }
+\subsection{Mejoras de infraestructura}
 
-El sistema usa documentos.db con dos tablas: 
+Se recomienda completar el despliegue en un entorno de producción y configurar el dominio, el certificado HTTPS, las variables de entorno y las credenciales de base de datos fuera del control de versiones. El servidor debe reservar almacenamiento suficiente para evidencias, documentos y respaldos.
 
-usuarios (id, usuario, password): Almacena credenciales en formato hash. 
+Debe incorporarse un sistema automatizado de copias de seguridad con una periodicidad definida. Las restauraciones deberían probarse en un entorno aislado y verificarse periódicamente, incluyendo tanto la base de datos como las imágenes y archivos cargados por los usuarios.
 
-documentos (id, nombre, contenido, ruta): Almacena documentos digitalizados. 
+\subsection{Mejoras funcionales}
 
-\textbf{3. OCR con Tesseract }
+Se recomienda conservar un historial estructurado de las versiones de cotización, con sus cambios, responsables y fechas de autorización. También conviene agregar indicadores para consultar órdenes por estado, tiempos de atención, pendientes de cobro y existencias críticas.
 
-El OCR se ejecuta con pytesseract.image_to_data(), extrayendo palabras y niveles de confianza. 
+Debe ampliarse la recuperación de contraseña mediante correo electrónico o SMS, utilizando proveedores externos autorizados. El envío externo requiere tiempos de expiración, límites de intentos y registros de auditoría.
 
-\textbf{4. Gestión de Interfaz Gráfica }
+Si el taller lo requiere, pueden agregarse reportes operativos y financieros, integración con comprobantes internos en PDF, filtros avanzados y funciones de exportación. Antes de implementar pagos electrónicos debe seleccionarse una pasarela certificada y definirse el manejo seguro de referencias y estados de transacción.
 
-Se usa PyQt5 para construir las ventanas: 
+\subsection{Mejoras de seguridad}
 
-QDialog para autenticación. 
+Se recomienda realizar una revisión completa de permisos en todas las rutas y probar que los usuarios no puedan consultar recursos ajenos a su perfil. Las pruebas deben incluir ataques básicos de inyección, falsificación de solicitudes, carga de archivos y acceso directo mediante URLs.
 
-QMainWindow para la ventana de gestión. 
+Debe habilitarse el almacenamiento seguro de variables sensibles, el bloqueo temporal después de intentos fallidos y el registro de acciones administrativas críticas. Las sesiones deberían contar con tiempos de expiración adecuados y cierre automático después de periodos prolongados de inactividad.
 
-QVBoxLayout y QHBoxLayout para la distribución de widgets. 
+\subsection{Mantenimiento y actualización del sistema}
 
-\textbf{5. Integración y Ejecución }
+Se recomienda establecer un calendario de actualizaciones para Laravel, PHP, las dependencias, Nginx, Docker y MySQL. Las modificaciones deben probarse en un entorno de desarrollo o preproducción antes de aplicarse al servidor público.
 
-El archivo principal verifica el inicio de sesión antes de abrir la ventana principal. 
+Debe mantenerse un registro de incidencias y solicitudes de mejora con responsable, prioridad y fecha de revisión. Conviene integrar el conjunto completo de pruebas al entorno de integración continua y considerar que una versión no se aprueba si no pasan las pruebas críticas.
 
-La aplicación se ejecuta con sys.exit(app.exec_()) dentro del bloque if __name__ == "__main__":. 
-
- 
-
- 
-
-\textbf{Manual de Usuario }
-
-\textbf{1. Introducción }
-
-El sistema de Digitalización y Clasificación Documental permite a los usuarios: 
-
-Registrarse e iniciar sesión. 
-
-Subir documentos e identificarlos mediante OCR. 
-
-Clasificar y buscar documentos según su contenido o nombre. 
-
-Editar el texto extraído de los documentos. 
-
-\textbf{2. Instalación }
-
-\textbf{Asegúrese de tener instalado Python 3.} 
-
-Instale las dependencias ejecutando: 
-
-\begin{itemize}
-    \item pip install PyQt5 pytesseract pillow sqlite3
-    \item Configure Tesseract OCR en pytesseract.
-    \item pytesseract.tesseract.cmd con la ruta correcta.
-\end{itemize}
-
-\textbf{3. Uso del Sistema }
-
-\textbf{3.1 Registro de Usuario }
-
-Al abrir la aplicación, haga clic en "Registrarse". 
-
-Ingrese un nombre de usuario y una contraseña. 
-
-Presione "Registrarse". 
-
-\textbf{3.2 Inicio de Sesión }
-
-Ingrese su usuario y contraseña. 
-
-Presione "Iniciar Sesión". 
-
-Si los datos son correctos, se abrirá la ventana de gestión de documentos. 
-
-\textbf{3.3 Subir Documentos} 
-
-En la ventana principal, presione "Subir Documento". 
-
-Seleccione un archivo de imagen. 
-
-El texto del documento será extraído y almacenado. 
-
-Se mostrará un mensaje con la confianza del OCR. 
-
-\textbf{3.4 Buscar Documentos }
-
-Ingrese un término de búsqueda. 
-
-Seleccione si desea buscar por "Nombre", "Contenido" o "Ambos". 
-
-Presione "Buscar". 
-
-Se listarán los documentos encontrados. 
-
-\textbf{3.5 Editar Documentos }
-
-En la tabla de documentos, haga clic en "Editar PDF". 
-
-Modifique el texto extraído y presione "Guardar".
-
-
-
-
-\textbf{Anexos IV Partes del codigo. }
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=6cm]{imagenes/codigo.png}
-    \caption{Parte de Codigo 1.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo1.png}
-    \caption{ Parte de Codigo 2.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 2.png}
-    \caption{Parte de Codigo 3.}
-    \label{fig: tipos de modelo}  
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/codigo 3.png}
-    \caption{Parte de Codigo 4.}
-    \label{fig: tipos de modelo}
-   
-\end{figure}
+Finalmente, se recomienda capacitar al personal en los flujos de recepción, diagnóstico, cotización, inventario, pago y entrega. Los manuales deben elaborarse por perfil y actualizarse cuando se incorporen nuevas funciones o reglas de operación.

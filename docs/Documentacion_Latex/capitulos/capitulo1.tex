@@ -1,178 +1,117 @@
-\chapter{Introducción.}
+\chapter{Marco de Referencia}
 
+Las Tecnologías de la Información (TI) forman parte de muchas actividades cotidianas, educativas y laborales. Por ello, computadoras, impresoras y otros dispositivos necesitan mantenimiento, diagnóstico y reparación para seguir funcionando. Los talleres de soporte técnico atienden estas necesidades y requieren organizar sus servicios y comunicarse con sus clientes.
 
- En la actualidad, la digitalización y gestión eficiente de documentos se ha convertido en una necesidad fundamental para diversas instituciones y empresas. La transformación de documentos físicos en formatos digitales permite optimizar el almacenamiento, acceso y seguridad de la información, reduciendo el uso de papel y mejorando la organización de archivos. 
+Algunos talleres registran sus actividades en libretas, formatos impresos o archivos separados. Cuando la información está dispersa, puede ser más difícil encontrar los datos de un servicio, controlar las refacciones y mantener informado al cliente. Esto puede ocasionar errores, retrasos o pérdida de información.
 
-Este proyecto tiene como objetivo desarrollar un Sistema de Digitalización y Clasificación Documental en PyQt5, que facilite la conversión de imágenes a PDF mediante tecnología OCR (Reconocimiento Óptico de Caracteres) y su almacenamiento en una base de datos SQLite. Además, el sistema permitirá clasificar automáticamente los documentos en categorías específicas, como INE, CURP, Actas de Nacimiento y Otros, optimizando su búsqueda y recuperación. 
+Una aplicación web puede ayudar a organizar la información del taller en un solo sistema. El personal puede registrar los equipos, las órdenes de servicio, los diagnósticos, los pagos y los movimientos de inventario. Los permisos por perfil limitan las funciones disponibles para cada usuario, y el cliente puede consultar la información relacionada con su servicio.
 
-El desarrollo de este sistema se basó en la integración de tecnologías de código abierto, priorizando la facilidad de uso, la seguridad de los datos y la eficiencia en el procesamiento de documentos. Se implementó una interfaz gráfica amigable con autenticación de usuario, permitiendo la gestión segura de los archivos digitalizados. 
+Con base en esta necesidad, el proyecto desarrolla un sistema web para administrar un taller de reparación de equipos de TI. Está construido con Laravel y PHP 8.4, y organiza el código mediante el patrón Modelo-Vista-Controlador (MVC). Este capítulo presenta los antecedentes, los objetivos, las funciones incluidas, las limitaciones y las razones para desarrollar el sistema.
 
-A lo largo del documento, se detallarán las fases de diseño, implementación y validación del sistema, evidenciando el cumplimiento de los objetivos planteados. Asimismo, se analizarán los retos enfrentados durante el desarrollo y se presentarán recomendaciones para futuras mejoras. 
+\section{Antecedentes}
 
-Con este trabajo, se busca proporcionar una solución tecnológica accesible y funcional para la digitalización documental, beneficiando a instituciones que requieren una gestión eficiente de archivos en formato digital.
+La administración de servicios de soporte y mantenimiento técnico de dispositivos computacionales ha sido analizada en diversas investigaciones académicas dentro del área de las tecnologías de la información. El estudio de estos trabajos previos permite identificar los problemas más comunes en este tipo de organizaciones y las soluciones tecnológicas que han demostrado ser efectivas para mejorar el control operativo, la calidad del servicio y la comunicación con los usuarios.
 
+En primer lugar, Hernández Hernández~\cite{hernandez2025novatech}, en su proyecto de tesis presentado en el Instituto Tecnológico de Apizaco, desarrolló NovaTech WebTech Manager como una plataforma web destinada a digitalizar la recepción y el seguimiento de equipos de cómputo. El sistema permitió optimizar la comunicación entre clientes y personal administrativo, consultar en tiempo real el estado de los equipos y reducir los procesos manuales. Su implementación con PHP en el backend y tecnologías web como HTML, CSS, JavaScript y Bootstrap en el frontend aporta un antecedente directo sobre la gestión de servicios técnicos, el seguimiento de equipos y la atención a los clientes.
 
+Por su parte, Ramírez Silva~\cite{ramirez2020desarrollo}, en el Tecnológico Nacional de México (Instituto Tecnológico de Acapulco), investigó el desarrollo de plataformas web orientadas al seguimiento, control y supervisión del mantenimiento preventivo y correctivo de equipo e infraestructura de cómputo. Su aportación técnica destaca las ventajas de las arquitecturas cliente-servidor basadas en tecnologías web, las cuales permiten registrar información técnica de forma organizada, generar folios únicos para el seguimiento de cada servicio, documentar incidencias de manera estructurada y emitir reportes operativos consolidados en tiempo real. Este trabajo aporta una base metodológica valiosa para el diseño de bitácoras de servicio y la coordinación entre el personal técnico y los responsables de la administración.
+
+Asimismo, Vargas Muñoz~\cite{vargas2023sistema}, en su investigación de posgrado presentada en el Tecnológico Nacional de México (Tecnológico de Estudios Superiores de Cuautitlán Izcalli), diseñó un sistema automatizado de gestión de calidad sustentado en los principios de la norma internacional ISO 9001:2015. El autor subraya que la calidad en la prestación de servicios tecnológicos no depende únicamente de la habilidad técnica del personal al momento de reparar un equipo, sino también de la estandarización documental, el control riguroso de versiones en cotizaciones y acuerdos, la inmutabilidad de los registros de trazabilidad y el tratamiento formal de las no conformidades. En el entorno de un taller de TI, estas no conformidades se manifiestan en fallas no previstas durante la reparación, piezas defectuosas o el reingreso de equipos por garantías.
+
+A partir de estos antecedentes, el proyecto reúne en una aplicación web las funciones principales del taller. El sistema permite registrar equipos y evidencias de recepción, documentar diagnósticos y cotizaciones, registrar la respuesta del cliente, controlar refacciones y herramientas, anotar pagos y documentar pruebas finales, entregas y garantías. También conserva un historial de acciones relacionadas con las órdenes.
 
 \section{Objetivo General}
 
-Implementar un sistema de digitalización y clasificación de documentos mediante herramientas PyQt5, OpenCV y Tesseract OCR, utilizando una interfaz gráfica intuitiva que permita a los usuarios escanear, procesar, almacenar y organizar documentos de manera eficiente, optimizando así los procesos administrativos.  
+Desarrollar un sistema web para el control y la administración de un taller de reparación de equipos de Tecnologías de la Información (TI), mediante el uso del framework Laravel (PHP 8+) y el patrón arquitectónico Modelo-Vista-Controlador (MVC), con la finalidad de optimizar el seguimiento de las órdenes de trabajo, la gestión del inventario y la comunicación con los clientes.
 
- 
+\section{Objetivos Específicos}
 
-\section{Objetivos Específicos} 
+\begin{enumerate}
+    \item Analizar los requerimientos operativos y las reglas de negocio del taller de reparación de equipos de TI mediante entrevistas e instrumentos de recolección de datos, identificando los flujos de trabajo clave para la estructuración funcional del sistema.
+    \item Diseñar la arquitectura de software bajo el patrón Modelo-Vista-Controlador (MVC) y el modelo relacional de la base de datos, garantizando la consistencia, integridad y escalabilidad de la información técnica y administrativa.
+    \item Implementar los módulos funcionales del sistema y un panel de control interactivo que permita la trazabilidad operativa y el seguimiento en tiempo real del estado de cada reparación, facilitando la consulta de información tanto para el personal del taller como para los clientes.
+\end{enumerate}
+
+\section{Alcance}
+
+El proyecto comprende el análisis, diseño e implementación de una aplicación web con Laravel, PHP 8.4 y una base de datos relacional. El entorno local se ejecuta con contenedores Docker. El sistema incluye cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil tiene acceso a las funciones relacionadas con su trabajo.
+
+\subsection{Dentro del alcance}
 
 \begin{itemize}
-    \item Analizar las necesidades y requisitos del sistema de digitalización y clasificación documental, identificando los aspectos clave para su implementación eficiente.
-    \item Recopilar y estructurar datos relevantes para definir una base sólida de diseño y funcionalidad del sistema, garantizando su eficacia y adaptabilidad.
-    \item Diseñar la arquitectura del sistema e implementar un módulo de digitalización basado en bibliotecas como OpenCV, permitiendo la conversión eficiente de documentos físicos a formatos digitales estandarizados.
-    \item Desarrollar un sistema de gestión documental digitalizado que incluya extracción de texto, clasificación automática y una interfaz centralizada, asegurando almacenamiento seguro, consulta ágil de documentos y optimización del manejo de la información, además de reducir el uso de papel y costos de impresión.
-    \item Integrar tecnología OCR para la extracción precisa de texto y la clasificación automática de documentos digitalizados, mejorando la organización, accesibilidad y recuperación de la información.
-    \item Crear una interfaz gráfica intuitiva y accesible mediante PyQt5, que facilite la interacción del usuario con el sistema y optimice la experiencia en la gestión documental.
-    \item Realizar pruebas funcionales y de integración en el sistema de digitalización y clasificación de documentos para verificar la correcta autenticación de usuarios.
+    \item \textbf{Sitio público e información general.} Se incluye una sección pública que presenta los servicios técnicos, horarios de atención, ubicación, medios de contacto y políticas operativas del taller.
+
+    \item \textbf{Gestión de usuarios y acceso.} El sistema permite iniciar sesión y asigna permisos según el perfil. Los clientes pueden crear una cuenta desde el portal o recibir ayuda de Recepción para registrarse. La recuperación personalizada genera un código temporal, pero no lo envía por correo ni por SMS.
+
+    \item \textbf{Registro de clientes y recepción de equipos.} Se administra el historial y la antigüedad de los clientes, así como el ingreso de computadoras, impresoras y periféricos. Cada equipo se registra mediante un folio único que incluye datos técnicos, número de serie cuando esté disponible, accesorios entregados, condición física y evidencias fotográficas.
+
+    \item \textbf{Órdenes de servicio y asignación técnica.} El sistema crea órdenes con prioridad y permite asignar un técnico a cada orden. Se registran avances, observaciones, incidencias y cambios de estado durante la reparación.
+
+    \item \textbf{Diagnóstico y cotizaciones.} El personal técnico documenta fallas, pruebas y recomendaciones. El sistema registra las cotizaciones y la respuesta del cliente antes de iniciar la reparación.
+
+    \item \textbf{Control de almacén y herramientas.} El sistema administra refacciones y herramientas, registra movimientos de inventario y solicitudes internas, y permite reservar piezas para una orden de servicio.
+
+    \item \textbf{Pagos, entregas y garantías.} El sistema registra anticipos, pagos parciales, saldos y descuentos. Como regla general, solicita un anticipo del 50\,\% antes de iniciar la reparación; el Administrador puede autorizar excepciones. También permite registrar pruebas finales, documentar la entrega y asociar la garantía con la orden original.
+
+    \item \textbf{Consulta de servicios e historial.} Los clientes pueden consultar la información de sus órdenes, diagnósticos, cotizaciones, pagos y garantías. El sistema también conserva un historial de acciones relacionadas con las órdenes.
 \end{itemize}
+
+El desarrollo se organizó con Scrum y el código se administró con Git y GitHub. El tablero Kanban muestra el avance del trabajo en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
+
+\section{Limitaciones}
+
+El sistema ayuda a administrar y consultar los procesos del taller. La información depende de los datos que registran los usuarios y de la disponibilidad del servidor. El entorno local se encuentra configurado con Docker; el despliegue en Hostinger todavía está pendiente.
+
+\subsection{Fuera del alcance}
+
+\begin{itemize}
+    \item \textbf{Venta de productos o accesorios adicionales.} La plataforma no incluye un punto de venta, comercialización de productos ni ventas extra de artículos como fundas, ratones o teclados.
+
+    \item \textbf{Asignación de perfiles privilegiados por parte del cliente.} El registro público asigna el perfil Cliente. El usuario no puede asignarse un perfil de Administrador, Recepción, Técnico o Almacén.
+
+    \item \textbf{Envío externo del código de recuperación personalizado.} El flujo personalizado genera un código temporal, pero no lo envía por correo electrónico ni por SMS.
+
+    \item \textbf{Diagnóstico automático de hardware.} El sistema no ejecuta pruebas físicas ni telemetría. La evaluación y decisión técnica dependen del personal especializado.
+
+    \item \textbf{Procesamiento electrónico de pagos.} No existen integraciones con pasarelas bancarias, tarjetas o terminales físicas. Los importes y pagos se registran como operaciones de control interno.
+
+    \item \textbf{Comprobantes fiscales digitales.} Los documentos generados son comprobantes internos y no cuentan con timbrado fiscal ni integración con autoridades tributarias.
+
+    \item \textbf{Compras y gestión de proveedores.} El sistema no procesa órdenes de compra ni integra negociaciones con proveedores.
+
+    \item \textbf{Asignación automatizada por inteligencia artificial.} Las prioridades se definen según las políticas del taller y no mediante algoritmos inteligentes.
+
+    \item \textbf{Operación sin conectividad.} Al tratarse de una aplicación web centralizada, requiere conexión a la red y disponibilidad del servidor.
+\end{itemize}
+
+\section{Problemática}
+
+Los talleres de reparación necesitan organizar la información de cada servicio. Cuando los datos se guardan en libretas, formatos impresos, hojas de cálculo y aplicaciones distintas, puede ser difícil consultar el historial y coordinar el trabajo.
+
+Durante la recepción pueden omitirse datos como el número de serie, los daños que ya tenía el equipo y los accesorios entregados. Si no se documenta esta información, resulta más difícil aclarar posibles reclamos.
+
+En el diagnóstico y la cotización se necesita registrar la mano de obra, las refacciones y los cambios realizados. Si se detectan fallas adicionales, el taller necesita informar al cliente y registrar su respuesta antes de ampliar el trabajo. El sistema registra la cotización y la respuesta, pero no conserva un historial estructurado de versiones anteriores.
+
+El control de inventario también requiere atención. Si no se registran las reservas, los movimientos de refacciones y los préstamos de herramientas, el personal puede desconocer qué recursos están disponibles para cada orden.
+
+En el área financiera, el registro manual de anticipos, pagos y saldos puede provocar errores. También es necesario aplicar los descuentos de acuerdo con las reglas del taller y conservar el importe registrado.
+
+Para conocer el avance de una reparación, el cliente puede tener que llamar o acudir al taller. Además, si las pruebas finales y la garantía no se relacionan con la orden, es más difícil consultar qué se hizo y qué condiciones aplican.
+
+La información dispersa también dificulta saber quién registró un cambio o una operación. Por esta razón, el proyecto reúne en una aplicación las órdenes, sus documentos y el historial de acciones relacionadas con cada servicio.
 
 \section{Justificación}
 
-La Secretaría del Trabajo y Previsión Social determino \cite{stps}. Que las organizaciones enfrentan serios problemas relacionados con la administración y el almacenamiento de documentos debido al creciente volumen de información con el que trabajan diariamente. Más del 70 \% 
-de las empresas en el país utilizan 
-métodos tradicionales de administración de documentos. La gestión ineficiente aumenta los precios de los negocios y disminuye la productividad. Del mismo modo, los documentos físicos entorpecen a las organizaciones basadas en el gobierno, ya que pierden un 25 \%
-de su tiempo buscando los documentos 
-pertinentes sensibles. El sistema de digitalización y clasificación de esta documentación se convertirá en una solución adecuada en esta área. Frente a esta situación, el Sistema de Digitalización y Clasificación de Documentos surge como una opción novedosa y conveniente para cambiar los procesos analógicos actuales por un modelo digital eficaz. El propósito del sistema que se busca implementar mediante este proyecto es mejorar la gestión documental con la digitalización de archivos físicos, una clasificación automatizada y herramientas de búsqueda integradas. De esta forma, se busca un orden más accesible, seguro y sostenible. Por otro lado, es significativa en términos ecológicos, ya que disminuye la necesidad de ocupar papeles constantemente. Según la SEMARNAT, en 2019 se produjeron 9,317 millones de toneladas de papel en México, lo cual debería suspenderse en la medida de lo posible. Un sistema digital podría reducir el papel en hasta un 70 \%, 
-lo que permitiría al país 
-alcanzar su objetivo de sostenibilidad. Este proyecto se traduce además en beneficios concretos para la operación, como el ahorro monetario que representa prescindir del almacenamiento físico, la prevención de pérdida de los documentos valiosos y un aumento en la productividad permitiendo la ubicación de información en cuestión de segundos. También implica una mejora en la seguridad de los datos con la implementación de encriptación y control de acceso, que resulta crítica sobre todo para el gobierno, la salud y la educación, donde la relevancia de la información debe ser resguardada. This systema ayuda to the empleados that maximize the trabajo horas to eliminate the repetitivo trabajo, as well as the pblicas and privadas agencias in Mexico. Del mismo modo, la sociedad generalmente afecta los servicios ágiles y eficientes y promueve la percepción de la modernización de la organización nacional
+El sistema se desarrolla para reunir en un solo lugar la información que el taller necesita para atender y dar seguimiento a sus servicios.
 
-\section{Alcance y Limitaciones} 
+El sistema utiliza Laravel y PHP 8.4 con el patrón Modelo-Vista-Controlador (MVC). Las contraseñas se guardan mediante hash y los permisos se organizan por perfil: Administrador, Recepción, Técnico, Almacén y Cliente.
 
-Alcances.  
+En el área operativa, el sistema permite registrar órdenes con un folio, datos del equipo y evidencias de recepción. También conserva diagnósticos y cotizaciones, registra la respuesta del cliente y vincula pagos, pruebas finales y garantías con la orden correspondiente.
 
-Este proyecto permite optimizar el proceso de scaneo de  de imágenes  en sus diferentes formatos como (JPG, PNG, entre otros)  y transformarlo a un formato  PDF para generar el texto legible a travez  de  tecnología OCR (Reconocimiento Óptico de Caracteres). con el fin  de facilita la conversión de documentos físicos en archivos digitales que pueden ser almacenados y gestionados fácilmente. 
+En el área administrativa, el sistema registra anticipos, pagos parciales, saldos y descuentos. También permite revisar existencias y registrar reservas y movimientos de refacciones. Estas funciones ayudan al personal a consultar la información del servicio y de los recursos utilizados.
 
+El equipo organizó el desarrollo con Scrum, Git y GitHub, y utilizó un tablero Kanban para dar seguimiento a las tareas. Docker se usa para ejecutar el sistema en el entorno local. El despliegue en Hostinger está previsto, pero aún no se ha realizado.
 
-Limitaciones.  
+El portal permite que los clientes consulten información de sus servicios por medio de un navegador. Así, pueden revisar el estado de sus órdenes y los documentos asociados sin depender únicamente de una consulta presencial.
 
-Dicho sistema se crea con la limitacion de ser usable para una escuela de media superior en el municipio de Texcoco, quien requiere de la funionalidad y facilidad para la transformacion de estos documentos a PDF.
-
-
-
-\section{Estado del Arte} 
-\
-\textbf{TRANSFORMACION DIGITAL Y EFICIENCIA: DIGITALIZACION DE DOCUMENTOS (2021)}
-
- La tesis "Innovación digital y eficiencia: documentos digitales" investiga cómo la digitalización de documentos y la innovación digital pueden implementar soluciones tecnológicas para aumentar la eficiencia de la organización\cite{abrancato2021}. La metodología cualitativa basada en ejemplos de investigación analiza un escenario con procesos de producción de determinación técnica digital y correcto. Por ejemplo, puede obtener rápidamente la distribución de energía y la toma de decisiones de las operaciones utilizando el escáner inteligente y el software de indexación que puede acceder rápidamente a los datos. Los resultados muestran que se logran más productividad, ahorros y gestión más eficiente mediante la implementación de la tecnología apropiada. 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=4cm]{imagenes/proceso ind.png}
-    \caption{Proceso de Indexación de documentos digitalizados.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-
-\textbf{Análisis de las “recomendaciones para proyectos de digitalización de documentos” diseñadas por el Archivo General de la Nación (México) en el contexto de la preservación digital de los documentos de Archivo, (2019 2020)} 
-
- El análisis de consejos sobre el proyecto de digitalización diseñado por el Archivo General (México) del Archivo de "Ensayo" del ensayo (2019-2020) de México (2019-2020) está dirigido al país de México (cebo).\cite{sanchez2022} Y como UNESCO e IFLA. Se ocupa de la importancia de la preservación digital, la tecnología y las tareas imaginativas y sugiere una mejora de las políticas digitales para garantizar la preservación y el acceso de la aprobación de Legacy. En análisis teórico y casos prácticos, la investigación enfatiza la necesidad de equipos interdisciplinarios, estándares de calidad y cooperación institucional para lograr proyectos digitales efectivos. 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/multimedia.png}
-    \caption{Multimedia del Archivo General de la Nación.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-
-\textbf{PROYECTO DE INVESTIGACIÓN: SISTEMA DE CLASIFICACIÓN DOCUMENTAL POR PROCESOS}
-
- Investigación titulada "Sistema de Clasificación Documental por Procesos" establece el estudio de la viabilidad de la clasificación documental de la empresa Global Mensajería S.A.S a partir de su modelo de gestión administrativa, que se encuentra diseñado a partir de los procesos que ha impactado el Sistema de Gestión de la Calidad, SGC.\cite{vega2018} La metodología utilizada es cualitativa y analiza las limitaciones de los tipos de tipos de clasificación documental tradicionales para proponer una clasificación basado en procesos en vez de la estructura orgánico-funcional de la empresa, siendo el resultado su clasificación documental por procesos mediante un análisis de caso a partir de la implementación. Las indicaciones que da en la clasificación por procesos se recomiendan a ser utilizada por cualquier tipo de proceso en la medida en que la selección de procesos a partir del modelo administrativo de Global Mensajería S.A.S.   
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=7cm]{imagenes/portada.png}
-    \caption{Portada del proyecto.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-
-
-
-\textbf{Propuesta de Cuadro General de Clasificación Archivística para la Secretaría de Desarrollo Social del Estado de México}
-
-La tesis "Propuesta de Cuadro General de Clasificación Archivística para la Secretaría de Desarrollo Social del Estado de México" tiene como objetivo desarrollar un sistema eficiente de organización documental para esta institución.\cite{sanchez2022cuadro} La investigación analiza la situación actual de los archivos de trámite dentro de la Secretaría, identificando problemas como el desorden documental y la falta de aplicación de metodologías archivísticas. A través de un enfoque basado en principios archivísticos y normatividad vigente, se propone un Cuadro General de Clasificación Archivística (CGCA) que facilite la recuperación de información, garantice la transparencia y optimice la gestión documental. 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=7cm]{imagenes/portada 2.png}
-    \caption{Portada del proyecto.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-\textbf{Manual de digitalización de documentos}
-
-El Manual de digitalización de documentos del Archivo General de la Nación (AGN) de México establece lineamientos y procedimientos para la digitalización de documentos históricos y administrativos. \cite{agn2022} Su objetivo principal es garantizar la preservación digital de la memoria institucional mediante la implementación de estándares técnicos y normativos. El manual cubre aspectos como criterios de selección de documentos, procesos de digitalización, metadatos, control de calidad, protocolos de almacenamiento y seguridad, así como estrategias para la gestión y preservación de archivos digitales. Además, se apoya en normativas nacionales e internacionales para asegurar la autenticidad, integridad y disponibilidad de los documentos digitalizados. 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth, height=8cm]{imagenes/interfaz.png}
-    \caption{Interfaz del sistema.}
-    \label{fig: tipos de modelo}
-    
-\end{figure}
-
-El presente estado del arte tiene como finalidad identificar, analizar y comparar diversas iniciativas y estudios centrados en la digitalización documental, la preservación de archivos y la eficiencia organizacional, especialmente en el ámbito institucional y gubernamental mexicano. En un contexto donde la gestión efectiva de la información resulta esencial para la transparencia, la modernización administrativa y el acceso ciudadano, comprender los avances, enfoques y herramientas disponibles se vuelve una necesidad prioritaria.
-
-La selección de los proyectos incluidos en este análisis se fundamenta en su relevancia temática, su aplicabilidad al entorno nacional y la diversidad de metodologías y tecnologías empleadas. Estos estudios abordan aspectos como la digitalización masiva, el uso de estándares internacionales, la preservación a largo plazo, la clasificación documental por procesos y la implementación de normativas archivísticas.
-
-El objetivo de este resumen es proporcionar una visión general y comparativa de las prácticas actuales, identificando tanto fortalezas como oportunidades de mejora que sirvan como referencia para el diseño e implementación de nuevas estrategias de digitalización. Asimismo, este análisis permitirá fundamentar teóricamente el desarrollo de un sistema integral de gestión documental que responda a los requerimientos contemporáneos de eficiencia, conservación, accesibilidad y cumplimiento normativo.
-\section{Resumen del Estado del Arte}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-    \begin{table}[H]
-    \centering
-    \resizebox{\textwidth}{!}
-    {\small
-    \begin{tabular}{|L{2.9cm}|L{2.9cm}|L{2.9cm}|L{3.9cm}|L{4.9cm}|}
-    \hline
-    \textbf{Nombre del proyecto} & \textbf{Autores} & \textbf{Tema} & \textbf{Herramientas utilizadas} & \textbf{Descripción} \\
-    \hline
-    Transformación Digital y Eficiencia: Digitalización de Documentos 
-    & A. G. Abrancato 
-    & Digitalización de documentos y eficiencia organizacional  
-    & Escáneres inteligentes, software de indexación, almacenamiento en la nube  
-    & Analiza cómo la digitalización mejora la eficiencia en organizaciones, optimizando procesos y facilitando el acceso a la información. \\
-    \hline
-    Análisis de las recomendaciones para proyectos de digitalización de documentos diseñadas por el AGN (México)  
-    & C. Sánchez Torres 
-    & Preservación digital y digitalización de archivos  
-    & Normativas del AGN, estándares de la UNESCO e IFLA, metodologías de conservación digital  
-    & Evalúa las directrices del AGN para digitalización, comparándolas con estándares internacionales y proponiendo mejoras para su implementación.  \\
-    \hline
-    Sistema de Clasificación Documental por Procesos 
-    & A. D. Vega Alvarán  
-    & Gestión documental y organización de archivos 
-    & Sistema de Gestión de Calidad (SGC), clasificación por procesos  
-    & Propone una clasificación documental basada en procesos organizacionales en lugar de estructuras jerárquicas, optimizando la recuperación de información. \\
-    \hline
-    Propuesta de Cuadro General de Clasificación Archivística para la SEDESEM  
-    & J. A. Sánchez, J. C. Mancera Mejía, D. Cortes Ramírez 
-    & Organización archivística y gestión documental  
-    & Cuadro General de Clasificación Archivística (CGCA), normatividad archivística 
-    & Desarrolla un sistema de clasificación documental para mejorar la organización y acceso a documentos en la Secretaría de Desarrollo Social del Estado de México. \\
-    \hline
-    Manual de digitalización de documentos del AGN  
-    & Archivo General de la Nación (México) 
-    & Digitalización y preservación documental 
-    & Normativas nacionales e internacionales, protocolos de metadatos, control de calidad  
-    & Establece lineamientos para la digitalización de documentos históricos y administrativos, garantizando su conservación y accesibilidad.  \\
-    \hline
-    \end{tabular}
-    }
-    \caption{Información de proyectos}
-    \label{tab:info_proyectos}
-\end{table}
-
-\section{Planteamiento del Problema}
-
-La Escuela Preparatoria Oficial EPO. 293 Augusto César Sandino enfrenta problemas de almacenamiento y gestión documental, lo que dificulta el acceso rápido a la información y afecta la eficiencia administrativa. Actualmente, los documentos se manejan en formatos físicos, lo que conlleva a pérdida de tiempo en la búsqueda de archivos, riesgo de extravío o deterioro de documentos importantes y un alto consumo de papel. 
-
-Además de los problemas organizativos, la falta de un sistema digital eficiente limita la capacidad de la institución para modernizar sus procesos administrativos, afectando su competitividad en un entorno cada vez más digitalizado. La digitalización de documentos no solo optimizaría la gestión interna, sino que también permitiría una planificación más efectiva, promoviendo la sostenibilidad ambiental al reducir el uso de papel. 
-
-En este contexto, el Sistema de Digitalización y Clasificación de Documentos surge como una solución para transformar los procesos administrativos de la escuela. Al implementar esta herramienta, se busca agilizar la consulta de documentos, mejorar la seguridad de la información y aumentar la productividad institucional, garantizando que la EPO. 293 pueda adaptarse a los desafíos del mundo digital y ofrecer un entorno de trabajo más eficiente y sostenible. 
-
-
+En conjunto, el sistema reúne información de clientes, equipos, órdenes, inventario y pagos. Esto facilita que el personal consulte el historial del servicio y que los clientes revisen la información relacionada con sus equipos.
