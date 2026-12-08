@@ -124,6 +124,18 @@
 \contentsline {subsection}{\numberline {3.5.4}Despliegue local y preparación del entorno de alojamiento}{53}{subsection.3.5.4}%
 \contentsline {subsection}{\numberline {3.5.5}Integración y validación final del sistema}{55}{subsection.3.5.5}%
 \contentsline {chapter}{\numberline {4}Resultados}{56}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Conclusiones y recomendaciones}{57}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Conclusiones}{57}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Recomendaciones}{58}{section.5.2}%
+\contentsline {section}{\numberline {4.1}Presentación general de los resultados}{56}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Resultados de los módulos implementados}{57}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Sitio público y autenticación}{57}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Módulo de Administrador}{57}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Módulo de Recepción}{57}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Módulo de Técnico}{57}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Módulo de Almacén}{58}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Módulo de Cliente}{58}{subsection.4.2.6}%
+\contentsline {section}{\numberline {4.3}Resultados de la integración de los procesos}{58}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Resultados de las pruebas del sistema}{59}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Resultados del control de acceso y seguridad}{60}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Resultados del entorno de ejecución}{60}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Conclusiones y recomendaciones}{61}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones}{61}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Recomendaciones}{62}{section.5.2}%
