@@ -96,12 +96,32 @@
 
             <!-- CONTENIDO PRINCIPAL: TABLA DE HISTORIAL DE DISPOSITIVOS Y TICKETS -->
             <main class="flex-grow p-6 space-y-6 text-xs overflow-y-auto">
-                <div class="admin-card p-6 rounded border-l-4 border-[#588157] flex flex-wrap justify-between items-center gap-4">
+                <div class="admin-card p-6 rounded border-l-4 border-[#588157] flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                     <div>
                         <h1 class="dynamic-title text-lg font-bold uppercase tracking-wider font-titulos">Historial de Mis Pedidos y Servicios</h1>
                         <p class="dynamic-muted text-sm mt-1">Listado histórico de todos los equipos ingresados a Soporte Técnico.</p>
                     </div>
-                    <div class="px-4 py-2 admin-box rounded font-bold font-mono">
+
+                    <div class="w-full lg:w-80 relative flex items-center">
+                        <svg class="w-4 h-4 text-[#a3b18a] absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                        </svg>
+                        <input type="text"
+                            id="buscador-cliente-historial"
+                            oninput="filtrarHistorialClienteCodigo(this.value)"
+                            placeholder="Buscar por código (Ej: ST-2026-6255)..."
+                            autocomplete="off"
+                            class="w-full pl-9 pr-8 py-2 bg-[#18261f] border border-[#588157] text-white placeholder-[#a3b18a]/70 text-sm font-mono rounded focus:outline-none focus:border-[#a3b18a] transition-colors">
+                        <button type="button"
+                            id="btn-limpiar-cliente-hist"
+                            onclick="limpiarBusquedaClienteHist()"
+                            title="Limpiar búsqueda"
+                            class="hidden absolute right-2.5 text-[#a3b18a] hover:text-white text-xs font-bold cursor-pointer">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="px-4 py-2 admin-box rounded font-bold font-mono shrink-0">
                         TOTAL REGISTRADO: {{ $ordenes->count() }} EQUIPO(S)
                     </div>
                 </div>
@@ -118,7 +138,7 @@
                                 <th class="py-3 px-3 text-center">Ticket de Entrada</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="tbody-cliente-historial">
                             @forelse($ordenes as $ord)
                                 <tr>
                                     <td class="py-3 px-3 font-bold dynamic-title font-mono">{{ $ord->codigo_servicio }}</td>
@@ -148,9 +168,45 @@
                                     <td colspan="6" class="py-6 text-center dynamic-muted">No tienes ningún pedido o equipo registrado.</td>
                                 </tr>
                             @endforelse
+                        <tr id="vacio-cliente-historial" class="hidden"><td colspan="6" class="py-6 text-center dynamic-muted font-mono text-sm">No se encontró ningún pedido con ese Código de Servicio.</td></tr>
                         </tbody>
                     </table>
                 </div>
+                <script>
+                function filtrarHistorialClienteCodigo(valor) {
+                    const filtro = valor.trim().toUpperCase();
+                    const btn = document.getElementById('btn-limpiar-cliente-hist');
+                    if (btn) btn.classList.toggle('hidden', filtro.length === 0);
+
+                    const tbody = document.getElementById('tbody-cliente-historial');
+                    if (!tbody) return;
+                    const filas = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.id !== 'vacio-cliente-historial' && tr.querySelectorAll('td').length > 1);
+                    let visibles = 0;
+
+                    filas.forEach(function (fila) {
+                        const celdaCodigo = fila.querySelector('td:first-child');
+                        const codigo = celdaCodigo ? celdaCodigo.textContent.trim().toUpperCase() : '';
+                        if (filtro === '' || codigo.includes(filtro)) {
+                            fila.classList.remove('hidden');
+                            visibles++;
+                        } else {
+                            fila.classList.add('hidden');
+                        }
+                    });
+
+                    const vacio = document.getElementById('vacio-cliente-historial');
+                    if (vacio) vacio.classList.toggle('hidden', visibles > 0 || filas.length === 0);
+                }
+
+                function limpiarBusquedaClienteHist() {
+                    const input = document.getElementById('buscador-cliente-historial');
+                    if (input) {
+                        input.value = '';
+                        filtrarHistorialClienteCodigo('');
+                        input.focus();
+                    }
+                }
+                </script>
             </main>
         </div>
     </div>
