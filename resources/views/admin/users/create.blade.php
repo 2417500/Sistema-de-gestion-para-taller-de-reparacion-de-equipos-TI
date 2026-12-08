@@ -14,21 +14,21 @@
                 <h2 class="text-headline-sm font-bold text-white uppercase tracking-wider">
                     Alta de Nuevo Empleado (Personal de Taller)
                 </h2>
-                <p class="text-xs text-on-surface-variant font-mono">
+                <p class="text-sm text-on-surface-variant font-mono">
                     Crea credenciales operativas para Recepción, Técnico o Almacén.
                 </p>
             </div>
         </div>
 
         @if (session('success'))
-            <div class="bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 p-4 rounded mb-6 font-mono text-xs flex items-center gap-2">
+            <div class="bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 p-4 rounded mb-6 font-mono text-sm flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">check_circle</span>
                 <span>{{ session('success') }}</span>
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="bg-red-950/80 border border-red-500/50 text-red-300 p-4 rounded mb-6 font-mono text-xs">
+            <div class="bg-red-950/80 border border-red-500/50 text-red-300 p-4 rounded mb-6 font-mono text-sm">
                 <ul class="list-disc pl-5 space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>

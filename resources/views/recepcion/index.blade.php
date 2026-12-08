@@ -4,7 +4,7 @@
 @section('page-title', 'Nueva Orden de Recepción')
 
 @section('content')
-<div class="max-w-5xl mx-auto space-y-6 font-mono text-xs">
+<div class="max-w-5xl mx-auto space-y-6 font-mono text-sm">
     
     @if (session('error'))
         <div class="bg-rose-950/80 border border-rose-500/50 text-rose-300 p-4 rounded flex items-center gap-2">
@@ -21,17 +21,17 @@
                 <h2 class="text-sm font-bold text-white uppercase tracking-wider">1. INFORMACIÓN DEL CLIENTE</h2>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <span id="cliente-status" class="hidden px-2.5 py-1 text-[10px] font-extrabold border rounded uppercase bg-[#344e41] border-[#588157] text-[#dad7cd]">
+                    <span id="cliente-status" class="hidden px-2.5 py-1 text-xs font-extrabold border rounded uppercase bg-[#344e41] border-[#588157] text-[#dad7cd]">
                         CLIENTE EXISTENTE SELECCIONADO
                     </span>
 
                     <button type="button" id="btn-limpiar-cliente"
-                        class="hidden px-2.5 py-1 text-[10px] font-bold uppercase rounded border border-[#588157] text-[#dad7cd] bg-[#16241d] hover:bg-[#3a5a40] transition-colors">
+                        class="hidden px-2.5 py-1 text-xs font-bold uppercase rounded border border-[#588157] text-[#dad7cd] bg-[#16241d] hover:bg-[#3a5a40] transition-colors">
                         X Nuevo Cliente
                     </button>
 
                     <button type="button" id="btn-toggle-clientes"
-                        class="px-3 py-1.5 text-[11px] font-extrabold uppercase rounded bg-[#588157] text-[#dad7cd] border border-[#a3b18a] hover:bg-[#3a5a40] transition-colors shadow cursor-pointer">
+                        class="px-3 py-1.5 text-[13px] font-extrabold uppercase rounded bg-[#588157] text-[#dad7cd] border border-[#a3b18a] hover:bg-[#3a5a40] transition-colors shadow cursor-pointer">
                         + AGREGAR CLIENTE EXISTENTE
                     </button>
                 </div>
@@ -39,11 +39,11 @@
 
             <!-- PANEL DESPLEGABLE DE CLIENTES EXISTENTES -->
             <div id="panel-clientes-existentes" class="hidden p-4 rounded border border-[#588157] bg-[#16241d] space-y-3">
-                <div class="flex items-center justify-between">
-                    <label for="buscador-clientes-lista" class="text-[11px] font-bold uppercase text-[#dad7cd]">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <label for="buscador-clientes-lista" class="text-[13px] font-bold uppercase text-[#dad7cd]">
                         Buscar Cliente Registrado (Nombre, Correo o Teléfono):
                     </label>
-                    <button type="button" id="btn-cerrar-clientes" class="text-[10px] uppercase font-bold text-[#a3b18a] hover:text-white cursor-pointer">
+                    <button type="button" id="btn-cerrar-clientes" class="text-sm uppercase font-bold text-[#a3b18a] hover:text-white cursor-pointer">
                         Cerrar [X]
                     </button>
                 </div>
@@ -61,13 +61,13 @@
                             data-search="{{ strtolower($cli->name . ' ' . $cli->email . ' ' . ($cli->telefono ?? '')) }}"
                             class="item-cliente-existente w-full text-left px-3 py-2.5 hover:bg-[#3a5a40] transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 cursor-pointer">
                             <div>
-                                <span class="font-bold text-white text-xs">{{ $cli->name }}</span>
-                                <span class="text-[11px] text-[#a3b18a] ml-2">({{ $cli->email }})</span>
+                                <span class="font-bold text-white text-sm">{{ $cli->name }}</span>
+                                <span class="text-[13px] text-[#a3b18a] ml-2">({{ $cli->email }})</span>
                             </div>
-                            <span class="text-[11px] font-mono text-[#dad7cd]">Tel: {{ $cli->telefono ?? 'Sin teléfono' }}</span>
+                            <span class="text-[13px] font-mono text-[#dad7cd]">Tel: {{ $cli->telefono ?? 'Sin teléfono' }}</span>
                         </button>
                     @empty
-                        <div class="p-3 text-center text-[#a3b18a] text-xs">No hay clientes registrados aún en el sistema.</div>
+                        <div class="p-3 text-center text-[#a3b18a] text-sm">No hay clientes registrados aún en el sistema.</div>
                     @endforelse
                 </div>
             </div>
@@ -76,21 +76,21 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Correo Electrónico *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Correo Electrónico *</label>
                     <input type="email" id="cliente_email" name="cliente_email" required value="{{ old('cliente_email') }}" autocomplete="off"
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none transition-colors"
                         placeholder="ejemplo@correo.com">
                 </div>
 
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Nombre Completo *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Nombre Completo *</label>
                     <input type="text" id="cliente_name" name="cliente_name" required value="{{ old('cliente_name') }}" autocomplete="off"
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none transition-colors"
                         placeholder="Nombre y Apellidos">
                 </div>
 
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Teléfono de Contacto *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Teléfono de Contacto *</label>
                     <input type="text" id="cliente_telefono" name="cliente_telefono" required value="{{ old('cliente_telefono') }}" autocomplete="off"
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none transition-colors"
                         placeholder="5512345678">
@@ -104,7 +104,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Tipo de Equipo *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Tipo de Equipo *</label>
                     <select name="tipo_equipo" required class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                         <option value="Laptop">Laptop</option>
                         <option value="PC de Escritorio">PC de Escritorio</option>
@@ -116,19 +116,19 @@
                 </div>
 
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Marca *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Marca *</label>
                     <input type="text" name="marca" required value="{{ old('marca') }}" placeholder="Dell, HP, Lenovo..."
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Modelo *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Modelo *</label>
                     <input type="text" name="modelo" required value="{{ old('modelo') }}" placeholder="Inspiron 15, ThinkPad..."
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">N?mero de Serie / IMEI *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">N?mero de Serie / IMEI *</label>
                     <input type="text" name="numero_serie" required value="{{ old('numero_serie') }}" placeholder="SN-XXXXXX"
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                 </div>
@@ -136,7 +136,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Tipo de Servicio *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Tipo de Servicio *</label>
                     <select name="tipo_servicio" required class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                         <option value="Diagnostico">Diagnóstico</option>
                         <option value="Reparacion">Reparación Directa</option>
@@ -146,7 +146,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Nivel de Prioridad *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Nivel de Prioridad *</label>
                     <select name="prioridad" required class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                         <option value="NORMAL">NORMAL (Estándar)</option>
                         <option value="URGENTE">URGENTE (Prioridad Alta)</option>
@@ -154,14 +154,14 @@
                 </div>
 
                 <div>
-                    <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Fecha Límite Sugerida *</label>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Fecha Límite Sugerida *</label>
                     <input type="date" id="fecha_limite" name="fecha_limite" value="{{ date('Y-m-d', strtotime('+3 days')) }}" min="{{ date('Y-m-d') }}" required
                         class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">
                 </div>
             </div>
 
             <div>
-                <label class="block text-[#8a8e9b] uppercase text-[10px] mb-1 font-bold">Falla Reportada & Estado Físico Inicial *</label>
+                <label class="block text-[#8a8e9b] uppercase text-sm mb-1 font-bold">Falla Reportada & Estado Físico Inicial *</label>
                 <textarea name="falla_reportada" rows="3" required placeholder="Describe lo que reporta el cliente, rayones, golpes o detalles del equipo..."
                     class="w-full bg-[#181a20] border border-[#2d3038] text-white p-2.5 rounded focus:border-[#588157] focus:outline-none">{{ old('falla_reportada') }}</textarea>
             </div>
@@ -173,15 +173,15 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="space-y-2">
-                    <label class="block text-white font-bold uppercase text-[11px]">Fotografías del Equipo (Carcasa, Pantalla, Serie)</label>
+                    <label class="block text-white font-bold uppercase text-[13px]">Fotografías del Equipo (Carcasa, Pantalla, Serie)</label>
                     <input type="file" name="fotos_equipo[]" multiple accept="image/*"
-                        class="w-full bg-[#181a20] border border-[#2d3038] text-[#8a8e9b] p-2 rounded file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-bold file:bg-[#588157] file:text-[#dad7cd]">
+                        class="w-full bg-[#181a20] border border-[#2d3038] text-[#8a8e9b] p-2 rounded file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#588157] file:text-[#dad7cd]">
                 </div>
 
                 <div class="space-y-2">
-                    <label class="block text-white font-bold uppercase text-[11px]">Fotografías Extras (Cargador, Mochila, Funda)</label>
+                    <label class="block text-white font-bold uppercase text-[13px]">Fotografías Extras (Cargador, Mochila, Funda)</label>
                     <input type="file" name="fotos_extras[]" multiple accept="image/*"
-                        class="w-full bg-[#181a20] border border-[#2d3038] text-[#8a8e9b] p-2 rounded file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-bold file:bg-[#588157] file:text-[#dad7cd]">
+                        class="w-full bg-[#181a20] border border-[#2d3038] text-[#8a8e9b] p-2 rounded file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#588157] file:text-[#dad7cd]">
                 </div>
             </div>
         </div>

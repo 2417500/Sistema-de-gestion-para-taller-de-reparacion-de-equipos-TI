@@ -190,7 +190,7 @@
                     </div>
                     <div class="text-left">
                         <span class="font-titulos font-bold tracking-wider dynamic-title uppercase block text-base leading-none">TecnoFix Solutions</span>
-                        <span class="badge-terminal text-[9px] font-subtitulos uppercase bg-[#344e41] text-[#a3b18a] px-1.5 py-0.5 border border-[#588157] rounded inline-block mt-1">SoporTec // Terminal</span>
+                        <span class="badge-terminal text-xs font-subtitulos uppercase bg-[#344e41] text-[#a3b18a] px-1.5 py-0.5 border border-[#588157] rounded inline-block mt-1">SoporTec // Terminal</span>
                     </div>
                 </a>
             </div>
@@ -201,7 +201,7 @@
             </div>
 
             <!-- Telemetría al pie -->
-            <div class="mt-6 text-center text-[10px] font-mono dynamic-muted">
+            <div class="mt-6 text-center text-sm font-mono dynamic-muted">
                 <span>[SEC-ENCRYPT: TLS 1.3] // BANCO DE CONTROL INDUSTRIAL</span>
             </div>
         </div>

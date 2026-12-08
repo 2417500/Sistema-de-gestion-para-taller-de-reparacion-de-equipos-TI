@@ -4,9 +4,9 @@
 @section('page-title', 'Banco Técnico // Hoja de Trabajo')
 
 @section('content')
-<div class="max-w-4xl mx-auto space-y-6 font-mono text-xs">
+<div class="max-w-4xl mx-auto space-y-6 font-mono text-sm">
     <div class="noir-card bg-[#111318] p-6 border border-[#2d3038]">
-        <div class="flex justify-between items-center pb-4 border-b border-[#2d3038] mb-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-[#2d3038] mb-6">
             <div>
                 <h2 class="text-base font-bold text-[#ffb800] uppercase">
                     ORDEN: {{ $orden->codigo_servicio }}
@@ -42,13 +42,13 @@
                 <div>
                     <label class="block font-bold uppercase text-[#8a8e9b] mb-2">Evidencias / Fotos del Técnico (Visible para el Cliente)</label>
                     <input type="file" name="fotos_diagnostico[]" id="fotos_diagnostico" multiple accept="image/*" onchange="previsualizarEvidencias(this)" class="w-full bg-[#16181f] border border-[#2d3038] rounded p-2.5 text-[#c4c6cf] file:mr-4 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#588157] file:text-white hover:file:bg-[#a3b18a] hover:file:text-black cursor-pointer">
-                    <div id="preview_evidencias" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 hidden"></div>
+                    <div id="preview_evidencias" class="grid grid-cols-1 md:grid-cols-2 sm:grid-cols-4 gap-3 mt-3 hidden"></div>
                 </div>
             </div>
 
             <!-- SELECTOR DE ALMACÉN & REFACCIONES -->
             <div class="bg-[#16181f] p-4 rounded border border-[#2d3038] space-y-4">
-                <div class="flex justify-between items-center border-b border-[#2d3038] pb-2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#2d3038] pb-2">
                     <h3 class="text-[#ffb800] font-bold uppercase">Solicitud de Refacciones a Almacén:</h3>
                     <button type="button" id="btn_add_refaccion" class="px-3 py-1 bg-[#ffb800]/20 text-[#ffb800] border border-[#ffb800]/40 font-bold rounded hover:bg-[#ffb800]/30 transition-colors">
                         + AGREGAR OTRA REFACCIÓN
@@ -99,13 +99,13 @@
                     <span>COSTO TOTAL COTIZADO:</span>
                     <span id="txt_total" class="text-[#ffb800]">$0.00 MXN</span>
                 </div>
-                <div class="flex justify-between text-[#8a8e9b] text-xs">
+                <div class="flex justify-between text-[#8a8e9b] text-sm">
                     <span>ANTICIPO MÍNIMO REQUERIDO (50%):</span>
                     <span id="txt_anticipo" class="text-emerald-400 font-bold">$0.00 MXN</span>
                 </div>
             </div>
 
-            <div class="flex justify-between items-center pt-4 border-t border-[#2d3038]">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-4 border-t border-[#2d3038]">
                 <a href="{{ route('banco.index') }}" class="text-[#8a8e9b] hover:text-white">← Volver al Banco</a>
                 <button type="submit" class="px-6 py-3 bg-[#588157] text-white font-bold uppercase rounded hover:bg-[#a3b18a] hover:text-black transition-colors">
                     GENERAR COTIZACIÓN Y ENVIAR AL CLIENTE

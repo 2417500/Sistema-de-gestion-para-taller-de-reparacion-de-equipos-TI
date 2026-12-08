@@ -3,7 +3,7 @@
     <x-auth-session-status class="mb-4 text-emerald-400 font-mono text-xs" :status="session('status')" />
 
     @if (session('success'))
-        <div class="mb-4 p-3 bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-mono text-xs rounded">
+        <div class="mb-4 p-3 bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-mono text-sm rounded">
             {{ session('success') }}
         </div>
     @endif
@@ -22,7 +22,7 @@
 
         <!-- MÉTODO DE RECUPERACIÓN -->
         <div>
-            <label for="metodo" class="block text-xs font-bold uppercase dynamic-muted font-subtitulos mb-1">
+            <label for="metodo" class="block text-sm font-bold uppercase dynamic-muted font-subtitulos mb-1">
                 MÉTODO DE RECUPERACIÓN *
             </label>
             <select id="metodo" name="metodo" 
@@ -35,7 +35,7 @@
 
         <!-- INPUT DE CELULAR O CORREO -->
         <div>
-            <label for="contacto" class="block text-xs font-bold uppercase dynamic-muted font-subtitulos mb-1">
+            <label for="contacto" class="block text-sm font-bold uppercase dynamic-muted font-subtitulos mb-1">
                 INGRESA TU CELULAR O CORREO *
             </label>
             <input id="contacto" type="text" name="contacto" required autofocus
@@ -47,14 +47,14 @@
         <!-- BOTÓN CON LA NUEVA PALETA VERDE CORPORATIVA -->
         <div class="pt-2">
             <button type="submit" 
-                    class="w-full py-3 bg-[#a3b18a] text-[#344e41] font-bold text-xs uppercase tracking-wider rounded hover:bg-[#588157] hover:text-white transition-colors shadow">
+                    class="w-full py-3 bg-[#a3b18a] text-[#344e41] font-bold text-sm uppercase tracking-wider rounded hover:bg-[#588157] hover:text-white transition-colors shadow">
                 GENERAR CÓDIGO DE SEGURIDAD
             </button>
         </div>
 
         <!-- ENLACE REGRESO -->
         <div class="text-center pt-2">
-            <a href="{{ route('login') }}" class="dynamic-muted hover:underline text-xs font-subtitulos transition-colors">
+            <a href="{{ route('login') }}" class="dynamic-muted hover:underline text-sm font-subtitulos transition-colors">
                 ← Volver a Identificación de Terminal
             </a>
         </div>
