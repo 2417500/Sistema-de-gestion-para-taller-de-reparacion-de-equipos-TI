@@ -166,6 +166,11 @@
                                 <input type="text" name="telefono" value="{{ old('telefono', Auth::user()->cliente->telefono ?? Auth::user()->telefono ?? '') }}" required class="w-full rounded p-3 outline-none">
                             </div>
 
+                            <div>
+                                <label class="block font-subtitulos uppercase dynamic-muted mb-2">Contraseña Actual (requerida solo si cambias tu correo)</label>
+                                <input type="password" name="current_password" autocomplete="current-password" placeholder="Ingresa tu contraseña actual si modificas tu correo" class="w-full rounded p-3 outline-none">
+                            </div>
+
                             <div class="pt-4 border-t border-[#588157]/50 flex justify-end">
                                 <button type="submit" class="px-6 py-3 rounded bg-[#588157] text-white font-bold font-subtitulos uppercase tracking-wider hover:bg-[#a3b18a] hover:text-[#1d2e26] transition-colors">
                                     Actualizar Mis Datos

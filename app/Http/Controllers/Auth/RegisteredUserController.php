@@ -79,7 +79,7 @@ class RegisteredUserController extends Controller
         $user->email = $request->email;
         $user->telefono = $request->telefono;
         $user->password = Hash::make($request->password);
-        $user->role_id = $roleId;
+        $user->role_id = $roleCliente->id ?? 5;
         $user->activo = true;
         $user->save();
 
