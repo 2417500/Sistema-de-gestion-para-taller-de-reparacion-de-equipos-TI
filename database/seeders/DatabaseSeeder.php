@@ -104,5 +104,21 @@ class DatabaseSeeder extends Seeder
                 'stock_disponible' => 8,
             ]
         );
+    
+        // 9. Sincronizar inventario unificado
+        if (\Illuminate\Support\Facades\Schema::hasTable('inventario')) {
+            \Illuminate\Support\Facades\DB::table('inventario')->updateOrInsert(
+                ['sku' => 'HERR-001'],
+                ['nombre' => 'Kit de Desarmadores de Precisión', 'tipo' => 'HERRAMIENTA', 'categoria' => 'Herramientas', 'stock_actual' => 5, 'stock_minimo' => 2, 'precio_unitario' => 450.00, 'updated_at' => now(), 'created_at' => now()]
+            );
+            \Illuminate\Support\Facades\DB::table('inventario')->updateOrInsert(
+                ['sku' => 'HERR-002'],
+                ['nombre' => 'Pasta Térmica Arctic MX-4', 'tipo' => 'HERRAMIENTA', 'categoria' => 'Insumos', 'stock_actual' => 10, 'stock_minimo' => 3, 'precio_unitario' => 180.00, 'updated_at' => now(), 'created_at' => now()]
+            );
+            \Illuminate\Support\Facades\DB::table('inventario')->updateOrInsert(
+                ['sku' => 'REF-001'],
+                ['nombre' => 'Pantalla LED 15.6 pulgadas FHD', 'tipo' => 'REFACCION', 'categoria' => 'Pantallas', 'stock_actual' => 8, 'stock_minimo' => 2, 'precio_unitario' => 1200.00, 'updated_at' => now(), 'created_at' => now()]
+            );
+        }
     }
 }

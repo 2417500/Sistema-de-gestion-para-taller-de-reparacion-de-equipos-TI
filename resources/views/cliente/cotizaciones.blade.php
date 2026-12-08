@@ -119,8 +119,7 @@
 
                 @php
                     $cotizacionesPendientes = $ordenes->filter(function($o) {
-                        $esCotizada = in_array($o->estado, ['Cotizado', 'En_Proceso']);
-                        return $esCotizada && ($o->costo_total ?? 0) > 0 && !str_contains($o->falla_reportada ?? '', '[ESTADO COTIZACIÓN]: ACEPTADA');
+                        return strtolower(trim((string)$o->estado)) === 'cotizado' && ($o->costo_total ?? 0) > 0;
                     });
                 @endphp
 
@@ -205,7 +204,7 @@
 
                                     <div class="flex justify-between text-sm font-bold pt-1">
                                         <span class="dynamic-title">TOTAL ESTIMADO DE REPARACIÓN:</span>
-                                        <span class="dynamic-title font-mono">${{ number_format($cotizacion->costo_total ?? 0, 2) }} MXN</span>
+                                        <div class="text-right">@if(($cotizacion->descuento_monto ?? 0) > 0)<span class="block text-xs text-emerald-400">Dcto. Fidelidad (15%): -${{ number_format($cotizacion->descuento_monto, 2) }} MXN</span>@endif<span class="dynamic-title font-mono">${{ number_format($cotizacion->costo_total ?? 0, 2) }} MXN</span></div>
                                     </div>
                                     <div class="flex justify-between text-sm text-emerald-400 font-bold">
                                         <span>ANTICIPO REQUERIDO (50%):</span>
