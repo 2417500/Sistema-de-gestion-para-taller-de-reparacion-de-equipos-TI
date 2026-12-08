@@ -42,7 +42,7 @@
         $mapRoles = [1 => 'administrador', 2 => 'recepcion', 3 => 'tecnico', 4 => 'almacen', 5 => 'cliente'];
         $rNom = $mapRoles[$uAuth->role_id ?? $uAuth->rol_id ?? 5] ?? '';
     }
-    $esAdminVista = in_array(strtolower(trim($rNom)), ['admin', 'administrador']);
+    $esAdminVista = in_array(strtolower(trim($rNom)), ['admin', 'administrador', 'recepcion', 'recepcionista']);
 @endphp
             @if($esAdminVista)
                 <div class="w-full sm:w-80 relative flex items-center">

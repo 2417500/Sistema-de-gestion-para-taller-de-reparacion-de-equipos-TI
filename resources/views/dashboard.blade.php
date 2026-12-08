@@ -76,7 +76,7 @@
                     $mapRoles = [1 => 'administrador', 2 => 'recepcion', 3 => 'tecnico', 4 => 'almacen', 5 => 'cliente'];
                     $rNom = $mapRoles[$uAuth->role_id ?? $uAuth->rol_id ?? 5] ?? '';
                 }
-                $esAdminDash = in_array(strtolower(trim($rNom)), ['admin', 'administrador']);
+                $esAdminDash = in_array(strtolower(trim($rNom)), ['admin', 'administrador', 'recepcion', 'recepcionista']);
             @endphp
 
             @if($esAdminDash)
