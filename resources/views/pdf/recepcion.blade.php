@@ -174,7 +174,7 @@
         if (!function_exists('obtenerBase64SiExiste')) {
             function obtenerBase64SiExiste($fotoPath) {
                 if (!is_string($fotoPath) || empty(trim($fotoPath))) return null;
-                $fotoLimpia = ltrim(trim(str_replace('\', '/', $fotoPath)), '/');
+                $fotoLimpia = ltrim(trim(str_replace('\\', '/', $fotoPath)), '/');
                 $base = realpath(storage_path('app/public'));
                 if (!$base) return null;
 
