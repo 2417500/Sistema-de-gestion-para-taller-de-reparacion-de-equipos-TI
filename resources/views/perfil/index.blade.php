@@ -94,5 +94,55 @@
             </div>
         </form>
     </div>
+
+    <!-- CAMBIO DE CONTRASEÑA -->
+    <div class="noir-card bg-[#111318] border border-[#2d3038] p-8 rounded">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-[#2d3038]">
+            <svg class="w-6 h-6 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            <div>
+                <h2 class="text-base font-bold text-white uppercase tracking-wider">
+                    SEGURIDAD Y CAMBIO DE CONTRASEÑA
+                </h2>
+                <p class="text-[13px] text-[#8a8e9b]">
+                    Actualiza tu clave de acceso en cualquier momento (mínimo 8 caracteres; acepta letras, números y signos).
+                </p>
+            </div>
+        </div>
+
+        <form action="{{ route('perfil.password.update') }}" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+
+            <div>
+                <label class="block text-[#8a8e9b] uppercase text-sm mb-1.5 font-bold">Contraseña Actual *</label>
+                <input type="password" name="current_password" required autocomplete="current-password"
+                    placeholder="Ingresa tu contraseña actual"
+                    class="w-full bg-[#181a20] border border-[#2d3038] text-white p-3 rounded focus:border-[#588157] focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1.5 font-bold">Nueva Contraseña *</label>
+                    <input type="password" name="password" required minlength="8" autocomplete="new-password"
+                        placeholder="Mínimo 8 caracteres"
+                        class="w-full bg-[#181a20] border border-[#2d3038] text-white p-3 rounded focus:border-[#588157] focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[#8a8e9b] uppercase text-sm mb-1.5 font-bold">Confirmar Nueva Contraseña *</label>
+                    <input type="password" name="password_confirmation" required minlength="8" autocomplete="new-password"
+                        placeholder="Repite la nueva contraseña"
+                        class="w-full bg-[#181a20] border border-[#2d3038] text-white p-3 rounded focus:border-[#588157] focus:outline-none">
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-[#2d3038] flex justify-end">
+                <button type="submit" style="color: #ffffff;"
+                    class="px-6 py-3 rounded bg-[#588157] !text-white font-extrabold uppercase tracking-wider hover:bg-[#a3b18a] hover:text-[#1d2e26] transition-colors">
+                    CAMBIAR CONTRASEÑA
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
 @endsection
