@@ -23,7 +23,7 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::get('/seguimiento', function () {
+Route::middleware('throttle:15,1')->get('/seguimiento', function () {
     $codigo = request('codigo');
     $orden = null;
     $refaccionesCotizadas = [];
@@ -49,7 +49,7 @@ Route::get('/seguimiento', function () {
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
             ->leftJoin('users', 'clientes.user_id', '=', 'users.id')
             ->select(
-                'orden_servicios.*',
+                'orden_servicios.*', 'equipos.cliente_id',
                 'equipos.marca',
                 'equipos.modelo',
                 'equipos.numero_serie',
@@ -90,11 +90,18 @@ Route::post('/cotizacion/responder', function () {
     if (!$ordenCheck || ($ordenCheck->user_id !== Auth::id() && !in_array($rolActual, ['admin', 'administrador', 'recepcion']))) {
         abort(403, 'No tienes autorización para responder esta cotización.');
     }
-    $ordenId = request('orden_id');
+    request()->validate([
+        'orden_id' => 'required|integer',
+        'accion' => 'required|in:aceptar,rechazar',
+        'nota_cliente' => 'nullable|string|max:1000',
+    ]);
     $accion = request('accion');
-    $nota = request('nota_cliente');
+    $nota = trim((string)request('nota_cliente', ''));
 
     $ordenActual = DB::table('orden_servicios')->where('id', $ordenId)->first();
+    if (!$ordenActual || strtolower($ordenActual->estado) !== 'cotizado') {
+        return back()->with('error', 'Esta orden no tiene una cotización pendiente de respuesta.');
+    }
     $notaActualizada = ($ordenActual->falla_reportada ?? '') . "\n\n[Respuesta Cliente " . date('Y-m-d H:i') . "]: " . $nota;
 
     if ($accion === 'rechazar') {
@@ -127,7 +134,7 @@ Route::get('/recepcion/imprimir/{id}', function ($id) {
         ->leftJoin('users as cliente_user', 'clientes.user_id', '=', 'cliente_user.id')
         ->leftJoin('users as recepcion_user', 'orden_servicios.recepcion_id', '=', 'recepcion_user.id')
         ->select(
-            'orden_servicios.*',
+            'orden_servicios.*', 'equipos.cliente_id',
             'equipos.marca',
             'equipos.modelo',
             'equipos.numero_serie',
@@ -151,7 +158,7 @@ Route::get('/forgot-password-custom', function () {
     return view('auth.forgot-password-custom');
 })->middleware('guest')->name('password.custom.request');
 
-Route::post('/forgot-password-custom/send', function () {
+Route::middleware('throttle:5,10')->post('/forgot-password-custom/send', function () {
     $metodo = request('metodo');
     $contacto = trim(request('contacto'));
 
@@ -161,12 +168,13 @@ Route::post('/forgot-password-custom/send', function () {
         ->first();
 
     if (!$user) {
-        return back()->with('error', 'No encontramos ninguna cuenta registrada asociada a este correo o teléfono.');
+        session(['reset_user_id' => 0, 'reset_codigo' => Hash::make(bin2hex(random_bytes(16))), 'reset_expires_at' => now()->addMinutes(10)->timestamp, 'reset_attempts' => 0, 'reset_metodo' => $metodo, 'reset_contacto' => $contacto]);
+        return redirect()->route('password.custom.verify')->with('success', 'Si los datos coinciden con una cuenta activa, hemos enviado un código de verificación válido por 10 minutos.');
     }
 
-    $codigo = str_pad(rand(100000, 999999), 6, '0', STR_PAD_LEFT);
+    $codigo = str_pad(random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
 
-    \Illuminate\Support\Facades\Log::info("SOPORTEC_RESET_CODE user_id={$user->id} code={$codigo}");
+        // Código OTP generado de forma segura (no se registra en logs por seguridad)
 
     session([
         'reset_user_id' => $user->id,
@@ -188,7 +196,7 @@ Route::get('/forgot-password-custom/verify', function () {
     return view('auth.verify-code-custom');
 })->middleware('guest')->name('password.custom.verify');
 
-Route::post('/forgot-password-custom/reset', function () {
+Route::middleware('throttle:5,10')->post('/forgot-password-custom/reset', function () {
     $codigoIngresado = trim(request('codigo'));
     $password = request('password');
     $passwordConfirmation = request('password_confirmation');
@@ -200,7 +208,7 @@ Route::post('/forgot-password-custom/reset', function () {
     $attempts = intval(session('reset_attempts', 0));
 
     if (now()->timestamp > $expiresAt || $attempts >= 5) {
-        session()->forget(['reset_user_id', 'reset_codigo', 'reset_expires_at', 'reset_attempts', 'reset_metodo', 'reset_contacto']);
+        session()->forget(['reset_user_id', 'reset_codigo', 'reset_code_hash', 'reset_expires_at', 'reset_attempts', 'reset_metodo', 'reset_contacto', 'reset_channel']);
         return redirect()->route('password.custom.request')
             ->with('error', 'El código ha expirado o superaste el límite de 5 intentos. Solicita uno nuevo.');
     }
@@ -219,7 +227,7 @@ Route::post('/forgot-password-custom/reset', function () {
         'updated_at' => now()
     ]);
 
-    session()->forget(['reset_user_id', 'reset_codigo', 'reset_metodo', 'reset_contacto']);
+    session()->forget(['reset_user_id', 'reset_codigo', 'reset_code_hash', 'reset_expires_at', 'reset_attempts', 'reset_metodo', 'reset_contacto', 'reset_channel']);
 
     return redirect()->route('login')->with('success', '¡Contraseña actualizada exitosamente! Ya puedes iniciar sesión con tu nueva clave.');
 })->middleware('guest')->name('password.custom.reset');
@@ -256,7 +264,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             $ordenes = DB::table('orden_servicios')
                 ->join('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
                 ->where('equipos.cliente_id', $cliente->id ?? 0)
-                ->select('orden_servicios.*', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
+                ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
                 ->orderBy('orden_servicios.id', 'desc')
                 ->get();
 
@@ -273,7 +281,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->leftJoin('users as cliente_user', 'clientes.user_id', '=', 'cliente_user.id')
             ->leftJoin('users as tecnico', 'orden_servicios.tecnico_id', '=', 'tecnico.id')
             ->select(
-                'orden_servicios.*',
+                'orden_servicios.*', 'equipos.cliente_id',
                 'equipos.marca',
                 'equipos.modelo',
                 'equipos.numero_serie',
@@ -299,7 +307,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         }
 
         $cliente = DB::table('users')
-            ->leftJoin('roles', 'users.role_id', '=', 'roles.id')
+            ->join('roles', 'users.role_id', '=', 'roles.id')->whereRaw('LOWER(roles.nombre) = ?', ['cliente'])
             ->where(function($q) use ($term) {
                 $q->where('users.email', 'LIKE', "%{$term}%")
                   ->orWhere('users.telefono', 'LIKE', "%{$term}%")
@@ -327,19 +335,30 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::put('/cliente/perfil', function () {
         $user = Auth::user();
+        $nuevoEmail = trim((string)request('email', $user->email));
+        $cambioEmail = strtolower($nuevoEmail) !== strtolower($user->email);
 
-        request()->validate([
+        $rules = [
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'telefono' => 'required|string|max:20',
-        ]);
+        ];
+        if ($cambioEmail) {
+            $rules['current_password'] = 'required|current_password';
+        }
+        request()->validate($rules);
 
-        DB::table('users')->where('id', $user->id)->update([
+        $datosUpdate = [
             'name' => request('name'),
-            'email' => request('email'),
+            'email' => $nuevoEmail,
             'telefono' => request('telefono'),
             'updated_at' => now(),
-        ]);
+        ];
+        if ($cambioEmail) {
+            $datosUpdate['email_verified_at'] = null;
+        }
+
+        DB::table('users')->where('id', $user->id)->update($datosUpdate);
 
         DB::table('clientes')->where('user_id', $user->id)->update([
             'updated_at' => now(),
@@ -356,7 +375,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         $ordenes = DB::table('orden_servicios')
             ->join('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->where('equipos.cliente_id', $cliente->id ?? 0)
-            ->select('orden_servicios.*', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
+            ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
             ->orderBy('orden_servicios.id', 'desc')
             ->get();
 
@@ -380,7 +399,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         $ordenes = DB::table('orden_servicios')
             ->join('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->where('equipos.cliente_id', $cliente->id ?? 0)
-            ->select('orden_servicios.*', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
+            ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
             ->orderBy('orden_servicios.id', 'desc')
             ->get();
 
@@ -503,54 +522,98 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // ALMACÉN ENVÍA HERRAMIENTA Y DESCUENTA STOCK
     Route::post('/almacen/herramientas/enviar/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
-        $prestamo = DB::table('prestamos_herramientas')->where('id', $id)->first();
-        if ($prestamo) {
-            $item = DB::table('inventario')->where('id', $prestamo->item_id)->first();
-            if ($item && ($item->stock_actual - $prestamo->cantidad) >= 0) {
+        try {
+            DB::transaction(function () use ($id) {
+                $prestamo = DB::table('prestamos_herramientas')
+                    ->where('id', $id)
+                    ->where('estado', 'AUTORIZADO_ADMIN')
+                    ->lockForUpdate()
+                    ->first();
+                if (!$prestamo) {
+                    throw new \RuntimeException('PRESTAMO_NO_VALIDO');
+                }
+                $item = DB::table('inventario')->where('id', $prestamo->item_id)->lockForUpdate()->first();
+                if (!$item || ($item->stock_actual - $prestamo->cantidad) < 0) {
+                    throw new \RuntimeException('STOCK_INSUFICIENTE');
+                }
                 DB::table('inventario')->where('id', $item->id)->decrement('stock_actual', $prestamo->cantidad);
                 DB::table('prestamos_herramientas')->where('id', $id)->update([
                     'estado' => 'ENVIADO_TECNICO',
                     'updated_at' => now()
                 ]);
-                return back()->with('success', 'Herramienta ENVIADA al Técnico. Stock actualizado en Almacén.');
-            }
-            return back()->with('error', 'No hay suficiente stock en Almacén para enviar esta herramienta.');
+            });
+            return back()->with('success', 'Herramienta ENVIADA al Técnico. Stock actualizado en Almacén.');
+        } catch (\RuntimeException $e) {
+            $msg = $e->getMessage() === 'STOCK_INSUFICIENTE'
+                ? 'No hay suficiente stock en Almacén para enviar esta herramienta.'
+                : 'La solicitud de herramienta ya fue procesada o no está autorizada.';
+            return back()->with('error', $msg);
         }
-        return back()->with('error', 'Registro de préstamo no encontrado.');
     })->name('almacen.herramientas.enviar');
 
-    // ENTREGAR REFACCIONES EN ALMACÉN
-    Route::post('/almacen/despachar/{orden_id}', function ($orden_id) use ($obtenerRolNormalizado) {
+    // ENTREGAR REFACCIÓN INDIVIDUAL EN ALMACÉN (Y DESCONTAR SU STOCK)
+    Route::post('/almacen/despachar/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
-        $solicitudes = DB::table('solicitudes_repuestos')
-            ->where('orden_id', $orden_id)
-            ->where('estado', 'APROBADO')
-            ->get();
+        try {
+            DB::transaction(function () use ($id) {
+                // Primero buscar solicitud individual por su ID; si no existe, respaldar por orden_id
+                $solIndividual = DB::table('solicitudes_repuestos')
+                    ->where('id', $id)
+                    ->where('estado', 'APROBADO')
+                    ->lockForUpdate()
+                    ->first();
 
-        foreach ($solicitudes as $sol) {
-            $item = DB::table('inventario')->where('id', $sol->item_id)->first();
-            if ($item && ($item->stock_actual - $sol->cantidad) >= 0) {
-                DB::table('inventario')->where('id', $item->id)->decrement('stock_actual', $sol->cantidad);
-                DB::table('solicitudes_repuestos')->where('id', $sol->id)->update([
-                    'estado' => 'DESPACHADO',
-                    'updated_at' => now()
-                ]);
-            } else {
-                return back()->with('error', "Stock insuficiente en Almac\u{00E9}n para despachar la refacci\u{00F3}n.");
-            }
+                $solicitudes = $solIndividual
+                    ? collect([$solIndividual])
+                    : DB::table('solicitudes_repuestos')
+                        ->where('orden_id', $id)
+                        ->where('estado', 'APROBADO')
+                        ->lockForUpdate()
+                        ->get();
+
+                if ($solicitudes->isEmpty()) {
+                    throw new \RuntimeException('SIN_PENDIENTES');
+                }
+
+                foreach ($solicitudes as $sol) {
+                    $item = DB::table('inventario')->where('id', $sol->item_id)->lockForUpdate()->first();
+                    if (!$item || ($item->stock_actual - $sol->cantidad) < 0) {
+                        throw new \RuntimeException('STOCK_INSUFICIENTE');
+                    }
+                    DB::table('inventario')->where('id', $item->id)->decrement('stock_actual', $sol->cantidad);
+                    DB::table('solicitudes_repuestos')->where('id', $sol->id)->update([
+                        'estado' => 'DESPACHADO',
+                        'updated_at' => now()
+                    ]);
+                }
+            });
+        } catch (\RuntimeException $e) {
+            $msg = $e->getMessage() === 'STOCK_INSUFICIENTE'
+                ? "Stock insuficiente en Almac\u{00E9}n para despachar esta refacci\u{00F3}n."
+                : 'La refacción ya fue despachada o no está aprobada.';
+            return back()->with('error', $msg);
         }
 
-        return back()->with('success', "Refacciones ENTREGADAS al T\u{00E9}cnico y stock descontado del Almac\u{00E9}n correctamente.");
+        return back()->with('success', "Refacci\u{00F3}n ENTREGADA al T\u{00E9}cnico y stock descontado del Almac\u{00E9}n correctamente.");
     })->name('almacen.despachar');
 
     // REGRESAR HERRAMIENTA A ALMACÉN
     Route::post('/almacen/devolver/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.'); }
-        $sol = DB::table('solicitudes_repuestos')->where('id', $id)->first();
-        if ($sol) {
-            DB::table('inventario')->where('id', $sol->item_id)->increment('stock_actual', $sol->cantidad);
-            DB::table('solicitudes_repuestos')->where('id', $id)->delete();
-        }
+        DB::transaction(function () use ($id) {
+            $prestamo = DB::table('prestamos_herramientas')
+                ->where('id', $id)
+                ->whereIn('estado', ['ENVIADO_TECNICO', 'EN_USO'])
+                ->lockForUpdate()
+                ->first();
+            if ($prestamo) {
+                DB::table('inventario')->where('id', $prestamo->item_id)->increment('stock_actual', $prestamo->cantidad);
+                DB::table('prestamos_herramientas')->where('id', $id)->update([
+                    'estado' => 'DEVUELTO_FINALIZADO',
+                    'updated_at' => now()
+                ]);
+            }
+        });
         return back()->with('success', 'Herramienta DEVUELTA al Almacén correctamente y stock restaurado.');
     })->name('almacen.devolver');
 
@@ -628,6 +691,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->where('estado', 'PENDIENTE')
             ->get();
 
+        $aprobadas = 0;
+        $sinStock = 0;
         foreach ($solicitudes as $sol) {
             $item = DB::table('inventario')->where('id', $sol->item_id)->first();
             if ($item && ($item->stock_actual - $sol->cantidad) >= 0) {
@@ -635,7 +700,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     'estado' => 'APROBADO',
                     'updated_at' => now()
                 ]);
+                $aprobadas++;
+            } else {
+                $sinStock++;
             }
+        }
+
+        if ($aprobadas === 0 && $sinStock > 0) {
+            return back()->with('error', 'No se pudo aprobar ninguna refacción porque no hay stock disponible en Almacén.');
+        }
+        if ($sinStock > 0) {
+            return back()->with('success', "Se aprobaron {$aprobadas} refacción(es), pero {$sinStock} quedó(aron) pendiente(s) por falta de stock.");
         }
 
         return back()->with('success', "Refacciones APROBADAS por el Administrador. Notificaci\u{00F3}n enviada a Almac\u{00E9}n para despacho.");
@@ -656,13 +731,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('aprobaciones.rechazar');
 
     // DESCARGA DE PDF - RECEPCIÓN (ENTRADA CON FOTOS GRANDES Y VERIFICACIÓN BASE64)
-    Route::get('/recepcion/pdf/{id}', function ($id) {
+    Route::get('/recepcion/pdf/{id}', function ($id) use ($obtenerRolNormalizado) {
         $orden = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
             ->leftJoin('users as cliente_user', 'clientes.user_id', '=', 'cliente_user.id')
             ->select(
-                'orden_servicios.*',
+                'orden_servicios.*', 'equipos.cliente_id',
                 'equipos.marca',
                 'equipos.modelo',
                 'equipos.numero_serie',
@@ -673,19 +748,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
             )
             ->where('orden_servicios.id', $id)
             ->first();
+        abort_if(!$orden, 404);
+        $rolPdf = $obtenerRolNormalizado();
+        if (!in_array($rolPdf, ['admin', 'administrador', 'recepcion', 'recepcionista', 'tecnico', 'almacen'])) {
+            $clienteDuenoPdf = DB::table('clientes')->where('id', $orden->cliente_id)->first();
+            abort_if(!$clienteDuenoPdf || (int)$clienteDuenoPdf->user_id !== (int)Auth::id(), 403);
+        }
 
         $pdf = Pdf::loadView('pdf.recepcion', compact('orden'));
         return $pdf->download('Ticket_Recepcion_' . $orden->codigo_servicio . '.pdf');
     })->name('recepcion.pdf');
 
     // DESCARGA DE PDF - ENTREGA (SALIDA CON FOTOS DE TÉCNICO)
-    Route::get('/entrega/pdf/{id}', function ($id) {
+    Route::get('/entrega/pdf/{id}', function ($id) use ($obtenerRolNormalizado) {
         $orden = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
             ->leftJoin('users as cliente_user', 'clientes.user_id', '=', 'cliente_user.id')
             ->select(
-                'orden_servicios.*',
+                'orden_servicios.*', 'equipos.cliente_id',
                 'equipos.marca',
                 'equipos.modelo',
                 'equipos.numero_serie',
@@ -696,6 +777,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
             )
             ->where('orden_servicios.id', $id)
             ->first();
+        abort_if(!$orden, 404);
+        $rolPdf = $obtenerRolNormalizado();
+        if (!in_array($rolPdf, ['admin', 'administrador', 'recepcion', 'recepcionista', 'tecnico', 'almacen'])) {
+            $clienteDuenoPdf = DB::table('clientes')->where('id', $orden->cliente_id)->first();
+            abort_if(!$clienteDuenoPdf || (int)$clienteDuenoPdf->user_id !== (int)Auth::id(), 403);
+        }
 
         $refacciones = DB::table('solicitudes_repuestos')
             ->join('inventario', 'solicitudes_repuestos.item_id', '=', 'inventario.id')
@@ -730,6 +817,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/recepcion', function () use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
         try {
+            request()->validate([
+                'cliente_name' => 'required|string|max:255',
+                'cliente_email' => 'required|email|max:255',
+                'cliente_telefono' => 'required|string|max:25',
+                'fecha_limite' => 'required|date',
+                'falla_reportada' => 'required|string|max:5000',
+            ]);
+
             $fechaLimite = request('fecha_limite');
             $hoy = date('Y-m-d');
 
@@ -742,8 +837,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 $nombre = request('cliente_name');
                 $telefono = request('cliente_telefono');
 
-                $rol = DB::table('roles')->where('nombre', 'Cliente')->first();
-                $roleId = $rol ? $rol->id : 4;
+                $rol = DB::table('roles')->whereRaw('LOWER(nombre) = ?', ['cliente'])->first();
+                $roleId = $rol ? $rol->id : 5;
 
                 // 1. Vincular o crear usuario base
                 $userCliente = DB::table('users')->where('email', $email)->first();
@@ -760,7 +855,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
                         'updated_at' => now()
                     ]);
                 } else {
+                    $rolExistente = DB::table('roles')->where('id', $userCliente->role_id)->value('nombre');
+                    if (strtolower((string)$rolExistente) !== 'cliente') {
+                        throw new \RuntimeException('CORREO_PERSONAL_INTERNO');
+                    }
                     $userId = $userCliente->id;
+
                     if (request('cliente_existente_flag') !== '1') {
                         DB::table('users')->where('id', $userId)->update([
                             'name' => $nombre,
@@ -793,11 +893,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
                         'updated_at' => now()
                     ]);
                 } else {
+                    if ((int)$equipo->cliente_id !== (int)$clienteId) {
+                        throw new \RuntimeException('EQUIPO_OTRO_CLIENTE');
+                    }
                     $equipoId = $equipo->id;
-                    DB::table('equipos')->where('id', $equipoId)->update([
-                        'cliente_id' => $clienteId,
-                        'updated_at' => now()
-                    ]);
                 }
 
                 // 4. Saneamiento de Tipo de Servicio
@@ -830,7 +929,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 }
 
                 $prioridad = request('prioridad', 'NORMAL');
-                $codigoServicio = 'ST-2026-' . str_pad(rand(1000, 9999), 4, '0', STR_PAD_LEFT);
+                $codigoServicio = 'ST-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 6));
                 
                 $falla = request('falla_reportada', 'Sin reporte') . 
                     "\n\n[PRIORIDAD]: " . $prioridad .
@@ -855,35 +954,45 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             return redirect()->route('recepcion.imprimir', $ordenId);
 
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
-            return back()->with('error', 'Error al procesar la orden: ' . $e->getMessage())->withInput();
+            if ($e->getMessage() === 'CORREO_PERSONAL_INTERNO') {
+                return back()->with('error', 'El correo ingresado pertenece a una cuenta del personal interno.')->withInput();
+            }
+            if ($e->getMessage() === 'EQUIPO_OTRO_CLIENTE') {
+                return back()->with('error', 'El número de serie ingresado ya está registrado a nombre de otro cliente.')->withInput();
+            }
+            return back()->with('error', 'Ocurrió un error al procesar la orden. Verifica los datos e intenta nuevamente.')->withInput();
         }
     })->name('recepcion.store');
 
     // CONCURRENCIA Y VER ORDEN EN DASHBOARD TÉCNICO
-    Route::post('/ordenes/{id}/atender', function ($id) {
-        $orden = DB::table('orden_servicios')->where('id', $id)->first();
+    Route::post('/ordenes/{id}/atender', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }
+        $tomada = DB::table('orden_servicios')
+            ->where('id', $id)
+            ->whereNull('tecnico_id')
+            ->update([
+                'tecnico_id' => Auth::id(),
+                'estado' => 'Pendiente',
+                'updated_at' => now(),
+            ]);
 
-        if ($orden && $orden->tecnico_id !== null) {
-            return back()->with('error', 'Esta orden ya fue reclamada por otro técnico.');
+        if (!$tomada) {
+            return back()->with('error', 'Esta orden ya fue reclamada por otro técnico o no existe.');
         }
-
-        DB::table('orden_servicios')->where('id', $id)->update([
-            'tecnico_id' => Auth::id(),
-            'estado' => 'Pendiente',
-            'updated_at' => now(),
-        ]);
 
         return back()->with('success', 'Has tomado la orden correctamente. Ya aparece en tu Banco Técnico para diagnosticar.');
     })->name('ordenes.atender');
 
-    Route::get('/ordenes/{id}/ver', function ($id) {
+    Route::get('/ordenes/{id}/ver', function ($id) use ($obtenerRolNormalizado) {
         $orden = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
             ->leftJoin('users as cliente_user', 'clientes.user_id', '=', 'cliente_user.id')
             ->select(
-                'orden_servicios.*',
+                'orden_servicios.*', 'equipos.cliente_id',
                 'equipos.marca',
                 'equipos.modelo',
                 'equipos.numero_serie',
@@ -899,7 +1008,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             abort(404);
         }
         $rolVer = $obtenerRolNormalizado();
-        if (str_contains($rolVer, 'client') && $orden->cliente_email !== Auth::user()->email) {
+        if (str_contains($rolVer, 'client') && (int)DB::table('clientes')->where('id', $orden->cliente_id)->value('user_id') !== (int)Auth::id()) {
             abort(403, 'No tienes permiso para consultar órdenes de otro cliente.');
         }
         return view('recepcion.ver_orden', compact('orden'));
@@ -914,7 +1023,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         $query = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
-            ->select('orden_servicios.*', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie')
+            ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie')
             ->orderBy('orden_servicios.id', 'desc');
 
         if ($rol === 'tecnico') {
@@ -946,7 +1055,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('banco.herramientas', compact('catHerramientas', 'misPrestamos'));
     })->name('banco.herramientas');
 
-    Route::post('/banco-tecnico/herramientas/solicitar', function () {
+    Route::post('/banco-tecnico/herramientas/solicitar', function () use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }
         $items = request('items_id', []);
         $cantidades = request('cantidades', []);
 
@@ -976,15 +1086,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return back()->with('error', 'Por favor seleccione al menos una herramienta válida.');
     })->name('banco.herramientas.solicitar');
 
-    Route::post('/banco-tecnico/herramientas/recibir/{id}', function ($id) {
-        DB::table('prestamos_herramientas')->where('id', $id)->where('tecnico_id', Auth::id())->update([
-            'estado' => 'EN_USO',
-            'updated_at' => now()
-        ]);
+    Route::post('/banco-tecnico/herramientas/recibir/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }
+        $updatedHerr = DB::table('prestamos_herramientas')
+            ->where('id', $id)
+            ->where('tecnico_id', Auth::id())
+            ->where('estado', 'ENVIADO_TECNICO')
+            ->update([
+                'estado' => 'EN_USO',
+                'updated_at' => now()
+            ]);
+        if (!$updatedHerr) {
+            return back()->with('error', 'Esta herramienta aún no ha sido enviada por Almacén o ya fue recibida.');
+        }
         return back()->with('success', '¡Herramientas recibidas! Ahora las tienes en uso.');
     })->name('banco.herramientas.recibir');
 
-    Route::post('/banco-tecnico/herramientas/devolver/{id}', function ($id) {
+    Route::post('/banco-tecnico/herramientas/devolver/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }
         $prestamo = DB::table('prestamos_herramientas')->where('id', $id)->where('tecnico_id', Auth::id())->first();
         if ($prestamo && $prestamo->estado === 'EN_USO') {
             DB::table('inventario')->where('id', $prestamo->item_id)->increment('stock_actual', $prestamo->cantidad);
@@ -1003,13 +1122,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         
         $orden = DB::table('orden_servicios')
             ->leftJoin('equipos', 'orden_servicios.equipo_id', '=', 'equipos.id')
-            ->select('orden_servicios.*', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie')
+            ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie')
             ->where('orden_servicios.id', $id)
             ->first();
 
         $inventario = DB::table('inventario')->where('tipo', '!=', 'herramienta')->get();
 
-        if ($orden && !$orden->tecnico_id) {
+        if ($orden && !$orden->tecnico_id && $obtenerRolNormalizado() === 'tecnico') {
             DB::table('orden_servicios')->where('id', $id)->update(['tecnico_id' => Auth::id()]);
         }
 
@@ -1020,39 +1139,59 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/banco-tecnico/cotizar/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal técnico.'); }
         
-        $manoObra = floatval(request('costo_mano_obra', 0));
-        $refaccionesCosto = floatval(request('costo_refacciones', 0));
+        $ordenCheck = DB::table('orden_servicios')->where('id', $id)->first();
+        abort_if(!$ordenCheck, 404);
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador']) && (int)$ordenCheck->tecnico_id !== (int)Auth::id()) {
+            abort(403, 'Esta orden está asignada a otro técnico.');
+        }
+
+        request()->validate([
+            'costo_mano_obra' => 'required|numeric|min:0|max:999999',
+            'diagnostico_tecnico' => 'required|string|max:5000',
+        ]);
+
+        $manoObra = max(0, floatval(request('costo_mano_obra', 0)));
+        $refaccionesCosto = 0.0;
         
         $items = request('items_id', []);
         $cantidades = request('cantidades_items', []);
 
-        DB::table('solicitudes_repuestos')->where('orden_id', $id)->delete();
+        DB::table('solicitudes_repuestos')->where('orden_id', $id)->where('estado', 'PENDIENTE')->delete();
 
         if (is_array($items) && count($items) > 0) {
             foreach ($items as $index => $itemId) {
                 if ($itemId) {
-                    $qty = intval($cantidades[$index] ?? 1);
-                    DB::table('solicitudes_repuestos')->insert([
-                        'orden_id' => $id,
-                        'tecnico_id' => Auth::id() ?? 1,
-                        'item_id' => $itemId,
-                        'cantidad' => $qty,
-                        'estado' => 'PENDIENTE',
-                        'created_at' => now(),
-                        'updated_at' => now()
-                    ]);
+                    $qty = max(1, intval($cantidades[$index] ?? 1));
+                    $invItem = DB::table('inventario')->where('id', (int)$itemId)->first();
+                    if ($invItem) {
+                        $refaccionesCosto += floatval($invItem->precio_unitario) * $qty;
+                        DB::table('solicitudes_repuestos')->insert([
+                            'orden_id' => $id,
+                            'tecnico_id' => Auth::id(),
+                            'item_id' => $invItem->id,
+                            'cantidad' => $qty,
+                            'estado' => 'PENDIENTE',
+                            'created_at' => now(),
+                            'updated_at' => now()
+                        ]);
+                    }
                 }
             }
         } elseif (request('item_id')) {
-            DB::table('solicitudes_repuestos')->insert([
-                'orden_id' => $id,
-                'tecnico_id' => Auth::id() ?? 1,
-                'item_id' => request('item_id'),
-                'cantidad' => intval(request('cantidad_item', 1)),
-                'estado' => 'PENDIENTE',
-                'created_at' => now(),
-                'updated_at' => now()
-            ]);
+            $qty = max(1, intval(request('cantidad_item', 1)));
+            $invItem = DB::table('inventario')->where('id', (int)request('item_id'))->first();
+            if ($invItem) {
+                $refaccionesCosto += floatval($invItem->precio_unitario) * $qty;
+                DB::table('solicitudes_repuestos')->insert([
+                    'orden_id' => $id,
+                    'tecnico_id' => Auth::id(),
+                    'item_id' => $invItem->id,
+                    'cantidad' => $qty,
+                    'estado' => 'PENDIENTE',
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]);
+            }
         }
 
         // Guardar evidencias fotogr?ficas subidas por el t?cnico
@@ -1096,6 +1235,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         $datosUpdate = [
             'estado' => 'Cotizado',
+            'diagnostico' => $diagnosticoTecnico,
             'falla_reportada' => $fallaConDiag,
             'observaciones_taller' => $observacionesTaller,
             'costo_mano_obra' => $manoObra,
@@ -1122,6 +1262,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // TÉCNICO SUBE FOTOS DE SALIDA DESDE BANCO TÉCNICO
     Route::post('/banco-tecnico/subir-fotos/{id}', function ($id) use ($obtenerRolNormalizado) {
+        $ordenProp = DB::table('orden_servicios')->where('id', $id)->first();
+        abort_if(!$ordenProp, 404);
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador']) && (int)$ordenProp->tecnico_id !== (int)Auth::id()) {
+            abort(403, 'Esta orden está asignada a otro técnico.');
+        }
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal técnico.'); }
         
         $rutasFotosEntrega = [];
@@ -1142,6 +1287,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // TÉCNICO MARCA COMO TERMINADO
     Route::post('/banco-tecnico/finalizar/{id}', function ($id) use ($obtenerRolNormalizado) {
+        $ordenProp = DB::table('orden_servicios')->where('id', $id)->first();
+        abort_if(!$ordenProp, 404);
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador']) && (int)$ordenProp->tecnico_id !== (int)Auth::id()) {
+            abort(403, 'Esta orden está asignada a otro técnico.');
+        }
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal técnico.'); }
         
         DB::table('orden_servicios')->where('id', $id)->update([
@@ -1160,7 +1310,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
             ->leftJoin('users as cliente_user', 'clientes.user_id', '=', 'cliente_user.id')
             ->select(
-                'orden_servicios.*',
+                'orden_servicios.*', 'equipos.cliente_id',
                 'equipos.marca',
                 'equipos.modelo',
                 'equipos.numero_serie',
@@ -1180,7 +1330,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->leftJoin('clientes', 'equipos.cliente_id', '=', 'clientes.id')
             ->leftJoin('users as cliente_user', 'clientes.user_id', '=', 'cliente_user.id')
             ->select(
-                'orden_servicios.*',
+                'orden_servicios.*', 'equipos.cliente_id',
                 'equipos.marca',
                 'equipos.modelo',
                 'equipos.numero_serie',
@@ -1209,6 +1359,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // RECEPCIÓN LIQUIDA Y ENTREGA EL EQUIPO AL CLIENTE
     Route::post('/recepcion/entregar/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion'])) { return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Recepción y Administrador.'); }
+        $ordenCheckEnt = DB::table('orden_servicios')->where('id', $id)->first();
+        if (!$ordenCheckEnt || strtolower($ordenCheckEnt->estado) !== 'terminado') {
+            return back()->with('error', 'Solo se pueden liquidar y entregar equipos cuyo servicio esté marcado como Terminado.');
+        }
         DB::table('orden_servicios')->where('id', $id)->update([
             'estado' => 'Entregado',
             'updated_at' => now(),
@@ -1314,14 +1468,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'recepcion', 'tecnico'])) { abort(403, 'Acceso exclusivo para personal autorizado.'); }
         
         $garantia = DB::table('garantias')->where('id', $id)->first();
-        if (!$garantia) {
-            return back()->with('error', 'P\u{00F3}liza no encontrada.');
+        if (!$garantia || $garantia->estado !== 'RECLAMADA') {
+            return back()->with('error', 'La póliza no existe o no tiene un reclamo activo.');
         }
 
         $resolucion = trim(request('resolucion', 'Equipo verificado y re-entregado bajo garant\u{00ED}a'));
+        $historialRes = trim(($garantia->resolucion ? $garantia->resolucion . "\n" : '') . '[' . date('Y-m-d H:i') . '] ' . $resolucion);
         DB::table('garantias')->where('id', $id)->update([
             'estado' => 'ACTIVA',
-            'resolucion' => $resolucion,
+            'resolucion' => $historialRes,
             'updated_at' => now(),
         ]);
 

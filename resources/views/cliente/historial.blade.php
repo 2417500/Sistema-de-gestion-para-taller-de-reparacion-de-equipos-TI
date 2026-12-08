@@ -77,31 +77,40 @@
         <!-- ÁREA PRINCIPAL -->
         <div class="flex-grow flex flex-col overflow-x-hidden">
             <!-- HEADER SUPERIOR -->
-            <header class="admin-sidebar border-b px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 gap-4">
-                <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-sm min-w-0"><button type="button" onclick="toggleClientSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0" aria-label="Abrir menú"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <span class="text-[#588157] font-bold uppercase tracking-wider">PORTAL CLIENTE</span>
-    <span class="dynamic-muted">/</span>
-    <span class="font-bold uppercase tracking-wider dynamic-title text-sm">Historial de Servicios</span>
-</div>
-
-                <div class="flex items-center gap-4">
-                    <div class="text-right font-mono text-sm">
-                        <div class="font-bold uppercase dynamic-title">{{ Auth::user()->name }}</div>
-                        <div class="text-sm dynamic-muted">{{ Auth::user()->email }}</div>
+            <header class="admin-header px-3 py-2.5 sm:px-5 sm:py-3.5 flex items-center justify-between gap-2 border-b border-[#588157]/50 min-w-0">
+                <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+                    <button type="button" onclick="toggleClientSidebar()" class="md:hidden shrink-0 p-2 rounded border border-[#588157] text-[#a3b18a] hover:bg-[#588157] hover:text-white cursor-pointer" aria-label="Abrir menú">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <div class="flex items-center gap-1.5 text-xs lg:text-sm font-bold uppercase tracking-wider font-titulos min-w-0">
+                        <span class="hidden xl:inline text-[#a3b18a] shrink-0">PORTAL CLIENTE /</span>
+                        <span class="lg:hidden dynamic-title truncate">HISTORIAL</span>
+                        <span class="hidden lg:inline dynamic-title truncate">HISTORIAL DE PEDIDOS</span>
                     </div>
+                </div>
 
-                    <form method="POST" action="{{ route('logout') }}">
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 max-w-[48%]">
+                    <div class="text-right leading-tight min-w-0">
+                        <span class="lg:hidden block text-xs font-bold uppercase dynamic-title truncate">{{ explode(' ', trim(Auth::user()->name))[0] }}</span>
+                        <span class="hidden lg:block text-sm font-bold uppercase dynamic-title truncate">{{ Auth::user()->name }}</span>
+                        <span class="hidden xl:block text-xs dynamic-muted truncate">{{ Auth::user()->email }}</span>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}" class="m-0 shrink-0">
                         @csrf
-                        <button type="submit" class="p-2 text-rose-400 hover:text-rose-600 transition-colors" title="Cerrar Sesión">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+                        <button type="submit" title="Cerrar Sesión" class="p-2 rounded border border-rose-500/40 bg-rose-950/30 text-rose-400 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9"/>
+                            </svg>
                         </button>
                     </form>
                 </div>
             </header>
 
             <!-- CONTENIDO PRINCIPAL: TABLA DE HISTORIAL DE DISPOSITIVOS Y TICKETS -->
-            <main class="flex-grow p-6 space-y-6 text-xs overflow-y-auto">
-                <div class="admin-card p-6 rounded border-l-4 border-[#588157] flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+            <main class="flex-grow p-3.5 sm:p-6 space-y-4 sm:space-y-6 text-xs overflow-y-auto">
+                <div class="admin-card p-4 sm:p-6 rounded border-l-4 border-[#588157] flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                     <div>
                         <h1 class="dynamic-title text-lg font-bold uppercase tracking-wider font-titulos">Historial de Mis Pedidos y Servicios</h1>
                         <p class="dynamic-muted text-sm mt-1">Listado histórico de todos los equipos ingresados a Soporte Técnico.</p>
@@ -126,7 +135,7 @@
                         </button>
                     </div>
 
-                    <div class="px-4 py-2 admin-box rounded font-bold font-mono shrink-0">
+                    <div class="w-full lg:w-auto text-center px-4 py-2 admin-box rounded font-bold font-mono shrink-0">
                         TOTAL REGISTRADO: {{ $ordenes->count() }} EQUIPO(S)
                     </div>
                 </div>
@@ -162,7 +171,7 @@
                                     </td>
                                     <td class="py-3 px-3 font-bold dynamic-title font-mono">${{ number_format($ord->costo_total ?? 0, 2) }}</td>
                                     <td class="py-3 px-3 text-center">
-                                        <a href="{{ route('recepcion.imprimir', $ord->id) }}" target="_blank" class="px-3 py-1.5 rounded admin-box dynamic-title hover:bg-[#588157] hover:text-white transition-colors inline-flex items-center gap-1.5 font-bold">
+                                        <a href="{{ strtoupper($ord->estado) === 'ENTREGADO' ? route('entrega.pdf', $ord->id) : route('recepcion.pdf', $ord->id) }}" download="Ticket_{{ $ord->codigo_servicio }}.pdf" class="px-3 py-1.5 rounded admin-box dynamic-title hover:bg-[#588157] hover:text-white transition-colors inline-flex items-center gap-1.5 font-bold">
                                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
                                             <span>Ver Ticket</span>
                                         </a>

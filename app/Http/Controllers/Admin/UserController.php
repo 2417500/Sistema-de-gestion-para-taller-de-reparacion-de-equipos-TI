@@ -6,81 +6,100 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Role;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
+    private const ROLES_OPERATIVOS = ['Recepcion', 'Tecnico', 'Almacen'];
+
+    public function personal()
+    {
+        return $this->index();
+    }
+
+    public function index()
+    {
+        $usuarios = User::with('role')->orderBy('id', 'desc')->get();
+        return view('admin.usuarios.index', compact('usuarios'));
+    }
+
     public function create()
     {
-        // Solo obtener roles de personal (excluyendo Cliente)
-        $roles = Role::whereIn('nombre', ['Recepcion', 'Tecnico', 'Almacen'])->get();
-        return view('admin.users.create', compact('roles'));
+        $roles = Role::whereIn('nombre', self::ROLES_OPERATIVOS)->get();
+        return view('admin.usuarios.create', compact('roles'));
     }
 
     public function store(Request $request)
     {
+        $rolesPermitidosIds = Role::whereIn('nombre', self::ROLES_OPERATIVOS)->pluck('id')->toArray();
+
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|string|email|max:255|unique:users',
             'telefono' => 'nullable|string|max:20',
-            'role_id' => 'required|exists:roles,id',
             'password' => 'required|string|min:8|confirmed',
+            'role_id'  => ['required', 'integer', function ($attr, $val, $fail) use ($rolesPermitidosIds) {
+                if (!in_array((int)$val, $rolesPermitidosIds, true)) {
+                    $fail('El rol seleccionado no está permitido para creación de personal.');
+                }
+            }],
         ]);
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'telefono' => $request->telefono,
-            'role_id' => $request->role_id,
-            'password' => Hash::make($request->password),
-            'activo' => 1,
-        ]);
+        $user = new User();
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->telefono = $request->telefono;
+        $user->password = Hash::make($request->password);
+        $user->role_id = (int) $request->role_id;
+        $user->activo = true;
+        $user->save();
 
-        return redirect()->route('admin.personal')->with('success', 'Usuario de personal creado exitosamente.');
+        return redirect()->route('admin.personal')
+            ->with('success', 'Cuenta de personal creada exitosamente.');
     }
 
-    // LISTAR EMPLEADOS PARA EL PANEL DE CUENTAS ACTIVAS
-    public function personal()
-    {
-        $empleados = User::whereHas('role', function($q) {
-            $q->whereIn('nombre', ['Recepcion', 'Tecnico', 'Almacen']);
-        })->with('role')->get();
-
-        $roles = Role::whereIn('nombre', ['Recepcion', 'Tecnico', 'Almacen'])->get();
-        return view('admin.personal', compact('empleados', 'roles'));
-    }
-
-    // INTERRUPTOR DE ESTADO (ACTIVAR / DAR DE BAJA)
     public function toggleEstado($id)
     {
-        $empleado = User::findOrFail($id);
-        
-        // Alterna entre activo (1) e inactivo (0)
-        $empleado->activo = !$empleado->activo;
-        $empleado->save();
+        $usuario = User::with('role')->findOrFail($id);
 
-        $estadoTexto = $empleado->activo ? 'ACTIVADA' : 'DADA DE BAJA';
-
-        return back()->with('success', "La cuenta del empleado {$empleado->name} ha sido {$estadoTexto} correctamente.");
-    }
-
-    // CAMBIAR ROL DE UN EMPLEADO (EJ. RECEPCION -> TECNICO)
-    public function cambiarRol(Request $request, $id)
-    {
-        $request->validate([
-            'role_id' => 'required|exists:roles,id',
-        ]);
-
-        $empleado = User::findOrFail($id);
-        $nuevoRol = Role::findOrFail($request->role_id);
-
-        if (!in_array($nuevoRol->nombre, ['Recepcion', 'Tecnico', 'Almacen'])) {
-            return back()->with('error', 'Rol no permitido para personal operativo.');
+        if ($usuario->id === Auth::id()) {
+            return back()->with('error', 'No puedes desactivar tu propia cuenta.');
+        }
+        if ($usuario->role && strtolower($usuario->role->nombre) === 'administrador') {
+            return back()->with('error', 'No se permite desactivar una cuenta de Administrador.');
         }
 
-        $empleado->role_id = $nuevoRol->id;
-        $empleado->save();
+        $usuario->activo = !$usuario->activo;
+        $usuario->save();
 
-        return back()->with('success', "El rol de {$empleado->name} fue actualizado a {$nuevoRol->nombre} correctamente.");
+        $estadoTexto = $usuario->activo ? 'activado' : 'dado de baja';
+        return back()->with('success', "El usuario {$usuario->name} ha sido {$estadoTexto}.");
+    }
+
+    public function cambiarRol(Request $request, $id)
+    {
+        $usuario = User::with('role')->findOrFail($id);
+
+        if ($usuario->id === Auth::id()) {
+            return back()->with('error', 'No puedes modificar tu propio rol.');
+        }
+        if ($usuario->role && strtolower($usuario->role->nombre) === 'administrador') {
+            return back()->with('error', 'No se permite modificar el rol de un Administrador.');
+        }
+
+        $rolesPermitidosIds = Role::whereIn('nombre', self::ROLES_OPERATIVOS)->pluck('id')->toArray();
+        $request->validate([
+            'role_id' => ['required', 'integer', function ($attr, $val, $fail) use ($rolesPermitidosIds) {
+                if (!in_array((int)$val, $rolesPermitidosIds, true)) {
+                    $fail('Rol no autorizado.');
+                }
+            }],
+        ]);
+
+        $usuario->role_id = (int) $request->role_id;
+        $usuario->save();
+
+        return back()->with('success', "Rol actualizado correctamente para {$usuario->name}.");
     }
 }

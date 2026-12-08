@@ -77,30 +77,39 @@
         <!-- ÁREA PRINCIPAL -->
         <div class="flex-grow flex flex-col overflow-x-hidden">
             <!-- HEADER SUPERIOR -->
-            <header class="admin-sidebar border-b px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 gap-4">
-                <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-sm min-w-0"><button type="button" onclick="toggleClientSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0" aria-label="Abrir menú"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <span class="text-[#588157] font-bold uppercase tracking-wider">PORTAL CLIENTE</span>
-    <span class="dynamic-muted">/</span>
-    <span class="font-bold uppercase tracking-wider dynamic-title text-sm">Cotizaciones Pendientes</span>
-</div>
-
-                <div class="flex items-center gap-4">
-                    <div class="text-right font-mono text-sm">
-                        <div class="font-bold uppercase dynamic-title">{{ Auth::user()->name }}</div>
-                        <div class="text-sm dynamic-muted">{{ Auth::user()->email }}</div>
+            <header class="admin-header px-3 py-2.5 sm:px-5 sm:py-3.5 flex items-center justify-between gap-2 border-b border-[#588157]/50 min-w-0">
+                <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+                    <button type="button" onclick="toggleClientSidebar()" class="md:hidden shrink-0 p-2 rounded border border-[#588157] text-[#a3b18a] hover:bg-[#588157] hover:text-white cursor-pointer" aria-label="Abrir menú">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <div class="flex items-center gap-1.5 text-xs lg:text-sm font-bold uppercase tracking-wider font-titulos min-w-0">
+                        <span class="hidden xl:inline text-[#a3b18a] shrink-0">PORTAL CLIENTE /</span>
+                        <span class="lg:hidden dynamic-title truncate">COTIZACIONES</span>
+                        <span class="hidden lg:inline dynamic-title truncate">COTIZACIONES PENDIENTES</span>
                     </div>
+                </div>
 
-                    <form method="POST" action="{{ route('logout') }}">
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 max-w-[48%]">
+                    <div class="text-right leading-tight min-w-0">
+                        <span class="lg:hidden block text-xs font-bold uppercase dynamic-title truncate">{{ explode(' ', trim(Auth::user()->name))[0] }}</span>
+                        <span class="hidden lg:block text-sm font-bold uppercase dynamic-title truncate">{{ Auth::user()->name }}</span>
+                        <span class="hidden xl:block text-xs dynamic-muted truncate">{{ Auth::user()->email }}</span>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}" class="m-0 shrink-0">
                         @csrf
-                        <button type="submit" class="p-2 text-rose-400 hover:text-rose-600 transition-colors" title="Cerrar Sesión">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+                        <button type="submit" title="Cerrar Sesión" class="p-2 rounded border border-rose-500/40 bg-rose-950/30 text-rose-400 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9"/>
+                            </svg>
                         </button>
                     </form>
                 </div>
             </header>
 
             <!-- CONTENIDO PRINCIPAL: REVISIÓN DE PRESUPUESTOS -->
-            <main class="flex-grow p-6 space-y-6 text-xs overflow-y-auto">
+            <main class="flex-grow p-3.5 sm:p-6 space-y-4 sm:space-y-6 text-xs overflow-y-auto">
                 @if(session('success'))
                     <div class="p-4 bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 rounded flex items-center gap-2">
                         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
@@ -130,7 +139,7 @@
                             @endphp
 
                             <div class="admin-card p-5 rounded space-y-4">
-                                <div class="flex flex-wrap justify-between items-center border-b border-[#588157]/50 pb-3 gap-2">
+                                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-[#588157]/50 pb-3 gap-2.5">
                                     <div>
                                         <span class="dynamic-muted block text-sm font-subtitulos">CÓDIGO DE ORDEN</span>
                                         <span class="dynamic-title text-sm font-bold font-mono">{{ $cotizacion->codigo_servicio }}</span>

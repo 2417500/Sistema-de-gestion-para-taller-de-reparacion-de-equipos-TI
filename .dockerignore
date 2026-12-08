@@ -17,3 +17,5 @@ yarn-error.log
 Dockerfile
 compose.yaml
 .dockerignore
+win-ca.pem
+tests/

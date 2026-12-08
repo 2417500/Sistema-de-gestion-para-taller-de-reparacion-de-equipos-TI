@@ -94,7 +94,7 @@
                             </td>
                             <td class="p-3 text-right">
                                 <div class="flex items-center justify-end gap-2">
-                                    @if(in_array(strtoupper($cot->estado), ['TERMINADO', 'EN_PROCESO', 'COTIZACION_ENVIADA', 'PENDIENTE']))
+                                    @if(in_array(strtoupper($cot->estado), ['Terminado', 'TERMINADO']))
                                         <a href="{{ route('cotizaciones.show', $cot->id) }}" 
                                            class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded transition-colors inline-block text-xs uppercase">
                                             ENTREGAR Y LIQUIDAR

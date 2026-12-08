@@ -238,7 +238,7 @@
                                     <p class="font-bold">{{ $s->item_nombre }} ({{ $s->cantidad }} pzs)</p>
                                     <p class="text-sm text-[#8a8e9b]">Orden: {{ $s->codigo_servicio }} | Técnico: {{ $s->tecnico_nombre }}</p>
                                 </div>
-                                <form action="{{ route('almacen.despachar', $s->orden_id) }}" method="POST">
+                                <form action="{{ route('almacen.despachar', $s->id) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="px-3 py-1.5 bg-emerald-600 text-white font-extrabold rounded hover:bg-emerald-500 uppercase text-xs transition-colors">
                                         ENTREGAR REFACCIÓN

@@ -24,59 +24,44 @@ class DatabaseSeeder extends Seeder
         $password = Hash::make('password123');
 
         // 2. Administrador
-        User::updateOrCreate(
-            ['email' => 'admin@soportec.com'],
-            [
+        User::unguarded(fn() => User::updateOrCreate(['email' => 'admin@soportec.com'], [
                 'name' => 'Carlos Administrador',
                 'telefono' => '5551112233',
                 'role_id' => $adminRole->id,
                 'password' => $password,
-            ]
-        );
+            ]));
 
         // 3. Recepción
-        User::updateOrCreate(
-            ['email' => 'recepcion@soportec.com'],
-            [
+        User::unguarded(fn() => User::updateOrCreate(['email' => 'recepcion@soportec.com'], [
                 'name' => 'Ana Recepción',
                 'telefono' => '5552223344',
                 'role_id' => $recepcionRole->id,
                 'password' => $password,
-            ]
-        );
+            ]));
 
         // 4. Técnico
-        User::updateOrCreate(
-            ['email' => 'tecnico@soportec.com'],
-            [
+        User::unguarded(fn() => User::updateOrCreate(['email' => 'tecnico@soportec.com'], [
                 'name' => 'Jesús Técnico',
                 'telefono' => '5553334455',
                 'role_id' => $tecnicoRole->id,
                 'password' => $password,
-            ]
-        );
+            ]));
 
         // 5. Almacén
-        User::updateOrCreate(
-            ['email' => 'almacen@soportec.com'],
-            [
+        User::unguarded(fn() => User::updateOrCreate(['email' => 'almacen@soportec.com'], [
                 'name' => 'Roberto Almacén',
                 'telefono' => '5554445566',
                 'role_id' => $almacenRole->id,
                 'password' => $password,
-            ]
-        );
+            ]));
 
         // 6. Cliente
-        $userCliente = User::updateOrCreate(
-            ['email' => 'cliente@soportec.com'],
-            [
+        $userCliente = User::unguarded(fn() => User::updateOrCreate(['email' => 'cliente@soportec.com'], [
                 'name' => 'Juan Cliente',
                 'telefono' => '5555556677',
                 'role_id' => $clienteRole->id,
                 'password' => $password,
-            ]
-        );
+            ]));
 
         Cliente::firstOrCreate(
             ['user_id' => $userCliente->id],
