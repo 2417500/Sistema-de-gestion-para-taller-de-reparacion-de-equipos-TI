@@ -35,10 +35,10 @@
 \contentsline {subsection}{\numberline {2.4.4}Sistema web}{13}{subsection.2.4.4}%
 \contentsline {subsection}{\numberline {2.4.5}URL y sus componentes}{13}{subsection.2.4.5}%
 \contentsline {subsection}{\numberline {2.4.6}Protocolo HTTP y métodos de solicitud}{14}{subsection.2.4.6}%
-\contentsline {subsection}{\numberline {2.4.7}Arquitectura cliente-servidor}{14}{subsection.2.4.7}%
+\contentsline {subsection}{\numberline {2.4.7}Arquitectura cliente-servidor}{15}{subsection.2.4.7}%
 \contentsline {subsection}{\numberline {2.4.8}Frontend y backend}{15}{subsection.2.4.8}%
 \contentsline {subsection}{\numberline {2.4.9}Funcionamiento de una aplicación web}{15}{subsection.2.4.9}%
-\contentsline {subsection}{\numberline {2.4.10}Diseño responsivo y accesibilidad}{15}{subsection.2.4.10}%
+\contentsline {subsection}{\numberline {2.4.10}Diseño responsivo y accesibilidad}{16}{subsection.2.4.10}%
 \contentsline {section}{\numberline {2.5}Arquitectura de software}{16}{section.2.5}%
 \contentsline {subsection}{\numberline {2.5.1}Concepto}{16}{subsection.2.5.1}%
 \contentsline {subsection}{\numberline {2.5.2}Modelo vista controlador (MVC)}{17}{subsection.2.5.2}%
@@ -61,10 +61,10 @@
 \contentsline {subsection}{\numberline {2.7.5}Claves primarias y foráneas}{23}{subsection.2.7.5}%
 \contentsline {subsection}{\numberline {2.7.6}MariaDB y compatibilidad con MySQL}{23}{subsection.2.7.6}%
 \contentsline {subsection}{\numberline {2.7.7}Operaciones CRUD}{23}{subsection.2.7.7}%
-\contentsline {section}{\numberline {2.8}Seguridad en aplicaciones web}{23}{section.2.8}%
+\contentsline {section}{\numberline {2.8}Seguridad en aplicaciones web}{24}{section.2.8}%
 \contentsline {subsection}{\numberline {2.8.1}Seguridad informática}{24}{subsection.2.8.1}%
 \contentsline {subsection}{\numberline {2.8.2}Autenticación y autorización}{24}{subsection.2.8.2}%
-\contentsline {subsection}{\numberline {2.8.3}Roles y permisos}{24}{subsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.8.3}Roles y permisos}{25}{subsection.2.8.3}%
 \contentsline {subsection}{\numberline {2.8.4}Protección de contraseñas}{25}{subsection.2.8.4}%
 \contentsline {subsection}{\numberline {2.8.5}Validación de datos}{25}{subsection.2.8.5}%
 \contentsline {subsection}{\numberline {2.8.6}Protección de rutas y sesiones}{25}{subsection.2.8.6}%
@@ -72,15 +72,15 @@
 \contentsline {section}{\numberline {2.9}Gestión de usuarios y control de acceso}{26}{section.2.9}%
 \contentsline {subsection}{\numberline {2.9.1}Usuarios y perfiles}{26}{subsection.2.9.1}%
 \contentsline {subsection}{\numberline {2.9.2}Control de acceso basado en roles}{26}{subsection.2.9.2}%
-\contentsline {subsection}{\numberline {2.9.3}Permisos según responsabilidades}{26}{subsection.2.9.3}%
+\contentsline {subsection}{\numberline {2.9.3}Permisos según responsabilidades}{27}{subsection.2.9.3}%
 \contentsline {subsection}{\numberline {2.9.4}Registro de actividades y auditoría}{27}{subsection.2.9.4}%
 \contentsline {section}{\numberline {2.10}Herramientas de desarrollo y control de versiones}{28}{section.2.10}%
 \contentsline {subsection}{\numberline {2.10.1}Git}{28}{subsection.2.10.1}%
 \contentsline {subsection}{\numberline {2.10.2}GitHub}{28}{subsection.2.10.2}%
-\contentsline {subsection}{\numberline {2.10.3}Control de versiones}{28}{subsection.2.10.3}%
+\contentsline {subsection}{\numberline {2.10.3}Control de versiones}{29}{subsection.2.10.3}%
 \contentsline {subsection}{\numberline {2.10.4}Repositorios y trabajo colaborativo}{29}{subsection.2.10.4}%
 \contentsline {section}{\numberline {2.11}Contenedores y despliegue}{29}{section.2.11}%
-\contentsline {subsection}{\numberline {2.11.1}Virtualización y contenedores}{29}{subsection.2.11.1}%
+\contentsline {subsection}{\numberline {2.11.1}Virtualización y contenedores}{30}{subsection.2.11.1}%
 \contentsline {subsection}{\numberline {2.11.2}Docker}{30}{subsection.2.11.2}%
 \contentsline {subsection}{\numberline {2.11.3}Servidores web y alojamiento}{30}{subsection.2.11.3}%
 \contentsline {subsection}{\numberline {2.11.4}Despliegue de aplicaciones web}{30}{subsection.2.11.4}%
@@ -137,5 +137,11 @@
 \contentsline {section}{\numberline {4.5}Resultados del control de acceso y seguridad}{60}{section.4.5}%
 \contentsline {section}{\numberline {4.6}Resultados del entorno de ejecución}{60}{section.4.6}%
 \contentsline {chapter}{\numberline {5}Conclusiones y recomendaciones}{61}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Conclusiones}{61}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Recomendaciones}{62}{section.5.2}%
+\contentsline {section}{\numberline {5.1}Conclusiones generales}{61}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Cumplimiento de los objetivos}{62}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Limitaciones identificadas}{63}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Recomendaciones y trabajos futuros}{64}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Mejoras de infraestructura}{64}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Mejoras funcionales}{64}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Mejoras de seguridad}{65}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Mantenimiento y actualización del sistema}{65}{subsection.5.4.4}%

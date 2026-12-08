@@ -1,47 +1,101 @@
 \chapter{Conclusiones y recomendaciones}
 
-\section{Conclusiones}
+\section{Conclusiones generales}
 
-El desarrollo del sistema permitió integrar en una aplicación web los procesos principales de un taller de reparación de equipos de Tecnologías de la Información. El proyecto reunió la administración de clientes, equipos, órdenes de servicio, diagnósticos, cotizaciones, inventario, pagos, entregas y garantías, junto con la consulta de la información según el perfil del usuario.
+\subsection*{Problemática atendida}
 
-La arquitectura basada en Laravel, PHP y el patrón Modelo-Vista-Controlador permitió separar la presentación, la lógica de aplicación y el acceso a los datos. Las vistas Blade muestran los formularios y la información a los usuarios; los controladores coordinan las solicitudes; los modelos representan las entidades; y los middleware verifican la autenticación y los permisos de acceso. Esta organización facilita la comprensión de los módulos y permite realizar modificaciones futuras sin concentrar toda la lógica en una sola clase o vista.
+La problemática atendida fue la concentración y el seguimiento insuficiente de la información que utiliza un taller de reparación de equipos de TI. Cuando los registros se encuentran en libretas, formatos independientes o herramientas separadas, resulta difícil consultar el estado de una orden, relacionar los datos del equipo y conservar la responsabilidad de cada operación. El proyecto abordó esta dificultad mediante el registro centralizado de clientes, equipos, órdenes, diagnósticos, cotizaciones, inventario, pagos, entregas y garantías.
 
-El análisis de la problemática confirmó la necesidad de sustituir los registros dispersos por una fuente centralizada de información. Las pruebas realizadas sobre el sistema comprobaron que la aplicación permite registrar y consultar órdenes, relacionarlas con sus equipos y documentos, y conservar información operativa asociada con los usuarios responsables. También se verificó la separación de funciones entre los perfiles Administrador, Recepción, Técnico, Almacén y Cliente.
+\subsection*{Solución desarrollada}
 
-El objetivo general se cumplió parcialmente en la medida en que el sistema ofrece una solución funcional para organizar el seguimiento de los servicios, el inventario y la comunicación con los clientes. Los módulos desarrollados permiten representar los procesos principales del taller y consultar su estado desde una aplicación web.
+Se desarrolló una aplicación web con Laravel y PHP mediante el patrón Modelo-Vista-Controlador. La solución dispone de cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil cuenta con funciones relacionadas con su responsabilidad, mientras que los middleware y las rutas protegidas restringen el acceso a las operaciones autorizadas.
 
-Los objetivos específicos se atendieron de la siguiente manera:
+La arquitectura separa la presentación con vistas Blade, la lógica de negocio en controladores y servicios, y el acceso a la información en modelos y una base de datos relacional. El entorno local integra PHP-FPM, Nginx y MySQL mediante contenedores Docker.
 
-\begin{itemize}
-    \item Se analizaron los procesos del taller y se identificaron sus requerimientos funcionales y no funcionales, los perfiles de usuario y las reglas de negocio que deben aplicarse durante la atención de una orden.
-    \item Se diseñó una arquitectura MVC y un modelo relacional que representan a los clientes, los equipos, las órdenes, los documentos, los movimientos de inventario y los demás elementos relacionados con el servicio.
-    \item Se implementaron los módulos principales del sistema y se integraron interfaces para los diferentes perfiles. La solución permite crear registros, consultar información y conservar el historial de las operaciones disponibles.
-\end{itemize}
+\subsection*{Beneficios obtenidos}
 
-La aplicación tiene avances importantes, pero todavía presenta limitaciones que deben considerarse. La recuperación personalizada genera un código temporal sin enviarlo por correo o SMS. Los pagos se registran como operaciones internas y no se integran con pasarelas bancarias. Las garantías se vinculan con una orden original, pero el sistema no sustituye la revisión técnica ni las decisiones administrativas requeridas para validarlas.
+El sistema facilita la consulta de información dentro de una misma aplicación, genera folios para las órdenes y conserva el historial de cambios disponibles. Permite registrar evidencias de recepción, diagnósticos, cotizaciones, movimientos de inventario, pagos, pruebas finales y garantías asociadas con una orden.
 
-Asimismo, el entorno local se encuentra configurado mediante Docker y MySQL. El despliegue en Hostinger, la configuración del entorno de producción y las copias de seguridad aún no se han completado. Por esta razón, no se puede considerar que el sistema ya se encuentra instalado y operativo en el taller real.
+El acceso por perfiles reduce las funciones disponibles para usuarios no autorizados y permite que el cliente consulte únicamente la información relacionada con sus servicios. Los servicios implementados automatizan comprobaciones importantes, como el anticipo mínimo, la liquidación antes de entregar y la disponibilidad de refacciones.
 
-El uso de Scrum, Git y GitHub permitió distribuir las responsabilidades y mantener un historial de los cambios. El tablero Kanban facilitó identificar las tareas pendientes, las actividades en proceso y las entregadas. Esta organización contribuyó a relacionar el desarrollo del software con la planificación académica y técnica del proyecto.
+\subsection*{Importancia de la integración de los módulos}
 
-\section{Recomendaciones}
+La integración de los módulos permitió representar el flujo completo del taller. Recepción crea la orden y registra al cliente y al equipo; Técnico realiza el diagnóstico y la cotización; Almacén controla los recursos solicitados; el Cliente responde la cotización; Recepción o Administración controlan el cobro y la entrega. Cada operación conserva su relación con la orden correspondiente.
 
-Se recomienda completar el despliegue del sistema en un servidor de producción, preferentemente en el entorno contratado para el proyecto en Hostinger. Antes de publicar la aplicación, es necesario configurar las variables de entorno, el dominio, el certificado HTTPS, las conexiones a la base de datos y los permisos de almacenamiento. Además, deben aplicarse políticas de respaldos automáticos y periodicidad probada para evitar la pérdida de información.
+Esta integración evita que los datos operativos sean independientes y permite mantener un seguimiento más claro del servicio. También establece la base para incorporar indicadores, alertas, versiones de documentos y otros controles en trabajos futuros.
 
-Se recomienda configurar el envío real del código de recuperación de contraseña mediante correo electrónico o SMS. Para ello deben seleccionarse proveedores autorizados y definirse tiempos de expiración, límites de intentos y registros de auditoría asociados a los procesos de autenticación.
+\section{Cumplimiento de los objetivos}
 
-Es conveniente establecer una estrategia formal de pruebas antes de iniciar la operación en el taller. Las pruebas deben cubrir los formularios, los permisos de cada perfil, la creación de órdenes, la aceptación de cotizaciones, los pagos, las reservas de inventario, las entregas y las garantías. También conviene realizar pruebas de carga y seguridad para comprobar que la aplicación mantiene un funcionamiento adecuado ante el volumen esperado de usuarios y datos.
+\subsection*{Evaluación del objetivo general}
 
-Se recomienda incorporar un módulo de respaldos y restauración administrado desde el entorno de despliegue. Debe verificarse que las copias incluyan tanto la base de datos como los archivos almacenados, como las evidencias fotográficas. Las operaciones de restauración deberían probarse periódicamente en un ambiente distinto del servidor principal.
+El objetivo general se considera cumplido de manera parcial. Se desarrolló un sistema web funcional para administrar los principales procesos de recepción, reparación, inventario, pagos y consulta del cliente. Sin embargo, el despliegue público, las copias de seguridad automáticas y la validación completa en un taller real aún no se han concluido.
 
-En relación con el control operativo, se recomienda capacitar al personal antes del uso del sistema. El entrenamiento debe incluir la recepción de equipos, el registro de diagnósticos, la elaboración de cotizaciones, el control de inventario, la captura de pagos y la consulta de garantías. La capacitación disminuirá los errores derivados del ingreso incompleto o incorrecto de información.
+Por ello, el sistema demuestra la viabilidad de la solución propuesta y cuenta con módulos utilizables en un entorno local, pero todavía requiere cerrar las actividades operativas y de seguridad necesarias antes de considerarse instalado definitivamente.
 
-Se recomienda documentar manuales de usuario por perfil. Los manuales deben incluir instrucciones paso a paso, responsabilidades de cada usuario y ejemplos de los flujos principales. También conviene elaborar un manual de administrador que indique cómo configurar servicios, usuarios, parámetros y datos de la base de datos.
+\subsection*{Evaluación de los objetivos específicos}
 
-Para mejorar la trazabilidad de las cotizaciones, se recomienda conservar las versiones anteriores de cada cotización y registrar los cambios realizados sobre conceptos, cantidades, importes y descuentos. Esta modificación permitiría consultar quién solicitó una modificación y cuándo se autorizó.
+El primer objetivo específico se cumplió al identificar los requerimientos funcionales y no funcionales, los perfiles de usuario, los procesos del taller y las reglas de negocio. El segundo objetivo se cumplió mediante el diseño del patrón MVC y del modelo relacional que representan las entidades y sus relaciones.
 
-Asimismo, se recomienda añadir indicadores operativos que permitan al personal revisar el número de órdenes por estado, los tiempos de atención, los pendientes de autorización y los recursos disponibles. Los indicadores deben calcularse con datos reales y presentarse únicamente a los perfiles autorizados.
+El tercer objetivo se cumplió al implementar los módulos principales y las interfaces por perfil. El proyecto incluye páginas públicas y privadas, registro y autenticación, gestión de órdenes, módulos técnicos y de almacén, consulta del cliente y operaciones relacionadas con pagos y garantías.
 
-Si el taller desea procesar pagos electrónicos en el futuro, se recomienda integrar una pasarela mediante APIs certificadas. Las transacciones deberán registrarse sin almacenar datos sensibles de tarjetas y deben conservarse comprobantes internos con la referencia proporcionada por el proveedor.
+\subsection*{Resultados alcanzados}
 
-Finalmente, se recomienda mantener el sistema mediante actualizaciones planificadas de Laravel, PHP, las dependencias, el servidor web y la base de datos. Los cambios deben probarse en un entorno de desarrollo antes de aplicarse en producción. Asimismo, conviene establecer un registro continuo de incidencias y solicitudes de mejora para priorizarlas según su impacto operativo y su relación con los objetivos del taller.
+Entre los resultados alcanzados se encuentran la centralización de la información, el control de acceso por perfiles, la generación de folios, la consulta de órdenes, la conservación de historial y la integración de las operaciones principales. Las pruebas disponibles comprobaban reglas de servicios, inventario, pagos, entregas, descuentos y autenticación, aunque el último recorrido automático mostró tres pruebas fallidas que deben corregirse o ajustarse antes de una aprobación definitiva.
+
+El uso de Scrum, Git y GitHub permitió documentar la colaboración y organizar el trabajo mediante un tablero Kanban. Docker permitió ejecutar la aplicación y sus dependencias en un entorno reproducible.
+
+\section{Limitaciones identificadas}
+
+\subsection*{Funcionalidades pendientes}
+
+La recuperación personalizada de contraseña genera un código temporal, pero no realiza el envío real mediante correo electrónico o SMS. El sistema no cuenta con un módulo completo de reportes, indicadores gráficos ni generación de respaldos desde la aplicación.
+
+También faltan integrar mejoras de trazabilidad en las cotizaciones, como el historial estructurado de todas sus versiones y cambios. Las notificaciones internas existen, pero no se ha configurado un envío externo continuo mediante correo electrónico o mensajería.
+
+\subsection*{Aspectos técnicos que requieren mejoras}
+
+Se deben revisar y corregir las pruebas automatizadas que finalizaron con fallos en el recorrido registrado. Conviene completar las pruebas de rutas por perfil, propiedad de recursos y operaciones críticas de Recepción, Técnico y Almacén.
+
+Las operaciones que modifican datos requieren una revisión integral de validaciones, manejo de excepciones y consistencia entre módulos. Además, la documentación técnica debería incluir procedimientos de respaldo, restauración, despliegue y recuperación ante fallos.
+
+\subsection*{Limitaciones del entorno de ejecución}
+
+El entorno documentado corresponde al entorno local ejecutado con Docker. El despliegue en Hostinger todavía no se ha completado y no se ha certificado la operación con el servidor de producción. Tampoco se han configurado ni probado automáticamente las copias de seguridad de la base de datos y las evidencias almacenadas.
+
+El sistema requiere conectividad para operar porque es una aplicación web centralizada. También depende de la disponibilidad del servidor, de la base de datos y de la configuración de almacenamiento de archivos.
+
+\subsection*{Funcionalidades que no se alcanzaron a implementar}
+
+No se implementó el procesamiento electrónico de pagos mediante pasarelas bancarias. Los pagos se registran como movimientos internos y no incluyen datos de tarjetas ni terminales físicas.
+
+La aplicación tampoco incluye comprobantes fiscales digitales, compras a proveedores, punto de venta, envío externo de códigos de recuperación, operación sin conexión ni diagnóstico automático mediante hardware o inteligencia artificial. Estas funciones quedaron fuera del alcance del proyecto.
+
+\section{Recomendaciones y trabajos futuros}
+
+\subsection{Mejoras de infraestructura}
+
+Se recomienda completar el despliegue en un entorno de producción y configurar el dominio, el certificado HTTPS, las variables de entorno y las credenciales de base de datos fuera del control de versiones. El servidor debe reservar almacenamiento suficiente para evidencias, documentos y respaldos.
+
+Debe incorporarse un sistema automatizado de copias de seguridad con una periodicidad definida. Las restauraciones deberían probarse en un entorno aislado y verificarse periódicamente, incluyendo tanto la base de datos como las imágenes y archivos cargados por los usuarios.
+
+\subsection{Mejoras funcionales}
+
+Se recomienda conservar un historial estructurado de las versiones de cotización, con sus cambios, responsables y fechas de autorización. También conviene agregar indicadores para consultar órdenes por estado, tiempos de atención, pendientes de cobro y existencias críticas.
+
+Debe ampliarse la recuperación de contraseña mediante correo electrónico o SMS, utilizando proveedores externos autorizados. El envío externo requiere tiempos de expiración, límites de intentos y registros de auditoría.
+
+Si el taller lo requiere, pueden agregarse reportes operativos y financieros, integración con comprobantes internos en PDF, filtros avanzados y funciones de exportación. Antes de implementar pagos electrónicos debe seleccionarse una pasarela certificada y definirse el manejo seguro de referencias y estados de transacción.
+
+\subsection{Mejoras de seguridad}
+
+Se recomienda realizar una revisión completa de permisos en todas las rutas y probar que los usuarios no puedan consultar recursos ajenos a su perfil. Las pruebas deben incluir ataques básicos de inyección, falsificación de solicitudes, carga de archivos y acceso directo mediante URLs.
+
+Debe habilitarse el almacenamiento seguro de variables sensibles, el bloqueo temporal después de intentos fallidos y el registro de acciones administrativas críticas. Las sesiones deberían contar con tiempos de expiración adecuados y cierre automático después de periodos prolongados de inactividad.
+
+\subsection{Mantenimiento y actualización del sistema}
+
+Se recomienda establecer un calendario de actualizaciones para Laravel, PHP, las dependencias, Nginx, Docker y MySQL. Las modificaciones deben probarse en un entorno de desarrollo o preproducción antes de aplicarse al servidor público.
+
+Debe mantenerse un registro de incidencias y solicitudes de mejora con responsable, prioridad y fecha de revisión. Conviene integrar el conjunto completo de pruebas al entorno de integración continua y considerar que una versión no se aprueba si no pasan las pruebas críticas.
+
+Finalmente, se recomienda capacitar al personal en los flujos de recepción, diagnóstico, cotización, inventario, pago y entrega. Los manuales deben elaborarse por perfil y actualizarse cuando se incorporen nuevas funciones o reglas de operación.
