@@ -401,7 +401,7 @@
                 </p>
                 <!-- CAJA DE REGLA CORREGIDA PARA ALTO CONTRASTE -->
                 <div class="dynamic-box p-3 font-mono text-sm rounded font-bold">
-                    REGLA: EQUIPOS_REPARADOS_COUNT > 5 → APLICA_DESCUENTO = TRUE (-15%)
+                    REGLA DE FIDELIDAD: Después de 5 reparaciones completadas, se aplica automáticamente un 15% de descuento a partir de la 6.ª orden de servicio.
                 </div>
             </div>
 

@@ -300,4 +300,105 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 </script>
+<!-- SOPORTEC_RECEPCION_LOADER_START -->
+<div id="soportec-loader-overlay" style="display:none; position:fixed; inset:0; background:rgba(10,18,14,0.94); z-index:99999; flex-direction:column; align-items:center; justify-content:center; font-family:monospace; color:#e2e8f0; backdrop-filter:blur(4px);">
+    <div id="soportec-spinner-box" style="display:flex; flex-direction:column; align-items:center; gap:18px;">
+        <div style="width:64px; height:64px; border:5px solid rgba(74,222,128,0.2); border-top-color:#4ade80; border-radius:50%; animation:soportecSpin 0.85s linear infinite;"></div>
+        <div style="font-size:1.25rem; font-weight:700; letter-spacing:0.15em; color:#4ade80;">CARGANDO...</div>
+        <div style="font-size:0.85rem; color:#94a3b8;">Registrando orden y generando comprobante</div>
+    </div>
+    <div id="soportec-done-box" style="display:none; flex-direction:column; align-items:center; gap:18px;">
+        <div style="width:72px; height:72px; border-radius:50%; background:rgba(34,197,94,0.18); border:3px solid #22c55e; display:flex; align-items:center; justify-content:center; box-shadow:0 0 25px rgba(34,197,94,0.45);">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <div style="font-size:1.35rem; font-weight:800; letter-spacing:0.18em; color:#22c55e;">REALIZADO</div>
+        <div style="font-size:0.85rem; color:#cbd5e1;">Redirigiendo a descarga de comprobante...</div>
+    </div>
+</div>
+<style>
+@keyframes soportecSpin { to { transform: rotate(360deg); } }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const forms = document.querySelectorAll('form');
+    forms.forEach(function (form) {
+        const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+        if (!submitBtn) return;
+        const btnText = (submitBtn.innerText || submitBtn.value || '').toUpperCase();
+        if (!btnText.includes('REGISTRAR')) return;
+
+        form.addEventListener('submit', async function (e) {
+            if (!form.checkValidity()) return;
+            e.preventDefault();
+
+            const overlay = document.getElementById('soportec-loader-overlay');
+            const spinnerBox = document.getElementById('soportec-spinner-box');
+            const doneBox = document.getElementById('soportec-done-box');
+
+            submitBtn.disabled = true;
+            spinnerBox.style.display = 'flex';
+            doneBox.style.display = 'none';
+            overlay.style.display = 'flex';
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: (form.method || 'POST').toUpperCase(),
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'text/html,application/xhtml+xml,application/json'
+                    }
+                });
+
+                if (response.redirected && response.url) {
+                    spinnerBox.style.display = 'none';
+                    doneBox.style.display = 'flex';
+                    setTimeout(function () {
+                        window.location.href = response.url;
+                    }, 1200);
+                    return;
+                }
+
+                const contentType = response.headers.get('content-type') || '';
+                if (contentType.includes('application/json')) {
+                    const data = await response.json();
+                    if (data.redirect || data.url) {
+                        spinnerBox.style.display = 'none';
+                        doneBox.style.display = 'flex';
+                        setTimeout(function () {
+                            window.location.href = data.redirect || data.url;
+                        }, 1200);
+                        return;
+                    }
+                }
+
+                const htmlText = await response.text();
+                if (response.ok && !htmlText.includes('is-invalid') && !htmlText.includes('The ') && !htmlText.includes('El campo')) {
+                    spinnerBox.style.display = 'none';
+                    doneBox.style.display = 'flex';
+                    setTimeout(function () {
+                        document.open();
+                        document.write(htmlText);
+                        document.close();
+                    }, 1200);
+                } else {
+                    overlay.style.display = 'none';
+                    submitBtn.disabled = false;
+                    document.open();
+                    document.write(htmlText);
+                    document.close();
+                }
+            } catch (err) {
+                overlay.style.display = 'none';
+                submitBtn.disabled = false;
+                form.submit();
+            }
+        });
+    });
+});
+</script>
+<!-- SOPORTEC_RECEPCION_LOADER_END -->
 @endsection
