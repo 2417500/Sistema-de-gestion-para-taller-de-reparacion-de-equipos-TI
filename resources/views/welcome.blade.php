@@ -493,9 +493,7 @@
             <div>
                 © 2026 TecnoFix Solutions. Todos los derechos reservados. SoporTec Architecture
             </div>
-            <div class="font-bold uppercase">
-                [SEC-LEVEL: CERTIFIED NOIR BENCH]
-            </div>
+            
         </div>
     </footer>
 

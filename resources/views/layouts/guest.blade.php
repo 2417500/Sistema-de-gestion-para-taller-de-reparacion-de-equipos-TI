@@ -202,7 +202,7 @@
 
             <!-- Telemetría al pie -->
             <div class="mt-6 text-center text-sm font-mono dynamic-muted">
-                <span>[SEC-ENCRYPT: TLS 1.3] // BANCO DE CONTROL INDUSTRIAL</span>
+                
             </div>
         </div>
 
