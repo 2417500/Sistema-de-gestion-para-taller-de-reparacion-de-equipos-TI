@@ -105,13 +105,18 @@ Route::post('/cotizacion/responder', function () {
     $notaActualizada = ($ordenActual->falla_reportada ?? '') . "\n\n[Respuesta Cliente " . date('Y-m-d H:i') . "]: " . $nota;
 
     if ($accion === 'rechazar') {
+        if ($nota === '') {
+            return back()->with('error', 'Por favor escribe el motivo o descripción de por qué deseas cancelar la orden.');
+        }
         DB::table('orden_servicios')->where('id', $ordenId)->update([
             'estado' => 'Cancelado',
             'falla_reportada' => $notaActualizada,
+            'motivo_cancelacion' => $nota,
+            'cancelado_at' => now(),
             'updated_at' => now(),
         ]);
         DB::table('solicitudes_repuestos')->where('orden_id', $ordenId)->update(['estado' => 'RECHAZADO']);
-        return back()->with('success', 'Has RECHAZADO la cotización. La orden ha sido cancelada.');
+        return back()->with('success', 'Has CANCELADO la cotización y registrado el motivo de cancelación.');
     } else {
         $notaAceptada = $notaActualizada . "\n[ESTADO COTIZACIÓN]: ACEPTADA POR EL CLIENTE";
         DB::table('orden_servicios')->where('id', $ordenId)->update([

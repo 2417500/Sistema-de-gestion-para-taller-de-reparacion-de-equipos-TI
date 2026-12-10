@@ -347,7 +347,7 @@
 
         <div class="border-t border-outline-variant/60 py-4 px-4 lg:px-8 text-center text-[13px] font-mono flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto">
             <span>&copy; {{ date('Y') }} TecnoFix Solutions. Todos los derechos reservados. SoporTec Architecture</span>
-            <span class="text-primary-container mt-2 sm:mt-0">[SEC-LEVEL: CERTIFIED NOIR BENCH]</span>
+            
         </div>
     </footer>
 

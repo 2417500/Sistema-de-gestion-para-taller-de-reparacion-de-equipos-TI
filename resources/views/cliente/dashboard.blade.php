@@ -280,4 +280,80 @@
             </main>
         </div>
     </div>
+
+
+<!-- SOPORTEC_MODAL_CANCELACION_START -->
+<div id="modal-cancelacion" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:99999; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(3px);">
+    <div style="background:#18261f; border:2px solid #f43f5e; border-radius:10px; max-width:580px; width:100%; padding:24px; color:#f1f5f9; box-shadow:0 20px 50px rgba(0,0,0,0.75); font-family:sans-serif;">
+        <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(244,63,94,0.4); padding-bottom:12px; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span style="padding:3px 10px; background:#e11d48; color:#fff; font-size:11px; font-weight:800; border-radius:4px; letter-spacing:0.05em;">ORDEN CANCELADA</span>
+                <h3 id="mc-codigo" style="margin:0; font-size:16px; font-weight:800; font-family:monospace; color:#fda4af;"></h3>
+            </div>
+            <button type="button" onclick="cerrarModalCancelacion()" style="background:transparent; border:none; color:#94a3b8; font-size:20px; font-weight:bold; cursor:pointer; padding:0 6px;">✕</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; font-size:12px; background:#111c16; padding:14px; border-radius:6px; border:1px solid rgba(88,129,87,0.45); margin-bottom:14px;">
+            <div><span style="color:#a3b18a; display:block; font-size:10px; text-transform:uppercase;">Cliente:</span><strong id="mc-cliente" style="color:#fff;"></strong></div>
+            <div><span style="color:#a3b18a; display:block; font-size:10px; text-transform:uppercase;">Técnico Asignado:</span><strong id="mc-tecnico" style="color:#fff;"></strong></div>
+            <div><span style="color:#a3b18a; display:block; font-size:10px; text-transform:uppercase;">Equipo / Modelo:</span><strong id="mc-equipo" style="color:#fff;"></strong></div>
+            <div><span style="color:#a3b18a; display:block; font-size:10px; text-transform:uppercase;">N° de Serie:</span><strong id="mc-serie" style="font-family:monospace; color:#fff;"></strong></div>
+            <div><span style="color:#a3b18a; display:block; font-size:10px; text-transform:uppercase;">Cotización Total:</span><strong id="mc-total" style="font-family:monospace; color:#fcd34d;"></strong></div>
+            <div><span style="color:#a3b18a; display:block; font-size:10px; text-transform:uppercase;">Fecha Cancelación:</span><strong id="mc-fecha" style="font-family:monospace; color:#cbd5e1;"></strong></div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+            <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#fb7185; display:block; margin-bottom:6px;">MOTIVO / DESCRIPCIÓN DE LA CANCELACIÓN:</span>
+            <div id="mc-motivo" style="padding:12px; border-radius:6px; background:rgba(136,19,55,0.35); border:1px solid rgba(244,63,94,0.55); color:#ffe4e6; font-size:12px; white-space:pre-line; line-height:1.45;"></div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+            <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#a3b18a; display:block; margin-bottom:6px;">HISTORIAL / FALLA REPORTADA DE LA ORDEN:</span>
+            <div id="mc-falla" style="padding:10px 12px; border-radius:6px; background:#111c16; border:1px solid rgba(88,129,87,0.45); color:#cbd5e1; font-size:12px; white-space:pre-line; max-height:130px; overflow-y:auto;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; border-top:1px solid rgba(88,129,87,0.3); padding-top:12px;">
+            <button type="button" onclick="cerrarModalCancelacion()" style="padding:8px 18px; background:#be123c; border:none; color:#fff; font-size:12px; font-weight:800; text-transform:uppercase; border-radius:5px; cursor:pointer;">
+                CERRAR DETALLE
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+window.abrirModalCancelacion = function(btn) {
+    const d = btn.dataset || {};
+    document.getElementById('mc-codigo').textContent = d.codigo || '';
+    document.getElementById('mc-cliente').textContent = d.cliente || 'Cliente';
+    document.getElementById('mc-tecnico').textContent = d.tecnico || 'Sin asignar';
+    document.getElementById('mc-equipo').textContent = d.equipo || 'N/A';
+    document.getElementById('mc-serie').textContent = d.serie || 'N/A';
+    document.getElementById('mc-total').textContent = d.total || '$0.00 MXN';
+    document.getElementById('mc-fecha').textContent = d.fecha || 'Registrada';
+
+    let motivo = (d.motivo || '').trim();
+    const falla = (d.falla || '').trim();
+    if (!motivo && falla.includes('[Respuesta Cliente')) {
+        const parts = falla.split('[Respuesta Cliente');
+        motivo = '[Respuesta Cliente' + parts[parts.length - 1];
+    }
+    document.getElementById('mc-motivo').textContent = motivo || 'El cliente canceló la cotización sin observaciones adicionales.';
+    document.getElementById('mc-falla').textContent = falla || 'Sin detalles adicionales.';
+
+    const modal = document.getElementById('modal-cancelacion');
+    modal.style.display = 'flex';
+};
+
+window.cerrarModalCancelacion = function() {
+    const modal = document.getElementById('modal-cancelacion');
+    if (modal) modal.style.display = 'none';
+};
+
+document.addEventListener('click', function(e) {
+    const modal = document.getElementById('modal-cancelacion');
+    if (modal && e.target === modal) {
+        cerrarModalCancelacion();
+    }
+});
+</script>
+<!-- SOPORTEC_MODAL_CANCELACION_END -->
 </x-app-layout>

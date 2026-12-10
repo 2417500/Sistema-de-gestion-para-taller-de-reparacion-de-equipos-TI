@@ -240,4 +240,40 @@
             </main>
         </div>
     </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('form[action*="cotizacion/responder"]').forEach(function(f) {
+        f.addEventListener('submit', function(e) {
+            const sub = e.submitter;
+            if (sub && sub.value === 'rechazar') {
+                const ta = f.querySelector('textarea[name="nota_cliente"], input[name="nota_cliente"]');
+                if (ta && !ta.value.trim()) {
+                    e.preventDefault();
+                    ta.required = true;
+                    ta.focus();
+                    alert('Por favor escribe el motivo de la cancelación antes de rechazar la cotización.');
+                }
+            }
+        });
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('form[action*="cotizacion/responder"]').forEach(function(f) {
+        f.addEventListener('submit', function(e) {
+            const sub = e.submitter;
+            if (sub && sub.value === 'rechazar') {
+                const ta = f.querySelector('textarea[name="nota_cliente"], input[name="nota_cliente"]');
+                if (ta && !ta.value.trim()) {
+                    e.preventDefault();
+                    ta.required = true;
+                    ta.focus();
+                    alert('Por favor escribe el motivo de la cancelación antes de rechazar la cotización.');
+                }
+            }
+        });
+    });
+});
+</script>
 </x-app-layout>
