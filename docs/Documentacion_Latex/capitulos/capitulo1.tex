@@ -32,29 +32,29 @@ Desarrollar un sistema web para el control y la administración de un taller de 
 
 \section{Alcance}
 
-El proyecto comprende el análisis, diseño e implementación de una aplicación web con Laravel, PHP 8.4 y una base de datos relacional. El entorno local se ejecuta con contenedores Docker. El sistema incluye cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil tiene acceso a las funciones relacionadas con su trabajo.
+El proyecto comprende el análisis, diseño e implementación de un sistema web con Laravel, PHP 8.4 y una base de datos relacional. El entorno local se ejecuta con contenedores Docker. El sistema incluye cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente, cada uno con acceso a las funciones correspondientes a su responsabilidad.
 
 \subsection{Dentro del alcance}
 
 \begin{itemize}
-    \item \textbf{Sitio público e información general.} Se incluye una sección pública que presenta los servicios técnicos, horarios de atención, ubicación, medios de contacto y políticas operativas del taller.
+    \item \textbf{Sitio público e información general:} Sección pública accesible desde cualquier dispositivo que presenta los servicios técnicos, horarios de atención, ubicación, medios de contacto, políticas del taller y consulta de seguimiento.
 
-    \item \textbf{Gestión de usuarios y acceso.} El sistema permite iniciar sesión y asigna permisos según el perfil. Los clientes pueden crear una cuenta desde el portal o recibir ayuda de Recepción para registrarse. La recuperación personalizada genera un código temporal, pero no lo envía por correo ni por SMS.
+    \item \textbf{Gestión de usuarios y control de acceso:} Inicio y cierre de sesión, asignación de permisos por perfil y gestión diferenciada de cuentas: los clientes crean su propia cuenta mediante autorregistro en el portal público, mientras que los perfiles operativos internos (Recepción, Técnico y Almacén) son creados y asignados exclusivamente por el Administrador.
 
-    \item \textbf{Registro de clientes y recepción de equipos.} Se administra el historial y la antigüedad de los clientes, así como el ingreso de computadoras, impresoras y periféricos. Cada equipo se registra mediante un folio único que incluye datos técnicos, número de serie cuando esté disponible, accesorios entregados, condición física y evidencias fotográficas.
+    \item \textbf{Registro de clientes y recepción formal de equipos:} Consulta y actualización del historial y antigüedad de clientes, vinculada al ingreso de computadoras, impresoras y periféricos. Cada orden se genera con un folio único e incluye datos técnicos, número de serie cuando esté disponible, registro y control de accesorios o dispositivos adicionales entregados aparte, condición física y evidencias fotográficas y descriptivas al recibir y al entregar.
 
-    \item \textbf{Órdenes de servicio y asignación técnica.} El sistema crea órdenes con prioridad y permite asignar un técnico a cada orden. Se registran avances, observaciones, incidencias y cambios de estado durante la reparación.
+    \item \textbf{Órdenes de servicio y asignación técnica:} Creación de órdenes con prioridad para la entrega, asignación de técnicos y registro de avances, observaciones, incidencias y cambios de estado.
 
-    \item \textbf{Diagnóstico y cotizaciones.} El personal técnico documenta fallas, pruebas y recomendaciones. El sistema registra las cotizaciones y la respuesta del cliente antes de iniciar la reparación.
+    \item \textbf{Diagnóstico y cotizaciones:} Registro de fallas, pruebas y recomendaciones técnicas, así como cotizaciones y respuesta del cliente antes de iniciar la reparación.
 
-    \item \textbf{Control de almacén y herramientas.} El sistema administra refacciones y herramientas, registra movimientos de inventario y solicitudes internas, y permite reservar piezas para una orden de servicio.
+    \item \textbf{Control de almacén, proveedores, herramientas y refacciones:} Administración a cargo del perfil de Almacén sobre los proveedores, herramientas y refacciones, registro de movimientos de entrada y salida, existencias mínimas, reservas vinculadas a órdenes y control de préstamos y devoluciones de herramientas.
 
-    \item \textbf{Pagos, entregas y garantías.} El sistema registra anticipos, pagos parciales, saldos y descuentos. Como regla general, solicita un anticipo del 50\,\% antes de iniciar la reparación; el Administrador puede autorizar excepciones. También permite registrar pruebas finales, documentar la entrega y asociar la garantía con la orden original.
+    \item \textbf{Pagos, entregas y garantías:} Registro de anticipos (con regla general del 50\,\% antes de iniciar la reparación, salvo excepción autorizada por el Administrador), pagos parciales, saldos y descuentos; validación de pruebas finales y liquidación antes de la entrega; y registro de garantías asociadas a la orden original.
 
-    \item \textbf{Consulta de servicios e historial.} Los clientes pueden consultar la información de sus órdenes, diagnósticos, cotizaciones, pagos y garantías. El sistema también conserva un historial de acciones relacionadas con las órdenes.
+    \item \textbf{Consulta de servicios, avisos e historial:} Portal privado para que cada cliente configure su perfil y consulte el seguimiento de sus órdenes, historiales de reparaciones, cotizaciones, pagos y garantías, además de recibir avisos dentro del sistema y conservar un historial de acciones.
 \end{itemize}
 
-El desarrollo se organizó con Scrum y el código se administró con Git y GitHub. El tablero Kanban muestra el avance del trabajo en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
+El desarrollo se organizó con Scrum y el código se administró con Git y GitHub, dando seguimiento en el tablero Kanban en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
 
 \section{Limitaciones}
 
