@@ -1,14 +1,10 @@
 \section*{Resumen}
 
-Este proyecto describe el desarrollo de un sistema web para administrar un taller de soporte técnico y reparación de equipos de Tecnologías de la Información (TI). El sistema reúne información que puede quedar dispersa cuando se utilizan registros manuales o herramientas separadas, como los datos de recepción, los diagnósticos, las cotizaciones y el inventario.
+Este proyecto describe el desarrollo de un sistema web para administrar un taller de soporte técnico y reparación de equipos de Tecnologías de la Información (TI) para la empresa Tenofix. El sistema centraliza información que suele quedar dispersa en registros manuales o herramientas separadas, abarcando clientes, equipos, accesorios adicionales, órdenes de servicio, diagnósticos, cotizaciones, almacén, pagos y garantías.
 
-El sistema se desarrolló con Laravel y PHP 8.4, y organiza el código con el patrón Modelo--Vista--Controlador (MVC). Se analizaron las necesidades del taller, se diseñó una base de datos relacional y se crearon interfaces para registrar y consultar los servicios.
+El sistema se desarrolló con Laravel y PHP 8.4 bajo el patrón arquitectónico Modelo--Vista--Controlador (MVC) y una base de datos relacional. Cuenta con cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente, donde los clientes registran su cuenta en el portal y el Administrador crea los perfiles internos operativos. Permite generar órdenes con folio único, registrar evidencias fotográficas y descriptivas de equipos y accesorios al recibir y entregar, documentar diagnósticos y cotizaciones, registrar la respuesta del cliente y controlar refacciones, herramientas, préstamos y movimientos de almacén.
 
-La aplicación cuenta con cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Permite registrar equipos y evidencias de recepción, generar órdenes con folio, documentar diagnósticos, registrar cotizaciones y guardar la respuesta del cliente. También permite controlar refacciones y herramientas, y registrar los movimientos de inventario.
-
-El sistema registra anticipos, pagos, saldos y descuentos. Como regla general, solicita un anticipo del 50\,\% antes de iniciar una reparación, aunque el Administrador puede autorizar una excepción. También registra pruebas finales, entregas y garantías asociadas a la orden. El historial conserva acciones relacionadas con los servicios.
-
-El entorno local se ejecuta con Docker Compose y utiliza PHP 8.4, Nginx y MySQL 8.4. El despliegue en Hostinger está previsto, pero aún no se ha realizado.
+Asimismo, registra anticipos (con regla general del 50\,\% antes de iniciar la reparación, salvo excepción autorizada por el Administrador), pagos parciales, saldos, descuentos, pruebas finales, entregas, garantías vinculadas a la orden original, avisos internos y el historial de acciones, además de permitir al cliente consultar el seguimiento de sus servicios desde distintos dispositivos. El entorno local se ejecuta con Docker Compose (PHP 8.4, Nginx y MySQL 8.4), y el despliegue en Hostinger con transición a MariaDB está previsto en una etapa posterior.
 
 \vspace{0.5cm}
 \noindent\textbf{Palabras clave:} Gestión de talleres, Órdenes de servicio, Reparación de equipos TI, Laravel, Docker, Trazabilidad operativa, Control de inventario, Control de acceso basado en roles (RBAC).

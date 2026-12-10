@@ -1,14 +1,10 @@
 \section*{Abstract}
 
-This project describes the development of a web-based system for managing a technical support and IT equipment repair workshop. The system brings together information that may otherwise be spread across paper records and separate tools, including equipment reception, diagnostics, quotations, and inventory.
+This project describes the development of a web-based system for managing a technical support and IT equipment repair workshop for Tenofix. The platform centralizes information that is often dispersed across manual records or separate tools, covering customers, equipment, additional accessories, service orders, diagnostics, quotations, warehouse operations, payments, and warranties.
 
-The system was developed with Laravel and PHP 8.4 and uses the \linebreak Model--View--Controller (MVC) pattern. The workshop's needs were analyzed, a relational database was designed, and interfaces were created to record and consult services.
+The system was developed with Laravel and PHP 8.4 under the Model--View--Controller (MVC) architectural pattern and uses a relational database. It has five profiles: Administrator, Reception, Technician, Warehouse, and Customer. Customers create their accounts through the portal, while the Administrator creates the internal operational profiles. It generates service orders with unique folios, records photographic and descriptive evidence of equipment and accessories upon receipt and delivery, documents diagnostics and quotations, records the customer's response, and controls spare parts, tools, loans, and warehouse movements.
 
-The application has five profiles: Administrator, Reception, Technician, Warehouse, and Customer. It records equipment and reception evidence, creates service orders with unique folios, stores diagnostics and quotations, and records the customer's response. It also tracks spare parts, tools, and inventory movements.
-
-The system records deposits, payments, balances, and discounts. As a general rule, it requires a 50\,\% deposit before a repair begins, although an Administrator may authorize an exception. It also records final tests, deliveries, and warranties linked to the service order. The history stores actions related to each service.
-
-The local environment runs through Docker Compose and uses PHP 8.4, Nginx, and MySQL 8.4. Deployment to Hostinger is planned but has not yet taken place.
+It also records deposits (with a general 50\,\% rule before a repair begins, unless an exception is authorized by the Administrator), partial payments, balances, discounts, final tests, deliveries, warranties linked to the original service order, internal notifications, and the action history. It also allows customers to consult the progress of their services from different devices. The local environment runs with Docker Compose (PHP 8.4, Nginx, and MySQL 8.4), and deployment to Hostinger with a transition to MariaDB is planned for a later stage.
 
 \vspace{0.5cm}
 \noindent\textbf{Keywords:} Workshop management, Service order management, IT equipment repair, Laravel, Docker, Operational traceability, Inventory control, Role-Based Access Control \allowbreak(RBAC).
