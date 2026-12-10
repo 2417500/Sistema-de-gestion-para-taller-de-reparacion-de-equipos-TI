@@ -58,28 +58,24 @@ El desarrollo se organizó con Scrum y el código se administró con Git y GitHu
 
 \section{Limitaciones}
 
-El sistema ayuda a administrar y consultar los procesos del taller. La información depende de los datos que registran los usuarios y de la disponibilidad del servidor. El entorno local se encuentra configurado con Docker; el despliegue en Hostinger todavía está pendiente.
+El sistema apoya la administración y consulta de los procesos del taller. La calidad de la información depende de los datos capturados por los usuarios y de la disponibilidad del servidor y la red. El entorno local está configurado con Docker, mientras que el despliegue en Hostinger y quedan contemplados en la etapa de despliegue de la nube.
 
 \subsection{Fuera del alcance}
 
 \begin{itemize}
-    \item \textbf{Venta de productos o accesorios adicionales.} La plataforma no incluye un punto de venta, comercialización de productos ni ventas extra de artículos como fundas, ratones o teclados.
+    \item \textbf{Venta de productos o accesorios adicionales:} No incluye punto de venta ni comercialización al público de artículos sueltos como fundas, ratones, teclados o cables.
 
-    \item \textbf{Asignación de perfiles privilegiados por parte del cliente.} El registro público asigna el perfil Cliente. El usuario no puede asignarse un perfil de Administrador, Recepción, Técnico o Almacén.
+    \item \textbf{Creación o asignación de roles por terceros o desde el portal público:} El registro público crea únicamente cuentas con el perfil Cliente, ningún usuario externo ni el personal operativo puede crear o autoasignarse perfiles de Administrador, Recepción, Técnico o Almacén, ya que la creación de cuentas internas corresponde exclusivamente al Administrador.
 
-    \item \textbf{Envío externo del código de recuperación personalizado.} El flujo personalizado genera un código temporal, pero no lo envía por correo electrónico ni por SMS.
+    \item \textbf{Diagnóstico automático de hardware:} No ejecuta pruebas físicas ni telemetría automatizada; la evaluación depende del criterio del personal técnico.
 
-    \item \textbf{Diagnóstico automático de hardware.} El sistema no ejecuta pruebas físicas ni telemetría. La evaluación y decisión técnica dependen del personal especializado.
+    \item \textbf{Procesamiento electrónico de pagos:} No integra pasarelas bancarias, tarjetas ni terminales físicas; los pagos se registran como control interno.
 
-    \item \textbf{Procesamiento electrónico de pagos.} No existen integraciones con pasarelas bancarias, tarjetas o terminales físicas. Los importes y pagos se registran como operaciones de control interno.
+    \item \textbf{Comprobantes fiscales digitales:} Los comprobantes emitidos son internos y no contemplan timbrado fiscal ni integración tributaria.
 
-    \item \textbf{Comprobantes fiscales digitales.} Los documentos generados son comprobantes internos y no cuentan con timbrado fiscal ni integración con autoridades tributarias.
+    \item \textbf{Compras automatizadas con proveedores:} Aunque Almacén registra y administra a los proveedores, las cotizaciones externas y compras físicas de insumos se realizan fuera del sistema.
 
-    \item \textbf{Compras y gestión de proveedores.} El sistema no procesa órdenes de compra ni integra negociaciones con proveedores.
-
-    \item \textbf{Asignación automatizada por inteligencia artificial.} Las prioridades se definen según las políticas del taller y no mediante algoritmos inteligentes.
-
-    \item \textbf{Operación sin conectividad.} Al tratarse de una aplicación web centralizada, requiere conexión a la red y disponibilidad del servidor.
+    \item \textbf{Operación sin conectividad:} Al ser un sistema web centralizada, requiere conexión a red y disponibilidad del servidor.
 \end{itemize}
 
 \section{Problemática}
