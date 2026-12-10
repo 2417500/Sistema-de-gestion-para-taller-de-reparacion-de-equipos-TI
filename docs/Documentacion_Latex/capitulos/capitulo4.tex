@@ -1,94 +1,25 @@
 \chapter{Resultados}
 
-Este capítulo presenta los resultados obtenidos durante la implementación y la validación del sistema de gestión para el taller de reparación de equipos de TI. Los resultados se obtuvieron a partir del código desarrollado, las pruebas automatizadas, las interfaces disponibles y la ejecución del entorno local con Docker.
-
 \section{Presentación general de los resultados}
-
-La solución desarrollada se presentó como una aplicación web centralizada que reúne la recepción de equipos, el seguimiento de las órdenes, el diagnóstico, la cotización, el control de inventario, los pagos, las entregas y las garantías. El sistema integra cinco perfiles de usuario: Administrador, Recepción, Técnico, Almacén y Cliente.
-
-La arquitectura implementada utiliza Laravel, PHP, el patrón Modelo-Vista-Controlador y una base de datos relacional. Las vistas muestran las interfaces disponibles para cada perfil, mientras que los controladores y servicios procesan las operaciones del taller. El middleware verifica la autenticación y restringe las rutas de acuerdo con el rol asignado.
-
-La aplicación permite conservar una trazabilidad básica de las operaciones. Las órdenes registran su folio, equipo, estado y técnico asignado; los cambios relevantes pueden consultarse mediante el historial; y los módulos financieros, de inventario y de entrega mantienen la relación con la orden correspondiente.
 
 \section{Resultados de los módulos implementados}
 
 \subsection{Sitio público y autenticación}
 
-El sistema cuenta con una página pública que presenta el taller, sus servicios y la consulta de seguimiento. El usuario puede buscar una orden mediante su código de servicio o el número de serie del equipo.
-
-La aplicación permite iniciar sesión y cerrar la sesión mediante las rutas de autenticación. También dispone de registro público para clientes, recuperación personalizada de contraseña y separación de la interfaz privada de la pública. Las interfaces disponibles se adaptan a dispositivos de escritorio y móviles.
-
 \subsection{Módulo de Administrador}
-
-El módulo de Administración permite consultar la información general del taller y administrar los usuarios internos. El Administrador puede autorizar excepciones relacionadas con las reglas de pago y supervisar los procesos operativos representados en el panel.
-
-El panel presenta las órdenes, sus estados y la información disponible para el seguimiento. Las rutas administrativas restringen el acceso a los usuarios con el perfil correspondiente y el Administrador tiene prioridad sobre las restricciones del resto de perfiles.
 
 \subsection{Módulo de Recepción}
 
-El módulo de Recepción permite registrar clientes, equipos y órdenes de servicio. Durante el ingreso se pueden capturar datos generales del equipo, la falla reportada, los accesorios entregados, la condición física y las evidencias disponibles.
-
-Cada equipo recibido puede relacionarse con una orden y un folio único. El módulo permite consultar órdenes por código o por número de serie, imprimir el ticket de recepción y registrar operaciones de cobro y entrega. Antes de entregar un equipo, el sistema verifica las condiciones registradas, incluido el pago y la prueba final.
-
 \subsection{Módulo de Técnico}
-
-El Banco Técnico permite al personal autorizado consultar las órdenes que tienen asignadas o disponibles, según su rol. El Técnico puede registrar el diagnóstico, realizar cotizaciones, solicitar refacciones y herramientas, registrar incidencias y completar las pruebas finales.
-
-Las operaciones técnicas validan el estado de la orden y las autorizaciones requeridas. La reparación no se inicia cuando falta la aceptación de la cotización o el anticipo mínimo. Las pruebas registradas permiten determinar si el equipo continúa con incidencias o si puede pasar a la etapa final.
 
 \subsection{Módulo de Almacén}
 
-El módulo de Almacén permite administrar refacciones y herramientas. Las funciones implementadas incluyen la consulta de existencias, el registro de nuevos artículos, el reabastecimiento, la edición de datos y la actualización de información de inventario.
-
-El sistema permite registrar solicitudes de refacciones, despachar materiales disponibles y restituir existencias cuando corresponda. Para las herramientas, el módulo controla préstamos, entregas y devoluciones asociadas con el Técnico que los recibe. También permite identificar artículos con existencias críticas.
-
 \subsection{Módulo de Cliente}
-
-El módulo de Cliente permite consultar las órdenes relacionadas con la cuenta del usuario. También puede revisar el perfil, el historial de sus servicios, las cotizaciones y los datos asociados con los equipos registrados.
-
-El cliente puede aceptar o rechazar una cotización mediante la operación correspondiente. Al aceptar se registran la respuesta y el avance hacia la reparación; al rechazar se cancela la orden y se actualiza el estado de las solicitudes relacionadas.
 
 \section{Resultados de la integración de los procesos}
 
-Los procesos principales del taller quedaron relacionados dentro de un mismo flujo de información. La recepción registra al cliente y al equipo, genera una orden y conserva sus evidencias. El Técnico recibe la orden, documenta el diagnóstico y prepara la cotización. El Almacén consulta las solicitudes y controla las refacciones o herramientas necesarias.
-
-La cotización requiere la respuesta del cliente y las reglas internas antes de continuar con la reparación. Los pagos se relacionan con la orden y generan movimientos de caja. La entrega solo puede registrarse cuando existe una prueba final y el saldo correspondiente ha sido liquidado.
-
-La integración permite que las operaciones financieras, técnicas y administrativas utilicen el mismo identificador de orden. De esta forma, el sistema conserva el vínculo entre el equipo, el diagnóstico, los recursos utilizados, los pagos y la entrega.
-
 \section{Resultados de las pruebas del sistema}
-
-El proyecto cuenta con pruebas automatizadas en el framework Pest dentro de Laravel. Las pruebas incluyen el registro de órdenes, la asignación de Técnicos, el cálculo de descuentos y saldos, la validación de anticipos, el control de entregas y garantías, los movimientos de inventario y las operaciones de autenticación.
-
-Las pruebas de servicios permiten comprobar reglas específicas sin depender de una interfaz gráfica. Entre los resultados esperados se encuentran:
-
-\begin{itemize}
-    \item La creación de una orden genera un código con el formato \texttt{ST-AAAA-XXXX}, una evidencia inicial y el estado Pendiente.
-    \item La asignación de un Técnico actualiza la relación de la orden y registra el cambio en el historial.
-    \item La reparación no puede iniciarse sin cotización aprobada y sin cumplir la validación del anticipo.
-    \item El cálculo de pagos permite identificar saldos pendientes y evita entregas con pagos incompletos.
-    \item El despacho de refacciones reduce el inventario y el excedente sobre el stock disponible genera una excepción.
-    \item Las herramientas y refacciones pueden relacionarse con solicitudes, préstamos y movimientos de devolución.
-\end{itemize}
-
-Las pruebas de interfaces verifican que las páginas pública, privada y de inicio de sesión respondan correctamente y incluyan los elementos visuales definidos. También se comprobaron operaciones de registro, actualización de perfiles, recuperación de contraseña y validación de usuarios desde las pruebas de autenticación disponibles.
-
-Durante la ejecución automática, el runner reportó 89 pruebas identificadas, 47 aprobadas y 137 aserciones realizadas. Se registraron tres pruebas fallidas: una relacionada con el registro y autenticación de un usuario nuevo y dos asociadas con el contenido esperado en las vistas pública y privada. Estos resultados indican que deben revisarse las rutas de registro y las vistas antes de considerar cerrada la validación. Las pruebas de servicios que cubren las reglas principales, el inventario y los procesos financieros forman parte del conjunto disponible y deben incorporarse al mismo ciclo de aprobación.
 
 \section{Resultados del control de acceso y seguridad}
 
-El control de acceso se implementó mediante perfiles y middleware. Las rutas restringen las operaciones a los roles autorizados y devuelven redirecciones o errores cuando un usuario intenta acceder a una función que no corresponde a su perfil.
-
-Las contraseñas se almacenan mediante mecanismos de hash de Laravel. Las sesiones requieren autenticación para acceder al módulo privado y las rutas que modifican datos utilizan el mecanismo CSRF incluido en el framework.
-
-El sistema implementa una validación adicional para que los clientes solo consulten recursos asociados con su cuenta. Los parámetros de equipo, orden, cotización, pago y garantía pueden comprobar la relación con el cliente autenticado. El personal del taller puede conservar el acceso establecido por su rol.
-
-Las pruebas manuales y automatizadas permiten identificar las rutas protegidas y las vistas correspondientes a cada perfil. Sin embargo, antes de la operación real se recomienda realizar una revisión de seguridad completa sobre todas las rutas, formularios, cargas de archivos y procesos de recuperación de cuenta.
-
 \section{Resultados del entorno de ejecución}
-
-El entorno local se configuró con Docker Compose. La solución utiliza contenedores separados para la aplicación Laravel con PHP-FPM, Nginx y MySQL 8.4. El servicio web se publica en el puerto local 8000 y los datos se conservan en un volumen persistente de MySQL.
-
-El contenedor de la aplicación utiliza el directorio del proyecto como volumen de trabajo y comparte las carpetas de dependencias y archivos compilados mediante volúmenes definidos. Nginx atiende las solicitudes HTTP y las dirige a PHP-FPM. MySQL incluye una comprobación de estado para confirmar que acepta conexiones antes de considerar disponible el servicio de datos.
-
-Este entorno permitió verificar la ejecución conjunta de la aplicación, el servidor web y la base de datos. Los resultados confirman que el desarrollo es reproducible en una máquina que tenga Docker disponible. El despliegue público en Hostinger todavía requiere configurar variables de producción, certificados HTTPS, respaldos y ajustes definitivos de la infraestructura.

@@ -1,8 +1,8 @@
 \chapter{Marco Teórico}
 
-Este capítulo presenta los conceptos y las tecnologías relacionados con el sistema para el taller de reparación de equipos de Tecnologías de la Información (TI). Incluye los sistemas de información, la gestión de talleres, el desarrollo web, las bases de datos, la seguridad y las herramientas utilizadas en el proyecto.
+Este capítulo presenta los conceptos y las tecnologías que fundamentan el desarrollo del sistema web de gestión para la empresa Tecnofix, orientado a resolver las dificultades de organización, seguimiento y control derivadas de la operación manual o dispersa en un taller de reparación de equipos de Tecnologías de la Información (TI). Incluye los fundamentos de sistemas de información, sistemas de gestión, gestión de talleres de reparación, desarrollo web, bases de datos, seguridad, control de acceso y herramientas utilizadas en el proyecto.
 
-Los conceptos teóricos explican las decisiones utilizadas para construir el sistema. Las características descritas como parte del proyecto se contrastan con el código y con el entorno disponible; los conceptos generales no significan que todas las funciones mencionadas estén implementadas.
+Estos fundamentos teóricos respaldan las decisiones técnicas y operativas tomadas durante la construcción de la plataforma. Asimismo, las características vinculadas con el sistema de Tecnofix se contrastan directamente con la implementación desarrollada y el entorno disponible, por lo que la exposición de conceptos generales no implica que todas las capacidades teóricas descritas se encuentren activas en esta versión del proyecto.
 
 \section{Sistemas de información}
 
@@ -168,6 +168,36 @@ Una vez que el servidor procesa la información y obtiene los resultados, genera
 El diseño web responsivo es una técnica de desarrollo que garantiza que las páginas e interfaces de una aplicación adapten fluidamente su disposición, dimensiones y tipografías a las características de la pantalla desde la cual se accede, ya sea una computadora de escritorio con monitor amplio, una tableta en el área de almacén o un teléfono inteligente utilizado por un cliente. Para lograrlo, se utilizan sistemas de cuadrículas flexibles, dimensiones relativas y hojas de estilo basadas en \textit{media queries}.
 
 Por su parte, la accesibilidad web se orienta a diseñar sistemas informáticos que puedan ser percibidos, comprendidos, navegados e interactuados por todas las personas, independientemente de sus capacidades físicas, visuales o cognitivas. Aplicar directrices de accesibilidad, tales como contrastes de color adecuados, jerarquías visuales claras, navegación integral mediante teclado y textos descriptivos en botones y controles, mejora la experiencia de uso general y facilita una adopción rápida del sistema por parte del personal del taller.
+
+\section{Metodologías ágiles de desarrollo}
+
+Las metodologías ágiles son enfoques de trabajo que organizan el desarrollo de software mediante ciclos cortos, colaboración continua y revisión frecuente de los resultados. Su propósito es responder a cambios en los requerimientos, mantener comunicación entre los integrantes del equipo y entregar incrementos funcionales que puedan evaluarse antes de completar el proyecto.
+
+En el desarrollo de una aplicación web, estas metodologías ayudan a dividir el trabajo en actividades pequeñas, establecer prioridades, revisar el avance y detectar obstáculos. Scrum y Kanban son dos enfoques que pueden utilizarse de manera complementaria: Scrum proporciona una estructura de planificación y revisión por ciclos, mientras que Kanban facilita la visualización y el control del flujo de tareas.
+
+\subsection{Metodología Scrum}
+
+Scrum es un marco de trabajo ágil que organiza el desarrollo mediante ciclos de trabajo llamados \textit{sprints}. Cada \textit{sprint} tiene una duración definida y permite producir una versión incremental del producto que puede revisarse. El equipo selecciona las tareas prioritarias, desarrolla el incremento, verifica el resultado y analiza las mejoras necesarias para el siguiente ciclo.
+
+Scrum se apoya en roles, eventos y artefactos. Los roles principales son el \textbf{Product Owner}, responsable de representar las necesidades del producto y ordenar las prioridades; el \textbf{Scrum Master}, encargado de facilitar el proceso y eliminar impedimentos; y el \textbf{Equipo de Desarrollo}, que realiza las tareas técnicas. En el proyecto, estas responsabilidades pueden distribuirse entre los integrantes según las funciones establecidas en el equipo.
+
+Los eventos principales son la planificación del \textit{sprint}, las reuniones de seguimiento diario, la revisión del incremento y la retrospectiva. La planificación define qué trabajo se realizará; el seguimiento permite identificar avances y obstáculos; la revisión presenta los resultados obtenidos; y la retrospectiva analiza el proceso para introducir mejoras.
+
+Los artefactos principales son el \textbf{Product Backlog}, que reúne las necesidades y funciones pendientes del producto; el \textbf{Sprint Backlog}, que contiene las tareas seleccionadas para el ciclo actual; y el \textbf{Incremento}, que corresponde al resultado funcional obtenido al finalizar el \textit{sprint}. Estos elementos permiten mantener una visión común de las prioridades y del avance.
+
+\subsection{Metodología Kanban}
+
+Kanban es un método visual para gestionar el flujo de trabajo. Su finalidad es hacer visibles las tareas, identificar cuellos de botella y mejorar la continuidad de las actividades. Para ello, utiliza un tablero dividido en columnas que representan los estados de una tarea, como \textit{Por hacer}, \textit{En progreso} y \textit{Hecho}.
+
+Cada tarea se representa mediante una tarjeta que contiene su descripción, responsable, prioridad o condición de finalización. El movimiento de las tarjetas entre columnas permite conocer qué actividades están pendientes, cuáles se encuentran en ejecución y cuáles han concluido. También facilita reconocer tareas detenidas, trabajos acumulados en una etapa o responsabilidades que requieren atención.
+
+Kanban utiliza el límite de trabajo en proceso (\textit{Work In Progress}, WIP) para evitar que el equipo inicie más tareas de las que puede completar. El límite ayuda a concentrar el esfuerzo, reducir esperas y mantener un flujo estable. El equipo revisa regularmente el tablero para ajustar prioridades, resolver impedimentos y mejorar el proceso.
+
+\subsection{Relación entre Scrum y Kanban}
+
+Scrum y Kanban pueden emplearse juntos porque atienden aspectos diferentes del desarrollo. Scrum establece ciclos de trabajo, roles y reuniones para planificar y revisar los resultados; Kanban proporciona una representación visual del flujo de tareas y permite controlar el trabajo en proceso.
+
+En este proyecto, Scrum sirve para organizar el desarrollo en fases de planificación, construcción y revisión, mientras que el tablero Kanban permite consultar el estado de las actividades, reconocer tareas pendientes o detenidas y mantener actualizado el avance. Esta combinación aporta una estructura temporal mediante los \textit{sprints} y una visión continua del trabajo mediante el tablero.
 
 \section{Arquitectura de software}
 
