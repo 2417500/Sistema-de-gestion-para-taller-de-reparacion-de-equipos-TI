@@ -10,7 +10,7 @@ Un sistema de información reúne personas, procedimientos, datos y tecnología 
 
 En un taller, un sistema de información puede ayudar a coordinar las tareas de Recepción, el personal Técnico y Almacén. En este proyecto, los usuarios registran y consultan los datos de las órdenes desde las funciones disponibles para su perfil.
 
-\subsection{Definición}
+\subsection{Definición de los sistemas de información}
 
 Un sistema de información recibe datos, los procesa, los almacena y presenta resultados a sus usuarios. También puede usar la información obtenida para revisar o ajustar los procesos de una organización~\cite{laudon2020management, stair2018principles}.
 
@@ -22,7 +22,7 @@ Un sistema de información puede incluir personas, procedimientos, datos, progra
 
 En este proyecto, las personas registran la información mediante las interfaces disponibles y la aplicación la guarda en una base de datos. El sistema conserva datos como las órdenes, sus estados y las acciones relacionadas, que pueden consultarse según los permisos del usuario.
 
-\subsection{Importancia}
+\subsection{Importancia de los sistemas de información}
 
 Los sistemas de información reúnen datos y facilitan su consulta. En un taller, esto puede ayudar a encontrar la información de una orden y conocer su estado sin depender de varios registros separados~\cite{laudon2020management, stair2018principles}.
 
@@ -34,7 +34,7 @@ Un sistema de gestión reúne políticas, objetivos, procesos y recursos que una
 
 En un taller, un sistema de gestión puede ayudar a establecer pasos comunes para recibir equipos, registrar diagnósticos y atender garantías. El sistema del proyecto permite guardar información de estas actividades, pero no sustituye los procedimientos ni las decisiones del personal.
 
-\subsection{Concepto}
+\subsection{Concepto de los sistemas de gestión}
 
 Un sistema de gestión ayuda a definir cómo se realiza el trabajo, quién es responsable y cómo se revisan los resultados. En un taller, por ejemplo, puede establecer pasos para recibir equipos, registrar diagnósticos y atender garantías~\cite{iso9001_2015}.
 
@@ -175,7 +175,7 @@ Las metodologías ágiles son enfoques de trabajo que organizan el desarrollo de
 
 En el desarrollo de una aplicación web, estas metodologías ayudan a dividir el trabajo en actividades pequeñas, establecer prioridades, revisar el avance y detectar obstáculos. Scrum y Kanban son dos enfoques que pueden utilizarse de manera complementaria: Scrum proporciona una estructura de planificación y revisión por ciclos, mientras que Kanban facilita la visualización y el control del flujo de tareas.
 
-\subsection{Metodología Scrum}
+\subsection{Scrum}
 
 Scrum es un marco de trabajo ágil que organiza el desarrollo mediante ciclos de trabajo llamados \textit{sprints}. Cada \textit{sprint} tiene una duración definida y permite producir una versión incremental del producto que puede revisarse. El equipo selecciona las tareas prioritarias, desarrolla el incremento, verifica el resultado y analiza las mejoras necesarias para el siguiente ciclo.
 
@@ -185,7 +185,7 @@ Los eventos principales son la planificación del \textit{sprint}, las reuniones
 
 Los artefactos principales son el \textbf{Product Backlog}, que reúne las necesidades y funciones pendientes del producto; el \textbf{Sprint Backlog}, que contiene las tareas seleccionadas para el ciclo actual; y el \textbf{Incremento}, que corresponde al resultado funcional obtenido al finalizar el \textit{sprint}. Estos elementos permiten mantener una visión común de las prioridades y del avance.
 
-\subsection{Metodología Kanban}
+\subsection{Kanban}
 
 Kanban es un método visual para gestionar el flujo de trabajo. Su finalidad es hacer visibles las tareas, identificar cuellos de botella y mejorar la continuidad de las actividades. Para ello, utiliza un tablero dividido en columnas que representan los estados de una tarea, como \textit{Por hacer}, \textit{En progreso} y \textit{Hecho}.
 
@@ -205,13 +205,13 @@ La arquitectura de software constituye el mapa fundamental que describe la estru
 
 Una arquitectura de software cuidadosamente concebida actúa como un andamio que guía a los desarrolladores durante la construcción del sistema, evitando que el código de la aplicación se vuelva caótico y difícil de interpretar. En un sistema de gestión empresarial, una sólida arquitectura asegura que la lógica de negocio se conserve aislada de la capa visual y de la tecnología de base de datos elegida, protegiendo la inversión de desarrollo ante futuras evoluciones tecnológicas.
 
-\subsection{Concepto}
+\subsection{Concepto de arquitectura de software}
 
 La arquitectura de software describe cómo se organizan los componentes de una aplicación y cómo se relacionan entre sí. Estas decisiones ayudan a atender las funciones del sistema y a facilitar su mantenimiento.
 
 En este proyecto, Laravel organiza las rutas, los modelos, los servicios y las vistas que participan en las funciones del taller. Los cambios pueden requerir ajustes en más de un componente, según la operación.
 
-\subsection{Modelo vista controlador (MVC)}
+\subsection{Modelo Vista Controlador (MVC)}
 
 El patrón Modelo-Vista-Controlador (MVC) separa una aplicación en tres partes. El Modelo trabaja con los datos, la Vista presenta la información y el Controlador coordina las solicitudes del usuario~\cite{laravel_doc}.
 
@@ -223,7 +223,7 @@ La separación de responsabilidades consiste en organizar el código para que ca
 
 Esta organización facilita encontrar el código relacionado con una función. Un cambio en una pantalla puede requerir también ajustes en las rutas o en la lógica que procesa sus datos.
 
-\subsection{Ventajas de MVC}
+\subsection{Ventajas del modelo MVC}
 
 MVC separa la gestión de datos, la presentación y la atención de las solicitudes. En este proyecto, Laravel usa modelos, vistas Blade y controladores; algunas operaciones también se definen directamente en las rutas~\cite{laravel_doc}.
 
@@ -265,13 +265,13 @@ PHP (\textit{Hypertext Preprocessor}) es un lenguaje que se ejecuta en el servid
 
 El proyecto utiliza PHP 8.4 para ejecutar Laravel en el servidor. La versión requerida por Composer es PHP 8.3 o posterior.
 
-\subsection{Laravel}
+\subsection{Framework Laravel}
 
 Laravel es un framework de desarrollo web de código abierto para PHP que implementa el patrón de arquitectura Modelo-Vista-Controlador (MVC), destacándose por una sintaxis elegante, expresiva y diseñada para maximizar la productividad y la calidad del código. Proporciona de fábrica soluciones integrales para los desafíos más habituales en la ingeniería de software web, incluyendo un sistema de enrutamiento robusto, el motor de plantillas Blade y mecanismos avanzados de seguridad~\cite{laravel_doc}.
 
 Laravel incluye Eloquent, que permite consultar y modificar datos mediante modelos relacionados con las tablas de la base de datos. Las migraciones describen los cambios en la estructura de esas tablas y ayudan a aplicarlos en los entornos del proyecto.
 
-\subsection{Estructura de un proyecto Laravel y aplicación al sistema}
+\subsection{Estructura de un proyecto Laravel}
 
 La estructura de un proyecto Laravel organiza el código por responsabilidades para facilitar su mantenimiento, pruebas y crecimiento. El framework proporciona directorios para las funciones comunes y permite agregar otros cuando las necesidades de la aplicación lo requieren~\cite{laravel_doc, norvic_estructura_laravel}. En el sistema del taller, cada directorio concentra componentes relacionados con una función específica:
 
@@ -303,7 +303,7 @@ Una base de datos es una colección organizada, estructurada y sistemática de i
 
 Para gestionar de forma segura y eficiente esta información se emplean los Sistemas Gestores de Bases de Datos (SGBD), herramientas de software especializadas que intermedian entre las aplicaciones y los archivos físicos en disco. En un taller de reparación, el SGBD garantiza que los registros de clientes, los expedientes de dispositivos y el catálogo de piezas se almacenen con absoluta integridad, evitando la corrupción de datos ante cortes eléctricos o accesos simultáneos.
 
-\subsection{Concepto}
+\subsection{Concepto de bases de datos}
 
 Una base de datos relacional organiza información en tablas y establece vínculos entre ellas. En el sistema, estos vínculos permiten consultar los datos asociados con clientes, equipos y órdenes~\cite{elmasri2016fundamentals}.
 
@@ -327,13 +327,13 @@ En la estructura física de una base de datos relacional, la tabla constituye la
 
 Las relaciones representan los vínculos lógicos que conectan registros de distintas tablas mediante la correspondencia de valores comunes. Esta capacidad relacional permite consultar la información de un servicio técnico de forma integral: al consultar una orden de trabajo, la base de datos asocia instantáneamente los datos del cliente, la ficha del equipo y el nombre del técnico responsable sin necesidad de replicar innecesariamente los nombres o teléfonos en múltiples lugares.
 
-\subsection{Claves primarias y foráneas}
+\subsection{Llaves primarias y foráneas}
 
 La clave primaria (\textit{Primary Key}) identifica de manera única cada registro de una tabla. Una clave foránea (\textit{Foreign Key}) permite relacionar ese registro con datos de otra tabla~\cite{elmasri2016fundamentals}.
 
 Por su parte, la clave foránea (\textit{Foreign Key}) es un campo dentro de una tabla cuyos valores coinciden exactamente con la clave primaria de otra tabla relacionada. Este mecanismo establece la integridad referencial de la base de datos, asegurando que no puedan registrarse órdenes de servicio asociadas a un identificador de cliente ficticio, y previniendo que se borre accidentalmente un registro del cual dependen otros expedientes activos en el sistema.
 
-\subsection{MariaDB y compatibilidad con MySQL}
+\subsection{MySQL y MariaDB: características y compatibilidad}
 
 MariaDB es un sistema gestor de bases de datos relacional de código abierto, compatible con el protocolo y las herramientas del ecosistema MySQL. Permite definir, consultar y administrar información mediante SQL (\textit{Structured Query Language}), organiza los datos en tablas relacionadas y ofrece mecanismos para mantener su integridad y consistencia~\cite{mariadb_doc}.
 
@@ -345,7 +345,7 @@ CRUD reúne cuatro operaciones habituales con datos: crear (\textit{Create}), co
 
 En el sistema, las funciones para crear, consultar y actualizar datos se utilizan en módulos como clientes, equipos, órdenes e inventario. La aplicación no conserva automáticamente los registros eliminados mediante un mecanismo general de borrado lógico.
 
-\section{Seguridad en aplicaciones web}
+\section{Seguridad y control de acceso en aplicaciones web}
 
 La seguridad web reúne medidas para proteger las cuentas, los datos y las funciones de una aplicación frente a accesos no autorizados y otros riesgos. Estas medidas deben considerarse desde el diseño y mantenerse durante el desarrollo.
 
@@ -363,7 +363,7 @@ La autenticación y la autorización son dos fases distintas pero íntimamente l
 
 La autorización determina qué acciones puede realizar una persona después de iniciar sesión. El sistema debe comprobar estos permisos en el servidor antes de procesar cada operación~\cite{owasp_authorization}.
 
-\subsection{Roles y permisos}
+\subsection{Control de acceso basado en roles (RBAC)}
 
 El control de acceso basado en roles agrupa permisos según las funciones de cada perfil. En el sistema del taller, los perfiles son Administrador, Recepción, Técnico, Almacén y Cliente~\cite{owasp_authorization}.
 
@@ -387,64 +387,17 @@ Las rutas definen los puntos de acceso y las acciones que los usuarios pueden so
 
 Las sesiones permiten mantener el inicio de sesión entre solicitudes. La configuración de las cookies y la duración de las sesiones dependen del entorno de Laravel.
 
-\subsection{Copias de seguridad}
-
-Las copias de seguridad permiten recuperar datos después de una falla o una eliminación accidental. Son importantes para proteger los registros del taller.
-
-El proyecto no automatiza copias de seguridad ni incluye un procedimiento de restauración. Estas tareas deberán configurarse en la infraestructura donde se aloje el sistema.
-
-\section{Gestión de usuarios y control de acceso}
-
-La gestión de usuarios permite administrar las cuentas que acceden al sistema. El control de acceso limita las funciones disponibles según el perfil asignado a cada cuenta.
-
-En el taller, estos controles distinguen las funciones de Administración, Recepción, Técnico, Almacén y Cliente.
-
-\subsection{Usuarios y perfiles}
-
-Un usuario es una persona con una cuenta para iniciar sesión. Cada cuenta tiene credenciales y un perfil que determina las funciones disponibles.
-
-Los perfiles reúnen las funciones disponibles para cada tipo de usuario. El sistema cuenta con Administrador, Recepción, Técnico, Almacén y Cliente.
-
-\subsection{Control de acceso basado en roles}
-
-El control de acceso basado en roles (RBAC, por sus siglas en inglés: \textit{Role-Based Access Control}) es un estándar ampliamente reconocido en la ingeniería de software para gestionar la seguridad lógica de las aplicaciones. En lugar de asignar permisos específicos de forma individual a cada usuario del sistema, los privilegios se conceden directamente a los roles; posteriormente, a los usuarios se les asigna el rol correspondiente a sus funciones, heredando automáticamente los permisos asociados a dicho perfil~\cite{owasp_authorization}.
-
-En el sistema, el perfil se asigna a cada cuenta y el acceso a las rutas se limita mediante controles de autorización. La asignación de un perfil no elimina la necesidad de revisar los permisos de cada operación.
-
-\subsection{Permisos según responsabilidades}
-
-La configuración de permisos dentro del sistema se fundamenta en el principio de menor privilegio (\textit{Principle of Least Privilege}), el cual estipula que cada usuario debe contar únicamente con las autorizaciones estrictamente indispensables para llevar a cabo sus tareas cotidianas, ni una más. De este modo, se minimiza la superficie de ataque del sistema y se previenen modificaciones indebidas en módulos no relacionados con la función del colaborador.
-
-En el taller de TI, este principio se plasma de forma tangible: el personal técnico no requiere facultades para modificar datos de facturación ni crear cuentas de usuario, así como el personal de recepción no debe tener autorización para alterar diagnósticos de laboratorio ni dar de baja refacciones del almacén. La Tabla~\ref{tab:matriz_permisos} resume la distribución de permisos y responsabilidades entre los distintos perfiles de la plataforma.
-
-\begin{table}[H]
-    \centering
-    \caption{Matriz de permisos según responsabilidades del personal y clientes.}
-    \label{tab:matriz_permisos}
-    \small
-    \begin{tabularx}{\textwidth}{|X|c|c|c|c|c|}
-        \hline
-        \rowcolor{gray!15}
-        \textbf{Módulo o funcionalidad} & \textbf{Admin.} & \textbf{Recep.} & \textbf{Técn.} & \textbf{Almac.} & \textbf{Cliente} \\ \hline
-        Gestionar cuentas de usuario y permisos & Sí & No & No & No & No \\ \hline
-        Configurar parámetros generales del taller & Sí & No & No & No & No \\ \hline
-        Registrar y consultar clientes & Sí & Sí & No & No & Propio \\ \hline
-        Registrar ingreso y recepción de equipos & Sí & Sí & No & No & No \\ \hline
-        Consultar órdenes de servicio & Sí & Sí & Asignadas & Vinculadas & Propias \\ \hline
-        Registrar diagnósticos técnicos y avances & Sí & No & Sí & No & No \\ \hline
-        Solicitar refacciones y herramientas & Sí & No & Sí & No & No \\ \hline
-        Gestionar catálogo de almacén y pedidos & Sí & No & No & Sí & No \\ \hline
-        Actualizar estado operativo de la orden & Sí & Según etapa & Sí & No & No \\ \hline
-        Registrar entrega de equipos y salidas & Sí & Sí & No & No & No \\ \hline
-        Consultar estado de órdenes autorizadas & Sí & Sí & Asignadas & Vinculadas & Propias \\ \hline
-    \end{tabularx}
-\end{table}
-
 \subsection{Registro de actividades y auditoría}
 
 La bitácora registra algunas acciones realizadas en el sistema, como cambios de estado y movimientos asociados con una orden. Estos registros ayudan a consultar quién realizó una acción y cuándo se registró.
 
 La bitácora no reemplaza todos los documentos del servicio ni constituye un registro inalterable. Su alcance depende de las operaciones que cada módulo registra.
+
+\subsection{Copias de seguridad}
+
+Las copias de seguridad permiten recuperar datos después de una falla o una eliminación accidental. Son importantes para proteger los registros del taller.
+
+El proyecto no automatiza copias de seguridad ni incluye un procedimiento de restauración. Estas tareas deberán configurarse en la infraestructura donde se aloje el sistema.
 
 \section{Herramientas de desarrollo y control de versiones}
 
@@ -488,7 +441,7 @@ La virtualización permite ejecutar entornos aislados sobre un mismo equipo. Las
 
 Los contenedores aíslan procesos y dependencias, y pueden facilitar la ejecución de una aplicación en distintos entornos. No garantizan por sí solos que el comportamiento sea idéntico en todos los servidores.
 
-\subsection{Docker}
+\subsection{Docker y sus características}
 
 Docker es una plataforma para automatizar la creación, empaquetado, distribución y ejecución de aplicaciones dentro de contenedores de software. Utiliza un archivo declarativo denominado \texttt{Dockerfile} para construir imágenes de la aplicación y herramientas como Docker Compose para coordinar múltiples contenedores que interactúan entre sí dentro de una red privada~\cite{docker_php}.
 
@@ -512,24 +465,8 @@ La computación en la nube permite utilizar recursos de procesamiento, almacenam
 
 El alojamiento en la nube es una alternativa de infraestructura para publicar una aplicación y permitir el acceso remoto. El proyecto contempla este tipo de alojamiento para su etapa de despliegue; sin embargo, de acuerdo con el cronograma, la publicación en el servidor todavía está pendiente. Actualmente, el sistema se ejecuta en contenedores Docker coordinados con Docker Compose.
 
-\subsection{Hostinger}
+\subsection{Hostinger como servicio de alojamiento web}
 
 Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MariaDB. Para desplegar el sistema Laravel será necesario configurar la versión compatible de PHP y sus extensiones, las variables de entorno y las credenciales de la base de datos. El directorio público del sitio deberá apuntar a \texttt{public/} para evitar que los archivos internos del proyecto queden accesibles desde el navegador.
 
 El despliegue del sistema en Hostinger forma parte de las actividades previstas, pero aún no se realiza, ya que el cronograma establece que se atenderá en una etapa posterior. Por lo tanto, la descripción de esta infraestructura corresponde al destino planeado y no a un despliegue ya concluido.
-
-\subsection{Configuración Docker del sistema}
-
-La configuración local actual utiliza Docker Compose para iniciar la aplicación Laravel con PHP 8.4 y PHP-FPM, el servidor web Nginx y la base de datos MySQL 8.4. Nginx recibe las solicitudes web del equipo anfitrión y las dirige al servicio de la aplicación. La base de datos utiliza un volumen persistente, mientras que los servicios se comunican mediante una red interna. Esta disposición separa las responsabilidades de procesamiento, atención HTTP y persistencia de datos, y permite levantar los servicios de manera coordinada antes de preparar el despliegue posterior en Hostinger.
-
-\section{Herramientas de documentación}
-
-La documentación técnica y académica representa un componente fundamental en todo proyecto de ingeniería de software, pues constituye el testimonio formal donde se registran los objetivos, el marco conceptual, los requerimientos del sistema, las decisiones de diseño arquitectónico y las guías de operación de la plataforma desarrollada. Una documentación clara, estructurada y profesional es indispensable para garantizar la comprensión del sistema, facilitar su mantenimiento futuro y respaldar la memoria de estadía técnica.
-
-La memoria del proyecto se redacta con LaTeX y se compila a PDF.
-
-\subsection{LaTeX}
-
-\LaTeX{} es una herramienta para preparar documentos mediante instrucciones de formato. El archivo fuente contiene el texto y las indicaciones de presentación; el compilador genera el PDF~\cite{overleaf_latex}.
-
-\LaTeX{} puede numerar capítulos, figuras y tablas, y generar el índice y las referencias bibliográficas. Su uso ayuda a conservar un formato uniforme.

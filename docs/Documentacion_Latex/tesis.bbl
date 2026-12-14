@@ -644,37 +644,6 @@
       \verb https://docs.docker.com/guides/php/
       \endverb
     \endentry
-    \entry{overleaf_latex}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=80d685e90fa23d7996a66e45aa2d24ad}{%
-           family={{Overleaf}},
-           familyi={O\bibinitperiod}}}%
-      }
-      \strng{namehash}{80d685e90fa23d7996a66e45aa2d24ad}
-      \strng{fullhash}{80d685e90fa23d7996a66e45aa2d24ad}
-      \strng{fullhashraw}{80d685e90fa23d7996a66e45aa2d24ad}
-      \strng{bibnamehash}{80d685e90fa23d7996a66e45aa2d24ad}
-      \strng{authorbibnamehash}{80d685e90fa23d7996a66e45aa2d24ad}
-      \strng{authornamehash}{80d685e90fa23d7996a66e45aa2d24ad}
-      \strng{authorfullhash}{80d685e90fa23d7996a66e45aa2d24ad}
-      \strng{authorfullhashraw}{80d685e90fa23d7996a66e45aa2d24ad}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Learn \LaTeX{} in 30 minutes}
-      \field{urlday}{10}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{year}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes
-      \endverb
-      \verb{url}
-      \verb https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes
-      \endverb
-    \endentry
   \enddatalist
 \endrefsection
 \endinput

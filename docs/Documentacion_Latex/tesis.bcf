@@ -2415,15 +2415,13 @@
     <bcf:citekey order="31" intorder="1">owasp_password_storage</bcf:citekey>
     <bcf:citekey order="32" intorder="1">laravel_doc</bcf:citekey>
     <bcf:citekey order="32" intorder="2">laravel_authentication</bcf:citekey>
-    <bcf:citekey order="33" intorder="1">owasp_authorization</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">git_doc</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">github_repos</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">git_doc</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">github_repos</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">git_doc</bcf:citekey>
     <bcf:citekey order="36" intorder="1">git_doc</bcf:citekey>
-    <bcf:citekey order="37" intorder="1">git_doc</bcf:citekey>
-    <bcf:citekey order="37" intorder="2">github_repos</bcf:citekey>
-    <bcf:citekey order="38" intorder="1">docker_php</bcf:citekey>
-    <bcf:citekey order="39" intorder="1">laravel_doc</bcf:citekey>
-    <bcf:citekey order="40" intorder="1">overleaf_latex</bcf:citekey>
+    <bcf:citekey order="36" intorder="2">github_repos</bcf:citekey>
+    <bcf:citekey order="37" intorder="1">docker_php</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">laravel_doc</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
