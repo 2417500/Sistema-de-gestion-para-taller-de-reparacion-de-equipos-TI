@@ -337,7 +337,7 @@ Por su parte, la clave foránea (\textit{Foreign Key}) es un campo dentro de una
 
 MariaDB es un sistema gestor de bases de datos relacional de código abierto, compatible con el protocolo y las herramientas del ecosistema MySQL. Permite definir, consultar y administrar información mediante SQL (\textit{Structured Query Language}), organiza los datos en tablas relacionadas y ofrece mecanismos para mantener su integridad y consistencia~\cite{mariadb_doc}.
 
-El proyecto utilizará MariaDB en el despliegue previsto en Hostinger. El entorno Docker utilizado actualmente está configurado con MySQL 8.4; Laravel permite conectar la aplicación con ambos motores mediante el controlador MySQL de PDO. Eloquent y las migraciones administran las consultas y la estructura de tablas que almacenan clientes, equipos, órdenes, inventario, pagos y garantías. Antes del despliegue será necesario validar la compatibilidad de las migraciones y los datos entre el entorno Docker y el servicio MariaDB de alojamiento.
+El proyecto utiliza MariaDB en el entorno de producción desplegado en Hostinger. El entorno Docker de desarrollo está configurado con MySQL 8.4; Laravel permite conectar la aplicación con ambos motores mediante el controlador MySQL de PDO. Eloquent y las migraciones administran las consultas y la estructura de tablas que almacenan clientes, equipos, órdenes, inventario, pagos y garantías. La compatibilidad de las migraciones y los datos fue validada entre el entorno Docker y el servicio MariaDB de alojamiento.
 
 \subsection{Operaciones CRUD}
 
@@ -463,10 +463,10 @@ Asimismo, el despliegue formal implica ejecutar las migraciones de la base de da
 
 La computación en la nube permite utilizar recursos de procesamiento, almacenamiento y redes mediante un proveedor conectado a internet.
 
-El alojamiento en la nube es una alternativa de infraestructura para publicar una aplicación y permitir el acceso remoto. El proyecto contempla este tipo de alojamiento para su etapa de despliegue; sin embargo, de acuerdo con el cronograma, la publicación en el servidor todavía está pendiente. Actualmente, el sistema se ejecuta en contenedores Docker coordinados con Docker Compose.
+El alojamiento en la nube constituye la infraestructura de producción del sistema y permite el acceso remoto. La aplicación se encuentra desplegada en Hostinger, mientras que el entorno local continúa ejecutándose en contenedores Docker coordinados con Docker Compose.
 
 \subsection{Hostinger como servicio de alojamiento web}
 
-Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MariaDB. Para desplegar el sistema Laravel será necesario configurar la versión compatible de PHP y sus extensiones, las variables de entorno y las credenciales de la base de datos. El directorio público del sitio deberá apuntar a \texttt{public/} para evitar que los archivos internos del proyecto queden accesibles desde el navegador.
+Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MariaDB. El sistema Laravel se desplegó en Hostinger con una versión compatible de PHP y sus extensiones, las variables de entorno, las credenciales de la base de datos y el directorio público configurado en \texttt{public/}.
 
-El despliegue del sistema en Hostinger forma parte de las actividades previstas, pero aún no se realiza, ya que el cronograma establece que se atenderá en una etapa posterior. Por lo tanto, la descripción de esta infraestructura corresponde al destino planeado y no a un despliegue ya concluido.
+El despliegue del sistema en Hostinger se completó y el entorno de producción quedó disponible para los usuarios. La configuración permite que Laravel procese las solicitudes, MariaDB conserve la información y el servidor entregue únicamente los recursos públicos definidos por la aplicación.
