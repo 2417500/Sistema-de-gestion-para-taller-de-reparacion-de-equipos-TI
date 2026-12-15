@@ -1,4 +1,10 @@
-<x-guest-layout>
+﻿<x-guest-layout>
+    <!-- BOTÓN REGRESAR A INTERFAZ PÚBLICA (SUPERIOR IZQUIERDA) -->
+    <a href="{{ url('/') }}" class="fixed top-5 left-5 z-50 flex items-center gap-2 px-3.5 py-2 rounded border border-[#588157] bg-[#16241d]/90 hover:bg-[#588157] text-[#dad7cd] hover:text-white text-xs font-bold uppercase tracking-wider shadow-lg transition-all">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        <span>Volver al Inicio</span>
+    </a>
+
     <!-- Estado de Sesión / Mensaje de Éxito al Cambiar Contraseña -->
     <x-auth-session-status class="mb-4 text-emerald-400 font-mono text-xs" :status="session('status')" />
 
