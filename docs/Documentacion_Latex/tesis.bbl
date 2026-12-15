@@ -127,6 +127,99 @@
       \verb https://rinacional.tecnm.mx/handle/TecNM/6798
       \endverb
     \endentry
+    \entry{mrfix2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=9f8b1a82a9303370d130145687d60b55}{%
+           family={{Mr Fix}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{9f8b1a82a9303370d130145687d60b55}
+      \strng{fullhash}{9f8b1a82a9303370d130145687d60b55}
+      \strng{fullhashraw}{9f8b1a82a9303370d130145687d60b55}
+      \strng{bibnamehash}{9f8b1a82a9303370d130145687d60b55}
+      \strng{authorbibnamehash}{9f8b1a82a9303370d130145687d60b55}
+      \strng{authornamehash}{9f8b1a82a9303370d130145687d60b55}
+      \strng{authorfullhash}{9f8b1a82a9303370d130145687d60b55}
+      \strng{authorfullhashraw}{9f8b1a82a9303370d130145687d60b55}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Reparación de computadoras, laptops y tabletas}
+      \field{urlday}{15}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://mrfix.com.mx/
+      \endverb
+      \verb{url}
+      \verb https://mrfix.com.mx/
+      \endverb
+    \endentry
+    \entry{repairdesk2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=4a5a5e7199276f3db941ac9825948b5c}{%
+           family={{RepairDesk}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{4a5a5e7199276f3db941ac9825948b5c}
+      \strng{fullhash}{4a5a5e7199276f3db941ac9825948b5c}
+      \strng{fullhashraw}{4a5a5e7199276f3db941ac9825948b5c}
+      \strng{bibnamehash}{4a5a5e7199276f3db941ac9825948b5c}
+      \strng{authorbibnamehash}{4a5a5e7199276f3db941ac9825948b5c}
+      \strng{authornamehash}{4a5a5e7199276f3db941ac9825948b5c}
+      \strng{authorfullhash}{4a5a5e7199276f3db941ac9825948b5c}
+      \strng{authorfullhashraw}{4a5a5e7199276f3db941ac9825948b5c}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Repair Shop Software For Cell Phone, Computer \& Other Stores}
+      \field{urlday}{15}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.repairdesk.co/
+      \endverb
+      \verb{url}
+      \verb https://www.repairdesk.co/
+      \endverb
+    \endentry
+    \entry{orderry2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=c48d0b189073f5b6c76169930c6ae37c}{%
+           family={{Orderry}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{c48d0b189073f5b6c76169930c6ae37c}
+      \strng{fullhash}{c48d0b189073f5b6c76169930c6ae37c}
+      \strng{fullhashraw}{c48d0b189073f5b6c76169930c6ae37c}
+      \strng{bibnamehash}{c48d0b189073f5b6c76169930c6ae37c}
+      \strng{authorbibnamehash}{c48d0b189073f5b6c76169930c6ae37c}
+      \strng{authornamehash}{c48d0b189073f5b6c76169930c6ae37c}
+      \strng{authorfullhash}{c48d0b189073f5b6c76169930c6ae37c}
+      \strng{authorfullhashraw}{c48d0b189073f5b6c76169930c6ae37c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{All-in-One Platform for Small Business}
+      \field{urlday}{15}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://orderry.com/
+      \endverb
+      \verb{url}
+      \verb https://orderry.com/
+      \endverb
+    \endentry
     \entry{laudon2020management}{book}{}{}
       \name{author}{2}{}{%
         {{hash=2a3d8893ad04ba3c98081349c47e2f6c}{%
@@ -154,8 +247,8 @@
       \strng{authornamehash}{a99ce1573b42821945806f73f25db5a4}
       \strng{authorfullhash}{a99ce1573b42821945806f73f25db5a4}
       \strng{authorfullhashraw}{a99ce1573b42821945806f73f25db5a4}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{16}
@@ -189,8 +282,8 @@
       \strng{authornamehash}{4965d5e0fe14870ca825ff45381ac613}
       \strng{authorfullhash}{4965d5e0fe14870ca825ff45381ac613}
       \strng{authorfullhashraw}{4965d5e0fe14870ca825ff45381ac613}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{13}
@@ -217,8 +310,8 @@
       \strng{authornamehash}{7058e4bd76f877c52b621c942b30613c}
       \strng{authorfullhash}{7058e4bd76f877c52b621c942b30613c}
       \strng{authorfullhashraw}{7058e4bd76f877c52b621c942b30613c}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Quality Management Systems---Requirements, {ISO} 9001:2015}
@@ -306,8 +399,8 @@
       \strng{authornamehash}{e9c5b404e9e3e9f541767092f9e3f5fd}
       \strng{authorfullhash}{e9c5b404e9e3e9f541767092f9e3f5fd}
       \strng{authorfullhashraw}{e9c5b404e9e3e9f541767092f9e3f5fd}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{day}{4}
@@ -406,8 +499,8 @@
       \strng{authornamehash}{7f9733e208088b1ce6df3d4be1765396}
       \strng{authorfullhash}{7f9733e208088b1ce6df3d4be1765396}
       \strng{authorfullhashraw}{7f9733e208088b1ce6df3d4be1765396}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{MariaDB Server Documentation}
@@ -438,8 +531,8 @@
       \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Authentication Cheat Sheet}
@@ -470,8 +563,8 @@
       \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
       \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
       \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Authentication}
@@ -502,8 +595,8 @@
       \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Authorization Cheat Sheet}
@@ -596,8 +689,8 @@
       \strng{authornamehash}{1bff645e70f77b50981aead7bcc51327}
       \strng{authorfullhash}{1bff645e70f77b50981aead7bcc51327}
       \strng{authorfullhashraw}{1bff645e70f77b50981aead7bcc51327}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{About repositories}
@@ -627,8 +720,8 @@
       \strng{authornamehash}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \strng{authorfullhash}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \strng{authorfullhashraw}{c5fd214cdd0d2b3b4272e73b022ba5c2}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{PHP language-specific guide}

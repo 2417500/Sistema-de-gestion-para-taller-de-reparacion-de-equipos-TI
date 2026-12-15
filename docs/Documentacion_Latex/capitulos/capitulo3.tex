@@ -6,13 +6,13 @@ Este capítulo presenta cómo se organizó y desarrolló el sistema para el tall
 
 El equipo utilizó Scrum para organizar el trabajo, un tablero Kanban para consultar el avance de las tareas y Git y GitHub para conservar los cambios del código. El cronograma del proyecto divide el trabajo en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
 
-\subsection{Aplicación de la metodología Scrum}
+\subsection{Aplicación de Scrum}
 
 Scrum se utilizó para organizar el desarrollo en ciclos de planificación, construcción y revisión. El equipo identificó las necesidades del taller y trabajó en funciones como la estructura de datos, el acceso por perfil y los módulos operativos.
 
 El equipo realizó reuniones para revisar el sistema, proponer mejoras y dar seguimiento a las tareas del cronograma.
 
-\subsection{Organización de roles y responsabilidades del equipo}
+\subsection{Roles y responsabilidades}
 
 Las responsabilidades se asignaron de acuerdo con las funciones descritas en el acta constitutiva:
 
@@ -33,7 +33,7 @@ La \textbf{acta constitutiva del proyecto} describe los objetivos, el alcance, l
     \label{fig:qr-acta-constitutiva}
 \end{figure}
 
-\subsection{Planificación de actividades por fases}
+\subsection{Cronograma de actividades}
 
 El proyecto se organizó en tres fases: \textit{Inicio y planificación}, del 30 de septiembre al 24 de octubre de 2026; \textit{Diseño y funcionalidad}, del 25 de octubre al 6 de noviembre; y \textit{Cierre y entrega}, del 6 de noviembre al 24 de diciembre. El cronograma detalla actividades dentro de estas fases. Entre ellas están el levantamiento de requerimientos, la integración de módulos, las pruebas de funcionamiento, la preparación del entorno local con Docker, la documentación, la entrega final y el despliegue del sistema en Hostinger.
 
@@ -46,7 +46,7 @@ La Figura~\ref{fig:cronograma-proyecto} muestra las actividades y sus fechas en 
     \label{fig:cronograma-proyecto}
 \end{figure}
 
-\subsection{Seguimiento del proyecto mediante el tablero Kanban}
+\subsection{Seguimiento mediante tablero Kanban}
 
 El tablero Kanban complementa la planificación de Scrum al mostrar el estado de cada actividad durante el desarrollo. Las tareas se visualizan de acuerdo con su situación, como pendientes, en proceso o completadas. Esta vista permite identificar el trabajo activo, reconocer actividades que requieren atención y mantener una referencia común del avance para todo el equipo.
 
@@ -84,7 +84,7 @@ Para mostrar el avance del seguimiento, las Figuras~\ref{fig:seguimiento-kanban-
     \label{fig:seguimiento-kanban-tercera-revision}
 \end{figure}
 
-\subsection{Reuniones de seguimiento y evidencias}
+\subsection{Reuniones de seguimiento}
 
 Durante noviembre se realizaron cuatro reuniones de seguimiento para revisar el sistema y coordinar las actividades del proyecto. En la primera, el 3 de noviembre de 2026, se revisó el funcionamiento general del sistema. En la segunda, el 7 de noviembre, se conversó sobre mejoras relacionadas con su funcionamiento. La tercera, el 21 de noviembre, se centró en el flujo del sistema y en nuevas mejoras, principalmente en los módulos de Almacén y Técnico, además de cambios de color en las interfaces. En la cuarta reunión, el 22 de noviembre, se revisó la presentación preparada para exponer los avances del proyecto y se realizó la segunda revisión de las actividades del cronograma y del tablero Kanban.
 
@@ -118,7 +118,7 @@ Las Figuras~\ref{fig:reunion-1}--\ref{fig:reunion-4} reúnen las evidencias visu
     \label{fig:reunion-4}
 \end{figure}
 
-\subsection{Control de versiones y trabajo colaborativo con Git y GitHub}
+\subsection{Uso de Git y GitHub}
 
 Git se empleó para registrar la evolución del código mediante cambios versionados, de modo que fuera posible revisar las modificaciones y conservar un historial del desarrollo. GitHub se utilizó como repositorio remoto para centralizar el proyecto y facilitar la colaboración entre los integrantes.
 
@@ -155,7 +155,19 @@ La Figura~\ref{fig:colaboradores-github} muestra la actividad colaborativa regis
 
 El análisis se realizó a partir de la problemática del taller y de las necesidades documentadas por el equipo. Se definieron los procesos que debían digitalizarse, los datos necesarios para dar seguimiento a cada servicio y las condiciones que el sistema debe cumplir para proteger la información y mantener la continuidad del historial operativo.
 
-\subsection{Identificación de requerimientos funcionales}
+\subsection{Actores del sistema}
+
+El análisis identificó cinco perfiles con responsabilidades diferenciadas:
+
+\begin{itemize}
+    \item \textbf{Administrador.} Configura servicios y permisos, administra usuarios internos, autoriza excepciones y consulta el panel de órdenes.
+    \item \textbf{Recepción.} Registra clientes y equipos, captura evidencias, genera órdenes, consulta su estado y formaliza la entrega.
+    \item \textbf{Técnico.} Revisa los equipos, documenta diagnósticos, cotizaciones, tareas, tiempos e incidencias; realiza reparaciones autorizadas y registra pruebas finales.
+    \item \textbf{Almacén.} Controla las existencias, registra movimientos, reserva y entrega refacciones, administra herramientas y comunica faltantes.
+    \item \textbf{Cliente.} Puede registrarse, consultar sus órdenes y documentos, responder cotizaciones y revisar pagos y garantías.
+\end{itemize}
+
+\subsection{Requerimientos funcionales}
 
 Los requerimientos funcionales especifican las acciones que la aplicación debe permitir. La especificación del sistema identifica los siguientes grupos:
 
@@ -183,7 +195,7 @@ La Figura~\ref{fig:requerimientos-generales} muestra el documento de requerimien
     \item \textbf{RF-12, reportes, notificaciones y bitácora.} Generar reportes operativos y financieros, emitir avisos y notificaciones, y conservar la bitácora de acciones relevantes.
 \end{itemize}
 
-\subsection{Identificación de requerimientos no funcionales}
+\subsection{Requerimientos no funcionales}
 
 Los requerimientos no funcionales describen las características de calidad y operación esperadas:
 
@@ -200,7 +212,7 @@ Los requerimientos no funcionales describen las características de calidad y op
     \item \textbf{RNF-10, mantenibilidad.} Mantener una arquitectura modular y organizada, basada en MVC y Laravel, que facilite el mantenimiento, las pruebas y futuras ampliaciones.
 \end{itemize}
 
-\subsection{Definición de reglas de negocio}
+\subsection{Reglas de negocio}
 
 Las reglas de negocio formalizan las condiciones que deben cumplirse durante la atención de una orden. Entre las principales se encuentran:
 
@@ -222,41 +234,77 @@ Las reglas de negocio formalizan las condiciones que deben cumplirse durante la 
     \item \textbf{RN-15, segregación y trazabilidad.} Cada usuario accede solo a lo permitido por su rol. Los clientes consultan únicamente sus propios datos, órdenes y comprobantes, mientras el sistema conserva el historial y la bitácora de cambios de estado, aprobaciones, rechazos, pagos, cancelaciones e inventario.
 \end{itemize}
 
-\subsection{Identificación de actores y funcionalidades por rol}
+\subsection{Casos de uso o historias de usuario}
 
-El análisis identificó cinco perfiles con responsabilidades diferenciadas:
+Los casos de uso se derivan de los requerimientos funcionales y describen las acciones que realiza cada actor. Entre ellos se encuentran el registro de clientes y equipos, la creación de órdenes, el diagnóstico, la aprobación o rechazo de cotizaciones, la asignación de técnicos, el control de inventario, el registro de pagos y la entrega de equipos.
 
-\begin{itemize}
-    \item \textbf{Administrador.} Configura servicios y permisos, administra usuarios internos, autoriza excepciones y consulta el panel de órdenes.
-    \item \textbf{Recepción.} Registra clientes y equipos, captura evidencias, genera órdenes, consulta su estado y formaliza la entrega.
-    \item \textbf{Técnico.} Revisa los equipos, documenta diagnósticos, cotizaciones, tareas, tiempos e incidencias; realiza reparaciones autorizadas y registra pruebas finales.
-    \item \textbf{Almacén.} Controla las existencias, registra movimientos, reserva y entrega refacciones, administra herramientas y comunica faltantes.
-    \item \textbf{Cliente.} Puede registrarse, consultar sus órdenes y documentos, responder cotizaciones y revisar pagos y garantías.
-\end{itemize}
+Las historias de usuario relacionan cada acción con el actor que la necesita y el resultado esperado. Por ejemplo, Recepción registra una orden para identificar el equipo; el Técnico documenta el diagnóstico; el Cliente consulta el estado y responde la cotización; y Almacén registra las refacciones utilizadas.
+
+\subsection{Matriz de roles y permisos}
+
+La matriz de permisos asigna a cada perfil las operaciones que puede ejecutar. El Administrador configura usuarios y supervisa el sistema; Recepción registra ingresos y entregas; Técnico documenta diagnósticos y reparaciones; Almacén controla refacciones y herramientas; y Cliente consulta únicamente sus propios datos y servicios.
+
+Los controles se aplican en las rutas, los middleware y las consultas de los modelos. Esta separación evita que un usuario acceda a operaciones o registros fuera de las responsabilidades de su perfil.
+
+\subsection{Descripción del proceso principal}
+
+El proceso principal inicia con el registro del cliente y la recepción del equipo. Recepción crea la orden, registra los accesorios y las evidencias, y asigna la prioridad. El Técnico revisa el equipo, documenta el diagnóstico y prepara la cotización.
+
+El Cliente acepta o rechaza la cotización. Si la acepta, se registra el anticipo y se inicia la reparación. El Técnico realiza las actividades, solicita recursos de Almacén y registra las pruebas finales. Finalmente, Recepción confirma el pago del saldo y la entrega, y el sistema vincula la garantía con la orden original.
+
+\subsection{Estados y transiciones de las órdenes}
+
+Las órdenes conservan estados que representan su avance desde la recepción hasta la entrega. Las transiciones se realizan después de completar las actividades requeridas, como el diagnóstico, la aprobación de la cotización, el anticipo, la reparación, las pruebas finales y el pago.
+
+Cada cambio de estado se registra con su fecha y usuario cuando corresponde. Las reglas de negocio impiden avanzar a operaciones que requieren autorización, pago o pruebas pendientes.
 
 \section{Diseño de la solución}
 
 El diseño tradujo los requerimientos y las reglas de negocio en una arquitectura de aplicación web, un modelo de datos relacional, interfaces por perfil y controles de acceso. La solución se desarrolló con Laravel y el patrón MVC. El entorno local de Docker utiliza MySQL 8.4, mientras que el entorno de producción desplegado en Hostinger utiliza MariaDB; la compatibilidad de ambas bases se verificó durante el despliegue.
 
-\subsection{Diseño de la arquitectura del sistema MVC}
+\subsection{Diagrama de contexto}
+
+El diagrama de contexto representa al sistema como una unidad central que intercambia información con los actores del taller. Administrador, Recepción, Técnico, Almacén y Cliente interactúan con la aplicación mediante sus funciones correspondientes, mientras que la base de datos conserva los registros operativos.
+
+El contexto incluye las solicitudes de los usuarios, las respuestas del sistema y los datos que se almacenan o consultan. Esta visión permite delimitar las fronteras de la solución y relacionar cada actor con los procesos que utiliza.
+
+\subsection{Diagrama de casos de uso}
+
+El diagrama de casos de uso organiza las operaciones disponibles según el perfil de cada actor. Los casos incluyen el registro de clientes y equipos, la creación y consulta de órdenes, el diagnóstico, la cotización, el control de inventario, los pagos, la entrega y la consulta de servicios por parte del Cliente.
+
+Los casos muestran las relaciones entre los actores y las funciones del sistema. Los permisos restringen las operaciones para que cada perfil acceda únicamente a los casos que corresponden a sus responsabilidades.
+
+\subsection{Diagramas de actividades}
+
+Los diagramas de actividades describen la secuencia de operaciones del proceso principal. El flujo inicia con la recepción, continúa con el diagnóstico y la cotización, contempla la respuesta del Cliente y pasa por la reparación, las pruebas finales, el pago y la entrega.
+
+Las decisiones del proceso determinan si la cotización fue aceptada, si existe saldo pendiente o si las pruebas finales permiten entregar el equipo. Cada decisión conduce a una actividad autorizada y conserva el estado correspondiente de la orden.
+
+\subsection{Diagrama de estados}
+
+El diagrama de estados representa las condiciones por las que pasa una orden de servicio. Los estados muestran la recepción, el diagnóstico, la cotización, la autorización, la reparación, las pruebas finales, la entrega y la garantía.
+
+Las transiciones dependen de acciones realizadas por los usuarios y de reglas de negocio. Una orden no puede avanzar a la reparación sin la aprobación y el anticipo requeridos, ni a la entrega sin prueba final y liquidación.
+
+\subsection{Arquitectura del sistema}
 
 La arquitectura Modelo-Vista-Controlador separa las responsabilidades principales de la aplicación. Los modelos Eloquent representan las entidades y administran su relación con la base de datos; las vistas Blade presentan la información y los formularios; y los controladores o funciones de ruta reciben las solicitudes, coordinan la lógica y devuelven una vista o respuesta. Los servicios de aplicación agrupan operaciones reutilizables, mientras que los middleware verifican autenticación, rol y condiciones de acceso.
 
 En el flujo típico, el navegador envía una solicitud HTTP, Laravel identifica la ruta correspondiente y aplica los middleware definidos. La acción asociada consulta o actualiza los modelos y servicios y, cuando corresponde, entrega los resultados a una vista. La aplicación se ejecuta en PHP-FPM, mientras Nginx atiende las solicitudes web y MySQL conserva los datos en el entorno local Docker.
 
-\subsection{Diseño del modelo entidad-relación}
+\subsection{Modelo entidad-relación}
 
 El modelo entidad-relación representa las entidades del taller y las asociaciones necesarias para seguir cada servicio. Entre las entidades centrales se encuentran Usuario, Rol, Cliente, Equipo y Orden de Servicio. El cliente se vincula con sus equipos, y cada equipo recibido se documenta mediante una orden que conserva su estado e historial.
 
 Alrededor de la orden se organizan los diagnósticos, las cotizaciones, los detalles de mano de obra y refacciones, las aprobaciones, las reparaciones, las incidencias, las pruebas finales, los pagos, las entregas y las garantías. El inventario se relaciona con refacciones, solicitudes y reservas; las herramientas se relacionan con sus préstamos; y las notificaciones y acciones de auditoría identifican a los usuarios y procesos involucrados.
 
-\subsection{Diseño de la base de datos y sus relaciones}
+\subsection{Diccionario de datos y relaciones}
 
 El diseño relacional se implementó en Laravel mediante migraciones, que describen de forma versionada la creación y modificación de las tablas. Estas estructuras permiten relacionar usuarios y roles, clientes y equipos, equipos y órdenes, y órdenes con diagnósticos, cotizaciones, pagos, reparaciones y garantías. Las claves y restricciones correspondientes mantienen la integridad de las asociaciones y evitan que los registros operativos queden aislados de su orden.
 
 Los modelos Eloquent proporcionan el acceso de la aplicación a las entidades. Las migraciones se complementan con seeders para preparar datos iniciales requeridos por el sistema. El entorno local utiliza MySQL 8.4 y el entorno de producción utiliza MariaDB; las migraciones y los datos fueron validados para garantizar la compatibilidad durante la transición al alojamiento.
 
-\subsection{Diseño de interfaces y navegación del sistema}
+\subsection{Diseño de interfaces y navegación}
 
 Las interfaces se organizaron en una sección pública y vistas privadas según el perfil del usuario. La parte pública presenta información del taller y permite consultar servicios y registrarse. Después de iniciar sesión, cada perfil accede a las funciones disponibles para Administración, Recepción, Técnico, Almacén o Cliente.
 
@@ -313,61 +361,51 @@ Las vistas Blade incluyen formularios y listados para registrar clientes, equipo
    \label{fig:navegacion-sistema}
 \end{figure}
 
-\subsection{Diseño del control de acceso basado en roles (RBAC)}
+\subsection{Diseño de despliegue}
+
+El diseño de despliegue considera la ejecución de la aplicación en un entorno local con Docker y en un entorno de producción con Hostinger. En ambos casos, Laravel procesa las solicitudes, la base de datos conserva la información y el servidor web publica los recursos públicos.
 
 El diseño RBAC asigna permisos a partir del rol y no de manera indiscriminada a cada usuario. La autenticación identifica a la persona y los middleware comprueban si su rol puede acceder a la ruta o ejecutar la operación solicitada. Para los recursos de clientes, las verificaciones también deben asegurar que el usuario consulte únicamente información propia.
 
 El Administrador cuenta con funciones de supervisión y configuración; Recepción administra ingresos y entregas; el Técnico registra diagnósticos, trabajo y pruebas; Almacén gestiona piezas, herramientas y movimientos; y el Cliente consulta y responde únicamente sobre sus servicios. Esta separación reduce accesos indebidos y mantiene responsabilidades verificables en las operaciones del taller.
 
-\section{Implementación de los módulos del sistema}
+\section{Implementación del sistema}
 
 La implementación se organizó en módulos relacionados con el flujo de atención del taller. Cada módulo utiliza las rutas, vistas, modelos, servicios y controles de acceso que corresponden a su función y comparte la información mediante las órdenes de servicio y las relaciones de la base de datos.
 
-\subsection{Desarrollo del backend}
+\subsection{Configuración del entorno y estructura de Laravel}
+
+La configuración del entorno se realizó con PHP 8.4, Composer, Laravel, Vite y Tailwind. La estructura del proyecto organiza rutas, controladores, modelos, servicios, middleware, vistas Blade, migraciones y pruebas en directorios separados según su responsabilidad.
+
+El entorno local utiliza Docker Compose para coordinar Nginx, PHP-FPM y MySQL 8.4. Esta configuración permite reproducir la aplicación y mantener una separación entre el código, los recursos compilados y los datos de la base.
+
+\subsection{Implementación de la base de datos}
+
+La base de datos se implementó mediante migraciones de Laravel. Las tablas describen clientes, equipos, órdenes, diagnósticos, cotizaciones, pagos, inventario, herramientas, garantías y bitácoras. Las claves primarias, foráneas y restricciones mantienen las relaciones necesarias para conservar la trazabilidad.
+
+Los seeders preparan datos iniciales y los modelos Eloquent proporcionan el acceso a las entidades. Las operaciones relacionadas se ejecutan con validaciones y, cuando corresponde, con transacciones para evitar registros incompletos.
+
+\subsection{Autenticación y administración de cuentas}
 
 La lógica del servidor concentra el procesamiento de las solicitudes, las reglas de negocio, el acceso a los datos y los controles de autorización. Los módulos descritos a continuación se implementaron mediante rutas, controladores, modelos Eloquent, servicios y middleware de Laravel.
 
-\subsubsection{Gestión de usuarios y clientes}
+\subsubsection{Administración de usuarios y clientes}
 
 El módulo de usuarios administra las cuentas internas, sus roles y su estado. El módulo de clientes conserva los datos de contacto, la antigüedad y la relación con los equipos y órdenes de servicio. Esta información permite reconocer al cliente al recibir un dispositivo, consultar su historial y determinar si cumple con las reglas de descuentos por lealtad o antigüedad.
 
 Los permisos distinguen las operaciones administrativas de la consulta que realiza el cliente. La creación de una cuenta por parte del usuario en el portal no le permite seleccionar un rol privilegiado ni consultar expedientes de otras personas.
 
-\subsubsection{Recepción de equipos y gestión de órdenes de servicio}
+\subsection{Seguridad y control de permisos}
 
-Recepción registra los datos del cliente y del equipo, incluyendo tipo, marca, modelo, número de serie cuando está disponible, accesorios entregados y condición física. Cuando se requiere, se agregan fotografías para documentar las condiciones del dispositivo al ingreso. El sistema genera un folio único que permite identificar la orden durante su ciclo de atención.
+La seguridad se implementó mediante autenticación, hash de contraseñas, protección CSRF, validación de datos y middleware de acceso. Las rutas verifican el perfil del usuario y los recursos asociados con el Cliente se limitan a la información propia.
 
-La orden concentra el problema reportado, la prioridad, las observaciones y el estado del servicio. También mantiene la relación con el cliente, el equipo y las actividades posteriores, de manera que el historial pueda consultarse desde las áreas autorizadas.
+Las operaciones sensibles requieren permisos específicos y conservan registros de las acciones realizadas. Las pruebas de seguridad deben confirmar que cada perfil solo acceda a las funciones autorizadas.
 
-\subsubsection{Asignación de técnicos y seguimiento de reparaciones}
-
-Las órdenes se asignan a los técnicos de acuerdo con las necesidades y prioridades del taller. Durante la atención se registran tareas realizadas, tiempos de trabajo, observaciones, incidencias y cambios de estado. Esta información permite que el personal autorizado conozca el avance y que el cliente reciba actualizaciones sobre su servicio.
-
-Cuando se presenta una interrupción o una falla adicional, el técnico documenta la incidencia y solicita las autorizaciones necesarias antes de ampliar el trabajo. El historial de la orden conserva la secuencia de actividades desde la recepción hasta la reparación y su conclusión.
-
-\subsubsection{Diagnósticos técnicos y gestión de cotizaciones}
-
-El técnico documenta las fallas detectadas, las pruebas realizadas y las posibles soluciones. A partir del diagnóstico se registra una cotización con los conceptos de servicio y refacciones, mano de obra, descuentos e importe total.
-
-El cliente puede aceptar o rechazar la cotización. El sistema registra la respuesta asociada con la orden. La reparación no debe comenzar sin la aprobación requerida y el anticipo establecido; si durante el trabajo se requiere una intervención adicional, esta se documenta y se solicita autorización antes de realizarla.
-
-\subsubsection{Administración de almacén, refacciones y herramientas}
-
-El módulo de almacén registra las existencias y los movimientos de refacciones y herramientas. Las necesidades detectadas por los técnicos se relacionan con la orden correspondiente para que Almacén pueda revisar las solicitudes y gestionar la entrega de los recursos disponibles. Las reservas evitan asignar a varias órdenes una misma pieza cuando no existe stock suficiente.
-
-También se registra el préstamo y devolución de herramientas, así como los faltantes y las existencias mínimas que requieren atención. El sistema apoya la administración y el seguimiento interno; la compra física, la negociación con proveedores y la reposición de recursos continúan bajo responsabilidad del personal.
-
-\subsubsection{Gestión de pagos, entregas y garantías}
-
-El módulo financiero registra anticipos, pagos, saldos y comprobantes internos. Como regla general, antes de iniciar la reparación se requiere un anticipo del 50\,\% del importe aprobado, aunque el Administrador puede autorizar una excepción. Los descuentos se calculan según las reglas de antigüedad o fidelidad del taller.
-
-Antes de la entrega, el Técnico registra las pruebas finales del equipo. Recepción confirma los datos de entrega y el pago del saldo pendiente. La garantía generada conserva su folio, vigencia y condiciones, y se vincula con la orden original para facilitar la atención de un posible reingreso.
-
-\subsection{Desarrollo del frontend}
+\subsection{Sitio público y autenticación}
 
 El frontend presenta las interfaces, formularios y opciones de navegación que utilizan los usuarios. Las vistas Blade se integraron con los recursos compilados por Vite y Tailwind para mantener una presentación coherente y adaptable en diferentes dispositivos.
 
-\subsubsection{Desarrollo del sitio público y autenticación}
+\subsubsection{Interfaz pública y autenticación}
 
 El sitio público presenta la información general del taller y sirve como punto de entrada para las funciones disponibles a visitantes y clientes. El sistema incorpora procesos de registro, inicio y cierre de sesión, verificación de identidad y administración de sesiones. El registro desde el portal asigna el perfil Cliente, mientras que las cuentas internas se administran conforme a los permisos del sistema.
 
@@ -382,17 +420,51 @@ La Figura~\ref{fig:acceso-sistema} muestra la pantalla de acceso, con campos de 
     \label{fig:acceso-sistema}
 \end{figure}
 
-\subsection{Integración del frontend y backend}
+\subsection{Módulo Administrador}
 
-La integración conecta las interfaces con las rutas, controladores, servicios y modelos del servidor. Las solicitudes enviadas desde los formularios se validan, se procesan según las reglas de negocio y generan respuestas que actualizan las vistas o muestran los mensajes correspondientes.
+El módulo Administrador concentra la configuración de usuarios, roles y permisos. También permite supervisar las órdenes, autorizar excepciones y consultar los indicadores generales del taller.
 
-\subsubsection{Portal de clientes e historial de actividades}
+\subsection{Módulo Recepción}
+
+Recepción registra los datos del cliente y del equipo, incluyendo tipo, marca, modelo, número de serie cuando está disponible, accesorios entregados y condición física. Cuando se requiere, se agregan fotografías para documentar las condiciones del dispositivo al ingreso. El sistema genera un folio único que permite identificar la orden durante su ciclo de atención.
+
+La orden concentra el problema reportado, la prioridad, las observaciones y el estado del servicio. También mantiene la relación con el cliente, el equipo y las actividades posteriores, de manera que el historial pueda consultarse desde las áreas autorizadas.
+
+\subsection{Módulo Técnico}
+
+Las órdenes se asignan a los técnicos de acuerdo con las necesidades y prioridades del taller. Durante la atención se registran tareas realizadas, tiempos de trabajo, observaciones, incidencias y cambios de estado. Esta información permite que el personal autorizado conozca el avance y que el cliente reciba actualizaciones sobre su servicio.
+
+Cuando se presenta una interrupción o una falla adicional, el técnico documenta la incidencia y solicita las autorizaciones necesarias antes de ampliar el trabajo. El historial de la orden conserva la secuencia de actividades desde la recepción hasta la reparación y su conclusión.
+
+\subsubsection{Diagnósticos técnicos y cotizaciones}
+
+El técnico documenta las fallas detectadas, las pruebas realizadas y las posibles soluciones. A partir del diagnóstico se registra una cotización con los conceptos de servicio y refacciones, mano de obra, descuentos e importe total.
+
+El cliente puede aceptar o rechazar la cotización. El sistema registra la respuesta asociada con la orden. La reparación no debe comenzar sin la aprobación requerida y el anticipo establecido; si durante el trabajo se requiere una intervención adicional, esta se documenta y se solicita autorización antes de realizarla.
+
+\subsection{Módulo Almacén}
+
+El módulo de almacén registra las existencias y los movimientos de refacciones y herramientas. Las necesidades detectadas por los técnicos se relacionan con la orden correspondiente para que Almacén pueda revisar las solicitudes y gestionar la entrega de los recursos disponibles. Las reservas evitan asignar a varias órdenes una misma pieza cuando no existe stock suficiente.
+
+También se registra el préstamo y devolución de herramientas, así como los faltantes y las existencias mínimas que requieren atención. El sistema apoya la administración y el seguimiento interno; la compra física, la negociación con proveedores y la reposición de recursos continúan bajo responsabilidad del personal.
+
+\subsubsection{Pagos, entregas y garantías}
+
+El módulo financiero registra anticipos, pagos, saldos y comprobantes internos. Como regla general, antes de iniciar la reparación se requiere un anticipo del 50\,\% del importe aprobado, aunque el Administrador puede autorizar una excepción. Los descuentos se calculan según las reglas de antigüedad o fidelidad del taller.
+
+Antes de la entrega, el Técnico registra las pruebas finales del equipo. Recepción confirma los datos de entrega y el pago del saldo pendiente. La garantía generada conserva su folio, vigencia y condiciones, y se vincula con la orden original para facilitar la atención de un posible reingreso.
+
+\subsection{Módulo Cliente}
 
 El portal permite que el cliente consulte información de sus órdenes, revise diagnósticos y cotizaciones, responda cotizaciones y consulte pagos y garantías. El sistema genera notificaciones internas sobre algunos eventos, como una cotización, un pago o un cambio de estado.
 
 El panel administrativo muestra la cola de órdenes y algunos indicadores de estado. El historial registra acciones asociadas a las órdenes, como cambios de estado y movimientos relevantes.
 
-\subsection{Implementación de los módulos por rol}
+\subsection{Integración del proceso principal}
+
+La integración conecta las interfaces con las rutas, controladores, servicios y modelos del servidor. Las solicitudes enviadas desde los formularios se validan, se procesan según las reglas de negocio y generan respuestas que actualizan las vistas o muestran los mensajes correspondientes.
+
+\subsection{Consultas, reportes y tablero}
 
 Los módulos se distribuyen de acuerdo con las responsabilidades de cada perfil. Esta organización permite que las operaciones disponibles correspondan con las funciones asignadas al usuario.
 
@@ -404,11 +476,41 @@ Los módulos se distribuyen de acuerdo con las responsabilidades de cada perfil.
     \item \textbf{Cliente.} Consulta de órdenes, documentos, pagos, garantías y respuesta a cotizaciones.
 \end{itemize}
 
-\section{Configuración del entorno, pruebas y despliegue}
+\subsection{Integración de JavaScript y servicios JSON}
+
+Las interfaces utilizan JavaScript y Alpine.js para acciones de interacción en el navegador. La aplicación conserva la validación y las reglas de negocio en el servidor.
+
+Los servicios JSON se utilizan cuando una operación requiere obtener o actualizar datos sin recargar la página. Las respuestas deben validar la autorización del usuario y mantener el mismo control de permisos que las rutas web.
+
+\section{Verificación del funcionamiento y despliegue}
 
 La fase de cierre integró los módulos, verificó los controles de acceso y concluyó el despliegue del sistema. El entorno local se ejecuta con Docker, mientras que el entorno de producción se encuentra publicado en Hostinger con MariaDB.
 
-\subsection{Configuración del entorno de desarrollo con Docker}
+\subsection{Verificación del proceso principal}
+
+La validación final revisó el flujo completo: registro y recepción, creación de la orden, diagnóstico, cotización, respuesta del cliente, anticipo, asignación de recursos, reparación, pruebas finales, pago, entrega y garantía.
+
+La revisión de cierre consideró las notificaciones, el historial y los resultados de las pruebas. Las actividades de cierre y entrega se realizaron del 6 de noviembre al 24 de diciembre de 2026; el despliegue en Hostinger se concluyó del 30 de noviembre al 12 de diciembre, y la presentación y entrega final se efectuaron del 17 al 24 de diciembre. Las evidencias de este capítulo muestran el cronograma, las reuniones, el tablero Kanban, las interfaces, el entorno local de Docker y el sistema publicado.
+
+\subsection{Validaciones y restricciones}
+
+El proyecto incluye pruebas automatizadas con Pest y PHPUnit. La configuración de pruebas utiliza SQLite en memoria. Hay pruebas para autenticación, registro de usuarios, órdenes, cotizaciones, diagnósticos, reparaciones, inventario, herramientas, pagos, descuentos, notificaciones e historial.
+
+Las pruebas verifican reglas como requerir una cotización aceptada y un anticipo antes de iniciar la reparación, impedir la entrega con saldo pendiente o sin prueba final, y asignar el perfil Cliente durante el registro público. La última ejecución registró fallos en el registro público y en la visualización de algunas páginas; estos casos requieren corrección.
+
+\subsection{Verificación de permisos entre roles}
+
+El sistema almacena las contraseñas mediante hash y utiliza middleware para restringir el acceso según el perfil. Las rutas que modifican información deben validar los datos en el servidor y limitar las operaciones a los perfiles autorizados.
+
+El middleware de propiedad permite comprobar que algunos recursos consultados por un Cliente estén asociados con su cuenta. Las pruebas de acceso deben confirmar que cada perfil solo pueda utilizar las funciones que le corresponden.
+
+\subsection{Verificación de consultas y reportes}
+
+Las consultas y los reportes deben presentar únicamente los datos autorizados para el perfil que realiza la solicitud. Las búsquedas por folio, los listados de órdenes y los indicadores del tablero se verifican con datos de prueba y con los registros disponibles en el sistema.
+
+La revisión incluye la correspondencia entre los filtros, los estados mostrados y la información almacenada. También se comprueba que el Cliente consulte exclusivamente sus propios servicios y que el personal interno reciba la información necesaria para su función.
+
+\subsection{Configuración del entorno local con Docker}
 
 Docker Compose coordina los servicios necesarios para ejecutar la aplicación en el entorno local. El contenedor de aplicación utiliza PHP 8.4 con PHP-FPM y ejecuta Laravel; Nginx recibe las solicitudes web y se comunica con PHP-FPM; MySQL 8.4 almacena los datos. El proceso de construcción compila los recursos frontend con Node.js, Vite y Tailwind.
 
@@ -430,24 +532,18 @@ La Figura~\ref{fig:docker-contenedores-local} presenta la vista de contenedores 
     \label{fig:docker-despliegue-local}
 \end{figure}
 
-\subsection{Pruebas funcionales y automatizadas}
-
-El proyecto incluye pruebas automatizadas con Pest y PHPUnit. La configuración de pruebas utiliza SQLite en memoria. Hay pruebas para autenticación, registro de usuarios, órdenes, cotizaciones, diagnósticos, reparaciones, inventario, herramientas, pagos, descuentos, notificaciones e historial.
-
-Las pruebas verifican reglas como requerir una cotización aceptada y un anticipo antes de iniciar la reparación, impedir la entrega con saldo pendiente o sin prueba final, y asignar el perfil Cliente durante el registro público. La última ejecución registró fallos en el registro público y en la visualización de algunas páginas; estos casos requieren corrección.
-
-\subsection{Verificación de permisos y seguridad}
-
-El sistema almacena las contraseñas mediante hash y utiliza middleware para restringir el acceso según el perfil. Las rutas que modifican información deben validar los datos en el servidor y limitar las operaciones a los perfiles autorizados.
-
-El middleware de propiedad permite comprobar que algunos recursos consultados por un Cliente estén asociados con su cuenta. Las pruebas de acceso deben confirmar que cada perfil solo pueda utilizar las funciones que le corresponden.
-
-\subsection{Despliegue del sistema en Hostinger}
+\subsection{Despliegue en Hostinger}
 
 El sistema se desplegó en Hostinger y quedó disponible como entorno de producción. Para la publicación se configuró una versión compatible de PHP, las extensiones requeridas por Laravel, las variables de entorno, las credenciales de MariaDB y el directorio público \texttt{public/}. La aplicación fue publicada con sus dependencias, archivos de configuración y recursos compilados, y se verificó su acceso desde el navegador. El entorno local con Docker continúa disponible para desarrollo y pruebas, con Nginx, PHP-FPM y MySQL 8.4.
 
-\subsection{Integración y validación final}
+\subsection{Verificación de la versión publicada}
 
-La validación final revisó el flujo completo: registro y recepción, creación de la orden, diagnóstico, cotización, respuesta del cliente, anticipo, asignación de recursos, reparación, pruebas finales, pago, entrega y garantía.
+La versión publicada se verificó desde el navegador para confirmar el acceso a la página pública, el inicio de sesión y las rutas principales de los perfiles. La revisión incluyó la carga de recursos, la conexión con MariaDB y la navegación por las funciones disponibles.
 
-La revisión de cierre consideró las notificaciones, el historial y los resultados de las pruebas. Las actividades de cierre y entrega se realizaron del 6 de noviembre al 24 de diciembre de 2026; el despliegue en Hostinger se concluyó del 30 de noviembre al 12 de diciembre, y la presentación y entrega final se efectuaron del 17 al 24 de diciembre. Las evidencias de este capítulo muestran el cronograma, las reuniones, el tablero Kanban, las interfaces, el entorno local de Docker y el sistema publicado.
+La comprobación debe repetirse después de cada actualización para asegurar que el entorno de producción conserve las variables de configuración, las dependencias y los permisos necesarios para operar.
+
+\subsection{Matriz de trazabilidad}
+
+La matriz de trazabilidad relaciona los requerimientos funcionales, las reglas de negocio, los módulos implementados y las pruebas realizadas. Esta relación permite identificar qué funciones están cubiertas y cuáles requieren corrección o validación adicional.
+
+La matriz debe registrar el identificador del requerimiento, el componente que lo implementa, el caso de prueba, el resultado obtenido y el responsable de la revisión. De esta manera se conserva una evidencia organizada del cumplimiento del sistema.

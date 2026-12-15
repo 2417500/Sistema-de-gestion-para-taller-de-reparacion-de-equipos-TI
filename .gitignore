@@ -25,18 +25,3 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
-# Archivos auxiliares de LaTeX
-*.aux
-*.blg
-*.log
-*.lof
-*.lot
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-# Archivos temporales adicionales de LaTeX
-*.nav
-*.snm
-*.vrb

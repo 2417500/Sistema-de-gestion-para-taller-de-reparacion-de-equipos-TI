@@ -1,8 +1,34 @@
-\chapter{Marco Teórico}
+\chapter{Estado del arte y marco teórico}
 
 Este capítulo presenta los conceptos y las tecnologías que fundamentan el desarrollo del sistema web de gestión para la empresa Tecnofix, orientado a resolver las dificultades de organización, seguimiento y control derivadas de la operación manual o dispersa en un taller de reparación de equipos de Tecnologías de la Información (TI). Incluye los fundamentos de sistemas de información, sistemas de gestión, gestión de talleres de reparación, desarrollo web, bases de datos, seguridad, control de acceso y herramientas utilizadas en el proyecto.
 
 Estos fundamentos teóricos respaldan las decisiones técnicas y operativas tomadas durante la construcción de la plataforma. Asimismo, las características vinculadas con el sistema de Tecnofix se contrastan directamente con la implementación desarrollada y el entorno disponible, por lo que la exposición de conceptos generales no implica que todas las capacidades teóricas descritas se encuentren activas en esta versión del proyecto.
+
+\section{Estado del arte}
+
+El estado del arte revisa soluciones y estudios relacionados con la gestión de talleres de reparación de equipos de TI. Esta revisión permite identificar los elementos comunes de los sistemas existentes, comparar sus enfoques y precisar las aportaciones del proyecto TecnoFix Solutions.
+
+\subsection{Sistemas existentes para la gestión de talleres}
+
+Entre las soluciones revisadas, RepairDesk~\cite{repairdesk2026} resulta la más cercana a las necesidades de TecnoFix Solutions porque se orienta específicamente a la gestión de talleres de reparación. Su plataforma reúne tickets de reparación, inventario, pagos, citas, comunicación con clientes, administración de empleados y reportes. Estos elementos permiten observar cómo puede organizarse el proceso desde la recepción de un equipo hasta su entrega y facturación.
+
+Orderry~\cite{orderry2026} aporta un enfoque de plataforma integral para ventas y servicios. Relaciona órdenes de trabajo, programación, comunicación con clientes, inventario y pagos, y utiliza aplicaciones móviles y automatizaciones. Este modelo resulta útil para analizar la coordinación de procesos administrativos y técnicos desde una sola aplicación.
+
+Mr Fix~\cite{mrfix2026} sirve como referencia comercial para la atención de equipos de cómputo. Su sitio presenta servicios de diagnóstico, mantenimiento, actualización y reparación para computadoras, laptops y tabletas. Aunque no describe una plataforma interna de gestión, permite identificar las necesidades de atención asociadas con distintos dispositivos, el diagnóstico, el seguimiento del servicio y la comunicación con el cliente.
+
+\subsection{Comparación de sistemas relacionados}
+
+RepairDesk ofrece la comparación más directa con TecnoFix Solutions, debido a que integra tickets, inventario, pagos, citas, notificaciones y reportes. Su enfoque confirma la conveniencia de conservar la información de cada reparación dentro de una plataforma y de comunicar el avance al cliente.
+
+Orderry aporta una visión más amplia de la gestión de ventas y servicios. Su relación entre órdenes de trabajo, agenda, inventario y pagos sirve para comparar la forma en que TecnoFix Solutions coordina la recepción, el diagnóstico, la cotización, la reparación y la entrega. Sin embargo, el proyecto de Tecnofix se limita a las operaciones necesarias para su taller y utiliza perfiles específicos para separar las responsabilidades.
+
+Mr Fix funciona como referencia de servicio y experiencia del usuario. Permite observar que una empresa de reparación debe atender diferentes tipos de equipo, explicar los servicios disponibles y mantener comunicación con los clientes. Esta referencia aporta elementos de alcance y atención, pero no sustituye el análisis de una plataforma de gestión interna.
+
+\subsection{Aportaciones de TecnoFix Solutions}
+
+TecnoFix Solutions toma de RepairDesk la importancia de centralizar tickets, inventario, pagos y comunicación; de Orderry la coordinación de órdenes, programación, recursos y pagos; y de Mr Fix la atención diferenciada de computadoras, laptops y tabletas. A partir de estas referencias, el proyecto adapta las funciones al contexto de Tecnofix y evita depender de soluciones comerciales generales.
+
+El sistema conserva el historial de clientes y equipos, genera folios únicos, documenta evidencias, controla estados y relaciona diagnósticos, cotizaciones, pagos, refacciones y garantías. También diferencia las responsabilidades de Administrador, Recepción, Técnico, Almacén y Cliente mediante controles de acceso. Además, incorpora un portal para consultar órdenes y documentos, y utiliza Laravel, PHP 8.4, una base de datos relacional, Docker y un entorno de despliegue web.
 
 \section{Sistemas de información}
 
@@ -28,7 +54,7 @@ Los sistemas de información reúnen datos y facilitan su consulta. En un taller
 
 En el sistema del taller, las órdenes reúnen información de los equipos y las actividades realizadas. El personal puede consultar los datos registrados y los clientes pueden revisar la información disponible sobre sus servicios.
 
-\section{Sistemas de gestión}
+\section{Gestión de talleres de reparación de equipos de TI}
 
 Un sistema de gestión reúne políticas, objetivos, procesos y recursos que una organización utiliza para coordinar su trabajo y alcanzar sus metas. Sus procesos pueden relacionarse: el resultado de una actividad puede ser el punto de partida de otra~\cite{iso9001_2015}.
 
@@ -51,12 +77,6 @@ La aplicación registra información de las operaciones, pero el personal sigue 
 Un sistema de gestión puede facilitar el registro de las actividades, el seguimiento de materiales y la consulta del historial de un servicio~\cite{laudon2020management, iso9001_2015}.
 
 En el proyecto, las funciones de órdenes, inventario e historial reúnen información relacionada con cada reparación. No se han medido cambios en los tiempos de atención ni en la satisfacción de los clientes.
-
-\section{Gestión de talleres de reparación de equipos TI}
-
-La gestión de un taller de reparación incluye actividades técnicas y administrativas, como recibir equipos, diagnosticar fallas, organizar reparaciones, controlar materiales y entregar los dispositivos. El sistema del proyecto registra información de estas etapas.
-
-Cuando la información se registra en herramientas separadas, puede ser más difícil consultar el historial de un servicio. Una aplicación como la del proyecto reúne estos datos en órdenes de servicio.
 
 \subsection{Concepto de taller de reparación}
 
@@ -199,7 +219,7 @@ Scrum y Kanban pueden emplearse juntos porque atienden aspectos diferentes del d
 
 En este proyecto, Scrum sirve para organizar el desarrollo en fases de planificación, construcción y revisión, mientras que el tablero Kanban permite consultar el estado de las actividades, reconocer tareas pendientes o detenidas y mantener actualizado el avance. Esta combinación aporta una estructura temporal mediante los \textit{sprints} y una visión continua del trabajo mediante el tablero.
 
-\section{Arquitectura de software}
+\section{Arquitectura cliente-servidor y MVC}
 
 La arquitectura de software constituye el mapa fundamental que describe la estructura organizativa de un sistema computacional, definiendo sus módulos componentes, las propiedades visibles de los mismos y las relaciones e interfaces que permiten su interacción armónica. Lejos de constituir un aspecto puramente estético o secundario, las decisiones arquitectónicas condicionan profundamente la estabilidad, la capacidad de crecimiento, la seguridad y el costo de mantenimiento de un proyecto de software a mediano y largo plazo.
 
@@ -297,7 +317,7 @@ Composer administra las bibliotecas que necesita una aplicación PHP. También r
 
 A través de los archivos de configuración \texttt{composer.json} y \texttt{composer.lock}, Composer garantiza que cualquier integrante del equipo o servidor de producción instale de manera idéntica y exacta las mismas versiones de las librerías utilizadas. Esto elimina discrepancias de compatibilidad y asegura que las extensiones necesarias para el funcionamiento del framework Laravel y sus dependencias operen con plena estabilidad.
 
-\section{Bases de datos}
+\section{Sistemas gestores de bases de datos}
 
 Una base de datos es una colección organizada, estructurada y sistemática de información electrónica almacenada de forma persistente en un sistema computacional, de modo que pueda ser consultada, administrada y actualizada rápidamente por uno o múltiples usuarios concurrentes. Los datos representan el activo más valioso de cualquier organización, y su correcta estructuración constituye la base sobre la cual descansan todos los módulos funcionales de una aplicación empresarial~\cite{elmasri2016fundamentals}.
 
@@ -345,7 +365,7 @@ CRUD reúne cuatro operaciones habituales con datos: crear (\textit{Create}), co
 
 En el sistema, las funciones para crear, consultar y actualizar datos se utilizan en módulos como clientes, equipos, órdenes e inventario. La aplicación no conserva automáticamente los registros eliminados mediante un mecanismo general de borrado lógico.
 
-\section{Seguridad y control de acceso en aplicaciones web}
+\section{Seguridad informática y control de acceso}
 
 La seguridad web reúne medidas para proteger las cuentas, los datos y las funciones de una aplicación frente a accesos no autorizados y otros riesgos. Estas medidas deben considerarse desde el diseño y mantenerse durante el desarrollo.
 
@@ -399,7 +419,7 @@ Las copias de seguridad permiten recuperar datos después de una falla o una eli
 
 El proyecto no automatiza copias de seguridad ni incluye un procedimiento de restauración. Estas tareas deberán configurarse en la infraestructura donde se aloje el sistema.
 
-\section{Herramientas de desarrollo y control de versiones}
+\section{Control de versiones con Git y GitHub}
 
 En la práctica moderna de la ingeniería de software, el desarrollo de aplicaciones web complejas no se concibe como una labor artesanal y aislada, sino como un proceso colaborativo y disciplinado que requiere el uso de herramientas especializadas para gobernar el ciclo de vida del código fuente. Estas herramientas permiten a los desarrolladores coordinar sus esfuerzos de forma ordenada, mantener un historial cronológico de cada modificación y asegurar la estabilidad de las versiones que operan en producción.
 
@@ -429,7 +449,7 @@ Un repositorio es el contenedor central donde reside la totalidad de los archivo
 
 Las ramas permiten trabajar en cambios separados y después integrarlos. La existencia de Git no garantiza que el código esté libre de errores; por ello, los cambios deben revisarse y probarse.
 
-\section{Contenedores y despliegue}
+\section{Contenedores con Docker}
 
 El despliegue de software (\textit{deployment}) es el conjunto de actividades técnicas y operativas necesarias para poner una aplicación terminada a disposición de sus usuarios finales en un entorno de producción seguro, estable y accesible a través de la red. Comprende la configuración del servidor, la preparación del entorno de ejecución, la vinculación con la base de datos, la gestión de dependencias y la verificación de las variables de entorno operativas.
 
@@ -446,6 +466,8 @@ Los contenedores aíslan procesos y dependencias, y pueden facilitar la ejecuci�
 Docker es una plataforma para automatizar la creación, empaquetado, distribución y ejecución de aplicaciones dentro de contenedores de software. Utiliza un archivo declarativo denominado \texttt{Dockerfile} para construir imágenes de la aplicación y herramientas como Docker Compose para coordinar múltiples contenedores que interactúan entre sí dentro de una red privada~\cite{docker_php}.
 
 En la solución del taller, Docker Compose coordina los servicios definidos para la aplicación: Nginx recibe las solicitudes web y las comunica con PHP-FPM, Laravel ejecuta la lógica de la aplicación y MySQL 8.4 almacena los datos. Los volúmenes conservan la información necesaria entre ejecuciones y una red interna permite la comunicación entre contenedores. Esta configuración facilita reproducir el entorno de ejecución en diferentes equipos.
+
+\section{Servicios de alojamiento y despliegue web}
 
 \subsection{Servidores web y alojamiento}
 
