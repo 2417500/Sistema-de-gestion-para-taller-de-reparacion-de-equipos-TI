@@ -145,7 +145,7 @@ TEXCOCO, EDO. MÉX. \hspace{3cm} ENERO 2027
 \newpage
 \input{capitulos/_agradecimientos}
 \newpage
-%\input{capitulos/_dedicatoria}
+\input{capitulos/_dedicatoria}
 \newpage
 \input{capitulos/_resumen}\addcontentsline{toc}{chapter}{Resumen}
 \newpage
@@ -169,6 +169,19 @@ TEXCOCO, EDO. MÉX. \hspace{3cm} ENERO 2027
 
 \pagenumbering{arabic} \setcounter{page}{1} % Números arábigos para el contenido principal
 
+
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+
+La administración de un taller de reparación de equipos de Tecnologías de la Información (TI) requiere coordinar actividades técnicas y administrativas que se encuentran relacionadas entre sí. La recepción de los dispositivos, el diagnóstico, la cotización, la autorización del cliente, la reparación, el control de refacciones, el registro de pagos y la entrega deben conservar información consistente para que el personal pueda consultar el historial de cada servicio. Cuando estos procesos se realizan con notas, hojas físicas y mensajes informales, aumenta el riesgo de duplicidad, pérdida de datos, búsquedas manuales y falta de información oportuna para los clientes.
+
+La empresa Tecnofix presenta estas dificultades en su operación diaria. Las órdenes de servicio se documentan principalmente mediante registros manuales, la comunicación sobre el avance de las reparaciones se realiza por mensajes de WhatsApp y el historial de clientes, equipos, accesorios y garantías no se encuentra centralizado. Esta situación dificulta verificar los antecedentes de un dispositivo, controlar pagos y saldos, administrar refacciones y herramientas, dar seguimiento a las fechas de entrega y atender consultas de los clientes fuera del horario presencial.
+
+Con el propósito de atender esta problemática, se desarrolló el sistema web TecnoFix Solutions para la gestión integral del taller. La solución fue construida con Laravel y PHP 8.4 bajo el patrón Modelo-Vista-Controlador (MVC), y utiliza una base de datos relacional para conservar la información de clientes, equipos, accesorios, órdenes, diagnósticos, cotizaciones, pagos, inventario, herramientas, entregas y garantías. El sistema organiza las funciones mediante cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente, de manera que cada usuario acceda únicamente a las operaciones correspondientes a su responsabilidad.
+
+El proyecto incorpora un portal público, el registro y autenticación de usuarios, la recepción formal de equipos, la generación de folios, el seguimiento de órdenes, la gestión de cotizaciones y aprobaciones, el control de almacén, la administración de pagos, la entrega y la consulta de información por parte de los clientes. La aplicación se desarrolló mediante Scrum, con apoyo de un tablero Kanban para visualizar el avance de las tareas, y Git y GitHub para conservar el historial del código y facilitar el trabajo colaborativo. El entorno local se configuró con Docker, Nginx, PHP-FPM y MySQL 8.4, mientras que la versión de producción se publicó en Hostinger con MariaDB.
+
+La presente memoria documenta el proceso de análisis, diseño, desarrollo y despliegue del sistema. El Capítulo 1 presenta el planteamiento del problema, la organización, la justificación, los objetivos, los usuarios beneficiados, el alcance y las limitaciones. El Capítulo 2 desarrolla el estado del arte y los fundamentos teóricos relacionados con sistemas de información, gestión de talleres, aplicaciones web, metodologías ágiles, arquitectura MVC, tecnologías de desarrollo, bases de datos, seguridad, control de versiones, contenedores y alojamiento web. El Capítulo 3 describe la metodología, el análisis, el diseño, la implementación y la verificación del sistema. Finalmente, los capítulos 4 y 5 presentan los resultados, las conclusiones, las limitaciones y las recomendaciones para futuras mejoras.
 
 \include{capitulos/capitulo1}
 \include{capitulos/capitulo2}
