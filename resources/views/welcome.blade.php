@@ -121,45 +121,61 @@
                 </div>
             </div>
 
-            <!-- TARJETAS INFORMATIVAS LATERALES (SOLO LECTURA) -->
+            <!-- INDICADORES INFORMATIVOS LATERALES (SOLO LECTURA) -->
             <div class="space-y-3 pt-1 select-none">
+                <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
+                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
+                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Portal SoporTec</div>
+                        <div class="text-xs dynamic-muted font-mono">Atención Integral TI</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
+                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
+                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Especialidades</div>
+                        <div class="text-xs dynamic-muted font-mono">4 Áreas de Soporte</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
+                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
+                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Proceso Técnico</div>
+                        <div class="text-xs dynamic-muted font-mono">5 Etapas Trazables</div>
+                    </div>
+                </div>
+
                 <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
                     <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
                     <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
-                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Garantía Oficial</div>
-                        <div class="text-xs dynamic-muted font-mono">90 Días Naturales</div>
+                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Respaldo Oficial</div>
+                        <div class="text-xs dynamic-muted font-mono">Piezas Verificadas</div>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
-                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
                     <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
-                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Diagnóstico $0</div>
-                        <div class="text-xs dynamic-muted font-mono">Lun-Vie 08:00 - 19:00</div>
+                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Cotización Digital</div>
+                        <div class="text-xs dynamic-muted font-mono">Presupuesto en Línea</div>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
-                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
                     <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
-                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Fidelidad 15%</div>
-                        <div class="text-xs dynamic-muted font-mono">A partir del 6º equipo</div>
+                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Seguimiento Vivo</div>
+                        <div class="text-xs dynamic-muted font-mono">Estatus y Evidencia</div>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
-                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
                     <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
-                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Lab Central</div>
-                        <div class="text-xs dynamic-muted font-mono">Av. Tecnológica 1024</div>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3.5 px-2 py-2.5 rounded border border-[#588157]/70 bg-[#588157]/15">
-                    <svg class="w-5 h-5 min-w-[1.25rem] fill-current text-[#588157]" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
-                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Mesa de Control</div>
-                        <div class="text-xs dynamic-muted font-mono">+52 (55) 8920-8324</div>
+                        <div class="text-[13px] font-bold dynamic-title uppercase font-subtitulos">Equipos Soportados</div>
+                        <div class="text-xs dynamic-muted font-mono">Hardware y Marcas</div>
                     </div>
                 </div>
             </div>
@@ -203,7 +219,7 @@
                 </a>
 
                 <!-- Píldora verde redondeada estilo Walmart -->
-                <a href="#contacto" class="flex items-center gap-2.5 bg-[#588157] hover:bg-[#3a5a40] text-white px-3.5 py-1.5 rounded-full transition-colors border border-[#a3b18a]/40 shadow-sm">
+                <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Federal+los+Reyes+-+Texcoco+14.200+San+Miguel+Coatlinchan%2C+56250+Texcoco+de+Mora%2C+Mex." target="_blank" rel="noopener noreferrer" title="Ver ubicación en Google Maps" class="flex items-center gap-2.5 bg-[#588157] hover:bg-[#3a5a40] text-white px-3.5 py-1.5 rounded-full transition-colors border border-[#a3b18a]/40 shadow-sm">
                     <div class="w-7 h-7 rounded-full bg-[#344e41] flex items-center justify-center text-[#a3b18a] shrink-0">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                     </div>
@@ -213,7 +229,7 @@
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
                         </div>
                         <div class="text-[11px] text-[#dad7cd] truncate max-w-[190px] sm:max-w-[230px]">
-                            Av. Tecnológica 1024 • LAB CENTRAL
+                            Carr. Fed. Los Reyes - Texcoco Km 14.2 • Coatlinchán
                         </div>
                     </div>
                 </a>
@@ -594,18 +610,22 @@
 
                     <div class="space-y-1 text-sm">
                         <div class="font-bold dynamic-title">TecnoFix Solutions — Lab Central</div>
-                        <p class="opacity-90">Av. Tecnológica 1024, Edificio Alfa, Lab 3B</p>
+                        <p class="opacity-90">Carretera Federal Los Reyes - Texcoco 14.200, San Miguel Coatlinchán, 56250 Texcoco de Mora, Méx.</p>
                         <p class="font-mono text-xs dynamic-muted pt-1">Tel: +52 (55) 8920-8324 • soporte@tecnofix.local</p>
                     </div>
                 </div>
 
-                <div class="dynamic-box tech-grid-bg p-5 rounded-lg flex flex-col items-center justify-center text-center space-y-2 min-h-[125px]">
-                    <div class="w-10 h-10 rounded-full bg-[#588157]/25 border border-[#588157] flex items-center justify-center text-[#a3b18a]">
+                <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Federal+los+Reyes+-+Texcoco+14.200+San+Miguel+Coatlinchan%2C+56250+Texcoco+de+Mora%2C+Mex." target="_blank" rel="noopener noreferrer" class="group/map dynamic-box tech-grid-bg p-5 rounded-lg flex flex-col items-center justify-center text-center space-y-2 min-h-[125px] hover:border-[#a3b18a] hover:bg-[#588157]/20 transition-all cursor-pointer shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-[#588157]/25 border border-[#588157] group-hover/map:bg-[#588157] group-hover/map:text-white flex items-center justify-center text-[#a3b18a] transition-colors">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                     </div>
                     <div class="font-mono text-xs font-bold dynamic-title uppercase">RECEPCIÓN Y ENTREGA EN VENTANILLA</div>
-                    <div class="font-mono text-[11px] dynamic-muted">AV. TECNOLÓGICA 1024 • LAB 3B</div>
-                </div>
+                    <div class="font-mono text-[11px] dynamic-muted">SAN MIGUEL COATLINCHÁN • TEXCOCO, MÉX.</div>
+                    <div class="inline-flex items-center gap-1 pt-1 text-[11px] font-mono font-bold text-[#a3b18a] group-hover/map:underline">
+                        <span>ABRIR EN GOOGLE MAPS</span>
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                    </div>
+                </a>
             </div>
 
             <!-- COLUMNA 3: POLÍTICAS Y PROGRAMA DE FIDELIDAD -->
@@ -640,9 +660,9 @@
 
     </main>
 
-    <!-- FOOTER INFERIOR CENTRADO -->
+    <!-- FOOTER INFERIOR CENTRADO (SIN INFORMACIÓN REPETIDA) -->
     <footer class="w-full dynamic-footer border-t pt-10 pb-6 px-6 md:px-12 text-xs mt-12">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-[#588157]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#588157]">
             
             <div class="space-y-3">
                 <div class="flex items-center gap-2">
@@ -654,48 +674,39 @@
                 <p class="dynamic-title text-[13px] leading-relaxed">
                     Plataforma integral SoporTec para el diagnóstico, reparación, control de refacciones y gestión del ciclo de vida de hardware informático.
                 </p>
-                <div class="text-sm font-mono font-bold dynamic-muted">
-                    SERVICIO PROFESIONAL Y TRANSPARENTE PARA TU EQUIPO
+                <div class="text-xs font-mono font-bold dynamic-muted">
+                    ARQUITECTURA DE SOPORTE TÉCNICO CERTIFICADO
                 </div>
             </div>
 
-            <div id="horarios" class="space-y-3">
-                <h4 class="font-bold dynamic-title uppercase font-subtitulos tracking-wider">HORARIOS DE TALLER</h4>
-                <ul class="space-y-1.5 text-[13px]">
-                    <li class="flex justify-between"><span class="dynamic-title">Lunes a Viernes:</span> <span class="font-mono font-bold dynamic-title">08:00 - 19:00</span></li>
-                    <li class="flex justify-between"><span class="dynamic-title">Sábados:</span> <span class="font-mono font-bold dynamic-title">09:00 - 15:00</span></li>
-                    <li class="flex justify-between pt-1 border-t border-[#588157]/50"><span class="font-bold dynamic-muted">Recepción Emergencias:</span> <span class="font-mono font-bold dynamic-title">24/7 Portal</span></li>
-                </ul>
-            </div>
-
-            <div id="politicas" class="space-y-3">
-                <h4 class="font-bold dynamic-title uppercase font-subtitulos tracking-wider">POLÍTICAS DE SERVICIO</h4>
+            <div class="space-y-3">
+                <h4 class="font-bold dynamic-title uppercase font-subtitulos tracking-wider">HERRAMIENTAS DEL PORTAL</h4>
                 <ul class="space-y-1.5 text-[13px] dynamic-title list-disc list-inside">
-                    <li>Diagnóstico inicial sin costo ni compromiso.</li>
-                    <li>Garantía de 90 días naturales en toda reparación.</li>
-                    <li>Sustitución con piezas originales verificadas por almacén.</li>
-                    <li>Descuento fidelidad: 15% directo a partir del 6° equipo.</li>
+                    <li>Consulta de estatus y bitácora fotográfica en vivo.</li>
+                    <li>Aprobación o rechazo digital de presupuestos.</li>
+                    <li>Descarga de comprobantes de recepción y entrega en PDF.</li>
+                    <li>Historial completo de servicios vinculados a tu cuenta.</li>
                 </ul>
             </div>
 
-            <div id="contacto" class="space-y-3">
-                <h4 class="font-bold dynamic-title uppercase font-subtitulos tracking-wider">CONTACTO Y UBICACIÓN DE LABORATORIO</h4>
-                <p class="dynamic-title text-[13px] leading-relaxed">
-                    Av. Tecnológica 1024, Edificio Alfa, Lab 3B
-                </p>
-                <p class="dynamic-title text-[13px]">
-                    Mesa de Control: <span class="font-bold">soporte@tecnofix.local</span>
-                </p>
-                <p class="dynamic-title text-[13px]">
-                    Línea Directa: <span class="font-bold">+52 (55) 8920-8324</span>
-                </p>
+            <div class="space-y-3">
+                <h4 class="font-bold dynamic-title uppercase font-subtitulos tracking-wider">EQUIPOS COMPATIBLES</h4>
+                <ul class="space-y-1.5 text-[13px] dynamic-title list-disc list-inside">
+                    <li>Laptops empresariales, ultrabooks y estaciones móviles.</li>
+                    <li>Equipos de escritorio, workstations y servidores locales.</li>
+                    <li>Componentes internos, almacenamiento SSD/NVMe y fuentes.</li>
+                    <li>Mantenimiento preventivo y optimización térmica.</li>
+                </ul>
             </div>
 
         </div>
 
-        <div class="max-w-7xl mx-auto pt-4 flex flex-col sm:flex-row justify-between items-center text-sm font-mono dynamic-title">
+        <div class="max-w-7xl mx-auto pt-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-mono dynamic-title">
             <div>
                 © 2026 TecnoFix Solutions. Todos los derechos reservados. SoporTec Architecture
+            </div>
+            <div class="dynamic-muted">
+                PORTAL PÚBLICO DE ATENCIÓN AL CLIENTE
             </div>
         </div>
     </footer>
