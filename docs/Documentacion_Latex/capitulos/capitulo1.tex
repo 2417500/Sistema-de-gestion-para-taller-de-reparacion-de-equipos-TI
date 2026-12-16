@@ -64,7 +64,7 @@ Los clientes se benefician al consultar el estado de sus órdenes, cotizaciones,
 
 \section{Alcance del Proyecto}
 
-El proyecto comprende el análisis, diseño, implementación y despliegue de un sistema web para la gestión integral de un taller de reparación de equipos de TI en \textbf{Tecnofix}, desarrollado con \textbf{Laravel}, \textbf{PHP 8.4} y una base de datos relacional, con entorno local en \textbf{Docker} y despliegue en \textbf{Hostinger} con \textbf{MariaDB}. Contempla cinco perfiles (\textbf{Administrador}, \textbf{Recepción}, \textbf{Técnico}, \textbf{Almacén} y \textbf{Cliente}) con control de acceso basado en roles (RBAC).
+El proyecto comprende el análisis, diseño, implementación y despliegue de un sistema web para la gestión integral de un taller de reparación de equipos de TI en \textbf{Tecnofix}, desarrollado con \textbf{Laravel}, \textbf{PHP 8.4} y una base de datos relacional, con entorno local en \textbf{Docker} y despliegue en \textbf{Hostinger} con \textbf{MySQL}. Contempla cinco perfiles (\textbf{Administrador}, \textbf{Recepción}, \textbf{Técnico}, \textbf{Almacén} y \textbf{Cliente}) con control de acceso basado en roles (RBAC).
 
 \subsection{Dentro del Alcance}
 
@@ -113,8 +113,16 @@ El sistema apoya la operación, el seguimiento y la consulta de los procesos del
 \begin{itemize}
     \item \textbf{Dependencia de la captura humana:} La calidad, veracidad y oportunidad de la información registrada dependen de que los usuarios capturen correctamente los datos, evidencias, diagnósticos, movimientos y estados en cada etapa.
 
-    \item \textbf{Dependencia de infraestructura y conectividad:} El acceso y la continuidad del servicio dependen de la conexión a red y de la disponibilidad y estabilidad del servidor (entorno local con Docker o entorno de producción en Hostinger con MariaDB).
+    \item \textbf{Dependencia de infraestructura y conectividad:} El acceso y la continuidad del servicio dependen de la conexión a red y de la disponibilidad y estabilidad del servidor (entorno local con Docker o entorno de producción en Hostinger con MySQL).
 
     \item \textbf{Sin medición de impacto operativo a largo plazo:} El proyecto registra la operación y el historial de servicios, pero no mide de manera formal cambios en los tiempos promedio de reparación ni en la satisfacción de los clientes.
+
+    \item \textbf{Diagnóstico sujeto a criterio humano:} La aplicación permite registrar diagnósticos, pruebas y observaciones técnicas, pero no realiza mediciones electrónicas ni determina automáticamente la causa de una falla.
+
+    \item \textbf{Ausencia de procesamiento electrónico de pagos:} Los anticipos y pagos registrados sirven como control administrativo interno, ya que el sistema no integra pasarelas bancarias, tarjetas ni terminales de cobro.
+
+    \item \textbf{Limitación a operaciones realizadas en línea:} La aplicación requiere conectividad y disponibilidad del servidor para consultar, registrar o modificar información, por lo que no ofrece una modalidad completa de operación sin conexión.
+
+    \item \textbf{Compras físicas fuera del sistema:} El taller puede administrar proveedores y movimientos de refacciones, pero las cotizaciones externas, compras físicas y reposición de inventario se coordinan fuera de la aplicación.
 
 \end{itemize}

@@ -485,37 +485,6 @@
       \field{title}{Fundamentals of Database Systems}
       \field{year}{2016}
     \endentry
-    \entry{mariadb_doc}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=7f9733e208088b1ce6df3d4be1765396}{%
-           family={{MariaDB}},
-           familyi={M\bibinitperiod}}}%
-      }
-      \strng{namehash}{7f9733e208088b1ce6df3d4be1765396}
-      \strng{fullhash}{7f9733e208088b1ce6df3d4be1765396}
-      \strng{fullhashraw}{7f9733e208088b1ce6df3d4be1765396}
-      \strng{bibnamehash}{7f9733e208088b1ce6df3d4be1765396}
-      \strng{authorbibnamehash}{7f9733e208088b1ce6df3d4be1765396}
-      \strng{authornamehash}{7f9733e208088b1ce6df3d4be1765396}
-      \strng{authorfullhash}{7f9733e208088b1ce6df3d4be1765396}
-      \strng{authorfullhashraw}{7f9733e208088b1ce6df3d4be1765396}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{MariaDB Server Documentation}
-      \field{urlday}{10}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{year}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://mariadb.com/kb/en/documentation/
-      \endverb
-      \verb{url}
-      \verb https://mariadb.com/kb/en/documentation/
-      \endverb
-    \endentry
     \entry{owasp_authentication}{online}{}{}
       \name{author}{1}{}{%
         {{hash=b0d7a4bf1a0878d4e92cdd7461e48710}{%
@@ -595,8 +564,8 @@
       \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \field{extraname}{2}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Authorization Cheat Sheet}

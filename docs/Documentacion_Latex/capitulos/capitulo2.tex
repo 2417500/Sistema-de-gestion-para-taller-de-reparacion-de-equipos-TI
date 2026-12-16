@@ -51,7 +51,7 @@ A continuación se presenta una tabla comparativa con el enfoque, la tecnología
 
 A partir de las referencias revisadas, \textbf{Tecnofix Solutions} retoma de los antecedentes académicos~\cite{hernandez2025novatech, ramirez2020desarrollo, vargas2023sistema} la arquitectura web cliente-servidor, la organización estructurada de registros e incidencias, el control de versiones en cotizaciones y el seguimiento formal de garantías vinculadas a la orden original, y de las plataformas comerciales~\cite{mrfix2026, repairdesk2026, orderry2026} la centralización del ciclo de atención, la gestión de inventario y pagos, y la comunicación con el cliente.
 
-Como aportación propia, el sistema se desarrolla con \textbf{Laravel} y \textbf{PHP 8.4} bajo el patrón \textbf{MVC} con base de datos relacional (\textbf{MySQL 8.4} en entorno local con \textbf{Docker} y \textbf{MariaDB} en \textbf{Hostinger}), integrando cinco perfiles (\textbf{Administrador, Recepción, Técnico, Almacén y Cliente}), evidencias fotográficas y accesorios al recibir y entregar, cotizaciones versionadas con aprobación previa, regla general de anticipo del 50\,\% (con excepción autorizada por el Administrador), descuentos por fidelidad y control de refacciones, reservas y préstamos de herramientas.
+Como aportación propia, el sistema se desarrolla con \textbf{Laravel} y \textbf{PHP 8.4} bajo el patrón \textbf{MVC} con base de datos relacional (\textbf{MySQL 8.4} en entorno local con \textbf{Docker} y \textbf{MySQL} en \textbf{Hostinger}), integrando cinco perfiles (\textbf{Administrador, Recepción, Técnico, Almacén y Cliente}), evidencias fotográficas y accesorios al recibir y entregar, cotizaciones versionadas con aprobación previa, regla general de anticipo del 50\,\% (con excepción autorizada por el Administrador), descuentos por fidelidad y control de refacciones, reservas y préstamos de herramientas.
 
 \section{Sistemas de información}
 
@@ -376,11 +376,11 @@ La clave primaria (\textit{Primary Key}) identifica de manera única cada regist
 
 Por su parte, la clave foránea (\textit{Foreign Key}) es un campo dentro de una tabla cuyos valores coinciden exactamente con la clave primaria de otra tabla relacionada. Este mecanismo establece la integridad referencial de la base de datos, asegurando que no puedan registrarse órdenes de servicio asociadas a un identificador de cliente ficticio, y previniendo que se borre accidentalmente un registro del cual dependen otros expedientes activos en el sistema.
 
-\subsection{MySQL y MariaDB: características y compatibilidad}
+\subsection{Características de MySQL}
 
-MariaDB es un sistema gestor de bases de datos relacional de código abierto, compatible con el protocolo y las herramientas del ecosistema MySQL. Permite definir, consultar y administrar información mediante SQL (\textit{Structured Query Language}), organiza los datos en tablas relacionadas y ofrece mecanismos para mantener su integridad y consistencia~\cite{mariadb_doc}.
+MySQL es un sistema gestor de bases de datos relacional de código abierto. Permite definir, consultar y administrar información mediante SQL (\textit{Structured Query Language}), organiza los datos en tablas relacionadas y ofrece mecanismos para mantener su integridad y consistencia.
 
-El proyecto utiliza MariaDB en el entorno de producción desplegado en Hostinger. El entorno Docker de desarrollo está configurado con MySQL 8.4; Laravel permite conectar la aplicación con ambos motores mediante el controlador MySQL de PDO. Eloquent y las migraciones administran las consultas y la estructura de tablas que almacenan clientes, equipos, órdenes, inventario, pagos y garantías. La compatibilidad de las migraciones y los datos fue validada entre el entorno Docker y el servicio MariaDB de alojamiento.
+El proyecto utiliza MySQL tanto en el entorno local con Docker como en el entorno de producción desplegado en Hostinger. Laravel se conecta al motor mediante el controlador MySQL de PDO. Eloquent y las migraciones administran las consultas y la estructura de tablas que almacenan clientes, equipos, órdenes, inventario, pagos y garantías. La estructura y los datos fueron validados para garantizar la compatibilidad entre el entorno de desarrollo y el entorno de alojamiento.
 
 \subsection{Operaciones CRUD}
 
@@ -512,6 +512,6 @@ El alojamiento en la nube constituye la infraestructura de producción del siste
 
 \subsection{Hostinger como servicio de alojamiento web}
 
-Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MariaDB. El sistema Laravel se desplegó en Hostinger con una versión compatible de PHP y sus extensiones, las variables de entorno, las credenciales de la base de datos y el directorio público configurado en \texttt{public/}.
+Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MySQL. El sistema Laravel se desplegó en Hostinger con una versión compatible de PHP y sus extensiones, las variables de entorno, las credenciales de la base de datos y el directorio público configurado en \texttt{public/}.
 
-El despliegue del sistema en Hostinger se completó y el entorno de producción quedó disponible para los usuarios. La configuración permite que Laravel procese las solicitudes, MariaDB conserve la información y el servidor entregue únicamente los recursos públicos definidos por la aplicación.
+El despliegue del sistema en Hostinger se completó y el entorno de producción quedó disponible para los usuarios. La configuración permite que Laravel procese las solicitudes, MySQL conserve la información y el servidor entregue únicamente los recursos públicos definidos por la aplicación.

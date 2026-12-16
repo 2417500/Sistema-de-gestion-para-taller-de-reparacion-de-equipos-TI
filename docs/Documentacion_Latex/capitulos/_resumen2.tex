@@ -1,10 +1,12 @@
 \section*{Abstract}
 
-This project describes the development of a web-based system for managing a technical support and IT equipment repair workshop for Tecnofix. The platform centralizes information that is often dispersed across manual records or separate tools, covering customers, equipment, additional accessories, service orders, diagnostics, quotations, warehouse operations, payments, and warranties.
+This project presents the development of a web-based system for managing TecnoFix Solutions, a company dedicated to technical support and the repair of Information Technology (IT) equipment. The solution addresses the need to organize and centralize information related to customers, equipment, accessories, service orders, diagnostics, quotations, inventory, payments, and warranties.
 
-The system was developed with Laravel and PHP 8.4 under the Model--View--Controller (MVC) architectural pattern and uses a relational database. It has five profiles: Administrator, Reception, Technician, Warehouse, and Customer. Customers create their accounts through the portal, while the Administrator creates the internal operational profiles. It generates service orders with unique folios, records photographic and descriptive evidence of equipment and accessories upon receipt and delivery, documents diagnostics and quotations, records the customer's response, and controls spare parts, tools, loans, and warehouse movements.
+The system was developed with Laravel 13 and PHP 8.4, using MySQL as its database management system and the Model--View--Controller (MVC) architectural pattern. The application includes five user roles: Administrator, Reception, Technician, Warehouse, and Customer, with permissions and functions according to their responsibilities. Its main features include the creation and tracking of service orders, documentation of diagnostics and quotations, control of spare parts and tools, payment records, and customer access to information.
 
-It also records deposits (with a general 50\,\% rule before a repair begins, unless an exception is authorized by the Administrator), partial payments, balances, discounts, final tests, deliveries, warranties linked to the original service order, internal notifications, and the action history. It also allows customers to consult the progress of their services from different devices. The local environment runs with Docker Compose (PHP 8.4, Nginx, and MySQL 8.4), and the production environment is deployed on Hostinger with MariaDB.
+The Scrum methodology was used to organize development, supported by a Kanban board to track activities. Git and GitHub were also used for version control and collaboration. The local environment was configured with Docker Compose, PHP 8.4, Nginx, and MySQL, while the production version was deployed on Hostinger using MySQL.
+
+This report documents the analysis, design, development, and implementation of the system, as well as the available evidence of its operation.
 
 \vspace{0.5cm}
-\noindent\textbf{Keywords:} Workshop management, Service order management, IT equipment repair, Laravel, Docker, Operational traceability, Inventory control, Role-Based Access Control \allowbreak(RBAC).
+\noindent\textbf{Keywords:} web system, workshop management, IT equipment repair, Laravel 13, PHP 8.4, MySQL, MVC.

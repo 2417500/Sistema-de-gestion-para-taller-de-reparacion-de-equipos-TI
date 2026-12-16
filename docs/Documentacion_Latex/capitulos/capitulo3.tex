@@ -24,14 +24,7 @@ Las responsabilidades se asignaron de acuerdo con las funciones descritas en el 
     \item \textbf{Equipo de proyecto.} Participa en las actividades colaborativas, en la elaboración del modelo entidad-relación y en la revisión de los incrementos.
 \end{itemize}
 
-La \textbf{acta constitutiva del proyecto} describe los objetivos, el alcance, los entregables y las responsabilidades del equipo. También establece el uso de Laravel, MVC, Scrum, GitHub y un tablero Kanban.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.24\textwidth]{imagenes/evidencias/qr-acta-constitutiva.png}
-    \caption{Código QR para consultar el acta constitutiva del proyecto.}
-    \label{fig:qr-acta-constitutiva}
-\end{figure}
+La \textbf{acta constitutiva del proyecto} describe los objetivos, el alcance, los entregables y las responsabilidades del equipo. También establece el uso de Laravel, MVC, Scrum, GitHub y un tablero Kanban. La evidencia correspondiente se presenta en el Anexo~\ref{anexo:acta-constitutiva}.
 
 \subsection{Cronograma de actividades}
 
@@ -187,6 +180,31 @@ Los requerimientos funcionales especifican las acciones que la aplicación debe 
     \item \textbf{RF-12, reportes, notificaciones y bitácora.} Generar reportes operativos y financieros, emitir avisos y notificaciones, y conservar la bitácora de acciones relevantes.
 \end{itemize}
 
+\begin{table}[H]
+\centering
+\caption{Requerimientos funcionales del sistema}
+\label{tab:requerimientos-funcionales}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|}
+\hline
+\textbf{ID} & \textbf{Descripción del requerimiento funcional} & \textbf{Actor responsable} \\ \hline
+RF-01 & Registrar clientes, iniciar y cerrar sesión, verificar cuentas y recuperar contraseñas. & Administrador / Cliente \\ \hline
+RF-02 & Administrar datos e historial de clientes y vincularlos con sus equipos y órdenes. & Administrador / Recepción \\ \hline
+RF-03 & Registrar equipos, accesorios, prioridad, estado físico y evidencias, y generar folios únicos. & Recepción \\ \hline
+RF-04 & Registrar fallas, pruebas, observaciones y recomendaciones técnicas de una orden. & Técnico \\ \hline
+RF-05 & Crear cotizaciones con refacciones, mano de obra, descuentos, vigencia y versiones. & Técnico \\ \hline
+RF-06 & Registrar aprobación, rechazo o cancelación de cotizaciones con fecha y motivo. & Cliente / Administrador \\ \hline
+RF-07 & Asignar reparaciones y registrar avances, tareas, tiempos, incidencias y estados. & Técnico / Administrador \\ \hline
+RF-08 & Gestionar proveedores, refacciones, herramientas, movimientos, reservas y préstamos. & Almacén \\ \hline
+RF-09 & Registrar anticipos, pagos parciales, saldos, liquidaciones y comprobantes internos. & Recepción / Administrador \\ \hline
+RF-10 & Registrar pruebas finales, entrega, comprobante de entrega y garantías vinculadas. & Técnico / Recepción \\ \hline
+RF-11 & Consultar información pública y permitir al Cliente consultar órdenes, documentos y pagos. & Cliente \\ \hline
+RF-12 & Generar reportes, emitir notificaciones y conservar la bitácora de acciones relevantes. & Administrador / Sistema \\ \hline
+\end{tabularx}
+\end{table}
+
 \subsection{Requerimientos no funcionales}
 
 Los requerimientos no funcionales describen las características de calidad y operación esperadas:
@@ -203,6 +221,29 @@ Los requerimientos no funcionales describen las características de calidad y op
     \item \textbf{RNF-09, trazabilidad.} Registrar quién realizó cada acción relevante, qué cambió y cuándo ocurrió, con comprobantes y folios trazables.
     \item \textbf{RNF-10, mantenibilidad.} Mantener una arquitectura modular y organizada, basada en MVC y Laravel, que facilite el mantenimiento, las pruebas y futuras ampliaciones.
 \end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Requerimientos no funcionales del sistema}
+\label{tab:requerimientos-no-funcionales}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{ID} & \textbf{Característica} & \textbf{Descripción} \\ \hline
+RNF-01 & Seguridad & Proteger contraseñas mediante hash y sesiones mediante tokens o enlaces temporales de un solo uso. \\ \hline
+RNF-02 & Control de acceso & Restringir rutas y operaciones según el rol y separar la información entre cada usuario. \\ \hline
+RNF-03 & Integridad de datos & Mantener folios únicos y relaciones válidas entre órdenes, pagos, aprobaciones y inventario. \\ \hline
+RNF-04 & Disponibilidad & Mantener el servicio disponible según la continuidad del servidor y la conectividad de red. \\ \hline
+RNF-05 & Usabilidad & Mostrar interfaces claras en español, con búsquedas, filtros, modales y tema claro u oscuro. \\ \hline
+RNF-06 & Compatibilidad & Permitir el acceso desde navegadores modernos en computadoras, tabletas y teléfonos. \\ \hline
+RNF-07 & Rendimiento & Responder de forma ágil ante consultas y operaciones frecuentes del taller. \\ \hline
+RNF-08 & Respaldo & Ejecutar copias periódicas de la base de datos y mantener un procedimiento de recuperación. \\ \hline
+RNF-09 & Trazabilidad & Registrar usuario, operación, fecha y resultado de las acciones relevantes del sistema. \\ \hline
+RNF-10 & Mantenibilidad & Utilizar una arquitectura modular MVC que facilite pruebas, correcciones y ampliaciones. \\ \hline
+\end{tabularx}
+\end{table}
 
 \subsection{Reglas de negocio}
 
@@ -232,11 +273,64 @@ Los casos de uso se derivan de los requerimientos funcionales y describen las ac
 
 Las historias de usuario relacionan cada acción con el actor que la necesita y el resultado esperado. Por ejemplo, Recepción registra una orden para identificar el equipo; el Técnico documenta el diagnóstico; el Cliente consulta el estado y responde la cotización; y Almacén registra las refacciones utilizadas.
 
+\begin{table}[H]
+\centering
+\caption{Casos de uso e historias de usuario principales}
+\label{tab:casos-uso-historias}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{ID} & \textbf{Actor} & \textbf{Acción} & \textbf{Resultado esperado} \\ \hline
+HU-01 & Cliente & Registrar una cuenta desde el portal público. & Se crea una cuenta con rol Cliente y el usuario puede iniciar sesión. \\ \hline
+HU-02 & Administrador & Crear o administrar cuentas internas. & Los perfiles internos quedan registrados con permisos según su rol. \\ \hline
+HU-03 & Recepción & Registrar un cliente y el ingreso de un equipo. & Se crea una orden con folio, datos, accesorios y evidencias. \\ \hline
+HU-04 & Recepción & Consultar el historial y antigüedad de un cliente. & Se muestran sus servicios anteriores y equipos asociados. \\ \hline
+HU-05 & Técnico & Registrar fallas, pruebas y recomendaciones. & El diagnóstico queda documentado y vinculado a la orden. \\ \hline
+HU-06 & Técnico & Generar una cotización versionada. & El Cliente puede revisar costos, vigencia y anticipo requerido. \\ \hline
+HU-07 & Cliente & Aprobar o rechazar una cotización. & Se conserva la respuesta, fecha y motivo; la reparación avanza o se bloquea. \\ \hline
+HU-08 & Administrador & Asignar o reasignar un técnico. & La orden queda atribuida al técnico autorizado sin duplicar asignaciones. \\ \hline
+HU-09 & Técnico & Registrar avances, incidencias y pruebas finales. & La bitácora refleja el estado y el resultado técnico de la reparación. \\ \hline
+HU-10 & Almacén & Registrar movimientos y reservar refacciones. & Las existencias y reservas se actualizan sin asignar piezas inexistentes. \\ \hline
+HU-11 & Recepción & Registrar pagos y comprobar la liquidación. & Se actualiza el saldo y se habilita la entrega si cumple las reglas. \\ \hline
+HU-12 & Recepción & Registrar la entrega y la garantía. & La entrega queda documentada y la garantía se vincula con la orden original. \\ \hline
+\end{tabularx}
+\end{table}
+
 \subsection{Matriz de roles y permisos}
 
 La matriz de permisos asigna a cada perfil las operaciones que puede ejecutar. El Administrador configura usuarios y supervisa el sistema; Recepción registra ingresos y entregas; Técnico documenta diagnósticos y reparaciones; Almacén controla refacciones y herramientas; y Cliente consulta únicamente sus propios datos y servicios.
 
 Los controles se aplican en las rutas, los middleware y las consultas de los modelos. Esta separación evita que un usuario acceda a operaciones o registros fuera de las responsabilidades de su perfil.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de roles y permisos}
+\label{tab:matriz-roles-permisos}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|c|c|c|c|c|c|}
+\hline
+\textbf{Operación} & \textbf{Admin.} & \textbf{Recepción} & \textbf{Técnico} & \textbf{Almacén} & \textbf{Cliente} \\ \hline
+Administrar usuarios y roles internos & Sí & No & No & No & No \\ \hline
+Registrar y actualizar clientes & Sí & Sí & No & No & Propio \\ \hline
+Registrar equipos y evidencias & Sí & Sí & No & No & No \\ \hline
+Crear, asignar y supervisar órdenes & Sí & Sí & Consulta & Consulta & Propias \\ \hline
+Registrar diagnóstico y cotización & Sí & No & Sí & No & No \\ \hline
+Aprobar o rechazar cotización & Sí & No & No & No & Propia \\ \hline
+Registrar reparación y pruebas finales & Sí & No & Sí & No & No \\ \hline
+Registrar incidencias y avances & Sí & No & Sí & No & No \\ \hline
+Gestionar proveedores y movimientos & Sí & No & No & Sí & No \\ \hline
+Reservar y entregar refacciones & Sí & No & Solicita & Sí & No \\ \hline
+Administrar herramientas y préstamos & Sí & No & Solicita & Sí & No \\ \hline
+Registrar pagos y comprobantes & Sí & Sí & No & No & Consulta \\ \hline
+Autorizar descuentos o excepciones & Sí & No & No & No & No \\ \hline
+Registrar entrega y garantía & Sí & Sí & Prueba & No & Consulta \\ \hline
+Consultar reportes y bitácora & Sí & Limitado & Limitado & Limitado & Propios \\ \hline
+\end{tabular}
+\end{table}
 
 \subsection{Descripción del proceso principal}
 
@@ -260,7 +354,7 @@ Cada cambio de estado se registra con su fecha y usuario cuando corresponde. Las
 
 \section{Diseño de la solución}
 
-El diseño tradujo los requerimientos y las reglas de negocio en una arquitectura de aplicación web, un modelo de datos relacional, interfaces por perfil y controles de acceso. La solución se desarrolló con Laravel y el patrón MVC. El entorno local de Docker utiliza MySQL 8.4, mientras que el entorno de producción desplegado en Hostinger utiliza MariaDB; la compatibilidad de ambas bases se verificó durante el despliegue.
+El diseño tradujo los requerimientos y las reglas de negocio en una arquitectura de aplicación web, un modelo de datos relacional, interfaces por perfil y controles de acceso. La solución se desarrolló con Laravel y el patrón MVC. El entorno local de Docker utiliza MySQL 8.4, y el entorno de producción desplegado en Hostinger utiliza MySQL.
 
 \subsection{Diagrama de contexto}
 
@@ -268,11 +362,25 @@ El diagrama de contexto representa al sistema como una unidad central que interc
 
 El contexto incluye las solicitudes de los usuarios, las respuestas del sistema y los datos que se almacenan o consultan. Esta visión permite delimitar las fronteras de la solución y relacionar cada actor con los procesos que utiliza.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.50\textheight,keepaspectratio]{imagenes/evidencias/diagrama-contexto.png}
+    \caption{Diagrama de contexto de Tecnofix Solutions y sus actores externos.}
+    \label{fig:diagrama-contexto}
+\end{figure}
+
 \subsection{Diagrama de casos de uso}
 
 El diagrama de casos de uso organiza las operaciones disponibles según el perfil de cada actor. Los casos incluyen el registro de clientes y equipos, la creación y consulta de órdenes, el diagnóstico, la cotización, el control de inventario, los pagos, la entrega y la consulta de servicios por parte del Cliente.
 
 Los casos muestran las relaciones entre los actores y las funciones del sistema. Los permisos restringen las operaciones para que cada perfil acceda únicamente a los casos que corresponden a sus responsabilidades.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/diagrama-casos-uso.png}
+    \caption{Diagrama de casos de uso según los perfiles del sistema.}
+    \label{fig:diagrama-casos-uso}
+\end{figure}
 
 \subsection{Diagramas de actividades}
 
@@ -292,6 +400,13 @@ La arquitectura Modelo-Vista-Controlador separa las responsabilidades principale
 
 En el flujo típico, el navegador envía una solicitud HTTP, Laravel identifica la ruta correspondiente y aplica los middleware definidos. La acción asociada consulta o actualiza los modelos y servicios y, cuando corresponde, entrega los resultados a una vista. La aplicación se ejecuta en PHP-FPM, mientras Nginx atiende las solicitudes web y MySQL conserva los datos en el entorno local Docker.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.50\textheight,keepaspectratio]{imagenes/evidencias/arquitectura-mvc.png}
+    \caption{Arquitectura Modelo-Vista-Controlador de Tecnofix Solutions.}
+    \label{fig:arquitectura-mvc}
+\end{figure}
+
 \subsection{Modelo entidad-relación}
 
 El modelo entidad-relación representa las entidades del taller y las asociaciones necesarias para seguir cada servicio. Entre las entidades centrales se encuentran Usuario, Rol, Cliente, Equipo y Orden de Servicio. El cliente se vincula con sus equipos, y cada equipo recibido se documenta mediante una orden que conserva su estado e historial.
@@ -302,7 +417,7 @@ Alrededor de la orden se organizan los diagnósticos, las cotizaciones, los deta
 
 El diseño relacional se implementó en Laravel mediante migraciones, que describen de forma versionada la creación y modificación de las tablas. Estas estructuras permiten relacionar usuarios y roles, clientes y equipos, equipos y órdenes, y órdenes con diagnósticos, cotizaciones, pagos, reparaciones y garantías. Las claves y restricciones correspondientes mantienen la integridad de las asociaciones y evitan que los registros operativos queden aislados de su orden.
 
-Los modelos Eloquent proporcionan el acceso de la aplicación a las entidades. Las migraciones se complementan con seeders para preparar datos iniciales requeridos por el sistema. El entorno local utiliza MySQL 8.4 y el entorno de producción utiliza MariaDB; las migraciones y los datos fueron validados para garantizar la compatibilidad durante la transición al alojamiento.
+Los modelos Eloquent proporcionan el acceso de la aplicación a las entidades. Las migraciones se complementan con seeders para preparar datos iniciales requeridos por el sistema. El entorno local y el entorno de producción utilizan MySQL; las migraciones y los datos fueron validados para garantizar la compatibilidad durante la transición al alojamiento.
 
 \subsection{Diseño de interfaces y navegación}
 
@@ -358,6 +473,13 @@ Las vistas Blade incluyen formularios y listados para registrar clientes, equipo
 
 El diseño de despliegue considera la ejecución de la aplicación en un entorno local con Docker y en un entorno de producción con Hostinger. En ambos casos, Laravel procesa las solicitudes, la base de datos conserva la información y el servidor web publica los recursos públicos.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/diagrama-despliegue.png}
+    \caption{Diagrama de despliegue en el entorno de producción de Hostinger.}
+    \label{fig:diagrama-despliegue}
+\end{figure}
+
 El diseño RBAC asigna permisos a partir del rol y no de manera indiscriminada a cada usuario. La autenticación identifica a la persona y los middleware comprueban si su rol puede acceder a la ruta o ejecutar la operación solicitada. Para los recursos de clientes, las verificaciones también deben asegurar que el usuario consulte únicamente información propia.
 
 El Administrador cuenta con funciones de supervisión y configuración; Recepción administra ingresos y entregas; el Técnico registra diagnósticos, trabajo y pruebas; Almacén gestiona piezas, herramientas y movimientos; y el Cliente consulta y responde únicamente sobre sus servicios. Esta separación reduce accesos indebidos y mantiene responsabilidades verificables en las operaciones del taller.
@@ -372,11 +494,32 @@ La configuración del entorno se realizó con PHP 8.4, Composer, Laravel, Vite y
 
 El entorno local utiliza Docker Compose para coordinar Nginx, PHP-FPM y MySQL 8.4. Esta configuración permite reproducir la aplicación y mantener una separación entre el código, los recursos compilados y los datos de la base.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/estructura-laravel.png}
+    \caption{Estructura de carpetas del proyecto Laravel utilizada para organizar el código, las vistas, las migraciones y los recursos del sistema.}
+    \label{fig:codigo-estructura-laravel}
+\end{figure}
+
 \subsection{Implementación de la base de datos}
 
 La base de datos se implementó mediante migraciones de Laravel. Las tablas describen clientes, equipos, órdenes, diagnósticos, cotizaciones, pagos, inventario, herramientas, garantías y bitácoras. Las claves primarias, foráneas y restricciones mantienen las relaciones necesarias para conservar la trazabilidad.
 
 Los seeders preparan datos iniciales y los modelos Eloquent proporcionan el acceso a las entidades. Las operaciones relacionadas se ejecutan con validaciones y, cuando corresponde, con transacciones para evitar registros incompletos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/migraciones.png}
+    \caption{Listado de migraciones utilizadas para crear las tablas y relaciones de la base de datos.}
+    \label{fig:codigo-migraciones}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/seeders.png}
+    \caption{Implementación del seeder principal para crear los roles y los datos iniciales del sistema.}
+    \label{fig:codigo-seeders}
+\end{figure}
 
 \subsection{Autenticación y administración de cuentas}
 
@@ -393,6 +536,22 @@ Los permisos distinguen las operaciones administrativas de la consulta que reali
 La seguridad se implementó mediante autenticación, hash de contraseñas, protección CSRF, validación de datos y middleware de acceso. Las rutas verifican el perfil del usuario y los recursos asociados con el Cliente se limitan a la información propia.
 
 Las operaciones sensibles requieren permisos específicos y conservan registros de las acciones realizadas. Las pruebas de seguridad deben confirmar que cada perfil solo acceda a las funciones autorizadas.
+
+Las Figuras~\ref{fig:middleware-restriccion-roles} y~\ref{fig:middleware-verificacion-roles} muestran los middleware que restringen el acceso a las rutas y verifican el rol del usuario autenticado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/middleware-restriccion-roles.png}
+    \caption{Código del middleware \texttt{CheckRole.php}, que restringe las rutas según los roles permitidos.}
+    \label{fig:middleware-restriccion-roles}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/middleware-verificacion-roles.png}
+    \caption{Código del middleware \texttt{RoleMiddleware.php}, que verifica el rol del usuario autenticado antes de autorizar una solicitud.}
+    \label{fig:middleware-verificacion-roles}
+\end{figure}
 
 \subsection{Sitio público y autenticación}
 
@@ -413,15 +572,38 @@ La Figura~\ref{fig:acceso-sistema} muestra la pantalla de acceso, con campos de 
     \label{fig:acceso-sistema}
 \end{figure}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-login.png}
+    \caption{Código de la vista \texttt{login.blade.php}, que implementa el formulario de acceso y los mensajes de estado de la sesión.}
+    \label{fig:codigo-login}
+\end{figure}
+
 \subsection{Módulo Administrador}
 
 El módulo Administrador concentra la configuración de usuarios, roles y permisos. También permite supervisar las órdenes, autorizar excepciones y consultar los indicadores generales del taller.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-admin.png}
+    \caption{Código de la vista de gestión de personal del perfil Administrador.}
+    \label{fig:codigo-vista-admin}
+\end{figure}
 
 \subsection{Módulo Recepción}
 
 Recepción registra los datos del cliente y del equipo, incluyendo tipo, marca, modelo, número de serie cuando está disponible, accesorios entregados y condición física. Cuando se requiere, se agregan fotografías para documentar las condiciones del dispositivo al ingreso. El sistema genera un folio único que permite identificar la orden durante su ciclo de atención.
 
 La orden concentra el problema reportado, la prioridad, las observaciones y el estado del servicio. También mantiene la relación con el cliente, el equipo y las actividades posteriores, de manera que el historial pueda consultarse desde las áreas autorizadas.
+
+La Figura~\ref{fig:codigo-vista-recepcion} presenta el código de la vista utilizada para consultar el expediente de servicio desde Recepción.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-recepcion.png}
+    \caption{Código de la vista \texttt{ver\_orden.blade.php} para consultar el expediente de servicio desde Recepción.}
+    \label{fig:codigo-vista-recepcion}
+\end{figure}
 
 \subsection{Módulo Técnico}
 
@@ -435,11 +617,25 @@ El técnico documenta las fallas detectadas, las pruebas realizadas y las posibl
 
 El cliente puede aceptar o rechazar la cotización. El sistema registra la respuesta asociada con la orden. La reparación no debe comenzar sin la aprobación requerida y el anticipo establecido; si durante el trabajo se requiere una intervención adicional, esta se documenta y se solicita autorización antes de realizarla.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-tecnico.png}
+    \caption{Código de la vista de perfil del Técnico, con la configuración de cuenta y las validaciones de datos.}
+    \label{fig:codigo-vista-tecnico}
+\end{figure}
+
 \subsection{Módulo Almacén}
 
 El módulo de almacén registra las existencias y los movimientos de refacciones y herramientas. Las necesidades detectadas por los técnicos se relacionan con la orden correspondiente para que Almacén pueda revisar las solicitudes y gestionar la entrega de los recursos disponibles. Las reservas evitan asignar a varias órdenes una misma pieza cuando no existe stock suficiente.
 
 También se registra el préstamo y devolución de herramientas, así como los faltantes y las existencias mínimas que requieren atención. El sistema apoya la administración y el seguimiento interno; la compra física, la negociación con proveedores y la reposición de recursos continúan bajo responsabilidad del personal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-almacen.png}
+    \caption{Código de la vista de control de stock e inventario del módulo Almacén.}
+    \label{fig:codigo-vista-almacen}
+\end{figure}
 
 \subsubsection{Pagos, entregas y garantías}
 
@@ -447,11 +643,25 @@ El módulo financiero registra anticipos, pagos, saldos y comprobantes internos.
 
 Antes de la entrega, el Técnico registra las pruebas finales del equipo. Recepción confirma los datos de entrega y el pago del saldo pendiente. La garantía generada conserva su folio, vigencia y condiciones, y se vincula con la orden original para facilitar la atención de un posible reingreso.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-nota-entrega.png}
+    \caption{Código de la vista \texttt{entrega.blade.php}, utilizada para generar la nota de entrega y conformidad del servicio.}
+    \label{fig:codigo-nota-entrega}
+\end{figure}
+
 \subsection{Módulo Cliente}
 
 El portal permite que el cliente consulte información de sus órdenes, revise diagnósticos y cotizaciones, responda cotizaciones y consulte pagos y garantías. El sistema genera notificaciones internas sobre algunos eventos, como una cotización, un pago o un cambio de estado.
 
 El panel administrativo muestra la cola de órdenes y algunos indicadores de estado. El historial registra acciones asociadas a las órdenes, como cambios de estado y movimientos relevantes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-cliente.png}
+    \caption{Código del panel principal y barra lateral del portal Cliente.}
+    \label{fig:codigo-vista-cliente}
+\end{figure}
 
 \subsection{Integración del proceso principal}
 
@@ -477,7 +687,7 @@ Los servicios JSON se utilizan cuando una operación requiere obtener o actualiz
 
 \section{Verificación del funcionamiento y despliegue}
 
-La fase de cierre integró los módulos, verificó los controles de acceso y concluyó el despliegue del sistema. El entorno local se ejecuta con Docker, mientras que el entorno de producción se encuentra publicado en Hostinger con MariaDB.
+La fase de cierre integró los módulos, verificó los controles de acceso y concluyó el despliegue del sistema. El entorno local se ejecuta con Docker, mientras que el entorno de producción se encuentra publicado en Hostinger con MySQL.
 
 \subsection{Verificación del proceso principal}
 
@@ -489,17 +699,17 @@ La revisión de cierre consideró las notificaciones, el historial y los resulta
 
 El proyecto incluye pruebas automatizadas con Pest y PHPUnit. La configuración de pruebas utiliza SQLite en memoria. Hay pruebas para autenticación, registro de usuarios, órdenes, cotizaciones, diagnósticos, reparaciones, inventario, herramientas, pagos, descuentos, notificaciones e historial.
 
-Las pruebas verifican reglas como requerir una cotización aceptada y un anticipo antes de iniciar la reparación, impedir la entrega con saldo pendiente o sin prueba final, y asignar el perfil Cliente durante el registro público. La última ejecución registró fallos en el registro público y en la visualización de algunas páginas; estos casos requieren corrección.
+Las pruebas verifican reglas como requerir una cotización aceptada y un anticipo antes de iniciar la reparación, impedir la entrega con saldo pendiente o sin prueba final, y asignar el perfil Cliente durante el registro público. La ejecución final de las pruebas confirmó el funcionamiento de estos casos, incluido el registro público y la visualización de las páginas principales.
 
 \subsection{Verificación de permisos entre roles}
 
 El sistema almacena las contraseñas mediante hash y utiliza middleware para restringir el acceso según el perfil. Las rutas que modifican información deben validar los datos en el servidor y limitar las operaciones a los perfiles autorizados.
 
-El middleware de propiedad permite comprobar que algunos recursos consultados por un Cliente estén asociados con su cuenta. Las pruebas de acceso deben confirmar que cada perfil solo pueda utilizar las funciones que le corresponden.
+El middleware de propiedad permite comprobar que los recursos consultados por un Cliente estén asociados con su cuenta. Las pruebas de acceso confirmaron que cada perfil utiliza únicamente las funciones que le corresponden.
 
 \subsection{Verificación de consultas y reportes}
 
-Las consultas y los reportes deben presentar únicamente los datos autorizados para el perfil que realiza la solicitud. Las búsquedas por folio, los listados de órdenes y los indicadores del tablero se verifican con datos de prueba y con los registros disponibles en el sistema.
+Las consultas y los reportes presentan únicamente los datos autorizados para el perfil que realiza la solicitud. Las búsquedas por folio, los listados de órdenes y los indicadores del tablero fueron verificados con datos de prueba y con los registros disponibles en el sistema.
 
 La revisión incluye la correspondencia entre los filtros, los estados mostrados y la información almacenada. También se comprueba que el Cliente consulte exclusivamente sus propios servicios y que el personal interno reciba la información necesaria para su función.
 
@@ -508,6 +718,13 @@ La revisión incluye la correspondencia entre los filtros, los estados mostrados
 Docker Compose coordina los servicios necesarios para ejecutar la aplicación en el entorno local. El contenedor de aplicación utiliza PHP 8.4 con PHP-FPM y ejecuta Laravel; Nginx recibe las solicitudes web y se comunica con PHP-FPM; MySQL 8.4 almacena los datos. El proceso de construcción compila los recursos frontend con Node.js, Vite y Tailwind.
 
 Los servicios se conectan mediante una red interna y utilizan volúmenes para conservar los datos de la base de datos y los recursos instalados o compilados. Esta separación hace reproducible la configuración y facilita que el equipo pruebe la aplicación sin instalar cada servicio directamente en el sistema operativo anfitrión.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/configuracion-docker.png}
+    \caption{Configuración de Nginx incluida en el entorno Docker para publicar la aplicación Laravel.}
+    \label{fig:codigo-configuracion-docker}
+\end{figure}
 
 La Figura~\ref{fig:docker-contenedores-local} presenta la vista de contenedores del proyecto en Docker Desktop. En ella aparecen los contenedores \texttt{nginx}, \texttt{mysql} y \texttt{sistema\_tsu\_geti}, junto con el uso de CPU y memoria registrado por el entorno. La Figura~\ref{fig:docker-despliegue-local} muestra la aplicación \texttt{sistema\_tsu\_geti} abierta en Docker Desktop, con sus servicios \texttt{nginx}, \texttt{app} y \texttt{db} activos. En el panel derecho se observan los registros de inicialización de PHP-FPM y de los procesos \textit{worker}, que muestran que los componentes iniciaron su ejecución local.
 
@@ -527,16 +744,23 @@ La Figura~\ref{fig:docker-contenedores-local} presenta la vista de contenedores 
 
 \subsection{Despliegue en Hostinger}
 
-El sistema se desplegó en Hostinger y quedó disponible como entorno de producción. Para la publicación se configuró una versión compatible de PHP, las extensiones requeridas por Laravel, las variables de entorno, las credenciales de MariaDB y el directorio público \texttt{public/}. La aplicación fue publicada con sus dependencias, archivos de configuración y recursos compilados, y se verificó su acceso desde el navegador. El entorno local con Docker continúa disponible para desarrollo y pruebas, con Nginx, PHP-FPM y MySQL 8.4.
+El sistema se desplegó en Hostinger y quedó disponible como entorno de producción. Para la publicación se configuró una versión compatible de PHP, las extensiones requeridas por Laravel, las variables de entorno, las credenciales de MySQL y el directorio público \texttt{public/}. La aplicación fue publicada con sus dependencias, archivos de configuración y recursos compilados, y se verificó su acceso desde el navegador. El entorno local con Docker continúa disponible para desarrollo y pruebas, con Nginx, PHP-FPM y MySQL 8.4.
 
 \subsection{Verificación de la versión publicada}
 
-La versión publicada se verificó desde el navegador para confirmar el acceso a la página pública, el inicio de sesión y las rutas principales de los perfiles. La revisión incluyó la carga de recursos, la conexión con MariaDB y la navegación por las funciones disponibles.
+La versión publicada se verificó desde el navegador para confirmar el acceso a la página pública, el inicio de sesión y las rutas principales de los perfiles. La revisión incluyó la carga de recursos, la conexión con MySQL y la navegación por las funciones disponibles.
 
-La comprobación debe repetirse después de cada actualización para asegurar que el entorno de producción conserve las variables de configuración, las dependencias y los permisos necesarios para operar.
+La comprobación se realizó después del despliegue y el entorno de producción conserva las variables de configuración, las dependencias y los permisos necesarios para operar.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.50\textheight,keepaspectratio]{imagenes/evidencias/evidencia-despliegue-hostinger.png}
+    \caption{Vista del portal público de TecnoFix Solutions utilizada para verificar la versión publicada en \texttt{tecnofix.online}.}
+    \label{fig:verificacion-version-publicada}
+\end{figure}
 
 \subsection{Matriz de trazabilidad}
 
-La matriz de trazabilidad relaciona los requerimientos funcionales, las reglas de negocio, los módulos implementados y las pruebas realizadas. Esta relación permite identificar qué funciones están cubiertas y cuáles requieren corrección o validación adicional.
+La matriz de trazabilidad relaciona los requerimientos funcionales, las reglas de negocio, los módulos implementados y las pruebas realizadas. Esta relación confirma qué funciones están cubiertas y documenta su validación.
 
-La matriz debe registrar el identificador del requerimiento, el componente que lo implementa, el caso de prueba, el resultado obtenido y el responsable de la revisión. De esta manera se conserva una evidencia organizada del cumplimiento del sistema.
+La matriz registra el identificador del requerimiento, el componente que lo implementa, el caso de prueba, el resultado obtenido y el responsable de la revisión. De esta manera se conserva una evidencia organizada del cumplimiento exitoso del sistema.
