@@ -1,21 +1,5 @@
 \chapter{Antecedentes y planteamiento del problema}
 
-\section{Descripción de la organización}
-
-Tecnofix es una empresa dedicada a la reparación y mantenimiento de equipos de cómputo. Sus actividades incluyen la recepción de dispositivos, el diagnóstico técnico, la cotización, la administración de refacciones y herramientas, el control de pagos y la entrega de los equipos reparados.
-
-Las Tecnologías de la Información (TI) forman parte de muchas actividades cotidianas, educativas y laborales. Por ello, computadoras, impresoras y otros dispositivos requieren mantenimiento, diagnóstico y reparación para seguir operando. En talleres de escala pequeña o local como Tecnofix, la administración manual o dispersa de las órdenes de servicio, accesorios, inventario, pagos y garantías dificulta el seguimiento y la comunicación con los clientes.
-
-Un sistema web centraliza la información del taller en una sola plataforma. Permite registrar clientes, equipos, accesorios, órdenes, diagnósticos, cotizaciones, movimientos de almacén, pagos y garantías, organizando los permisos por perfil y facilitando que el personal y los clientes consulten la información correspondiente.
-
-Con base en estas necesidades, el proyecto desarrolla un sistema web para administrar un taller de reparación de equipos de TI, construido con Laravel  y  PHP 8.4 bajo el patrón arquitectónico Modelo-Vista-Controlador (MVC). Este capítulo presenta los antecedentes, los objetivos, el alcance, las limitaciones, la problemática y la justificación del sistema.
-
-\section{Descripción del proceso actual}
-
-Actualmente, la empresa Tecnofix realiza gran parte de sus actividades mediante registros manuales y sin un sistema centralizado. Las órdenes de servicio se documentan en notas y hojas físicas, mientras que la comunicación sobre el avance de las reparaciones se realiza principalmente mediante mensajes de WhatsApp de forma informal.
-
-El personal registra la recepción de los equipos, los trabajos realizados y las solicitudes de los clientes mediante documentos físicos. Asimismo, consulta los antecedentes de los dispositivos y las fechas de entrega a partir de notas anteriores. Este proceso requiere búsquedas manuales y no ofrece a los clientes un mecanismo organizado para consultar el estado de sus órdenes.
-
 \section{Antecedentes}
 
 La administración de servicios de soporte y mantenimiento técnico de dispositivos computacionales ha sido analizada en diversas investigaciones académicas dentro del área de las tecnologías de la información. El estudio de estos trabajos previos permite identificar las fallas más comunes en este tipo de operaciones y las soluciones web que mejoran el control operativo, la trazabilidad y la atención a los usuarios.
@@ -78,50 +62,59 @@ Los usuarios beneficiados son el personal de Tecnofix y sus clientes. El Adminis
 
 Los clientes se benefician al consultar el estado de sus órdenes, cotizaciones, pagos, garantías y avisos desde el portal web. El sistema también beneficia a la empresa al centralizar la información, reducir pérdidas de datos y mejorar la organización y la comunicación.
 
-\section{Alcance}
+\section{Alcance del Proyecto}
 
-El proyecto comprende el análisis, diseño e implementación de un sistema web con Laravel, PHP 8.4 y una base de datos relacional. El entorno local se ejecuta con contenedores Docker. El sistema incluye cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente, cada uno con acceso a las funciones correspondientes a su responsabilidad.
+El proyecto comprende el análisis, diseño, implementación y despliegue de un sistema web para la gestión integral de un taller de reparación de equipos de TI en \textbf{Tecnofix}, desarrollado con \textbf{Laravel}, \textbf{PHP 8.4} y una base de datos relacional, con entorno local en \textbf{Docker} y despliegue en \textbf{Hostinger} con \textbf{MariaDB}. Contempla cinco perfiles (\textbf{Administrador}, \textbf{Recepción}, \textbf{Técnico}, \textbf{Almacén} y \textbf{Cliente}) con control de acceso basado en roles (RBAC).
 
-\subsection{Dentro del alcance}
+\subsection{Dentro del Alcance}
 
 \begin{itemize}
-    \item \textbf{Sitio público e información general:} Sección pública accesible desde cualquier dispositivo que presenta los servicios técnicos, horarios de atención, ubicación, medios de contacto, políticas del taller y consulta de seguimiento.
+    \item \textbf{Sitio público e información general:} Portal público accesible desde distintos dispositivos con información del taller, servicios, horarios, ubicación, contacto y consulta de seguimiento.
 
-    \item \textbf{Gestión de usuarios y control de acceso:} Inicio y cierre de sesión, asignación de permisos por perfil y gestión diferenciada de cuentas: los clientes crean su propia cuenta mediante autorregistro en el portal público, mientras que los perfiles operativos internos (Recepción, Técnico y Almacén) son creados y asignados exclusivamente por el Administrador.
+    \item \textbf{Gestión de usuarios y control de acceso:} Registro de clientes desde el portal público, creación y administración de cuentas internas (Recepción, Técnico y Almacén) exclusiva del Administrador, inicio/cierre de sesión y permisos por rol.
 
-    \item \textbf{Registro de clientes y recepción formal de equipos:} Consulta y actualización del historial y antigüedad de clientes, vinculada al ingreso de computadoras, impresoras y periféricos. Cada orden se genera con un folio único e incluye datos técnicos, número de serie cuando esté disponible, registro y control de accesorios o dispositivos adicionales entregados aparte, condición física y evidencias fotográficas y descriptivas al recibir y al entregar.
+    \item \textbf{Registro de clientes y recepción formal de equipos:} Consulta y actualización del historial y antigüedad del cliente, ingreso de computadoras, impresoras y periféricos con folio único, número de serie (cuando aplique), accesorios adicionales, condición física y evidencias fotográficas y descriptivas al recibir y entregar.
 
-    \item \textbf{Órdenes de servicio y asignación técnica:} Creación de órdenes con prioridad para la entrega, asignación de técnicos y registro de avances, observaciones, incidencias y cambios de estado.
+    \item \textbf{Órdenes de servicio y asignación técnica:} Creación de órdenes con prioridad, asignación de técnicos y registro de avances, observaciones, incidencias y transiciones de estado.
 
-    \item \textbf{Diagnóstico y cotizaciones:} Registro de fallas, pruebas y recomendaciones técnicas, así como cotizaciones y respuesta del cliente antes de iniciar la reparación.
+    \item \textbf{Diagnóstico y cotizaciones:} Registro de fallas, pruebas y recomendaciones técnicas, cotizaciones versionadas y respuesta del cliente (aprobación o rechazo) previa a la reparación.
 
-    \item \textbf{Control de almacén, proveedores, herramientas y refacciones:} Administración a cargo del perfil de Almacén sobre los proveedores, herramientas y refacciones, registro de movimientos de entrada y salida, existencias mínimas, reservas vinculadas a órdenes y control de préstamos y devoluciones de herramientas.
+    \item \textbf{Control de almacén, proveedores, herramientas y refacciones:} Administración del catálogo de proveedores, herramientas y refacciones, entradas y salidas, existencias mínimas, reservas vinculadas a órdenes y préstamos/devoluciones de herramientas.
 
-    \item \textbf{Pagos, entregas y garantías:} Registro de anticipos (con regla general del 50\,\% antes de iniciar la reparación, salvo excepción autorizada por el Administrador), pagos parciales, saldos y descuentos; validación de pruebas finales y liquidación antes de la entrega; y registro de garantías asociadas a la orden original.
+    \item \textbf{Pagos, entregas y garantías:} Registro de anticipos (regla general del 50\,\% salvo excepción autorizada por el Administrador), pagos parciales, saldos y descuentos (como el descuento por fidelidad aplicable a partir de la sexta orden tras cinco reparaciones completadas), validación de pruebas finales y liquidación antes de la entrega, emisión de comprobantes internos y registro de garantías vinculadas a la orden original.
 
-    \item \textbf{Consulta de servicios, avisos e historial:} Portal privado para que cada cliente configure su perfil y consulte el seguimiento de sus órdenes, historiales de reparaciones, cotizaciones, pagos y garantías, además de recibir avisos dentro del sistema y conservar un historial de acciones.
+    \item \textbf{Portal del cliente, avisos y trazabilidad:} Portal privado para consultar órdenes, cotizaciones, pagos y garantías, avisos internos dentro del sistema y registro de acciones/historial.
+
+    \item \textbf{Organización del desarrollo:} Gestión con Scrum, tablero Kanban en tres fases (\emph{Inicio y planificación}, \emph{Diseño y funcionalidad} y \emph{Cierre y entrega}) y control de versiones con Git y GitHub.
 \end{itemize}
 
-El desarrollo se organizó con Scrum y el código se administró con Git y GitHub, dando seguimiento en el tablero Kanban en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
-
-\section{Limitaciones}
-
-El sistema apoya la administración y consulta de los procesos del taller. La calidad de la información depende de los datos capturados por los usuarios y de la disponibilidad del servidor y la red. El entorno local está configurado con Docker, mientras que la versión de producción se encuentra desplegada en Hostinger con MariaDB.
-
-\subsection{Fuera del alcance}
+\subsection{Fuera del Alcance}
 
 \begin{itemize}
     \item \textbf{Venta de productos o accesorios adicionales:} No incluye punto de venta ni comercialización al público de artículos sueltos como fundas, ratones, teclados o cables.
 
-    \item \textbf{Creación o asignación de roles por terceros o desde el portal público:} El registro público crea únicamente cuentas con el perfil Cliente, ningún usuario externo ni el personal operativo puede crear o autoasignarse perfiles de Administrador, Recepción, Técnico o Almacén, ya que la creación de cuentas internas corresponde exclusivamente al Administrador.
+    \item \textbf{Autoasignación o creación de roles internos desde el portal público:} El registro público crea únicamente cuentas de Cliente; las cuentas de Administrador, Recepción, Técnico y Almacén son creadas y administradas exclusivamente por el Administrador.
 
-    \item \textbf{Diagnóstico automático de hardware:} No ejecuta pruebas físicas ni telemetría automatizada; la evaluación depende del criterio del personal técnico.
+    \item \textbf{Diagnóstico automático de hardware:} No realiza pruebas electrónicas ni telemetría automatizada; el diagnóstico depende del criterio y registro del técnico.
 
-    \item \textbf{Procesamiento electrónico de pagos:} No integra pasarelas bancarias, tarjetas ni terminales físicas; los pagos se registran como control interno.
+    \item \textbf{Procesamiento electrónico de pagos:} No integra pasarelas de pago en línea, tarjetas ni terminales bancarias; los pagos se registran como control interno.
 
-    \item \textbf{Comprobantes fiscales digitales:} Los comprobantes emitidos son internos y no contemplan timbrado fiscal ni integración tributaria.
+    \item \textbf{Comprobantes fiscales digitales (CFDI):} Los comprobantes generados son de uso operativo interno y no contemplan timbrado fiscal ni conexión con autoridades tributarias.
 
-    \item \textbf{Compras automatizadas con proveedores:} Aunque Almacén registra y administra a los proveedores, las cotizaciones externas y compras físicas de insumos se realizan fuera del sistema.
+    \item \textbf{Compras automatizadas con proveedores:} Aunque se registra y administra la información de proveedores, las cotizaciones externas y compras físicas se realizan fuera del sistema.
 
-    \item \textbf{Operación sin conectividad:} Al ser un sistema web centralizada, requiere conexión a red y disponibilidad del servidor.
+    \item \textbf{Operación sin conectividad (modo \emph{offline}):} Al tratarse de una aplicación web centralizada, requiere conexión a red y disponibilidad del servidor.
+\end{itemize}
+
+\section{Limitaciones}
+
+El sistema apoya la operación, el seguimiento y la consulta de los procesos del taller, pero su desempeño y alcance práctico están sujetos a las siguientes limitaciones:
+
+\begin{itemize}
+    \item \textbf{Dependencia de la captura humana:} La calidad, veracidad y oportunidad de la información registrada dependen de que los usuarios capturen correctamente los datos, evidencias, diagnósticos, movimientos y estados en cada etapa.
+
+    \item \textbf{Dependencia de infraestructura y conectividad:} El acceso y la continuidad del servicio dependen de la conexión a red y de la disponibilidad y estabilidad del servidor (entorno local con Docker o entorno de producción en Hostinger con MariaDB).
+
+    \item \textbf{Sin medición de impacto operativo a largo plazo:} El proyecto registra la operación y el historial de servicios, pero no mide de manera formal cambios en los tiempos promedio de reparación ni en la satisfacción de los clientes.
+
 \end{itemize}

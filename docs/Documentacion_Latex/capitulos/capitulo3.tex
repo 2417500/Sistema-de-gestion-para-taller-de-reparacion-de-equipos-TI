@@ -171,14 +171,6 @@ El análisis identificó cinco perfiles con responsabilidades diferenciadas:
 
 Los requerimientos funcionales especifican las acciones que la aplicación debe permitir. La especificación del sistema identifica los siguientes grupos:
 
-La Figura~\ref{fig:requerimientos-generales} muestra el documento de requerimientos generales, con el propósito, los perfiles, las funciones y el flujo de atención previstos.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/requerimientos-generales.jpeg}
-    \caption{Requerimientos generales del sistema: perfiles, funciones y flujo de atención.}
-    \label{fig:requerimientos-generales}
-\end{figure}
 
 \begin{itemize}
     \item \textbf{RF-01, gestión de usuarios y acceso.} Permitir el registro de clientes, el inicio y cierre de sesión, la verificación y recuperación de contraseña mediante token o código temporal, la asignación de permisos por rol y la administración de cuentas internas por el Administrador.
@@ -251,6 +243,14 @@ Los controles se aplican en las rutas, los middleware y las consultas de los mod
 El proceso principal inicia con el registro del cliente y la recepción del equipo. Recepción crea la orden, registra los accesorios y las evidencias, y asigna la prioridad. El Técnico revisa el equipo, documenta el diagnóstico y prepara la cotización.
 
 El Cliente acepta o rechaza la cotización. Si la acepta, se registra el anticipo y se inicia la reparación. El Técnico realiza las actividades, solicita recursos de Almacén y registra las pruebas finales. Finalmente, Recepción confirma el pago del saldo y la entrega, y el sistema vincula la garantía con la orden original.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/flujo-trabajo.png}
+    \caption{Flujo de trabajo del proceso de atención del taller.}
+    \label{fig:flujo-trabajo}
+\end{figure}
 
 \subsection{Estados y transiciones de las órdenes}
 
@@ -345,20 +345,13 @@ Las vistas privadas muestran opciones según las funciones de cada perfil. Las F
     \label{fig:interfaz-cliente}
 \end{figure}
 
-Las vistas Blade incluyen formularios y listados para registrar clientes, equipos, diagnósticos, cotizaciones, pagos y movimientos de inventario. Los recursos de interfaz se compilan con Vite y Tailwind. La Figura~\ref{fig:vista-publica} muestra la portada pública, y la Figura~\ref{fig:navegacion-sistema} presenta su menú.
+Las vistas Blade incluyen formularios y listados para registrar clientes, equipos, diagnósticos, cotizaciones, pagos y movimientos de inventario. Los recursos de interfaz se compilan con Vite y Tailwind. La Figura~\ref{fig:vista-publica} muestra la portada pública.
 
 \begin{figure}[H]
    \centering
-   \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/vista-publica.png}
+   \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/vista-publica.jpeg}
    \caption{Vista pública del proyecto, con información general y opciones de consulta y acceso.}
    \label{fig:vista-publica}
-\end{figure}
-
-\begin{figure}[H]
-   \centering
-   \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/navegacion-sistema.png}
-   \caption{Apartados de la navegación pública: Taller, Seguimiento, Horarios, Políticas y Ubicación, además de las opciones de apariencia y acceso al sistema.}
-   \label{fig:navegacion-sistema}
 \end{figure}
 
 \subsection{Diseño de despliegue}

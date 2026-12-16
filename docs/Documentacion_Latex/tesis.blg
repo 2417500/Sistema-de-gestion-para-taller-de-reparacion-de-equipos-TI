@@ -1,14 +1,14 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'tesis.blg'
-[112] biber-MSWIN64:342> INFO - === 
-[148] Biber.pm:421> INFO - Reading 'tesis.bcf'
-[252] Biber.pm:1002> INFO - Found 22 citekeys in bib section 0
-[265] Biber.pm:4487> INFO - Processing section 0
-[276] Biber.pm:4678> INFO - Looking for bibtex file 'Referencias.bib' for section 0
-[338] bibtex.pm:1713> INFO - LaTeX decoding ...
-[454] bibtex.pm:1519> INFO - Found BibTeX data source 'Referencias.bib'
-[560] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[560] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[560] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'es-ES'
-[575] bbl.pm:676> INFO - Writing 'tesis.bbl' with encoding 'UTF-8'
-[584] bbl.pm:779> INFO - Output to tesis.bbl
+[168] biber-MSWIN64:342> INFO - === 
+[208] Biber.pm:421> INFO - Reading 'tesis.bcf'
+[356] Biber.pm:1002> INFO - Found 22 citekeys in bib section 0
+[371] Biber.pm:4487> INFO - Processing section 0
+[387] Biber.pm:4678> INFO - Looking for bibtex file 'Referencias.bib' for section 0
+[501] bibtex.pm:1713> INFO - LaTeX decoding ...
+[714] bibtex.pm:1519> INFO - Found BibTeX data source 'Referencias.bib'
+[877] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[878] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[878] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[898] bbl.pm:676> INFO - Writing 'tesis.bbl' with encoding 'UTF-8'
+[909] bbl.pm:779> INFO - Output to tesis.bbl

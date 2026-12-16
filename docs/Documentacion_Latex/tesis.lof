@@ -15,16 +15,15 @@
 \contentsline {figure}{\numberline {3.11}{\ignorespaces Repositorio del proyecto en GitHub, con la estructura del código y el historial de cambios.}}{51}{figure.caption.18}%
 \contentsline {figure}{\numberline {3.12}{\ignorespaces Historial de commits del proyecto en GitHub.}}{51}{figure.caption.19}%
 \contentsline {figure}{\numberline {3.13}{\ignorespaces Evidencia del trabajo colaborativo y de las contribuciones al repositorio de GitHub.}}{52}{figure.caption.20}%
-\contentsline {figure}{\numberline {3.14}{\ignorespaces Requerimientos generales del sistema: perfiles, funciones y flujo de atención.}}{53}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Flujo de trabajo del proceso de atención del taller.}}{59}{figure.caption.21}%
 \contentsline {figure}{\numberline {3.15}{\ignorespaces Interfaz actual del perfil Administrador, con el panel de control, la cola de órdenes y los accesos a los módulos de gestión.}}{63}{figure.caption.22}%
 \contentsline {figure}{\numberline {3.16}{\ignorespaces Interfaz actual del perfil Recepción, con el panel de control, la cola de órdenes y las opciones de recepción y garantías.}}{63}{figure.caption.23}%
 \contentsline {figure}{\numberline {3.17}{\ignorespaces Interfaz actual del perfil Técnico, con la cola activa de órdenes, el banco técnico y los accesos a cotizaciones y garantías.}}{64}{figure.caption.24}%
 \contentsline {figure}{\numberline {3.18}{\ignorespaces Interfaz actual del perfil Almacén, con el control de refacciones, herramientas, existencias y entregas pendientes.}}{64}{figure.caption.25}%
 \contentsline {figure}{\numberline {3.19}{\ignorespaces Interfaz actual del perfil Cliente, con el seguimiento de equipos, cotizaciones pendientes, historial de pedidos y opciones de perfil.}}{65}{figure.caption.26}%
-\contentsline {figure}{\numberline {3.20}{\ignorespaces Vista pública del proyecto, con información general y opciones de consulta y acceso.}}{66}{figure.caption.27}%
-\contentsline {figure}{\numberline {3.21}{\ignorespaces Apartados de la navegación pública: Taller, Seguimiento, Horarios, Políticas y Ubicación, además de las opciones de apariencia y acceso al sistema.}}{66}{figure.caption.28}%
-\contentsline {figure}{\numberline {3.22}{\ignorespaces Pantalla de acceso al sistema, con opciones para iniciar sesión, recuperar la contraseña y registrar una cuenta.}}{70}{figure.caption.31}%
-\contentsline {figure}{\numberline {3.23}{\ignorespaces Vista de contenedores del proyecto en Docker Desktop y uso de recursos durante la ejecución local.}}{75}{figure.caption.34}%
-\contentsline {figure}{\numberline {3.24}{\ignorespaces Servicios \texttt {nginx}, \texttt {app} y \texttt {db} del proyecto ejecutándose en Docker Desktop y registros de inicialización.}}{76}{figure.caption.35}%
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Vista pública del proyecto, con información general y opciones de consulta y acceso.}}{65}{figure.caption.27}%
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Pantalla de acceso al sistema, con opciones para iniciar sesión, recuperar la contraseña y registrar una cuenta.}}{69}{figure.caption.30}%
+\contentsline {figure}{\numberline {3.22}{\ignorespaces Vista de contenedores del proyecto en Docker Desktop y uso de recursos durante la ejecución local.}}{74}{figure.caption.33}%
+\contentsline {figure}{\numberline {3.23}{\ignorespaces Servicios \texttt {nginx}, \texttt {app} y \texttt {db} del proyecto ejecutándose en Docker Desktop y registros de inicialización.}}{75}{figure.caption.34}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

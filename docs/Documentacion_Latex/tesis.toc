@@ -3,24 +3,22 @@
 \contentsline {chapter}{Abstract}{VI}{section*.3}%
 \contentsline {chapter}{Introducción}{1}{chapter*.7}%
 \contentsline {chapter}{\numberline {1}Antecedentes y planteamiento del problema}{3}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Descripción de la organización}{3}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Descripción del proceso actual}{4}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Antecedentes}{4}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Planteamiento del problema}{6}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Justificación}{8}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Objetivos}{9}{section.1.6}%
-\contentsline {subsection}{\numberline {1.6.1}Objetivo general}{9}{subsection.1.6.1}%
-\contentsline {subsection}{\numberline {1.6.2}Objetivos específicos}{9}{subsection.1.6.2}%
-\contentsline {section}{\numberline {1.7}Usuarios beneficiados}{10}{section.1.7}%
-\contentsline {section}{\numberline {1.8}Alcance}{10}{section.1.8}%
-\contentsline {subsection}{\numberline {1.8.1}Dentro del alcance}{10}{subsection.1.8.1}%
-\contentsline {section}{\numberline {1.9}Limitaciones}{12}{section.1.9}%
-\contentsline {subsection}{\numberline {1.9.1}Fuera del alcance}{12}{subsection.1.9.1}%
+\contentsline {section}{\numberline {1.1}Antecedentes}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Planteamiento del problema}{5}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Justificación}{7}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Objetivos}{8}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Objetivo general}{8}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Objetivos específicos}{8}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Usuarios beneficiados}{9}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Alcance del Proyecto}{9}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Dentro del Alcance}{9}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Fuera del Alcance}{10}{subsection.1.6.2}%
+\contentsline {section}{\numberline {1.7}Limitaciones}{11}{section.1.7}%
 \contentsline {chapter}{\numberline {2}Estado del arte y marco teórico}{13}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Estado del arte}{13}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Sistemas existentes para la gestión de talleres}{14}{subsection.2.1.1}%
 \contentsline {subsection}{\numberline {2.1.2}Comparación de sistemas relacionados}{14}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Aportaciones de TecnoFix Solutions}{15}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.3}Aportaciones de Tecnofix Solutions}{15}{subsection.2.1.3}%
 \contentsline {section}{\numberline {2.2}Sistemas de información}{15}{section.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}Definición de los sistemas de información}{15}{subsection.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}Características y componentes}{16}{subsection.2.2.2}%
@@ -105,68 +103,68 @@
 \contentsline {section}{\numberline {3.2}Análisis y especificación del sistema}{52}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Actores del sistema}{52}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Requerimientos funcionales}{53}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Requerimientos no funcionales}{55}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Reglas de negocio}{56}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Casos de uso o historias de usuario}{58}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.3}Requerimientos no funcionales}{54}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Reglas de negocio}{55}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Casos de uso o historias de usuario}{57}{subsection.3.2.5}%
 \contentsline {subsection}{\numberline {3.2.6}Matriz de roles y permisos}{58}{subsection.3.2.6}%
-\contentsline {subsection}{\numberline {3.2.7}Descripción del proceso principal}{59}{subsection.3.2.7}%
+\contentsline {subsection}{\numberline {3.2.7}Descripción del proceso principal}{58}{subsection.3.2.7}%
 \contentsline {subsection}{\numberline {3.2.8}Estados y transiciones de las órdenes}{59}{subsection.3.2.8}%
 \contentsline {section}{\numberline {3.3}Diseño de la solución}{59}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Diagrama de contexto}{60}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Diagrama de casos de uso}{60}{subsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}Diagramas de actividades}{60}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Diagrama de estados}{61}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.4}Diagrama de estados}{60}{subsection.3.3.4}%
 \contentsline {subsection}{\numberline {3.3.5}Arquitectura del sistema}{61}{subsection.3.3.5}%
 \contentsline {subsection}{\numberline {3.3.6}Modelo entidad-relación}{61}{subsection.3.3.6}%
 \contentsline {subsection}{\numberline {3.3.7}Diccionario de datos y relaciones}{62}{subsection.3.3.7}%
 \contentsline {subsection}{\numberline {3.3.8}Diseño de interfaces y navegación}{62}{subsection.3.3.8}%
 \contentsline {subsection}{\numberline {3.3.9}Diseño de despliegue}{66}{subsection.3.3.9}%
-\contentsline {section}{\numberline {3.4}Implementación del sistema}{67}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Configuración del entorno y estructura de Laravel}{67}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Implementación de la base de datos}{68}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Autenticación y administración de cuentas}{68}{subsection.3.4.3}%
-\contentsline {subsubsection}{Administración de usuarios y clientes}{68}{section*.29}%
-\contentsline {subsection}{\numberline {3.4.4}Seguridad y control de permisos}{68}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Sitio público y autenticación}{69}{subsection.3.4.5}%
-\contentsline {subsubsection}{Interfaz pública y autenticación}{69}{section*.30}%
-\contentsline {subsection}{\numberline {3.4.6}Módulo Administrador}{70}{subsection.3.4.6}%
-\contentsline {subsection}{\numberline {3.4.7}Módulo Recepción}{70}{subsection.3.4.7}%
-\contentsline {subsection}{\numberline {3.4.8}Módulo Técnico}{71}{subsection.3.4.8}%
-\contentsline {subsubsection}{Diagnósticos técnicos y cotizaciones}{71}{section*.32}%
-\contentsline {subsection}{\numberline {3.4.9}Módulo Almacén}{71}{subsection.3.4.9}%
-\contentsline {subsubsection}{Pagos, entregas y garantías}{72}{section*.33}%
-\contentsline {subsection}{\numberline {3.4.10}Módulo Cliente}{72}{subsection.3.4.10}%
-\contentsline {subsection}{\numberline {3.4.11}Integración del proceso principal}{72}{subsection.3.4.11}%
-\contentsline {subsection}{\numberline {3.4.12}Consultas, reportes y tablero}{72}{subsection.3.4.12}%
-\contentsline {subsection}{\numberline {3.4.13}Integración de JavaScript y servicios JSON}{73}{subsection.3.4.13}%
-\contentsline {section}{\numberline {3.5}Verificación del funcionamiento y despliegue}{73}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Verificación del proceso principal}{73}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Validaciones y restricciones}{74}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Verificación de permisos entre roles}{74}{subsection.3.5.3}%
-\contentsline {subsection}{\numberline {3.5.4}Verificación de consultas y reportes}{74}{subsection.3.5.4}%
-\contentsline {subsection}{\numberline {3.5.5}Configuración del entorno local con Docker}{75}{subsection.3.5.5}%
-\contentsline {subsection}{\numberline {3.5.6}Despliegue en Hostinger}{76}{subsection.3.5.6}%
-\contentsline {subsection}{\numberline {3.5.7}Verificación de la versión publicada}{76}{subsection.3.5.7}%
-\contentsline {subsection}{\numberline {3.5.8}Matriz de trazabilidad}{77}{subsection.3.5.8}%
-\contentsline {chapter}{\numberline {4}Resultados}{78}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Presentación general de los resultados}{79}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Resultados de los módulos implementados}{79}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Sitio público y autenticación}{79}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Módulo de Administrador}{79}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Módulo de Recepción}{79}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Módulo de Técnico}{79}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Módulo de Almacén}{79}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Módulo de Cliente}{79}{subsection.4.2.6}%
-\contentsline {section}{\numberline {4.3}Resultados de la integración de los procesos}{79}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Resultados de las pruebas del sistema}{79}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Resultados del control de acceso y seguridad}{79}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Resultados del entorno de ejecución}{79}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Conclusiones y recomendaciones}{80}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Conclusiones generales}{81}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Cumplimiento de los objetivos}{81}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Limitaciones identificadas}{81}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Recomendaciones y trabajos futuros}{81}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Mejoras de infraestructura}{81}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Mejoras funcionales}{81}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Mejoras de seguridad}{81}{subsection.5.4.3}%
-\contentsline {subsection}{\numberline {5.4.4}Mantenimiento y actualización del sistema}{81}{subsection.5.4.4}%
+\contentsline {section}{\numberline {3.4}Implementación del sistema}{66}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Configuración del entorno y estructura de Laravel}{66}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Implementación de la base de datos}{67}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Autenticación y administración de cuentas}{67}{subsection.3.4.3}%
+\contentsline {subsubsection}{Administración de usuarios y clientes}{67}{section*.28}%
+\contentsline {subsection}{\numberline {3.4.4}Seguridad y control de permisos}{67}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Sitio público y autenticación}{68}{subsection.3.4.5}%
+\contentsline {subsubsection}{Interfaz pública y autenticación}{68}{section*.29}%
+\contentsline {subsection}{\numberline {3.4.6}Módulo Administrador}{69}{subsection.3.4.6}%
+\contentsline {subsection}{\numberline {3.4.7}Módulo Recepción}{69}{subsection.3.4.7}%
+\contentsline {subsection}{\numberline {3.4.8}Módulo Técnico}{70}{subsection.3.4.8}%
+\contentsline {subsubsection}{Diagnósticos técnicos y cotizaciones}{70}{section*.31}%
+\contentsline {subsection}{\numberline {3.4.9}Módulo Almacén}{70}{subsection.3.4.9}%
+\contentsline {subsubsection}{Pagos, entregas y garantías}{71}{section*.32}%
+\contentsline {subsection}{\numberline {3.4.10}Módulo Cliente}{71}{subsection.3.4.10}%
+\contentsline {subsection}{\numberline {3.4.11}Integración del proceso principal}{71}{subsection.3.4.11}%
+\contentsline {subsection}{\numberline {3.4.12}Consultas, reportes y tablero}{71}{subsection.3.4.12}%
+\contentsline {subsection}{\numberline {3.4.13}Integración de JavaScript y servicios JSON}{72}{subsection.3.4.13}%
+\contentsline {section}{\numberline {3.5}Verificación del funcionamiento y despliegue}{72}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Verificación del proceso principal}{72}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Validaciones y restricciones}{73}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Verificación de permisos entre roles}{73}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Verificación de consultas y reportes}{73}{subsection.3.5.4}%
+\contentsline {subsection}{\numberline {3.5.5}Configuración del entorno local con Docker}{74}{subsection.3.5.5}%
+\contentsline {subsection}{\numberline {3.5.6}Despliegue en Hostinger}{75}{subsection.3.5.6}%
+\contentsline {subsection}{\numberline {3.5.7}Verificación de la versión publicada}{75}{subsection.3.5.7}%
+\contentsline {subsection}{\numberline {3.5.8}Matriz de trazabilidad}{76}{subsection.3.5.8}%
+\contentsline {chapter}{\numberline {4}Resultados}{77}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Presentación general de los resultados}{78}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Resultados de los módulos implementados}{78}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Sitio público y autenticación}{78}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Módulo de Administrador}{78}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Módulo de Recepción}{78}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Módulo de Técnico}{78}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Módulo de Almacén}{78}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Módulo de Cliente}{78}{subsection.4.2.6}%
+\contentsline {section}{\numberline {4.3}Resultados de la integración de los procesos}{78}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Resultados de las pruebas del sistema}{78}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Resultados del control de acceso y seguridad}{78}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Resultados del entorno de ejecución}{78}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Conclusiones y recomendaciones}{79}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones generales}{80}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Cumplimiento de los objetivos}{80}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Limitaciones identificadas}{80}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Recomendaciones y trabajos futuros}{80}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Mejoras de infraestructura}{80}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Mejoras funcionales}{80}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Mejoras de seguridad}{80}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Mantenimiento y actualización del sistema}{80}{subsection.5.4.4}%
