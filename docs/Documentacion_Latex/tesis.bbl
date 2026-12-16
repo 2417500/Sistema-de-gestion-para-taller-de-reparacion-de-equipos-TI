@@ -331,8 +331,8 @@
       \strng{authornamehash}{eace3534eb86e51f9a1db37427425ce9}
       \strng{authorfullhash}{eace3534eb86e51f9a1db37427425ce9}
       \strng{authorfullhashraw}{eace3534eb86e51f9a1db37427425ce9}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Learn web development}
@@ -363,8 +363,8 @@
       \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
       \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
       \field{extraname}{1}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Laravel 13.x Documentation}
@@ -399,8 +399,8 @@
       \strng{authornamehash}{e9c5b404e9e3e9f541767092f9e3f5fd}
       \strng{authorfullhash}{e9c5b404e9e3e9f541767092f9e3f5fd}
       \strng{authorfullhashraw}{e9c5b404e9e3e9f541767092f9e3f5fd}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{day}{4}
@@ -433,8 +433,8 @@
       \strng{authornamehash}{bcba235aa0401fd10464df6afbfaab77}
       \strng{authorfullhash}{bcba235aa0401fd10464df6afbfaab77}
       \strng{authorfullhashraw}{bcba235aa0401fd10464df6afbfaab77}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Introduction}
@@ -477,8 +477,8 @@
       \strng{authornamehash}{2e8829be23557c692dac07b198a7df6e}
       \strng{authorfullhash}{2e8829be23557c692dac07b198a7df6e}
       \strng{authorfullhashraw}{2e8829be23557c692dac07b198a7df6e}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{7}
@@ -595,8 +595,8 @@
       \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \field{extraname}{2}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Authorization Cheat Sheet}
@@ -627,8 +627,8 @@
       \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \field{extraname}{3}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Password Storage Cheat Sheet}
@@ -658,8 +658,8 @@
       \strng{authornamehash}{0bcc70105ad279503e31fe7b3f47b665}
       \strng{authorfullhash}{0bcc70105ad279503e31fe7b3f47b665}
       \strng{authorfullhashraw}{0bcc70105ad279503e31fe7b3f47b665}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Git Documentation}

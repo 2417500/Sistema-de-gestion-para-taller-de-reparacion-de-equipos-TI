@@ -6,29 +6,52 @@ Estos fundamentos teóricos respaldan las decisiones técnicas y operativas toma
 
 \section{Estado del arte}
 
-El estado del arte revisa soluciones y estudios relacionados con la gestión de talleres de reparación de equipos de TI. Esta revisión permite identificar los elementos comunes de los sistemas existentes, comparar sus enfoques y precisar las aportaciones del proyecto Tecnofix Solutions.
+El estado del arte revisa investigaciones académicas y soluciones relacionadas con la gestión de talleres de reparación y soporte técnico de equipos de Tecnologías de la Información (TI). Esta revisión permite identificar los enfoques existentes, comparar sus características mediante una tabla estructurada, analizar sus diferencias y precisar la relación y aportaciones del proyecto Tecnofix Solutions.
 
 \subsection{Sistemas existentes para la gestión de talleres}
 
-Entre las soluciones revisadas, RepairDesk~\cite{repairdesk2026} resulta la más cercana a las necesidades de Tecnofix Solutions porque se orienta específicamente a la gestión de talleres de reparación. Su plataforma reúne tickets de reparación, inventario, pagos, citas, comunicación con clientes, administración de empleados y reportes. Estos elementos permiten observar cómo puede organizarse el proceso desde la recepción de un equipo hasta su entrega y facturación.
+En el ámbito académico, Hernández Hernández~\cite{hernandez2025novatech} desarrolló NovaTech WebTech Manager para digitalizar la recepción y el seguimiento de equipos de cómputo mediante una plataforma web, mejorando la comunicación entre clientes y personal administrativo y reduciendo los registros manuales.
 
-Orderry~\cite{orderry2026} aporta un enfoque de plataforma integral para ventas y servicios. Relaciona órdenes de trabajo, programación, comunicación con clientes, inventario y pagos, y utiliza aplicaciones móviles y automatizaciones. Este modelo resulta útil para analizar la coordinación de procesos administrativos y técnicos desde una sola aplicación.
+Por su parte, Ramírez Silva~\cite{ramirez2020desarrollo} investigó el desarrollo de plataformas web orientadas al seguimiento, control y supervisión del mantenimiento preventivo y correctivo de equipo e infraestructura de cómputo, destacando el uso de arquitecturas cliente-servidor, folios únicos por servicio, documentación estructurada de incidencias y reportes operativos consolidados.
 
-Mr Fix~\cite{mrfix2026} sirve como referencia comercial para la atención de equipos de cómputo. Su sitio presenta servicios de diagnóstico, mantenimiento, actualización y reparación para computadoras, laptops y tabletas. Aunque no describe una plataforma interna de gestión, permite identificar las necesidades de atención asociadas con distintos dispositivos, el diagnóstico, el seguimiento del servicio y la comunicación con el cliente.
+Asimismo, Vargas Muñoz~\cite{vargas2023sistema} diseñó un sistema automatizado de gestión de calidad sustentado en ISO 9001:2015, resaltando la estandarización documental, el control de versiones en cotizaciones y acuerdos, la trazabilidad de registros y el tratamiento formal de no conformidades ante fallas imprevistas o reingresos por garantía.
+
+En el ámbito comercial, Mr Fix~\cite{mrfix2026} sirve como referencia de atención de equipos de cómputo (computadoras, laptops y tabletas) mediante servicios de diagnóstico, mantenimiento, actualización y reparación. RepairDesk~\cite{repairdesk2026} constituye la plataforma más cercana a la gestión de talleres al integrar tickets, punto de venta, inventario, pagos, citas, notificaciones a clientes, empleados y reportes. Finalmente, Orderry~\cite{orderry2026} ofrece una plataforma integral para ventas y servicios que vincula órdenes de trabajo, programación, comunicación con clientes, inventario y pagos.
 
 \subsection{Comparación de sistemas relacionados}
 
-RepairDesk ofrece la comparación más directa con Tecnofix Solutions, debido a que integra tickets, inventario, pagos, citas, notificaciones y reportes. Su enfoque confirma la conveniencia de conservar la información de cada reparación dentro de una plataforma y de comunicar el avance al cliente.
+Las soluciones académicas se concentran principalmente en el seguimiento de servicios, la organización de registros y la gestión de calidad. NovaTech destaca por digitalizar la recepción y la comunicación con el cliente, Ramírez Silva aporta la estructuración de folios e incidencias mediante tecnologías web y Vargas Muñoz enfatiza la trazabilidad documental y el control de versiones. Estas aportaciones ofrecen una base funcional y técnica que puede adaptarse a las operaciones de un taller de TI.
 
-Orderry aporta una visión más amplia de la gestión de ventas y servicios. Su relación entre órdenes de trabajo, agenda, inventario y pagos sirve para comparar la forma en que Tecnofix Solutions coordina la recepción, el diagnóstico, la cotización, la reparación y la entrega. Sin embargo, el proyecto de Tecnofix se limita a las operaciones necesarias para su taller y utiliza perfiles específicos para separar las responsabilidades.
+Por su parte, las plataformas comerciales presentan una cobertura operativa más amplia. Mr Fix sirve como referencia de atención y diagnóstico, mientras que RepairDesk integra herramientas directamente relacionadas con la administración de tickets, inventario, pagos y citas. Orderry también amplía la gestión mediante la coordinación de órdenes, recursos, agenda y comunicación con los clientes.
 
-Mr Fix funciona como referencia de servicio y experiencia del usuario. Permite observar que una empresa de reparación debe atender diferentes tipos de equipo, explicar los servicios disponibles y mantener comunicación con los clientes. Esta referencia aporta elementos de alcance y atención, pero no sustituye el análisis de una plataforma de gestión interna.
+En comparación con Tecnofix Solutions, las referencias académicas coinciden en el registro estructurado y el seguimiento del servicio, pero no integran de manera conjunta todos los perfiles y procesos propios del taller. Las soluciones comerciales ofrecen una gestión integral, aunque están orientadas a modelos SaaS y pueden incluir funciones como el punto de venta que están fuera del alcance del proyecto. Tecnofix Solutions adapta los elementos comunes a sus cinco perfiles, sus reglas de cobro y garantía, y su control específico de almacén y cotizaciones.
+
+A continuación se presenta una tabla comparativa con el enfoque, la tecnología/modelo, los resultados o capacidades documentadas y la relación con \textbf{Tecnofix Solutions} de los trabajos revisados en el documento.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Tabla del estado del arte de sistemas y proyectos relacionados con la gestión de talleres de TI}}
+\label{tab:estado_arte}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|p{2.0cm}|p{2.4cm}|p{2.2cm}|p{2.4cm}|p{2.7cm}|}
+\hline
+\textbf{Ref.} & \textbf{Autor(es) / Año} & \textbf{Enfoque / Objetivo} & \textbf{Tecnología / Modelo} & \textbf{Aspectos destacados} & \textbf{Relación con el proyecto} \\ \hline
+[1] & Hernández Hernández (2025) & Digitalizar la recepción y el seguimiento de equipos de cómputo. & Web con PHP, HTML, CSS, JavaScript y Bootstrap. & Mejora la comunicación cliente-administración y reduce procesos manuales. & Comparte el seguimiento web de equipos; se diferencia por integrar almacén, pagos, garantías y cinco perfiles RBAC. \\ \hline
+[2] & Ramírez Silva (2020) & Seguimiento, control y supervisión de mantenimiento preventivo y correctivo. & Arquitectura cliente-servidor basada en tecnologías web. & Folios únicos por servicio, bitácoras estructuradas de incidencias y reportes operativos. & Aporta base para folios, bitácoras e incidencias; se diferencia por enfocarse en taller TI con cotizaciones y anticipos. \\ \hline
+[3] & Vargas Muñoz (2023) & Gestión automatizada de calidad bajo la norma ISO 9001:2015. & Sistema de gestión de calidad documental. & Control de versiones en cotizaciones, trazabilidad y tratamiento de no conformidades. & Comparte control de versiones, trazabilidad y garantías; se adapta al flujo operativo de un taller TI. \\ \hline
+[4] & Mr Fix (2026) & Diagnóstico, mantenimiento, actualización y reparación de cómputo. & Referencia comercial web de servicios TI. & Atención diferenciada de computadoras, laptops y tabletas y seguimiento al cliente. & Sirve como referencia de servicio y atención; no es una plataforma interna de gestión operativa. \\ \hline
+[5] & RepairDesk (2026) & Gestión integral de talleres de reparación. & Plataforma comercial especializada en talleres. & Tickets, inventario, pagos, citas, notificaciones, empleados y reportes. & Coincide en centralizar tickets, inventario, pagos y avisos; se diferencia por ser SaaS comercial con POS. \\ \hline
+[6] & Orderry (2026) & Gestión integral de ventas y servicios técnicos. & Plataforma comercial de órdenes, agenda y recursos. & Órdenes de trabajo, programación, comunicación, inventario y pagos. & Coincide en coordinar órdenes, recursos y pagos; se adapta a las reglas y perfiles específicos de Tecnofix. \\ \hline
+\end{tabular}
+\end{table}
 
 \subsection{Aportaciones de Tecnofix Solutions}
 
-Tecnofix Solutions toma de RepairDesk la importancia de centralizar tickets, inventario, pagos y comunicación; de Orderry la coordinación de órdenes, programación, recursos y pagos; y de Mr Fix la atención diferenciada de computadoras, laptops y tabletas. A partir de estas referencias, el proyecto adapta las funciones al contexto de Tecnofix y evita depender de soluciones comerciales generales.
+A partir de las referencias revisadas, \textbf{Tecnofix Solutions} retoma de los antecedentes académicos~\cite{hernandez2025novatech, ramirez2020desarrollo, vargas2023sistema} la arquitectura web cliente-servidor, la organización estructurada de registros e incidencias, el control de versiones en cotizaciones y el seguimiento formal de garantías vinculadas a la orden original, y de las plataformas comerciales~\cite{mrfix2026, repairdesk2026, orderry2026} la centralización del ciclo de atención, la gestión de inventario y pagos, y la comunicación con el cliente.
 
-El sistema conserva el historial de clientes y equipos, genera folios únicos, documenta evidencias, controla estados y relaciona diagnósticos, cotizaciones, pagos, refacciones y garantías. También diferencia las responsabilidades de Administrador, Recepción, Técnico, Almacén y Cliente mediante controles de acceso. Además, incorpora un portal para consultar órdenes y documentos, y utiliza Laravel, PHP 8.4, una base de datos relacional, Docker y un entorno de despliegue web.
+Como aportación propia, el sistema se desarrolla con \textbf{Laravel} y \textbf{PHP 8.4} bajo el patrón \textbf{MVC} con base de datos relacional (\textbf{MySQL 8.4} en entorno local con \textbf{Docker} y \textbf{MariaDB} en \textbf{Hostinger}), integrando cinco perfiles (\textbf{Administrador, Recepción, Técnico, Almacén y Cliente}), evidencias fotográficas y accesorios al recibir y entregar, cotizaciones versionadas con aprobación previa, regla general de anticipo del 50\,\% (con excepción autorizada por el Administrador), descuentos por fidelidad y control de refacciones, reservas y préstamos de herramientas.
 
 \section{Sistemas de información}
 
