@@ -1,143 +1,148 @@
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Resumen}{IV}{section*.2}%
-\contentsline {chapter}{Abstract}{V}{section*.3}%
-\contentsline {chapter}{\numberline {1}Marco de Referencia}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Antecedentes}{1}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Objetivo General}{3}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Objetivos Específicos}{3}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Alcance}{4}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Dentro del alcance}{4}{subsection.1.4.1}%
-\contentsline {section}{\numberline {1.5}Limitaciones}{5}{section.1.5}%
-\contentsline {subsection}{\numberline {1.5.1}Fuera del alcance}{5}{subsection.1.5.1}%
-\contentsline {section}{\numberline {1.6}Problemática}{6}{section.1.6}%
-\contentsline {section}{\numberline {1.7}Justificación}{8}{section.1.7}%
-\contentsline {chapter}{\numberline {2}Marco Teórico}{10}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Sistemas de información}{10}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Definición de los sistemas de información}{11}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Características y componentes}{11}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Importancia de los sistemas de información}{11}{subsection.2.1.3}%
-\contentsline {section}{\numberline {2.2}Sistemas de gestión}{11}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Concepto de los sistemas de gestión}{12}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Características y automatización de procesos}{12}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Beneficios}{12}{subsection.2.2.3}%
-\contentsline {section}{\numberline {2.3}Gestión de talleres de reparación de equipos TI}{13}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Concepto de taller de reparación}{13}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Recepción y registro de equipos}{13}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}Diagnóstico y reparación}{13}{subsection.2.3.3}%
-\contentsline {subsection}{\numberline {2.3.4}Órdenes de servicio}{14}{subsection.2.3.4}%
-\contentsline {subsection}{\numberline {2.3.5}Control de inventario y refacciones}{14}{subsection.2.3.5}%
-\contentsline {subsection}{\numberline {2.3.6}Seguimiento y entrega}{14}{subsection.2.3.6}%
-\contentsline {section}{\numberline {2.4}Desarrollo de aplicaciones web}{14}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Página web}{15}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Sitio web}{15}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}Aplicación web}{15}{subsection.2.4.3}%
-\contentsline {subsection}{\numberline {2.4.4}Sistema web}{16}{subsection.2.4.4}%
-\contentsline {subsection}{\numberline {2.4.5}URL y sus componentes}{16}{subsection.2.4.5}%
-\contentsline {subsection}{\numberline {2.4.6}Protocolo HTTP y métodos de solicitud}{17}{subsection.2.4.6}%
-\contentsline {subsection}{\numberline {2.4.7}Arquitectura cliente-servidor}{18}{subsection.2.4.7}%
-\contentsline {subsection}{\numberline {2.4.8}Frontend y backend}{18}{subsection.2.4.8}%
-\contentsline {subsection}{\numberline {2.4.9}Funcionamiento de una aplicación web}{18}{subsection.2.4.9}%
-\contentsline {subsection}{\numberline {2.4.10}Diseño responsivo y accesibilidad}{19}{subsection.2.4.10}%
-\contentsline {section}{\numberline {2.5}Metodologías ágiles de desarrollo}{19}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Scrum}{20}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Kanban}{20}{subsection.2.5.2}%
-\contentsline {subsection}{\numberline {2.5.3}Relación entre Scrum y Kanban}{21}{subsection.2.5.3}%
-\contentsline {section}{\numberline {2.6}Arquitectura de software}{21}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Concepto de arquitectura de software}{22}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.6.2}Modelo Vista Controlador (MVC)}{22}{subsection.2.6.2}%
-\contentsline {subsection}{\numberline {2.6.3}Separación de responsabilidades}{22}{subsection.2.6.3}%
-\contentsline {subsection}{\numberline {2.6.4}Ventajas del modelo MVC}{23}{subsection.2.6.4}%
-\contentsline {section}{\numberline {2.7}Tecnologías de desarrollo web}{23}{section.2.7}%
-\contentsline {subsection}{\numberline {2.7.1}HTML5}{23}{subsection.2.7.1}%
-\contentsline {subsection}{\numberline {2.7.2}Formularios HTML}{24}{subsection.2.7.2}%
-\contentsline {subsection}{\numberline {2.7.3}CSS3}{24}{subsection.2.7.3}%
-\contentsline {subsection}{\numberline {2.7.4}JavaScript}{24}{subsection.2.7.4}%
-\contentsline {subsection}{\numberline {2.7.5}PHP}{25}{subsection.2.7.5}%
-\contentsline {subsection}{\numberline {2.7.6}Framework Laravel}{25}{subsection.2.7.6}%
-\contentsline {subsection}{\numberline {2.7.7}Estructura de un proyecto Laravel}{25}{subsection.2.7.7}%
-\contentsline {subsection}{\numberline {2.7.8}Composer}{27}{subsection.2.7.8}%
-\contentsline {section}{\numberline {2.8}Bases de datos}{27}{section.2.8}%
-\contentsline {subsection}{\numberline {2.8.1}Concepto de bases de datos}{28}{subsection.2.8.1}%
-\contentsline {subsection}{\numberline {2.8.2}Bases de datos relacionales}{28}{subsection.2.8.2}%
-\contentsline {subsection}{\numberline {2.8.3}Modelo entidad-relación}{28}{subsection.2.8.3}%
-\contentsline {subsection}{\numberline {2.8.4}Tablas, registros, campos y relaciones}{29}{subsection.2.8.4}%
-\contentsline {subsection}{\numberline {2.8.5}Llaves primarias y foráneas}{29}{subsection.2.8.5}%
-\contentsline {subsection}{\numberline {2.8.6}MySQL y MariaDB: características y compatibilidad}{30}{subsection.2.8.6}%
-\contentsline {subsection}{\numberline {2.8.7}Operaciones CRUD}{30}{subsection.2.8.7}%
-\contentsline {section}{\numberline {2.9}Seguridad y control de acceso en aplicaciones web}{30}{section.2.9}%
-\contentsline {subsection}{\numberline {2.9.1}Seguridad informática}{31}{subsection.2.9.1}%
-\contentsline {subsection}{\numberline {2.9.2}Autenticación y autorización}{31}{subsection.2.9.2}%
-\contentsline {subsection}{\numberline {2.9.3}Control de acceso basado en roles (RBAC)}{31}{subsection.2.9.3}%
-\contentsline {subsection}{\numberline {2.9.4}Protección de contraseñas}{32}{subsection.2.9.4}%
-\contentsline {subsection}{\numberline {2.9.5}Validación de datos}{32}{subsection.2.9.5}%
-\contentsline {subsection}{\numberline {2.9.6}Protección de rutas y sesiones}{32}{subsection.2.9.6}%
-\contentsline {subsection}{\numberline {2.9.7}Registro de actividades y auditoría}{33}{subsection.2.9.7}%
-\contentsline {subsection}{\numberline {2.9.8}Copias de seguridad}{33}{subsection.2.9.8}%
-\contentsline {section}{\numberline {2.10}Herramientas de desarrollo y control de versiones}{33}{section.2.10}%
-\contentsline {subsection}{\numberline {2.10.1}Git}{34}{subsection.2.10.1}%
-\contentsline {subsection}{\numberline {2.10.2}GitHub}{34}{subsection.2.10.2}%
-\contentsline {subsection}{\numberline {2.10.3}Control de versiones}{34}{subsection.2.10.3}%
-\contentsline {subsection}{\numberline {2.10.4}Repositorios y trabajo colaborativo}{35}{subsection.2.10.4}%
-\contentsline {section}{\numberline {2.11}Contenedores y despliegue}{35}{section.2.11}%
-\contentsline {subsection}{\numberline {2.11.1}Virtualización y contenedores}{35}{subsection.2.11.1}%
-\contentsline {subsection}{\numberline {2.11.2}Docker y sus características}{36}{subsection.2.11.2}%
-\contentsline {subsection}{\numberline {2.11.3}Servidores web y alojamiento}{36}{subsection.2.11.3}%
-\contentsline {subsection}{\numberline {2.11.4}Despliegue de aplicaciones web}{36}{subsection.2.11.4}%
-\contentsline {subsection}{\numberline {2.11.5}Alojamiento en la nube}{37}{subsection.2.11.5}%
-\contentsline {subsection}{\numberline {2.11.6}Hostinger como servicio de alojamiento web}{37}{subsection.2.11.6}%
-\contentsline {chapter}{\numberline {3}Desarrollo}{38}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Metodología de desarrollo y organización del proyecto}{38}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Aplicación de la metodología Scrum}{38}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Organización de roles y responsabilidades del equipo}{39}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Planificación de actividades por fases}{40}{subsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.1.4}Seguimiento del proyecto mediante el tablero Kanban}{41}{subsection.3.1.4}%
-\contentsline {subsection}{\numberline {3.1.5}Reuniones de seguimiento y evidencias}{43}{subsection.3.1.5}%
-\contentsline {subsection}{\numberline {3.1.6}Control de versiones y trabajo colaborativo con Git y GitHub}{45}{subsection.3.1.6}%
-\contentsline {section}{\numberline {3.2}Análisis y especificación del sistema}{46}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Identificación de requerimientos funcionales}{46}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Identificación de requerimientos no funcionales}{48}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Definición de reglas de negocio}{49}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Identificación de actores y funcionalidades por rol}{50}{subsection.3.2.4}%
-\contentsline {section}{\numberline {3.3}Diseño de la solución}{51}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Diseño de la arquitectura del sistema MVC}{51}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Diseño del modelo entidad-relación}{51}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Diseño de la base de datos y sus relaciones}{52}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Diseño de interfaces y navegación del sistema}{52}{subsection.3.3.4}%
-\contentsline {subsection}{\numberline {3.3.5}Diseño del control de acceso basado en roles (RBAC)}{55}{subsection.3.3.5}%
-\contentsline {section}{\numberline {3.4}Implementación de los módulos del sistema}{55}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Desarrollo del sitio público y autenticación}{56}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Gestión de usuarios y clientes}{57}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Recepción de equipos y gestión de órdenes de servicio}{57}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Asignación de técnicos y seguimiento de reparaciones}{57}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Diagnósticos técnicos y gestión de cotizaciones}{58}{subsection.3.4.5}%
-\contentsline {subsection}{\numberline {3.4.6}Administración de almacén, refacciones y herramientas}{58}{subsection.3.4.6}%
-\contentsline {subsection}{\numberline {3.4.7}Gestión de pagos, entregas y garantías}{58}{subsection.3.4.7}%
-\contentsline {subsection}{\numberline {3.4.8}Portal de clientes e historial de actividades}{59}{subsection.3.4.8}%
-\contentsline {section}{\numberline {3.5}Configuración del entorno, pruebas y despliegue}{59}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Configuración del entorno de desarrollo con Docker}{59}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Implementación de pruebas funcionales y automatizadas}{59}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Verificación de permisos y seguridad}{60}{subsection.3.5.3}%
-\contentsline {subsection}{\numberline {3.5.4}Despliegue local y preparación del entorno de alojamiento}{60}{subsection.3.5.4}%
-\contentsline {subsection}{\numberline {3.5.5}Integración y validación final del sistema}{62}{subsection.3.5.5}%
-\contentsline {chapter}{\numberline {4}Resultados}{63}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Presentación general de los resultados}{64}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Resultados de los módulos implementados}{64}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Sitio público y autenticación}{64}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Módulo de Administrador}{64}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Módulo de Recepción}{64}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Módulo de Técnico}{64}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Módulo de Almacén}{64}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Módulo de Cliente}{64}{subsection.4.2.6}%
-\contentsline {section}{\numberline {4.3}Resultados de la integración de los procesos}{64}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Resultados de las pruebas del sistema}{64}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Resultados del control de acceso y seguridad}{64}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Resultados del entorno de ejecución}{64}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Conclusiones y recomendaciones}{65}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Conclusiones generales}{66}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Cumplimiento de los objetivos}{66}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Limitaciones identificadas}{66}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Recomendaciones y trabajos futuros}{66}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Mejoras de infraestructura}{66}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Mejoras funcionales}{66}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Mejoras de seguridad}{66}{subsection.5.4.3}%
-\contentsline {subsection}{\numberline {5.4.4}Mantenimiento y actualización del sistema}{66}{subsection.5.4.4}%
+\contentsline {chapter}{Resumen}{VII}{section*.2}%
+\contentsline {chapter}{Abstract}{VIII}{section*.3}%
+\contentsline {chapter}{Introducción}{1}{chapter*.7}%
+\contentsline {chapter}{\numberline {1}Antecedentes y planteamiento del problema}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Antecedentes}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Planteamiento del problema}{4}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Justificación}{5}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Objetivos}{6}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Objetivo general}{6}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Objetivos específicos}{7}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Usuarios beneficiados}{7}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Alcance del Proyecto}{8}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Dentro del alcance}{8}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Fuera del alcance}{9}{subsection.1.6.2}%
+\contentsline {section}{\numberline {1.7}Limitaciones}{10}{section.1.7}%
+\contentsline {chapter}{\numberline {2}Estado del arte y marco teórico}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Estado del arte}{12}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Investigaciones y sistemas relacionados}{12}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Comparación de sistemas relacionados}{15}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Análisis de diferencias y aportaciones de TecnoFix Solutions}{17}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Sistemas de información}{18}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Definición y características}{18}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Componentes e importancia}{20}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Gestión de talleres de reparación de equipos de TI}{21}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Sistemas de gestión}{22}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Procesos de un taller de reparación}{23}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Recepción, diagnóstico y órdenes de servicio}{24}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Inventario, seguimiento y entrega}{26}{subsection.2.3.4}%
+\contentsline {section}{\numberline {2.4}Desarrollo de aplicaciones web}{28}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Conceptos de página, sitio, aplicación y sistema web}{29}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}URL y protocolo HTTP}{30}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Arquitectura cliente-servidor}{31}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Frontend y backend}{32}{subsection.2.4.4}%
+\contentsline {subsection}{\numberline {2.4.5}Diseño responsivo y accesibilidad}{34}{subsection.2.4.5}%
+\contentsline {section}{\numberline {2.5}Metodologías ágiles de desarrollo}{36}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Scrum}{36}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Kanban}{38}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Uso complementario de Scrum y Kanban}{40}{subsection.2.5.3}%
+\contentsline {section}{\numberline {2.6}Arquitectura de software y patrón MVC}{41}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Arquitectura de software}{42}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Modelo-Vista-Controlador}{42}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Separación de responsabilidades y ventajas}{42}{subsection.2.6.3}%
+\contentsline {section}{\numberline {2.7}Tecnologías de desarrollo web}{43}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}HTML5 y formularios}{43}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}CSS3}{44}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}JavaScript}{44}{subsection.2.7.3}%
+\contentsline {subsection}{\numberline {2.7.4}PHP}{44}{subsection.2.7.4}%
+\contentsline {subsection}{\numberline {2.7.5}Laravel}{45}{subsection.2.7.5}%
+\contentsline {subsection}{\numberline {2.7.6}Composer}{46}{subsection.2.7.6}%
+\contentsline {section}{\numberline {2.8}Sistemas gestores de bases de datos}{47}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}Bases de datos relacionales}{47}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.8.2}Modelo entidad-relación}{48}{subsection.2.8.2}%
+\contentsline {subsection}{\numberline {2.8.3}Tablas, registros y relaciones}{48}{subsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.8.4}Llaves primarias y foráneas}{49}{subsection.2.8.4}%
+\contentsline {subsection}{\numberline {2.8.5}MySQL}{49}{subsection.2.8.5}%
+\contentsline {subsection}{\numberline {2.8.6}Operaciones CRUD}{49}{subsection.2.8.6}%
+\contentsline {section}{\numberline {2.9}Seguridad informática y control de acceso}{50}{section.2.9}%
+\contentsline {subsection}{\numberline {2.9.1}Seguridad informática}{50}{subsection.2.9.1}%
+\contentsline {subsection}{\numberline {2.9.2}Autenticación y autorización}{50}{subsection.2.9.2}%
+\contentsline {subsection}{\numberline {2.9.3}Control de acceso basado en roles (RBAC)}{51}{subsection.2.9.3}%
+\contentsline {subsection}{\numberline {2.9.4}Protección de contraseñas y validación}{51}{subsection.2.9.4}%
+\contentsline {subsection}{\numberline {2.9.5}Protección de rutas y sesiones}{52}{subsection.2.9.5}%
+\contentsline {subsection}{\numberline {2.9.6}Registro de actividades y copias de seguridad}{52}{subsection.2.9.6}%
+\contentsline {section}{\numberline {2.10}Control de versiones con Git y GitHub}{52}{section.2.10}%
+\contentsline {section}{\numberline {2.11}Contenedores con Docker}{54}{section.2.11}%
+\contentsline {section}{\numberline {2.12}Servicios de alojamiento y despliegue web}{55}{section.2.12}%
+\contentsline {subsection}{\numberline {2.12.1}Servidores web y alojamiento}{55}{subsection.2.12.1}%
+\contentsline {subsection}{\numberline {2.12.2}Despliegue de aplicaciones web}{55}{subsection.2.12.2}%
+\contentsline {subsection}{\numberline {2.12.3}Alojamiento en la nube}{56}{subsection.2.12.3}%
+\contentsline {chapter}{\numberline {3}Desarrollo}{57}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Metodología de desarrollo y organización del proyecto}{57}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Aplicación de Scrum}{57}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Roles y responsabilidades}{58}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Cronograma de actividades}{58}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Seguimiento mediante tablero Kanban}{59}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Reuniones de seguimiento}{62}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Uso de Git y GitHub}{64}{subsection.3.1.6}%
+\contentsline {section}{\numberline {3.2}Análisis y especificación del sistema}{66}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Actores del sistema}{66}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Requerimientos funcionales}{67}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Requerimientos no funcionales}{69}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Reglas de negocio}{70}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Casos de uso o historias de usuario}{73}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.6}Matriz de roles y permisos}{74}{subsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.2.7}Descripción del proceso principal}{75}{subsection.3.2.7}%
+\contentsline {subsection}{\numberline {3.2.8}Estados y transiciones de las órdenes}{76}{subsection.3.2.8}%
+\contentsline {section}{\numberline {3.3}Diseño de la solución}{76}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Diagrama de contexto}{77}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Diagrama de casos de uso}{77}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Diagramas de actividades}{78}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Diagrama de estados}{79}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Arquitectura del sistema}{79}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Modelo entidad-relación}{80}{subsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.3.7}Diccionario de datos y relaciones}{80}{subsection.3.3.7}%
+\contentsline {subsection}{\numberline {3.3.8}Diseño de interfaces y navegación}{81}{subsection.3.3.8}%
+\contentsline {subsection}{\numberline {3.3.9}Diseño de despliegue}{84}{subsection.3.3.9}%
+\contentsline {section}{\numberline {3.4}Implementación del sistema}{86}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Configuración del entorno y estructura de Laravel}{86}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Implementación de la base de datos}{87}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Autenticación y administración de cuentas}{88}{subsection.3.4.3}%
+\contentsline {subsubsection}{Administración de usuarios y clientes}{88}{section*.39}%
+\contentsline {subsection}{\numberline {3.4.4}Seguridad y control de permisos}{89}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Sitio público y autenticación}{90}{subsection.3.4.5}%
+\contentsline {subsubsection}{Interfaz pública y autenticación}{90}{section*.42}%
+\contentsline {subsection}{\numberline {3.4.6}Módulo Administrador}{92}{subsection.3.4.6}%
+\contentsline {subsection}{\numberline {3.4.7}Módulo Recepción}{92}{subsection.3.4.7}%
+\contentsline {subsection}{\numberline {3.4.8}Módulo Técnico}{93}{subsection.3.4.8}%
+\contentsline {subsubsection}{Diagnósticos técnicos y cotizaciones}{93}{section*.47}%
+\contentsline {subsection}{\numberline {3.4.9}Módulo Almacén}{94}{subsection.3.4.9}%
+\contentsline {subsubsection}{Pagos, entregas y garantías}{95}{section*.50}%
+\contentsline {subsection}{\numberline {3.4.10}Módulo Cliente}{96}{subsection.3.4.10}%
+\contentsline {subsection}{\numberline {3.4.11}Integración del proceso principal}{97}{subsection.3.4.11}%
+\contentsline {subsection}{\numberline {3.4.12}Consultas, reportes y tablero}{97}{subsection.3.4.12}%
+\contentsline {subsection}{\numberline {3.4.13}Integración de JavaScript y servicios JSON}{98}{subsection.3.4.13}%
+\contentsline {section}{\numberline {3.5}Verificación del funcionamiento y despliegue}{98}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Verificación del proceso principal}{98}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Validaciones y restricciones}{98}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Verificación de permisos entre roles}{99}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Verificación de consultas y reportes}{99}{subsection.3.5.4}%
+\contentsline {subsection}{\numberline {3.5.5}Configuración del entorno local con Docker}{99}{subsection.3.5.5}%
+\contentsline {subsection}{\numberline {3.5.6}Despliegue en Hostinger}{102}{subsection.3.5.6}%
+\contentsline {subsection}{\numberline {3.5.7}Verificación de la versión publicada}{102}{subsection.3.5.7}%
+\contentsline {subsection}{\numberline {3.5.8}Matriz de trazabilidad}{103}{subsection.3.5.8}%
+\contentsline {chapter}{\numberline {4}Resultados}{104}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Presentación general de los resultados}{104}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Resultados de los módulos implementados}{104}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Sitio público y autenticación}{104}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Módulo de Administrador}{105}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Módulo de Recepción}{105}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Módulo Técnico}{105}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Módulo de Almacén}{105}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Módulo de Cliente}{106}{subsection.4.2.6}%
+\contentsline {section}{\numberline {4.3}Resultados de la integración de los procesos}{106}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Resultados de las pruebas del sistema}{107}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Resultados del control de acceso y seguridad}{107}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Resultados del entorno de ejecución}{107}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Conclusiones y recomendaciones}{109}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones generales}{109}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Cumplimiento de los objetivos}{110}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Limitaciones identificadas}{111}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Recomendaciones y trabajos futuros}{112}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Mejoras de infraestructura}{112}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Mejoras funcionales}{112}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Mejoras de seguridad}{112}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Mantenimiento y actualización del sistema}{112}{subsection.5.4.4}%
+\contentsline {chapter}{Anexos}{117}{chapter*.70}%
+\contentsline {section}{Anexo A. Evidencia del acta constitutiva del proyecto}{117}{section*.72}%

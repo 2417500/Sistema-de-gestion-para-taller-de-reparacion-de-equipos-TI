@@ -1,103 +1,129 @@
-\chapter{Marco de Referencia}
-
-Las Tecnologías de la Información (TI) forman parte de muchas actividades cotidianas, educativas y laborales. Por ello, computadoras, impresoras y otros dispositivos requieren mantenimiento, diagnóstico y reparación para seguir operando. En talleres de escala pequeña o local como Tecnofix, la administración manual o dispersa de las órdenes de servicio, accesorios, inventario, pagos y garantías dificulta el seguimiento y la comunicación con los clientes.
-
-Un sistema web centraliza la información del taller en una sola plataforma. Permite registrar clientes, equipos, accesorios, órdenes, diagnósticos, cotizaciones, movimientos de almacén, pagos y garantías, organizando los permisos por perfil y facilitando que el personal y los clientes consulten la información correspondiente.
-
-Con base en estas necesidades, el proyecto desarrolla un sistema web para administrar un taller de reparación de equipos de TI, construido con Laravel  y  PHP 8.4 bajo el patrón arquitectónico Modelo-Vista-Controlador (MVC). Este capítulo presenta los antecedentes, los objetivos, el alcance, las limitaciones, la problemática y la justificación del sistema.
+\chapter{Antecedentes y planteamiento del problema}
 
 \section{Antecedentes}
 
-La administración de servicios de soporte y mantenimiento técnico de dispositivos computacionales ha sido analizada en diversas investigaciones académicas dentro del área de las tecnologías de la información. El estudio de estos trabajos previos permite identificar las fallas más comunes en este tipo de operaciones y las soluciones web que mejoran el control operativo, la trazabilidad y la atención a los usuarios.
+La administración de servicios de soporte técnico y reparación de equipos de cómputo comprende diversas actividades, como la recepción de dispositivos, el registro de información de los clientes, la identificación de las fallas, la asignación de trabajos, el control de los recursos utilizados y la entrega de los equipos. Estas actividades generan información que debe mantenerse organizada para facilitar la consulta de los servicios realizados y dar continuidad a cada proceso de atención.
 
-En primer lugar, Hernández Hernández~\cite{hernandez2025novatech}, en su proyecto de tesis presentado en el Instituto Tecnológico de Apizaco, desarrolló NovaTech WebTech Manager como una plataforma web destinada a digitalizar la recepción y el seguimiento de equipos de cómputo. El sistema permitió optimizar la comunicación entre clientes y personal administrativo, consultar en tiempo real el estado de los equipos y reducir los procesos manuales. Su implementación con PHP en el backend y tecnologías web como HTML, CSS, JavaScript y Bootstrap en el frontend aporta un antecedente directo sobre la gestión de servicios técnicos, el seguimiento de equipos y la atención a los clientes.
+Conforme aumenta la cantidad de servicios que se deben administrar, también se vuelve importante contar con mecanismos que permitan organizar los registros y consultar oportunamente la información relacionada con los clientes, los dispositivos y los trabajos realizados. La falta de integración de estos datos puede dificultar el seguimiento de las órdenes de servicio, la consulta de historiales y la coordinación de las actividades del personal.
 
-Por su parte, Ramírez Silva~\cite{ramirez2020desarrollo}, en el Tecnológico Nacional de México (Instituto Tecnológico de Acapulco), investigó el desarrollo de plataformas web orientadas al seguimiento, control y supervisión del mantenimiento preventivo y correctivo de equipo e infraestructura de cómputo. Su aportación técnica destaca las ventajas de las arquitecturas cliente-servidor basadas en tecnologías web, las cuales permiten registrar información técnica de forma organizada, generar folios únicos para el seguimiento de cada servicio, documentar incidencias de manera estructurada y emitir reportes operativos consolidados en tiempo real. Este trabajo aporta una base metodológica valiosa para el diseño de bitácoras de servicio y la coordinación entre el personal técnico y los responsables de la administración.
+En este contexto, los sistemas de información y las aplicaciones web representan una alternativa para centralizar los datos y facilitar la administración de las operaciones de un taller. Mediante este tipo de herramientas es posible integrar diferentes procesos en una misma plataforma, establecer accesos de acuerdo con las responsabilidades de los usuarios y mantener disponible la información necesaria para dar seguimiento a los servicios.
 
-Asimismo, Vargas Muñoz~\cite{vargas2023sistema}, en su investigación de posgrado presentada en el Tecnológico Nacional de México (Tecnológico de Estudios Superiores de Cuautitlán Izcalli), diseñó un sistema automatizado de gestión de calidad sustentado en los principios de la norma internacional ISO 9001:2015. El autor subraya que la calidad en la prestación de servicios tecnológicos no depende únicamente de la habilidad técnica del personal al momento de reparar un equipo, sino también de la estandarización documental, el control riguroso de versiones en cotizaciones y acuerdos, la inmutabilidad de los registros de trazabilidad y el tratamiento formal de las no conformidades. En el entorno de un taller de TI, estas no conformidades se manifiestan en fallas no previstas durante la reparación, piezas defectuosas o el reingreso de equipos por garantías.
+En este contexto, los sistemas de información y las aplicaciones web representan una alternativa para centralizar los datos y facilitar la administración de las operaciones de un taller. Mediante este tipo de herramientas es posible integrar diferentes procesos en una misma plataforma, establecer accesos de acuerdo con las responsabilidades de los usuarios y mantener disponible la información necesaria para dar seguimiento a los servicios.
 
-A partir de estos antecedentes, el proyecto reúne en una aplicación web las funciones del taller Tecnofix: registra clientes, equipos, accesorios y evidencias de recepción; documenta diagnósticos y cotizaciones; guarda la respuesta del cliente; controla refacciones, herramientas y movimientos de almacén; registra pagos, pruebas finales, entregas y garantías; y conserva el historial de las órdenes.
+A partir de estas necesidades, surge el proyecto de desarrollo de un sistema web de gestión para TecnoFix Solutions, orientado a integrar los principales procesos administrativos y operativos del taller. La propuesta contempla la organización de la información de clientes, equipos, órdenes de servicio, diagnósticos, cotizaciones, refacciones, pagos y garantías, con el propósito de facilitar el seguimiento de las actividades desde la recepción de un equipo hasta su entrega.
 
-\section{Objetivo General}
+\section{Planteamiento del problema}
 
-Desarrollar un sistema web para el control y la administración de un taller de reparación de equipos de Tecnologías de la Información (TI) para la empresa Tecnofix, mediante el uso del framework Laravel (PHP 8.4) y el patrón arquitectónico Modelo-Vista-Controlador (MVC), con la finalidad de centralizar el historial de clientes, equipos y accesorios, optimizar el seguimiento y la prioridad de las órdenes de trabajo, gestionar el inventario y los pagos internos, y ampliar la disponibilidad de consulta y comunicación clara con los clientes.
+TecnoFix Solutions es una empresa dedicada a la reparación y mantenimiento de equipos de cómputo. Durante el desarrollo de sus actividades, la administración de los servicios requiere organizar la información de los clientes, los dispositivos recibidos, los diagnósticos, las cotizaciones, las reparaciones y las entregas. Sin embargo, la utilización de registros manuales y herramientas de comunicación separadas dificulta mantener un control centralizado de estas operaciones.
 
-\section{Objetivos Específicos}
+Una de las principales dificultades se presenta en el registro y seguimiento de las órdenes de servicio, debido a que la información se documenta mediante notas y hojas físicas. Esto puede ocasionar duplicidad, confusión o pérdida de datos relacionados con los equipos recibidos y los trabajos realizados. Asimismo, la comunicación sobre el avance de las reparaciones se lleva a cabo principalmente mediante mensajes de WhatsApp, lo que dificulta conservar un historial organizado de las notificaciones y consultas realizadas por los clientes.
+
+Otra dificultad se relaciona con la consulta de los antecedentes de los clientes y sus equipos. Cuando un dispositivo ingresa nuevamente al taller, el personal necesita localizar registros anteriores para conocer los servicios que se le han realizado. La falta de información centralizada también complica conservar evidencias sobre las condiciones físicas de los equipos y los accesorios entregados al momento de la recepción y la devolución.
+
+En el aspecto administrativo, el control de cotizaciones, anticipos, pagos parciales y saldos pendientes requiere mantener registros actualizados para conocer los importes cubiertos por cada cliente. De igual manera, la administración de las garantías y las fechas de entrega necesita información organizada que permita consultar los servicios anteriores y dar seguimiento a los compromisos establecidos.
+
+Por otra parte, el control de refacciones y herramientas representa una dificultad para la organización de las actividades técnicas. La falta de un registro integrado de existencias, entradas, salidas, préstamos y devoluciones limita la consulta de los recursos disponibles para realizar las reparaciones.
+
+Estas situaciones también afectan la coordinación de las actividades entre el personal administrativo y técnico, especialmente cuando distintas responsabilidades deben atenderse de manera simultánea. Además, los clientes dependen de la atención directa y de la disponibilidad del personal para conocer el estado de sus equipos, lo que limita las posibilidades de consulta fuera del horario de atención.
+
+Por lo anterior, se identifica la necesidad de desarrollar un sistema web para TecnoFix Solutions que permita centralizar la información de los clientes, equipos y órdenes de servicio, así como organizar el seguimiento de las reparaciones y la administración de los recursos del taller. Con esta solución se busca facilitar la consulta de información, mejorar la coordinación de las actividades y proporcionar a los clientes un medio para dar seguimiento a sus servicios.
+
+\section{Justificación}
+
+El desarrollo de un sistema web para TecnoFix Solutions se justifica por la necesidad de mejorar la organización y el control de las actividades relacionadas con la reparación y mantenimiento de equipos de Tecnologías de la Información. La dispersión de registros y la utilización de diferentes medios para consultar información dificultan la administración de los servicios y el seguimiento de las actividades realizadas.
+
+La implementación de una aplicación web permite concentrar la información en una base de datos centralizada, facilitando su consulta y actualización por parte de los usuarios autorizados. Esto contribuye a mantener un historial organizado de los clientes, sus equipos y los servicios realizados, además de favorecer la coordinación entre las áreas administrativas y técnicas.
+
+Desde el punto de vista operativo, la solución permite estructurar el proceso de atención mediante registros relacionados entre sí, lo que facilita el seguimiento de las órdenes y la consulta de información durante las diferentes etapas del servicio. De esta manera, el personal puede disponer de información organizada para realizar sus actividades y atender las solicitudes de los clientes.
+
+Asimismo, el sistema proporciona distintos perfiles de acceso para distribuir las responsabilidades de acuerdo con las funciones de cada usuario. Esto permite delimitar las operaciones disponibles y mantener un mayor control sobre la información administrada.
+
+La elección de una aplicación web también representa una ventaja, ya que permite consultar la información desde diferentes dispositivos mediante un navegador y una conexión a internet. De esta forma, los clientes pueden acceder a los datos relacionados con sus servicios sin depender exclusivamente de la atención presencial.
+
+Finalmente, el desarrollo del proyecto mediante Laravel 13, PHP 8.4 y MySQL permite establecer una estructura organizada para administrar la información del taller. La utilización de Docker en el entorno local y el despliegue en Hostinger proporcionan los entornos necesarios para desarrollar y poner en funcionamiento la aplicación.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar un sistema web para el control y la administración de un taller de reparación de equipos de Tecnologías de la Información (TI) para la empresa TecnoFix Solutions, mediante el uso del framework Laravel 13, PHP 8.4 y el patrón arquitectónico Modelo-Vista-Controlador (MVC), con la finalidad de centralizar el historial de clientes, equipos y accesorios, optimizar el seguimiento de las órdenes de servicio, gestionar el inventario y los pagos internos, y ampliar las posibilidades de consulta de información para los clientes.
+
+\subsection{Objetivos específicos}
 
 \begin{enumerate}
-    \item Analizar los requerimientos operativos y las reglas de negocio del taller Tecnofix mediante entrevistas e instrumentos de recolección de datos, identificando los flujos de trabajo clave desde la recepción de equipos y accesorios hasta el diagnóstico, cotización, almacén, cobro y entrega para estructurar los perfiles del sistema.
-    \item Diseñar la arquitectura de software bajo el patrón Modelo-Vista-Controlador (MVC) y el modelo relacional de la base de datos, garantizando la consistencia, integridad y trazabilidad de los historiales de órdenes, evidencias fotográficas y descriptivas, cotizaciones, garantías, pagos y movimientos de inventario.
-    \item Implementar los módulos funcionales del sistema y un portal web responsivo accesible desde cualquier dispositivo, que permita el control operativo por roles (Administrador, Recepción, Técnico, Almacén y Cliente), el seguimiento del estado de cada reparación y la consulta oportuna de información y avisos internos tanto para el personal como para los clientes.
+    \item Analizar los requerimientos operativos y las reglas de negocio de TecnoFix Solutions, identificando los procesos de trabajo relacionados con la recepción de equipos y accesorios, el diagnóstico, las cotizaciones, el almacén, los pagos y la entrega, con el propósito de establecer los perfiles y las funciones del sistema.
+    \item Diseñar la arquitectura de software bajo el patrón Modelo-Vista-Controlador (MVC) y el modelo relacional de la base de datos, considerando la consistencia, integridad y trazabilidad de la información relacionada con los historiales de órdenes, evidencias fotográficas y descriptivas, cotizaciones, garantías, pagos y movimientos de inventario.
+    \item Implementar los módulos funcionales del sistema y un portal web responsivo accesible desde distintos dispositivos, que permita el control operativo mediante los perfiles de Administrador, Recepción, Técnico, Almacén y Cliente, así como el seguimiento del estado de cada reparación y la consulta de información relacionada con los servicios.
 \end{enumerate}
 
-\section{Alcance}
+\section{Usuarios beneficiados}
 
-El proyecto comprende el análisis, diseño e implementación de un sistema web con Laravel, PHP 8.4 y una base de datos relacional. El entorno local se ejecuta con contenedores Docker. El sistema incluye cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente, cada uno con acceso a las funciones correspondientes a su responsabilidad.
+Los principales beneficiados con el desarrollo del sistema web son el personal de TecnoFix Solutions y sus clientes, debido a que la aplicación permite organizar la información y distribuir las actividades de acuerdo con las responsabilidades de cada perfil.
+
+El Administrador se beneficia al contar con herramientas para gestionar las cuentas, los permisos y la configuración general del sistema, además de supervisar las operaciones del taller. El personal de Recepción puede registrar clientes, equipos, accesorios y órdenes de servicio, facilitando la organización de los ingresos y entregas.
+
+El Técnico dispone de información relacionada con los equipos asignados, lo que le permite consultar y registrar diagnósticos, avances e incidencias de las reparaciones. Por su parte, el personal de Almacén puede administrar las refacciones, herramientas, proveedores y movimientos de inventario.
+
+Finalmente, los clientes pueden consultar la información relacionada con sus órdenes de servicio, cotizaciones, pagos y garantías mediante el portal web. Esto facilita el seguimiento de sus equipos y reduce la dependencia de las consultas presenciales.
+
+\section{Alcance del Proyecto}
+
+El proyecto comprende el análisis, diseño, desarrollo e implementación de un sistema web para apoyar la gestión de TecnoFix Solutions, empresa dedicada a la reparación y mantenimiento de equipos de Tecnologías de la Información. La aplicación fue desarrollada con Laravel 13 y PHP 8.4, utiliza MySQL como sistema gestor de bases de datos y sigue el patrón arquitectónico Modelo-Vista-Controlador (MVC).
+
+El sistema contempla cinco perfiles de usuario: Administrador, Recepción, Técnico, Almacén y Cliente, con funciones y permisos diferenciados. Su alcance incluye la administración de la información del taller, el seguimiento de las órdenes de servicio, el control de recursos y la consulta de información por parte de los clientes.
+
+El entorno de desarrollo local se configuró mediante Docker Compose y la versión de producción se desplegó en Hostinger utilizando MySQL.
 
 \subsection{Dentro del alcance}
 
 \begin{itemize}
-    \item \textbf{Sitio público e información general:} Sección pública accesible desde cualquier dispositivo que presenta los servicios técnicos, horarios de atención, ubicación, medios de contacto, políticas del taller y consulta de seguimiento.
+    \item \textbf{Sitio público e información general:} Portal con información del taller, servicios, horarios, ubicación y medios de contacto.
 
-    \item \textbf{Gestión de usuarios y control de acceso:} Inicio y cierre de sesión, asignación de permisos por perfil y gestión diferenciada de cuentas: los clientes crean su propia cuenta mediante autorregistro en el portal público, mientras que los perfiles operativos internos (Recepción, Técnico y Almacén) son creados y asignados exclusivamente por el Administrador.
+    \item \textbf{Gestión de usuarios y control de acceso:} Registro de clientes, administración de cuentas internas por parte del Administrador, autenticación y permisos según el perfil.
 
-    \item \textbf{Registro de clientes y recepción formal de equipos:} Consulta y actualización del historial y antigüedad de clientes, vinculada al ingreso de computadoras, impresoras y periféricos. Cada orden se genera con un folio único e incluye datos técnicos, número de serie cuando esté disponible, registro y control de accesorios o dispositivos adicionales entregados aparte, condición física y evidencias fotográficas y descriptivas al recibir y al entregar.
+    \item \textbf{Registro de clientes y recepción de equipos:} Administración de clientes, equipos, accesorios, folios y evidencias relacionadas con las condiciones de recepción y entrega.
 
-    \item \textbf{Órdenes de servicio y asignación técnica:} Creación de órdenes con prioridad para la entrega, asignación de técnicos y registro de avances, observaciones, incidencias y cambios de estado.
+    \item \textbf{Órdenes de servicio:} Creación, asignación, seguimiento, prioridad y actualización de estados de las órdenes.
 
-    \item \textbf{Diagnóstico y cotizaciones:} Registro de fallas, pruebas y recomendaciones técnicas, así como cotizaciones y respuesta del cliente antes de iniciar la reparación.
+    \item \textbf{Diagnósticos y cotizaciones:} Registro de fallas, observaciones técnicas, cotizaciones y respuestas de los clientes.
 
-    \item \textbf{Control de almacén, proveedores, herramientas y refacciones:} Administración a cargo del perfil de Almacén sobre los proveedores, herramientas y refacciones, registro de movimientos de entrada y salida, existencias mínimas, reservas vinculadas a órdenes y control de préstamos y devoluciones de herramientas.
+    \item \textbf{Control de almacén:} Administración de proveedores, herramientas y refacciones, así como registro de existencias y movimientos.
 
-    \item \textbf{Pagos, entregas y garantías:} Registro de anticipos (con regla general del 50\,\% antes de iniciar la reparación, salvo excepción autorizada por el Administrador), pagos parciales, saldos y descuentos; validación de pruebas finales y liquidación antes de la entrega; y registro de garantías asociadas a la orden original.
+    \item \textbf{Pagos y entregas:} Registro de anticipos, pagos parciales, saldos, descuentos y comprobantes internos.
 
-    \item \textbf{Consulta de servicios, avisos e historial:} Portal privado para que cada cliente configure su perfil y consulte el seguimiento de sus órdenes, historiales de reparaciones, cotizaciones, pagos y garantías, además de recibir avisos dentro del sistema y conservar un historial de acciones.
+    \item \textbf{Garantías:} Registro y consulta de garantías relacionadas con las órdenes originales.
+
+    \item \textbf{Portal del cliente:} Consulta de órdenes, cotizaciones, pagos, garantías y avisos internos.
+
+    \item \textbf{Organización del desarrollo:} Utilización de Scrum, tablero Kanban y control de versiones mediante Git y GitHub.
 \end{itemize}
-
-El desarrollo se organizó con Scrum y el código se administró con Git y GitHub, dando seguimiento en el tablero Kanban en tres fases: Inicio y planificación, Diseño y funcionalidad, y Cierre y entrega.
-
-\section{Limitaciones}
-
-El sistema apoya la administración y consulta de los procesos del taller. La calidad de la información depende de los datos capturados por los usuarios y de la disponibilidad del servidor y la red. El entorno local está configurado con Docker, mientras que el despliegue en Hostinger y quedan contemplados en la etapa de despliegue de la nube.
 
 \subsection{Fuera del alcance}
 
 \begin{itemize}
-    \item \textbf{Venta de productos o accesorios adicionales:} No incluye punto de venta ni comercialización al público de artículos sueltos como fundas, ratones, teclados o cables.
+    \item \textbf{Venta de productos y accesorios:} El sistema no contempla un punto de venta para comercializar artículos individuales.
 
-    \item \textbf{Creación o asignación de roles por terceros o desde el portal público:} El registro público crea únicamente cuentas con el perfil Cliente, ningún usuario externo ni el personal operativo puede crear o autoasignarse perfiles de Administrador, Recepción, Técnico o Almacén, ya que la creación de cuentas internas corresponde exclusivamente al Administrador.
+    \item \textbf{Creación de perfiles internos mediante registro público:} El registro público está destinado únicamente a clientes; las cuentas internas son administradas por el Administrador.
 
-    \item \textbf{Diagnóstico automático de hardware:} No ejecuta pruebas físicas ni telemetría automatizada; la evaluación depende del criterio del personal técnico.
+    \item \textbf{Diagnóstico automático de hardware:} Las evaluaciones técnicas dependen de las pruebas y registros realizados por el personal técnico.
 
-    \item \textbf{Procesamiento electrónico de pagos:} No integra pasarelas bancarias, tarjetas ni terminales físicas; los pagos se registran como control interno.
+    \item \textbf{Procesamiento electrónico de pagos:} No se integra una pasarela de pago en línea ni procesamiento de tarjetas bancarias.
 
-    \item \textbf{Comprobantes fiscales digitales:} Los comprobantes emitidos son internos y no contemplan timbrado fiscal ni integración tributaria.
+    \item \textbf{Emisión de comprobantes fiscales:} Los comprobantes generados son de uso interno y no incluyen timbrado fiscal CFDI.
 
-    \item \textbf{Compras automatizadas con proveedores:} Aunque Almacén registra y administra a los proveedores, las cotizaciones externas y compras físicas de insumos se realizan fuera del sistema.
+    \item \textbf{Compras automatizadas:} La gestión de proveedores no contempla realizar pedidos o compras directamente desde el sistema.
 
-    \item \textbf{Operación sin conectividad:} Al ser un sistema web centralizada, requiere conexión a red y disponibilidad del servidor.
+    \item \textbf{Funcionamiento sin conexión:} La aplicación requiere conectividad y disponibilidad del servidor para acceder a la información.
 \end{itemize}
 
-\section{Problemática}
+\section{Limitaciones}
 
-Actualmente, la empresa Tecnofix, dedicada a la reparación y mantenimiento de equipos de cómputo, presenta diversas dificultades en la administración y el seguimiento de sus servicios, debido a que gran parte de sus actividades se realizan de manera manual y sin un sistema centralizado que permita gestionar adecuadamente la información.
+El funcionamiento del sistema está sujeto a ciertas condiciones que pueden influir en su utilización y en el alcance de sus operaciones.
 
-Una de las principales problemáticas es la falta de organización en el registro y seguimiento de las órdenes de servicio, ya que estas se documentan mediante notas y hojas físicas. Esta situación provoca confusión, duplicidad y, en ocasiones, pérdida de información relacionada con los equipos recibidos, los trabajos realizados y las solicitudes de los clientes. Asimismo, la comunicación sobre el estado de las reparaciones se lleva a cabo principalmente mediante mensajes de WhatsApp de forma informal, sin contar con un mecanismo de personalización ni avisos automatizados para el cliente. Esto dificulta mantener un historial organizado de las notificaciones y provoca que los usuarios enfrenten una falta de información clara y oportuna acerca del avance y detalles de su servicio.
+Una de las principales limitaciones es la dependencia de la captura de información por parte de los usuarios. La calidad y actualización de los registros dependen de que el personal ingrese correctamente los datos relacionados con los clientes, equipos, diagnósticos, pagos y movimientos de inventario.
 
-Por otra parte, no existe un registro centralizado del historial de los clientes y de los equipos que ingresan al establecimiento. Esto ocasiona que, cuando un cliente regresa con un dispositivo que anteriormente recibió mantenimiento o reparación, el personal técnico tenga que buscar manualmente las notas anteriores para verificar sus antecedentes. Además, no se cuenta con evidencia organizada de las condiciones en las que se reciben y entregan los equipos, ni con un control formal para el recibimiento y seguimiento de los accesorios entregados aparte del equipo a reparar (como cargadores, cables o fundas), lo que genera inconvenientes al momento de identificar daños previos, accesorios faltantes o posibles reclamaciones.
+Asimismo, el acceso al sistema depende de la disponibilidad de la conexión a internet y de la infraestructura del servidor. Cualquier interrupción en estos servicios puede afectar temporalmente la consulta y actualización de la información.
 
-En el aspecto administrativo, la falta de un control adecuado de los pagos parciales y pendientes dificulta conocer con precisión los importes que los clientes han cubierto y los saldos que aún deben liquidar, lo que puede ocasionar pérdidas económicas. De igual manera, no se dispone de un mecanismo formal para administrar las garantías de los servicios realizados, consultar los registros de contacto con los clientes ni dar seguimiento a las fechas de entrega establecidas.
+Otra limitación corresponde a la disponibilidad de las funciones implementadas en la versión actual. El sistema se encuentra sujeto a las características desarrolladas durante el proyecto, por lo que la incorporación de nuevas herramientas, automatizaciones o servicios externos requiere modificaciones posteriores.
 
-También existen deficiencias en el control del inventario de refacciones y herramientas utilizadas por el personal técnico, debido a que no se cuenta con un registro adecuado de las existencias, entradas, salidas y préstamos de materiales. Esto dificulta conocer la disponibilidad de los recursos necesarios para realizar las reparaciones y mantener un control sobre las herramientas asignadas.
-
-Adicionalmente, la limitada cantidad de empleados provoca una distribución desigual de las actividades, concentrando diversas responsabilidades administrativas y operativas en un número reducido de personas. Esta situación genera saturación de trabajo, retrasos en las reparaciones y dificultades para atender oportunamente las solicitudes de los clientes. A ello se suma una menor disponibilidad del negocio para brindar atención continua y consultas de seguimiento, ya que los clientes dependen de los horarios de atención directa y de la disponibilidad del personal para conocer el estado de sus equipos. Como consecuencia, las fechas de entrega pueden extenderse más allá de lo acordado, afectando la calidad del servicio y la satisfacción de los usuarios.
-
-En conjunto, estas deficiencias evidencian la necesidad de implementar un sistema web de gestión para Tecnofix, que permita centralizar la información de los clientes, equipos, accesorios y órdenes de servicio, así como administrar las cotizaciones, pagos, garantías, inventario, herramientas y notificaciones. De esta manera, se busca mejorar la organización de las actividades, facilitar el seguimiento en tiempo real de las reparaciones, reducir la pérdida de información, ampliar la disponibilidad de consulta del negocio y optimizar la atención brindada a los clientes.
-
-\section{Justificación}
-
-El desarrollo e implementación del sistema web de gestión para la empresa Tecnofix se justifica al reunir y centralizar en una solo sistema la información operativa, técnica y administrativa que el taller requiere para atender, controlar y dar seguimiento a sus servicios de reparación y mantenimiento de equipos de Tecnologías de la Información (TI). Actualmente, el manejo de registros en libretas, hojas físicas y mensajes informales genera dispersión de datos, duplicidad de información, retrasos en las entregas y dificultad para verificar tanto los antecedentes de los dispositivos como el estado real de cada servicio. Al digitalizar estos procesos mediante una aplicación web desarrollada con Laravel y PHP 8.4 bajo el patrón arquitectónico Modelo-Vista-Controlador (MVC), se logra una estructura organizada, escalable y segura que resguarda las contraseñas mediante funciones hash y segmenta las responsabilidades mediante cinco perfiles definidos: Administrador, Recepción, Técnico, Almacén y Cliente.
-
-En el ámbito operativo, el sistema optimiza el flujo completo desde el ingreso hasta la entrega del dispositivo al generar folios únicos por orden de servicio, asociar el historial de clientes y equipos, y documentar mediante evidencias fotográficas y descriptivas tanto el estado físico del equipo principal como los accesorios o dispositivos adicionales entregados aparte. De igual forma, formaliza el registro de diagnósticos técnicos, cotizaciones, aprobación o rechazo por parte del cliente, control de urgencia para la entrega, pruebas finales y pólizas de garantía vinculadas a la orden original, reduciendo errores, reclamos y trabajos no autorizados.
-
-En el aspecto administrativo y de recursos, la plataforma fortalece el control financiero interno mediante el registro estructurado de anticipos aplicando la política general del 50\% antes de iniciar la reparación, salvo excepción autorizada por el Administrador, pagos parciales, saldos pendientes y descuentos por antigüedad o fidelidad. Paralelamente, el módulo de almacén permite administrar el catálogo de proveedores, herramientas y refacciones, controlando existencias mínimas, movimientos de entrada y salida, reservas vinculadas a órdenes y préstamos o devoluciones de herramientas al personal técnico. Finalmente, al contar con un portal web responsivo accesible desde distintos dispositivos, se amplía la disponibilidad de consulta del negocio y se mejora la experiencia de los clientes, quienes pueden revisar el avance de sus órdenes, cotizaciones, pagos, garantías y avisos internos sin depender únicamente de la atención presencial.
+Finalmente, la administración y el mantenimiento de la aplicación requieren conocimientos técnicos para realizar actualizaciones, revisar su funcionamiento y atender posibles incidencias relacionadas con el entorno de ejecución.

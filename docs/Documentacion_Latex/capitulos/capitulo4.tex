@@ -1,25 +1,90 @@
 \chapter{Resultados}
+\enlargethispage{2cm}
 
 \section{Presentación general de los resultados}
+
+El desarrollo produjo una aplicación web funcional que integra los procesos principales de recepción, diagnóstico, cotización, reparación, almacén, cobro, entrega y garantía en una sola plataforma. Tecnofix Solutions quedó operativo en un entorno local con Docker y en un entorno de producción publicado en Hostinger, utilizando Laravel, PHP 8.4 y MySQL. Asimismo, se implementó el control de acceso mediante cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente.
+
+Los resultados se organizaron de acuerdo con los módulos desarrollados y el flujo de atención del taller. Las interfaces muestran la información disponible para cada perfil, mientras que el backend conserva las relaciones entre clientes, equipos, órdenes, diagnósticos, cotizaciones, pagos, inventario y garantías.
 
 \section{Resultados de los módulos implementados}
 
 \subsection{Sitio público y autenticación}
 
+Se obtuvo un sitio público con información general del taller, servicios, horarios, contacto y opciones de acceso. El módulo permite registrar cuentas de Cliente, iniciar y cerrar sesión, recuperar contraseñas mediante mecanismos temporales y aplicar el control de sesiones.
+
+Las cuentas internas no se crean desde el portal público. El Administrador administra las cuentas de Recepción, Técnico y Almacén y asigna los perfiles correspondientes. La Figura~\ref{fig:acceso-sistema} presenta la interfaz de acceso y la Figura~\ref{fig:vista-publica} muestra el portal público.
+
 \subsection{Módulo de Administrador}
+
+El módulo Administrador dispone de una vista principal que concentra el estado de las órdenes y los accesos a gestión de usuarios, roles, catálogos y supervisión. Desde este perfil se pueden crear y administrar las cuentas internas, autorizar excepciones y consultar la operación general del taller. La Figura~\ref{fig:interfaz-admin} presenta su interfaz.
 
 \subsection{Módulo de Recepción}
 
-\subsection{Módulo de Técnico}
+El módulo de Recepción permite registrar clientes, equipos, accesorios, prioridad, condición física y evidencias fotográficas. Cada equipo recibido se relaciona con una orden de servicio que contiene un folio único y conserva la información necesaria para su seguimiento.
+
+Recepción consulta la antigüedad y el historial del cliente, da seguimiento a las órdenes y formaliza las entregas. Los pagos y comprobantes se registran dentro de las condiciones de liquidación antes de entregar el equipo. La Figura~\ref{fig:interfaz-recepcion} muestra el panel correspondiente.
+
+\subsection{Módulo Técnico}
+
+El módulo Técnico administra el flujo técnico de las órdenes asignadas. Permite registrar fallas, pruebas realizadas, observaciones y recomendaciones, así como crear cotizaciones versionadas. También se documentan avances, tareas, tiempos, incidencias, cambios de estado y pruebas finales.
+
+La implementación conserva la exclusividad de la atención asignada y evita que una reparación avance sin aceptación de cotización y anticipo conforme a las reglas establecidas. La Figura~\ref{fig:interfaz-tecnico} presenta la Cola Activa y el Banco Técnico.
 
 \subsection{Módulo de Almacén}
 
+El módulo de Almacén permite gestionar proveedores, refacciones, herramientas y existencias mínimas. También registra entradas, salidas, reservas vinculadas a órdenes, préstamos y devoluciones de herramientas.
+
+Las piezas reservadas se relacionan con las órdenes autorizadas y los movimientos modifican el inventario disponible. Las operaciones mantienen una referencia al usuario y a la orden o recurso que originó el movimiento. La interfaz correspondiente se muestra en la Figura~\ref{fig:interfaz-almacen}.
+
 \subsection{Módulo de Cliente}
+
+El módulo Cliente ofrece un portal privado para consultar el seguimiento de sus equipos, cotizaciones, pagos y garantías. El usuario puede responder una cotización y solicitar o consultar información asociada con sus propias órdenes.
+
+El control de propiedad impide el acceso a registros de otros clientes. La interfaz del perfil se presenta en la Figura~\ref{fig:interfaz-cliente}.
 
 \section{Resultados de la integración de los procesos}
 
+La integración reproduce el flujo principal del taller desde la recepción hasta la entrega. Una orden relaciona al cliente, el equipo, los accesorios, las evidencias, el técnico asignado, el diagnóstico, la cotización, los movimientos de almacén, los pagos, las pruebas finales, la entrega y la garantía.
+
+\begin{table}[H]
+\centering
+\caption{Integración de las etapas del proceso de atención}
+\label{tab:integracion-procesos}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.0cm}|}
+\hline
+\textbf{Etapa} & \textbf{Resultado obtenido} & \textbf{Actor principal} \\ \hline
+Recepción & Registro centralizado del cliente, equipo, accesorios, prioridad y evidencias. & Recepción \\ \hline
+Diagnóstico & Documentación de fallas, pruebas y recomendaciones técnicas. & Técnico \\ \hline
+Cotización & Creación y versionado de costos con respuesta del cliente. & Técnico / Cliente \\ \hline
+Pago inicial & Registro del anticipo y autorización de la reparación. & Recepción / Administrador \\ \hline
+Reparación & Asignación técnica, registro de tareas, incidencias y recursos utilizados. & Técnico / Almacén \\ \hline
+Prueba final & Validación técnica antes de habilitar la entrega. & Técnico \\ \hline
+Entrega & Confirmación de liquidación, comprobante y garantía vinculada. & Recepción / Cliente \\ \hline
+\end{tabularx}
+\end{table}
+
+La Figura~\ref{fig:flujo-trabajo} representa esta integración y facilita verificar las dependencias entre las actividades.
+
 \section{Resultados de las pruebas del sistema}
+
+El proyecto dispone de pruebas automatizadas con Pest y PHPUnit, configuradas con SQLite en memoria para evitar depender de los datos operativos. Las pruebas cubren autenticación, registro público, órdenes de servicio, cotizaciones, diagnósticos, reparaciones, inventario, herramientas, pagos, descuentos, notificaciones, bitácora y operaciones de usuarios.
+
+Las pruebas funcionales y de servicios verifican las reglas de anticipo, aceptación de cotizaciones, impedimento de entrega con saldo pendiente, liquidación y asignación del rol Cliente. Las pruebas de acceso comprobaron la separación entre perfiles y la propiedad de los recursos consultados por el Cliente.
+
+La ejecución final permitió validar los módulos principales y el registro público. Las pruebas se complementaron con comprobaciones manuales del navegador, la navegación por perfiles, la carga de interfaces y el despliegue en Docker y Hostinger.
 
 \section{Resultados del control de acceso y seguridad}
 
+El control de acceso se implementó mediante autenticación, hashes de contraseña, protección CSRF, validación de datos y middleware de autorización. Las rutas sensibles verifican el perfil autorizado antes de ejecutar una operación.
+
+El sistema aplica restricciones por rol y por propiedad de recursos. El Cliente consulta únicamente sus propias órdenes y comprobantes; los perfiles internos acceden a las funciones correspondientes a su responsabilidad.
+
 \section{Resultados del entorno de ejecución}
+
+El entorno local utiliza Docker Compose para ejecutar Nginx, PHP-FPM, Laravel y MySQL 8.4. Esta configuración permite reproducir el entorno de desarrollo y conservar los datos mediante volúmenes. Las Figuras~\ref{fig:docker-contenedores-local} y~\ref{fig:docker-despliegue-local} muestran los contenedores activos y el funcionamiento local.
+
+El entorno de producción se publicó en Hostinger con una configuración compatible de PHP, variables de entorno, directorio público y base de datos MySQL. La Figura~\ref{fig:verificacion-version-publicada} muestra el portal público utilizado para verificar la versión publicada en \texttt{tecnofix.online}.

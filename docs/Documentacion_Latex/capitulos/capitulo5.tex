@@ -1,39 +1,88 @@
 \chapter{Conclusiones y recomendaciones}
+\enlargethispage{10cm}
 
 \section{Conclusiones generales}
 
 \subsection*{Problemática atendida}
 
+La investigación confirmó que Tecnofix presentaba dificultades derivadas del manejo manual y disperso de clientes, equipos, órdenes, accesorios, cotizaciones, pagos, inventario y garantías. Los registros físicos y las comunicaciones informales dificultaban consultar el historial, conocer el estado de las reparaciones y evitar duplicidad o pérdida de información.
+
 \subsection*{Solución desarrollada}
+
+Se desarrolló una aplicación web basada en Laravel y PHP 8.4 bajo el patrón Modelo-Vista-Controlador. La solución utiliza una base de datos MySQL, interfaces Blade adaptables, Docker en el entorno local y Hostinger en el entorno de producción.
+
+La aplicación integra cinco perfiles y los módulos de usuarios, clientes, equipos, órdenes, diagnósticos, cotizaciones, reparaciones, almacén, pagos, entregas, garantías y notificaciones. El flujo implementado permite registrar evidencias, versionar cotizaciones, aprobar servicios, controlar anticipos y saldos, reservar refacciones y vincular las garantías con la orden original.
 
 \subsection*{Beneficios obtenidos}
 
+El principal beneficio fue la sustitución de registros dispersos por una base de datos centralizada. La organización de la información reduce búsquedas manuales, mejora la consulta de estados y conserva el historial operativo de cada servicio.
+
+Los clientes pueden consultar sus órdenes y documentos desde el portal privado. El personal dispone de vistas diferenciadas según su responsabilidad y el Administrador puede supervisar usuarios y operaciones generales.
+
 \subsection*{Importancia de la integración de los módulos}
+
+Los módulos no funcionan como secciones aisladas, sino como partes del proceso de atención de una orden. La integración permite que una operación conserve su contexto en diagnóstico, cotización, reparación, almacén, pago y entrega.
 
 \section{Cumplimiento de los objetivos}
 
 \subsection*{Evaluación del objetivo general}
 
+Se cumplió el objetivo general al desarrollar un sistema web para centralizar la gestión del taller Tecnofix. El sistema organiza clientes, equipos, órdenes, inventario, pagos y garantías y proporciona control de acceso a los cinco perfiles definidos.
+
 \subsection*{Evaluación de los objetivos específicos}
+
+\begin{enumerate}
+    \item El análisis identificó los procesos operativos desde la recepción hasta la entrega y permitió definir los perfiles y requerimientos.
+    \item El diseño estableció la arquitectura MVC, el modelo relacional, las interfaces por rol y los controles de autorización.
+    \item La implementación integró los módulos funcionales y el portal responsivo para personal y clientes.
+    \item Las pruebas automatizadas y manuales verificaron las reglas principales, los perfiles y el funcionamiento de los módulos.
+    \item El despliegue local con Docker y la publicación en Hostinger hicieron disponible el sistema en dos entornos.
+\end{enumerate}
 
 \subsection*{Resultados alcanzados}
 
+Los resultados alcanzados incluyen el registro de órdenes, cotizaciones versionadas, respuestas del cliente, asignación técnica, movimientos de almacén, pagos, entregas y garantías. También se lograron la trazabilidad de acciones y el control de acceso por perfil.
+
+Las evidencias documentadas muestran las interfaces principales, el flujo de trabajo, la arquitectura, los contenedores Docker y el portal publicado.
+
 \section{Limitaciones identificadas}
 
-\subsection*{Funcionalidades pendientes}
+\subsection*{Consideraciones sobre funcionalidades futuras}
 
-\subsection*{Aspectos técnicos que requieren mejoras}
+El sistema puede ampliarse con recordatorios automáticos de entrega, reportes analíticos avanzados y mayores opciones de segmentación de datos. Estas mejoras deben preservar el control por perfil y la trazabilidad existente.
+
+\subsection*{Aspectos técnicos considerados}
+
+Las pruebas deben mantenerse como parte del ciclo de desarrollo después de futuras modificaciones. Los respaldos, variables de entorno y permisos del servidor requieren una revisión periódica.
+
+El diagnóstico depende del criterio del personal técnico y no incorpora telemetría automatizada. Los pagos son registros internos y no sustituyen pasarelas bancarias ni comprobantes fiscales digitales.
 
 \subsection*{Limitaciones del entorno de ejecución}
 
-\subsection*{Funcionalidades que no se alcanzaron a implementar}
+La disponibilidad depende de la conexión a red y de la continuidad del servidor de Hostinger. Una interrupción impide registrar o consultar información hasta restablecer la conectividad.
+
+El proyecto no mide formalmente cambios a largo plazo en tiempos de reparación o satisfacción del cliente.
+
+\subsection*{Alcance final implementado}
+
+El alcance final incluye administración de usuarios, recepción, diagnóstico, cotizaciones, reparaciones, almacén, pagos, entregas, garantías y consulta del cliente. No incluye punto de venta, CFDI, pasarelas de pago, compras automatizadas ni operación sin conexión.
 
 \section{Recomendaciones y trabajos futuros}
 
 \subsection{Mejoras de infraestructura}
 
+Se recomienda implementar respaldos automáticos con documentación del procedimiento de restauración y realizar pruebas periódicas de recuperación. También conviene configurar monitoreo de disponibilidad, registros de servidor y alertas ante fallos.
+
 \subsection{Mejoras funcionales}
+
+Es conveniente incorporar reportes avanzados sobre tiempos de reparación, antigüedad de clientes, rotación de refacciones y cumplimiento de entregas. También se puede ampliar la administración de notificaciones y documentar el envío de avisos.
 
 \subsection{Mejoras de seguridad}
 
+Se recomienda aplicar auditorías periódicas de roles y rutas, revisar el registro de acciones sensibles y mantener actualizadas las dependencias. También conviene establecer políticas de contraseñas, vigencia de sesiones y revisión de accesos.
+
 \subsection{Mantenimiento y actualización del sistema}
+
+El mantenimiento debe incluir migraciones controladas, pruebas antes de publicar cambios y respaldo previo de la base de datos. El equipo debe registrar las modificaciones en Git y GitHub y documentar las versiones desplegadas.
+
+Este proceso facilita conservar la compatibilidad entre el entorno local y Hostinger, corregir errores y preparar futuras ampliaciones sin afectar los datos ni las responsabilidades de los perfiles.

@@ -35,6 +35,7 @@
 \usepackage{xurl}
 
 \usepackage{textcomp}
+\raggedbottom
 
 \usepackage[backend=biber,style=ieee, sorting=none, style=numeric]{biblatex}
 \bibliography{Referencias}
@@ -106,14 +107,14 @@
 
 \begin{titlepage}
 \noindent
-\begin{minipage}[l]{3.5cm}
+\begin{minipage}[l]{3.0cm}
 \begin{center}
-\includegraphics[width=5cm,height=22.0cm]{imagenes/Logo.jpeg}
+\includegraphics[width=3.0cm,height=22.0cm]{imagenes/Logo.jpeg}
 \end{center}
 \end{minipage}
 \hspace{0.3cm}
 \vspace*{-3.0cm}
-\begin{minipage}[r]{13.0cm}
+\begin{minipage}[r]{11.8cm}
 \begin{center}
 \textbf{\Large{UNIVERSIDAD POLITÉCNICA DE TEXCOCO}}\\
 \vspace*{2.0cm}
@@ -134,7 +135,7 @@
 \vspace*{0.5cm}
 \textbf{Mtro(a).}\\
 \vspace*{1.5cm}
-TEXCOCO, EDO. MÉX. \hspace{3cm} ENERO 2027
+TEXCOCO, EDO. MÉX. \hfill ENERO 2027
 \end{center}
 \end{minipage}
 \end{titlepage}
@@ -145,7 +146,7 @@ TEXCOCO, EDO. MÉX. \hspace{3cm} ENERO 2027
 \newpage
 \input{capitulos/_agradecimientos}
 \newpage
-%\input{capitulos/_dedicatoria}
+\input{capitulos/_dedicatoria}
 \newpage
 \input{capitulos/_resumen}\addcontentsline{toc}{chapter}{Resumen}
 \newpage
@@ -170,6 +171,21 @@ TEXCOCO, EDO. MÉX. \hspace{3cm} ENERO 2027
 \pagenumbering{arabic} \setcounter{page}{1} % Números arábigos para el contenido principal
 
 
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+
+La administración de un taller de reparación de equipos de Tecnologías de la Información (TI) requiere coordinar diferentes actividades relacionadas con la recepción de dispositivos, el registro de clientes, los diagnósticos, las cotizaciones, las reparaciones, el control de refacciones, los pagos y la entrega de los equipos. Cada una de estas actividades genera información que debe organizarse adecuadamente para facilitar el seguimiento de los servicios y la consulta de sus antecedentes.
+
+En TecnoFix Solutions, la gestión de estas actividades presenta dificultades relacionadas con la dispersión de los registros, el seguimiento de las órdenes de servicio y la consulta del historial de los clientes y sus equipos. Además, el control de cotizaciones, pagos, refacciones y herramientas requiere mantener información organizada que permita coordinar las actividades administrativas y técnicas del taller.
+
+Ante esta situación, se desarrolló un sistema web para apoyar la administración de TecnoFix Solutions mediante la centralización de la información y la organización de sus procesos de atención. La aplicación contempla cinco perfiles de usuario: Administrador, Recepción, Técnico, Almacén y Cliente, con funciones y permisos establecidos de acuerdo con las responsabilidades de cada uno.
+
+El sistema fue desarrollado con Laravel 13 y PHP 8.4, utilizando MySQL como sistema gestor de bases de datos y el patrón arquitectónico Modelo-Vista-Controlador (MVC). Para la organización de las actividades se empleó Scrum, con apoyo de un tablero Kanban, mientras que Git y GitHub se utilizaron para el control de versiones y la colaboración entre los integrantes del equipo. El entorno local se configuró mediante Docker Compose y la versión de producción se desplegó en Hostinger.
+
+La presente memoria se encuentra organizada en cinco capítulos. El Capítulo 1 presenta los antecedentes, el planteamiento del problema, la justificación, los objetivos, los usuarios beneficiados, el alcance y las limitaciones del proyecto. El Capítulo 2 desarrolla el estado del arte y los fundamentos teóricos relacionados con los sistemas de información, la gestión de talleres, el desarrollo web, las metodologías ágiles, la arquitectura MVC, las bases de datos, la seguridad informática, el control de versiones, Docker y los servicios de alojamiento.
+
+El Capítulo 3 describe el desarrollo del sistema, desde la organización del proyecto y el análisis de requerimientos hasta el diseño, la implementación, la verificación del funcionamiento y el despliegue. El Capítulo 4 presenta los resultados obtenidos mediante las funciones implementadas y sus evidencias. Finalmente, el Capítulo 5 expone las conclusiones, el cumplimiento de los objetivos, las limitaciones identificadas y las recomendaciones para futuras mejoras.
+
 \include{capitulos/capitulo1}
 \include{capitulos/capitulo2}
 \include{capitulos/capitulo3}
@@ -181,6 +197,20 @@ TEXCOCO, EDO. MÉX. \hspace{3cm} ENERO 2027
 
 
 \printbibliography[title={Referencias}]
+
+\chapter*{Anexos}
+\addcontentsline{toc}{chapter}{Anexos}
+
+\section*{Anexo A. Evidencia del acta constitutiva del proyecto}
+\phantomsection
+\label{anexo:acta-constitutiva}
+\addcontentsline{toc}{section}{Anexo A. Evidencia del acta constitutiva del proyecto}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.24\textwidth]{imagenes/evidencias/qr-acta-constitutiva.png}
+    \caption{Código QR para consultar el acta constitutiva del proyecto.}
+\end{figure}
 
 \end{document}
 
