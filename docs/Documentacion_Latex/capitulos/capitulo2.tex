@@ -546,248 +546,622 @@ En el desarrollo de proyectos de software, esta combinación permite mantener un
 
 \section{Arquitectura de software y patrón MVC}
 
-La arquitectura de software constituye el mapa fundamental que describe la estructura organizativa de un sistema computacional, definiendo sus módulos componentes, las propiedades visibles de los mismos y las relaciones e interfaces que permiten su interacción armónica. Lejos de constituir un aspecto puramente estético o secundario, las decisiones arquitectónicas condicionan profundamente la estabilidad, la capacidad de crecimiento, la seguridad y el costo de mantenimiento de un proyecto de software a mediano y largo plazo.
+La arquitectura de software establece la organización general de los componentes que conforman una aplicación, así como las relaciones y los mecanismos de comunicación entre ellos. Su propósito es definir una estructura que permita desarrollar, mantener y modificar el sistema de manera organizada, considerando tanto sus funcionalidades como los requisitos de calidad.
 
-Una arquitectura de software cuidadosamente concebida actúa como un andamio que guía a los desarrolladores durante la construcción del sistema, evitando que el código de la aplicación se vuelva caótico y difícil de interpretar. En un sistema de gestión empresarial, una sólida arquitectura asegura que la lógica de negocio se conserve aislada de la capa visual y de la tecnología de base de datos elegida, protegiendo la inversión de desarrollo ante futuras evoluciones tecnológicas.
+Durante el desarrollo de aplicaciones web, la arquitectura permite establecer cómo se distribuyen las responsabilidades relacionadas con la presentación de información, el procesamiento de solicitudes y la administración de los datos. Una organización adecuada facilita la comprensión del funcionamiento del sistema y permite que sus componentes trabajen de manera coordinada.
+
+Entre los patrones utilizados para organizar aplicaciones se encuentra el Modelo-Vista-Controlador (MVC), el cual divide las responsabilidades principales en tres componentes: Modelo, Vista y Controlador. Esta separación permite mantener organizada la lógica de la aplicación y facilita las actividades de mantenimiento y modificación del software~\cite{sei_software_arch, mdn_mvc}.
 
 \subsection{Arquitectura de software}
 
-La arquitectura de software describe cómo se organizan los componentes de una aplicación y cómo se relacionan entre sí. Estas decisiones ayudan a atender las funciones del sistema y a facilitar su mantenimiento.
+La arquitectura de software se refiere a la estructura fundamental de un sistema, definida mediante sus componentes, las relaciones entre ellos y los principios que orientan su diseño y evolución. Permite establecer cómo se organiza una aplicación y de qué manera interactúan sus diferentes elementos para cumplir con los objetivos establecidos~\cite{sei_software_arch}.
 
-En este proyecto, Laravel organiza las rutas, los modelos, los servicios y las vistas que participan en las funciones del taller. Los cambios pueden requerir ajustes en más de un componente, según la operación.
+Durante el diseño de un sistema, la arquitectura permite identificar los módulos que lo conforman, las responsabilidades que corresponden a cada uno y las relaciones necesarias para intercambiar información. Estas decisiones influyen en la manera en que se desarrolla, prueba, mantiene y amplía una aplicación.
+
+Entre los aspectos que se consideran al definir una arquitectura de software se encuentran:
+
+\begin{itemize}
+    \item \textbf{Organización de componentes:} establece cómo se distribuyen los elementos que conforman el sistema y qué funciones desempeña cada uno.
+    \item \textbf{Relaciones e interacciones:} define la manera en que los componentes se comunican y comparten información para realizar las operaciones.
+    \item \textbf{Separación de responsabilidades:} permite distribuir las funciones para evitar que diferentes componentes realicen tareas que no les corresponden.
+    \item \textbf{Mantenibilidad:} considera la facilidad con la que pueden corregirse errores, realizar modificaciones y actualizar los componentes.
+    \item \textbf{Escalabilidad:} contempla la posibilidad de ampliar las funcionalidades o los recursos del sistema cuando aumentan las necesidades.
+    \item \textbf{Seguridad:} considera los mecanismos necesarios para proteger la información y controlar las operaciones que pueden realizar los usuarios.
+\end{itemize}
+
+La arquitectura debe seleccionarse de acuerdo con las características del proyecto, sus requisitos y los recursos disponibles. No existe una estructura única que resulte adecuada para todas las aplicaciones, por lo que es necesario considerar la complejidad del sistema y la manera en que se relacionan sus procesos.
+
+En el desarrollo de aplicaciones web, una arquitectura bien definida permite organizar las funciones de presentación, procesamiento y acceso a los datos. Esta organización facilita la comprensión del sistema y proporciona una base para aplicar patrones de diseño que permitan mantener una estructura clara durante su desarrollo~\cite{sei_software_arch}.
 
 \subsection{Modelo-Vista-Controlador}
 
-El patrón Modelo-Vista-Controlador (MVC) separa una aplicación en tres partes. El Modelo trabaja con los datos, la Vista presenta la información y el Controlador coordina las solicitudes del usuario~\cite{laravel_doc}.
+El Modelo-Vista-Controlador, conocido como MVC por sus siglas en inglés (\textit{Model-View-Controller}), es un patrón de diseño utilizado para organizar aplicaciones mediante la separación de tres componentes principales: el Modelo, la Vista y el Controlador.
 
-Laravel utiliza componentes de este patrón. Por ejemplo, al consultar una orden, el sistema obtiene los datos necesarios y los muestra en una vista Blade en el navegador.
+Su propósito es distribuir las responsabilidades relacionadas con los datos, la presentación de la información y el procesamiento de las solicitudes. De esta manera, cada componente cumple una función específica y se relaciona con los demás para atender las operaciones solicitadas por los usuarios~\cite{mdn_mvc}.
+
+Los tres componentes de MVC se describen a continuación:
+
+\noindent\textbf{Modelo (Model)}
+
+El Modelo representa los datos y las reglas relacionadas con la información que administra la aplicación. Se encarga de establecer cómo se organiza y manipula la información, así como de realizar las operaciones necesarias para consultar, registrar, actualizar o eliminar datos.
+
+En una aplicación web, el Modelo puede representar entidades como clientes, productos, usuarios u órdenes de servicio. También puede establecer relaciones entre los registros y aplicar reglas relacionadas con su funcionamiento.
+
+\noindent\textbf{Vista (View)}
+
+La Vista corresponde a la parte encargada de presentar la información al usuario. Contiene los elementos que conforman la interfaz, como formularios, tablas, botones, menús y otros componentes visuales.
+
+Su responsabilidad principal es mostrar los datos proporcionados por la aplicación y permitir que el usuario interactúe con las funcionalidades disponibles. La Vista no debe concentrar las operaciones principales de procesamiento de información, ya que estas corresponden a otros componentes del patrón.
+
+\noindent\textbf{Controlador (Controller)}
+
+El Controlador se encarga de recibir y procesar las solicitudes realizadas por los usuarios. Actúa como intermediario entre la Vista y el Modelo, determina qué operaciones deben ejecutarse y coordina la obtención o modificación de los datos necesarios.
+
+Por ejemplo, cuando un usuario registra un nuevo cliente, el Controlador recibe la información enviada desde un formulario, solicita su validación y coordina el almacenamiento de los datos mediante el Modelo. Posteriormente, puede devolver una respuesta o mostrar una Vista con el resultado de la operación.
+
+\noindent\textbf{Funcionamiento del patrón MVC}
+
+El funcionamiento general del patrón MVC puede describirse mediante una secuencia de interacción entre sus componentes:
+
+\begin{enumerate}
+    \item El usuario realiza una acción desde la interfaz de la aplicación.
+    \item La solicitud es recibida por el Controlador correspondiente.
+    \item El Controlador determina la operación que debe realizarse y se comunica con el Modelo cuando necesita consultar o modificar información.
+    \item El Modelo procesa la operación y devuelve los datos o el resultado correspondiente.
+    \item El Controlador selecciona la Vista adecuada y proporciona la información necesaria.
+    \item La Vista presenta el resultado al usuario.
+\end{enumerate}
+
+Esta interacción permite distribuir las responsabilidades de la aplicación y mantener una estructura organizada. La separación entre los componentes también facilita que las modificaciones en la presentación no requieran necesariamente cambiar las operaciones relacionadas con los datos~\cite{mdn_mvc}.
+
+En el desarrollo web, el patrón MVC es utilizado por diferentes frameworks para organizar los elementos de una aplicación. Laravel, por ejemplo, proporciona mecanismos para trabajar con modelos, vistas y controladores, además de herramientas para administrar las solicitudes y las rutas que permiten acceder a las funcionalidades del sistema~\cite{laravel_lifecycle}.
 
 \subsection{Separación de responsabilidades y ventajas}
 
-La separación de responsabilidades consiste en organizar el código para que cada componente atienda una función concreta. Así, las consultas de datos, las reglas de operación y la presentación de las pantallas pueden mantenerse en componentes distintos.
+La separación de responsabilidades consiste en distribuir las funciones de una aplicación entre componentes que realizan tareas específicas. Este principio busca evitar que toda la lógica del sistema se concentre en un solo elemento, lo que permite organizar el código y facilitar su comprensión.
 
-Esta organización facilita encontrar el código relacionado con una función. Un cambio en una pantalla puede requerir también ajustes en las rutas o en la lógica que procesa sus datos.
+En el patrón MVC, esta separación se consigue asignando al Modelo las responsabilidades relacionadas con los datos, a la Vista las relacionadas con la presentación y al Controlador las relacionadas con el procesamiento y la coordinación de las solicitudes.
 
-MVC separa la gestión de datos, la presentación y la atención de las solicitudes. En este proyecto, Laravel usa modelos, vistas Blade y controladores; algunas operaciones también se definen directamente en las rutas~\cite{laravel_doc}.
+Mantener esta distribución permite que los componentes puedan modificarse de manera más organizada. Por ejemplo, un cambio en la apariencia de un formulario puede realizarse en la Vista sin tener que modificar necesariamente la lógica utilizada para registrar la información.
 
-Esta separación organiza el código y facilita localizar las partes que atienden cada función. No garantiza por sí sola el rendimiento ni la ausencia de errores; estos aspectos dependen del código y de las pruebas realizadas.
+Entre las principales ventajas de la separación de responsabilidades se encuentran:
+
+\begin{itemize}
+    \item \textbf{Organización del código:} permite distribuir las funciones de acuerdo con la responsabilidad de cada componente.
+    \item \textbf{Facilidad de mantenimiento:} facilita localizar las partes de la aplicación que requieren modificaciones o correcciones.
+    \item \textbf{Reutilización de componentes:} permite aprovechar elementos existentes en diferentes partes del sistema cuando sus funciones lo permiten.
+    \item \textbf{Facilidad de pruebas:} ayuda a evaluar componentes y comportamientos específicos sin depender de toda la aplicación.
+    \item \textbf{Trabajo organizado:} permite distribuir actividades de desarrollo entre diferentes integrantes del equipo, manteniendo responsabilidades definidas.
+    \item \textbf{Posibilidad de ampliación:} facilita incorporar nuevas funcionalidades sin modificar innecesariamente los componentes existentes.
+\end{itemize}
+
+En los frameworks que implementan MVC, esta separación proporciona una estructura que ayuda a mantener el código organizado conforme aumenta la complejidad de la aplicación. Asimismo, facilita identificar dónde deben realizarse los cambios cuando se agregan funcionalidades o se corrigen errores~\cite{mdn_mvc, laravel_lifecycle}.
+
+Por lo tanto, la separación de responsabilidades representa un principio importante para el desarrollo de aplicaciones web, debido a que contribuye a mantener una estructura comprensible y facilita las actividades de desarrollo, mantenimiento y evolución del software.
 
 \section{Tecnologías de desarrollo web}
 
-Una aplicación web combina lenguajes y herramientas para presentar información, procesar solicitudes y guardar datos. En este proyecto se utilizan tecnologías para el navegador, Laravel y PHP en el servidor, y una base de datos relacional.
+El desarrollo de aplicaciones web requiere utilizar diferentes tecnologías que permitan estructurar el contenido, establecer su presentación visual, incorporar funciones interactivas y procesar la información en el servidor. Cada tecnología cumple una función específica y, al trabajar de manera conjunta, permite construir aplicaciones que responden a las necesidades de los usuarios.
 
-En el presente proyecto se ha seleccionado un conjunto de tecnologías de amplia adopción en la industria de las tecnologías de la información, combinando lenguajes estándar de la web con el ecosistema de desarrollo estructurado que ofrece el lenguaje PHP y su framework líder, Laravel. A continuación, se detallan las características y el rol de cada una de estas herramientas.
+Entre las tecnologías más utilizadas se encuentran HTML, CSS y JavaScript, que permiten desarrollar la interfaz de una aplicación web, así como PHP, que facilita el procesamiento de información en el servidor. Asimismo, existen herramientas y frameworks que permiten organizar el desarrollo, reutilizar componentes y administrar las dependencias de un proyecto.
+
+En este apartado se describen las principales tecnologías relacionadas con el desarrollo web, considerando su funcionamiento y su utilidad en la construcción de aplicaciones. También se abordan PHP y Laravel como parte de las herramientas utilizadas para desarrollar sistemas dinámicos, así como Composer para la administración de bibliotecas y dependencias~\cite{mdn_html_es, mdn_css_es}.
 
 \subsection{HTML5 y formularios}
 
-HTML5 (\textit{HyperText Markup Language}, en su quinta versión) constituye el lenguaje estándar de marcado utilizado universalmente para estructurar y organizar el contenido de los documentos que se publican en la web. Mediante una jerarquía clara de etiquetas, elementos y atributos, HTML5 permite definir el significado semántico de cada parte de una página web, distinguiendo encabezados, párrafos, tablas de datos, formularios interactivos y contenedores estructurales~\cite{mdn_web_dev}.
+HTML (\textit{HyperText Markup Language}), conocido como lenguaje de marcado de hipertexto, es el estándar utilizado para estructurar el contenido de las páginas web. Mediante sus elementos y etiquetas permite organizar textos, encabezados, párrafos, imágenes, enlaces, tablas, listas y otros componentes que forman parte de un documento web.
 
-La semántica enriquecida de HTML5 aporta ventajas decisivas en términos de accesibilidad y claridad en la interpretación del contenido por parte de navegadores y herramientas de asistencia. En el sistema de gestión del taller, este estándar se emplea para modelar formularios limpios y accesibles que guían al personal en la captura de información de clientes, el registro de fallas de equipos y la consulta organizada de expedientes de servicio.
+HTML proporciona una estructura semántica que permite identificar la función de los diferentes elementos de una página. Por ejemplo, las etiquetas de encabezado permiten establecer títulos y subtítulos, mientras que los elementos destinados a la navegación, el contenido principal y el pie de página ayudan a organizar el documento.
 
-Un formulario HTML es un componente de una página web que permite capturar y enviar datos del usuario al servidor. Se define mediante el elemento \texttt{form}, que agrupa controles como campos de texto, selectores, casillas de verificación y botones. Sus atributos principales son \texttt{action}, que indica la URL destinataria de los datos, y \texttt{method}, que define el método HTTP utilizado para enviarlos. Cada control debe contar con un atributo \texttt{name} para que su valor pueda identificarse en la solicitud.
+HTML5 es la denominación común de una etapa importante en la evolución de HTML, que incorporó elementos semánticos, mejoras en los formularios y nuevas capacidades para trabajar con contenido multimedia. Actualmente, HTML continúa evolucionando como un estándar web, por lo que HTML5 se utiliza principalmente para hacer referencia a estas características y a su desarrollo moderno~\cite{mdn_html_es}.
 
-En la interfaz del taller, los formularios se utilizan para iniciar sesión, registrar clientes y equipos, documentar diagnósticos, preparar cotizaciones, capturar pagos y actualizar información del inventario. Las vistas Blade combinan HTML con las directivas de Laravel, como \texttt{@csrf} para incluir el token contra falsificación de solicitudes y \texttt{@method} para indicar métodos de actualización o eliminación. El servidor valida nuevamente los datos antes de procesarlos, pues la validación del navegador por sí sola no es suficiente para proteger la aplicación.
+Entre los elementos utilizados para estructurar documentos HTML se encuentran:
+
+\begin{itemize}
+    \item \textbf{Encabezados:} permiten establecer títulos y subtítulos mediante los elementos correspondientes.
+    \item \textbf{Párrafos:} organizan el contenido textual.
+    \item \textbf{Enlaces:} permiten navegar hacia otras páginas o recursos.
+    \item \textbf{Imágenes:} incorporan contenido visual al documento.
+    \item \textbf{Tablas:} permiten presentar información organizada en filas y columnas.
+    \item \textbf{Elementos semánticos:} identifican secciones como la cabecera, la navegación, el contenido principal y el pie de página.
+\end{itemize}
+
+Una de las características importantes de HTML es la posibilidad de crear formularios para recopilar información proporcionada por los usuarios. Estos formularios se utilizan en diferentes aplicaciones para registrar datos, iniciar sesiones, realizar búsquedas y enviar solicitudes al servidor.
+
+Los formularios se construyen principalmente mediante el elemento \texttt{form} y controles como \texttt{input}, \texttt{label}, \texttt{select}, \texttt{textarea} y \texttt{button}. Cada uno cumple una función específica para solicitar, identificar y enviar información~\cite{mdn_html_es}.
+
+Entre los principales controles de formulario se encuentran:
+
+\begin{itemize}
+    \item \textbf{Input:} permite introducir diferentes tipos de datos, como texto, números, fechas, correos electrónicos y contraseñas.
+    \item \textbf{Label:} proporciona una descripción para identificar la información que debe introducirse en un campo.
+    \item \textbf{Select:} permite seleccionar una opción dentro de una lista desplegable.
+    \item \textbf{Textarea:} permite introducir textos de varias líneas.
+    \item \textbf{Button:} permite ejecutar acciones o enviar la información de un formulario.
+\end{itemize}
+
+Los formularios también pueden incorporar atributos que facilitan la validación inicial de los datos, como \texttt{required}, \texttt{minlength}, \texttt{maxlength} y \texttt{type}. Estas características ayudan a identificar campos obligatorios y formatos incorrectos antes de enviar la información. Sin embargo, la validación del navegador no sustituye las comprobaciones que deben realizarse en el servidor~\cite{mdn_html_es}.
+
+En un sistema de gestión, los formularios permiten recopilar información necesaria para realizar diferentes operaciones. Por ejemplo, pueden utilizarse para registrar clientes, capturar los datos de los equipos recibidos, documentar diagnósticos y consultar información relacionada con las órdenes de servicio.
 
 \subsection{CSS3}
 
-CSS3 (\textit{Cascading Style Sheets}, versión 3) es el lenguaje de diseño visual empleado para especificar la apariencia gráfica, el formateo tipográfico, la paleta cromática y la distribución espacial de los documentos construidos con HTML. Gracias a CSS3, es posible separar totalmente la estructura del documento de su estilo visual, permitiendo modificar radicalmente la estética del sistema sin alterar la jerarquía de los datos subyacentes~\cite{mdn_web_dev}.
+CSS (\textit{Cascading Style Sheets}), conocido como hojas de estilo en cascada, es un lenguaje utilizado para definir la presentación visual de los documentos HTML. Su función principal es establecer cómo deben mostrarse los elementos de una página web, permitiendo modificar características como los colores, las fuentes, los tamaños, los márgenes, los espacios y la distribución del contenido~\cite{mdn_css_es}.
 
-Las hojas de estilo determinan la apariencia de las páginas. El proyecto utiliza Tailwind CSS para definir colores, tamaños, espacios y la disposición de las vistas.
+La utilización de CSS permite separar la estructura de un documento de su presentación visual. De esta manera, HTML define los elementos y su significado, mientras que CSS establece su apariencia. Esta separación facilita realizar modificaciones en el diseño sin necesidad de cambiar continuamente la estructura del contenido.
+
+Una regla CSS está formada por un selector y un conjunto de declaraciones. El selector identifica los elementos a los que se aplicarán los estilos, mientras que las declaraciones especifican las propiedades y los valores que determinan su apariencia.
+
+Entre las principales características que pueden controlarse mediante CSS se encuentran:
+
+\begin{itemize}
+    \item \textbf{Colores:} permiten establecer el color del texto, los fondos y los bordes.
+    \item \textbf{Tipografía:} permite modificar el tipo de letra, el tamaño, el grosor y el estilo del texto.
+    \item \textbf{Espaciado:} permite definir márgenes y espacios internos entre los elementos.
+    \item \textbf{Dimensiones:} establece el ancho y alto de los componentes.
+    \item \textbf{Distribución:} permite organizar los elementos mediante diferentes modelos de diseño, como Flexbox y Grid.
+    \item \textbf{Efectos visuales:} permite incorporar bordes, sombras, transiciones y animaciones.
+\end{itemize}
+
+El término CSS3 se utiliza comúnmente para hacer referencia a la evolución de CSS y a sus características modernas. Sin embargo, las especificaciones actuales se desarrollan mediante módulos independientes, en lugar de constituir una única versión general denominada CSS4~\cite{mdn_css_es}.
+
+CSS resulta importante para desarrollar interfaces organizadas y visualmente consistentes. Su utilización permite establecer estilos comunes para diferentes secciones de una aplicación, mantener una apariencia uniforme y facilitar la adaptación de los elementos a distintas dimensiones de pantalla.
+
+En los sistemas web, estas características permiten mejorar la presentación de formularios, tablas, menús, paneles administrativos y otros componentes utilizados durante la interacción con los usuarios.
 
 \subsection{JavaScript}
 
-JavaScript permite agregar interacciones a las páginas web desde el navegador.
+JavaScript es un lenguaje de programación utilizado principalmente para incorporar comportamiento dinámico e interactividad en las páginas web. A diferencia de HTML, que establece la estructura del contenido, y CSS, que define su presentación, JavaScript permite ejecutar instrucciones como respuesta a las acciones realizadas por los usuarios.
 
-En este proyecto se utiliza Alpine.js para algunas interacciones de la interfaz. Las reglas de negocio y la validación principal se ejecutan en el servidor.
+Este lenguaje puede ejecutarse directamente en el navegador y trabajar con los elementos de una página mediante el Modelo de Objetos del Documento (DOM). Esto permite modificar el contenido, actualizar elementos visuales, responder a eventos y controlar determinadas interacciones sin necesidad de recargar completamente el documento~\cite{mdn_js_es}.
+
+Entre las principales características de JavaScript se encuentran:
+
+\begin{itemize}
+    \item \textbf{Interactividad:} permite responder a acciones como clics, selecciones y escritura en campos de formulario.
+    \item \textbf{Manipulación del DOM:} facilita modificar elementos, atributos y contenido de una página.
+    \item \textbf{Validación de formularios:} permite realizar comprobaciones iniciales sobre los datos ingresados por los usuarios.
+    \item \textbf{Eventos:} permite ejecutar funciones cuando ocurre una acción, como presionar un botón o modificar el contenido de un campo.
+    \item \textbf{Comunicación asíncrona:} permite realizar solicitudes al servidor y actualizar determinadas partes de una página sin recargarla por completo.
+\end{itemize}
+
+JavaScript también puede utilizarse fuera del navegador mediante entornos de ejecución como Node.js, aunque su utilización en el desarrollo web del lado del cliente continúa siendo una de sus aplicaciones principales~\cite{mdn_js_es}.
+
+En los sistemas de gestión, JavaScript puede utilizarse para mejorar la interacción con los formularios, mostrar mensajes de confirmación, actualizar elementos de una interfaz y facilitar determinadas operaciones realizadas por los usuarios. Su utilización debe complementarse con las validaciones y los controles implementados en el servidor, ya que las comprobaciones realizadas en el navegador pueden modificarse o evitarse.
 
 \subsection{PHP}
 
-PHP (\textit{Hypertext Preprocessor}) es un lenguaje que se ejecuta en el servidor. Puede procesar solicitudes, consultar bases de datos y preparar el contenido que recibe el navegador. Este proyecto usa PHP para ejecutar Laravel.
+PHP (\textit{PHP: Hypertext Preprocessor}) es un lenguaje de programación de código abierto especialmente orientado al desarrollo de aplicaciones web. Se ejecuta principalmente en el servidor y permite generar contenido dinámico, procesar formularios, administrar sesiones y establecer comunicación con bases de datos~\cite{php_intro_es}.
 
-El proyecto utiliza PHP 8.4 para ejecutar Laravel en el servidor. La versión requerida por Composer es PHP 8.3 o posterior.
+A diferencia de JavaScript ejecutado en el navegador, PHP procesa las instrucciones en el servidor. Cuando un usuario realiza una solicitud, el servidor ejecuta el código correspondiente y genera una respuesta que puede contener HTML u otros formatos de información. El navegador recibe el resultado del procesamiento, pero no el código PHP que se ejecutó en el servidor~\cite{php_intro_es}.
+
+Entre las principales características de PHP se encuentran:
+
+\begin{itemize}
+    \item \textbf{Procesamiento del lado del servidor:} permite ejecutar operaciones antes de enviar una respuesta al navegador.
+    \item \textbf{Generación de contenido dinámico:} facilita presentar información de acuerdo con las solicitudes y los datos disponibles.
+    \item \textbf{Procesamiento de formularios:} permite recibir y validar información enviada por los usuarios.
+    \item \textbf{Conexión con bases de datos:} proporciona mecanismos para consultar y modificar información almacenada.
+    \item \textbf{Administración de sesiones:} permite mantener información relacionada con la interacción de los usuarios.
+    \item \textbf{Reutilización de código:} facilita organizar las instrucciones en funciones, clases y otros elementos de programación.
+\end{itemize}
+
+PHP también permite trabajar con diferentes servidores web y sistemas operativos, además de ofrecer extensiones para ampliar sus funcionalidades. Estas características lo convierten en una herramienta utilizada para desarrollar aplicaciones que requieren procesamiento de información y comunicación con bases de datos~\cite{php_intro_es}.
+
+En el desarrollo de sistemas de gestión, PHP permite implementar las operaciones que se realizan en el servidor, como registrar clientes, administrar órdenes de servicio, procesar solicitudes y consultar información almacenada. Para su utilización es necesario contar con un entorno de ejecución compatible y configurar los recursos requeridos por la aplicación.
 
 \subsection{Laravel}
 
-Laravel es un framework de desarrollo web de código abierto para PHP que implementa el patrón de arquitectura Modelo-Vista-Controlador (MVC), destacándose por una sintaxis elegante, expresiva y diseñada para maximizar la productividad y la calidad del código. Proporciona de fábrica soluciones integrales para los desafíos más habituales en la ingeniería de software web, incluyendo un sistema de enrutamiento robusto, el motor de plantillas Blade y mecanismos avanzados de seguridad~\cite{laravel_doc}.
+Laravel es un framework de código abierto para el desarrollo de aplicaciones web utilizando PHP. Proporciona una estructura de trabajo y herramientas que permiten organizar el código, administrar solicitudes y desarrollar funcionalidades mediante componentes reutilizables.
 
-Laravel incluye Eloquent, que permite consultar y modificar datos mediante modelos relacionados con las tablas de la base de datos. Las migraciones describen los cambios en la estructura de esas tablas y ayudan a aplicarlos en los entornos del proyecto.
+Este framework incorpora características como el sistema de rutas, controladores, vistas, plantillas Blade, validación de datos, gestión de sesiones, autenticación, acceso a bases de datos y mecanismos de protección. Estas herramientas permiten reducir la necesidad de implementar desde cero funciones comunes en las aplicaciones web~\cite{laravel_doc}.
 
-La estructura de un proyecto Laravel organiza el código por responsabilidades para facilitar su mantenimiento, pruebas y crecimiento. El framework proporciona directorios para las funciones comunes y permite agregar otros cuando las necesidades de la aplicación lo requieren~\cite{laravel_doc, norvic_estructura_laravel}. En el sistema del taller, cada directorio concentra componentes relacionados con una función específica:
+Entre las principales características de Laravel se encuentran:
 
 \begin{itemize}
-    \item \textbf{\texttt{app/Models/}.} Contiene modelos Eloquent para consultar y modificar datos. En el proyecto se utilizan modelos como \texttt{Cliente}, \texttt{Equipo}, \texttt{OrdenServicio} y \texttt{Refaccion}.
-    \item \textbf{\texttt{app/Http/Controllers/}.} Agrupa controladores que reciben solicitudes y coordinan la lógica para devolver una vista o una respuesta. Los controladores organizan operaciones de áreas como recepción y administración; algunas rutas del proyecto también vinculan directamente una función como respuesta.
-    \item \textbf{\texttt{app/Services/}.} Organiza servicios para operaciones como órdenes, pagos, inventario, cotizaciones y notificaciones.
-    \item \textbf{\texttt{app/Http/Middleware/}.} Contiene componentes que comprueban el inicio de sesión, el perfil del usuario y el acceso a algunos recursos.
-    \item \textbf{\texttt{bootstrap/}.} Contiene archivos de arranque del framework. En particular, \texttt{bootstrap/\allowbreak app.php} configura la inicialización de la aplicación y aspectos como el registro de rutas y middleware.
-    \item \textbf{\texttt{routes/}.} Define las rutas disponibles y las vincula con controladores o funciones. \texttt{web.php} concentra rutas de la aplicación web, \texttt{auth.php} las relacionadas con autenticación y \texttt{console.php} los comandos de consola.
-    \item \textbf{\texttt{resources/views/}.} Contiene las vistas Blade, que generan las páginas HTML presentadas en el navegador. Las vistas del sistema se organizan por contexto, por ejemplo, cliente, recepción, almacén y administración.
-    \item \textbf{\texttt{database/migrations/}.} Incluye instrucciones versionadas para crear y modificar tablas. Estas migraciones permiten preparar el esquema de datos del taller de forma reproducible.
-    \item \textbf{\texttt{public/}.} Es el directorio de entrada pública de la aplicación y contiene \texttt{index.php}, además de los recursos públicos compilados.
-    \item \textbf{\texttt{config/}, \texttt{storage/} y \texttt{tests/}.} La configuración general se centraliza en \texttt{config/}; \texttt{storage/} guarda archivos generados y registros; y \texttt{tests/} contiene las pruebas automatizadas.
-    \item \textbf{Archivos y dependencias del proyecto.} \texttt{artisan} permite ejecutar comandos de Laravel; \texttt{composer.json} y \texttt{composer.lock} describen las dependencias de PHP; y \texttt{vendor/} contiene las bibliotecas instaladas por Composer. La configuración de entorno se suministra mediante variables de entorno y no debe exponerse públicamente.
+    \item \textbf{Sistema de rutas:} permite definir las direcciones que pueden utilizarse para acceder a las funcionalidades de una aplicación y establecer qué operación debe ejecutarse ante cada solicitud.
+    \item \textbf{Controladores:} permiten organizar las operaciones relacionadas con las solicitudes recibidas y coordinar el procesamiento de la información.
+    \item \textbf{Plantillas Blade:} proporcionan un sistema para crear vistas dinámicas y reutilizar estructuras de presentación mediante archivos de plantilla.
+    \item \textbf{Eloquent ORM:} facilita la interacción con las bases de datos mediante modelos y permite realizar consultas y establecer relaciones entre los registros.
+    \item \textbf{Migraciones:} permiten definir y controlar los cambios realizados en la estructura de una base de datos.
+    \item \textbf{Validación:} proporciona mecanismos para comprobar que la información recibida cumpla con las condiciones establecidas.
+    \item \textbf{Middleware:} permite ejecutar verificaciones durante el procesamiento de las solicitudes, por ejemplo, para controlar el acceso a determinadas rutas.
+    \item \textbf{Gestión de sesiones:} facilita mantener información relacionada con la interacción de los usuarios.
 \end{itemize}
 
-Una solicitud coincide con una ruta declarada en \texttt{routes/web.php}. Según la ruta, Laravel ejecuta una función o un controlador, consulta o modifica datos y, cuando corresponde, muestra una vista Blade. Este flujo se utiliza en las funciones de recepción, diagnóstico, cotizaciones, almacén, pagos y consulta de órdenes.
+Laravel permite desarrollar aplicaciones utilizando diferentes enfoques. Uno de ellos consiste en generar las vistas desde el servidor mediante PHP y Blade, mientras que otro utiliza frameworks de JavaScript para construir interfaces más dinámicas. La elección depende de las características y necesidades del proyecto~\cite{laravel_doc}.
+
+El framework también utiliza una estructura de directorios que facilita organizar los archivos y componentes de una aplicación. Entre sus directorios se encuentran los destinados al código principal, las rutas, las vistas, la configuración, los recursos y las migraciones de bases de datos~\cite{laravel_doc}.
+
+Una de las ventajas de Laravel es que reúne herramientas para desarrollar diferentes partes de una aplicación dentro de un mismo entorno. Esto permite organizar el código, facilitar su mantenimiento y establecer una estructura que puede ampliarse conforme aumentan las necesidades del sistema.
 
 \subsection{Composer}
 
-Composer administra las bibliotecas que necesita una aplicación PHP. También registra sus versiones para que puedan instalarse en el entorno de desarrollo y en otros entornos del proyecto~\cite{composer_doc}.
+Composer es una herramienta utilizada para administrar las dependencias de los proyectos desarrollados con PHP. Su función consiste en permitir que los desarrolladores declaren las bibliotecas y paquetes que necesita una aplicación, además de gestionar su instalación y actualización~\cite{composer_doc}.
 
-A través de los archivos de configuración \texttt{composer.json} y \texttt{composer.lock}, Composer garantiza que cualquier integrante del equipo o servidor de producción instale de manera idéntica y exacta las mismas versiones de las librerías utilizadas. Esto elimina discrepancias de compatibilidad y asegura que las extensiones necesarias para el funcionamiento del framework Laravel y sus dependencias operen con plena estabilidad.
+En un proyecto de software es común utilizar bibliotecas desarrolladas por terceros para incorporar funcionalidades específicas sin tener que programarlas desde cero. Sin embargo, estas bibliotecas pueden depender de otros paquetes y requerir versiones determinadas para funcionar correctamente. Composer permite administrar estas relaciones y mantener un registro de las dependencias utilizadas.
+
+Entre sus principales funciones se encuentran:
+
+\begin{itemize}
+    \item \textbf{Instalación de dependencias:} permite descargar e instalar los paquetes requeridos por un proyecto.
+    \item \textbf{Actualización de paquetes:} facilita actualizar las bibliotecas de acuerdo con las versiones disponibles y las restricciones establecidas.
+    \item \textbf{Administración de versiones:} permite definir qué versiones de las dependencias son compatibles con el proyecto.
+    \item \textbf{Autocarga de clases:} facilita cargar automáticamente las clases utilizadas en la aplicación mediante los estándares de organización de PHP.
+    \item \textbf{Control de dependencias:} mantiene información sobre los paquetes instalados y sus relaciones.
+\end{itemize}
+
+Composer utiliza principalmente dos archivos para administrar las dependencias de un proyecto. El archivo \texttt{composer.json} contiene la configuración y las dependencias declaradas, mientras que \texttt{composer.lock} registra las versiones específicas que fueron instaladas. Este último permite que diferentes entornos utilicen las mismas versiones de los paquetes, siempre que se instalen a partir del archivo correspondiente~\cite{composer_doc}.
+
+En los proyectos desarrollados con Laravel, Composer permite instalar el framework y administrar las bibliotecas necesarias para su funcionamiento. También facilita mantener actualizadas las dependencias y organizar el entorno de desarrollo de acuerdo con los requisitos establecidos.
+
+En conjunto, las tecnologías descritas cumplen funciones complementarias durante el desarrollo de aplicaciones web. HTML permite estructurar el contenido; CSS define su presentación; JavaScript incorpora interactividad; PHP procesa las solicitudes en el servidor; Laravel proporciona herramientas para organizar la aplicación; y Composer administra las dependencias necesarias para su funcionamiento.
 
 \section{Sistemas gestores de bases de datos}
 
-Una base de datos es una colección organizada, estructurada y sistemática de información electrónica almacenada de forma persistente en un sistema computacional, de modo que pueda ser consultada, administrada y actualizada rápidamente por uno o múltiples usuarios concurrentes. Los datos representan el activo más valioso de cualquier organización, y su correcta estructuración constituye la base sobre la cual descansan todos los módulos funcionales de una aplicación empresarial~\cite{elmasri2016fundamentals}.
+Los sistemas gestores de bases de datos son herramientas de software que permiten crear, organizar, almacenar, consultar y administrar los datos de una aplicación. Su función principal consiste en proporcionar un medio estructurado para conservar la información y facilitar su recuperación y modificación cuando sea necesario. Además, permiten establecer relaciones entre los datos y aplicar mecanismos que ayudan a mantener su integridad.
 
-Para gestionar de forma segura y eficiente esta información se emplean los Sistemas Gestores de Bases de Datos (SGBD), herramientas de software especializadas que intermedian entre las aplicaciones y los archivos físicos en disco. En un taller de reparación, el SGBD garantiza que los registros de clientes, los expedientes de dispositivos y el catálogo de piezas se almacenen con absoluta integridad, evitando la corrupción de datos ante cortes eléctricos o accesos simultáneos.
+En el desarrollo de aplicaciones web, las bases de datos representan un componente fundamental, debido a que almacenan la información que utilizan los diferentes módulos del sistema. En un taller de reparación de equipos de TI, por ejemplo, es necesario conservar los datos de los clientes, equipos recibidos, órdenes de servicio, diagnósticos, cotizaciones, refacciones y pagos. La organización adecuada de estos registros permite consultar el historial de cada servicio y mantener un seguimiento de las actividades realizadas.
 
 \subsection{Bases de datos relacionales}
 
-Una base de datos relacional organiza información en tablas y establece vínculos entre ellas. En el sistema, estos vínculos permiten consultar los datos asociados con clientes, equipos y órdenes~\cite{elmasri2016fundamentals}.
+Una base de datos relacional es un conjunto organizado de información que se estructura mediante tablas. Cada tabla representa una entidad o categoría de datos y está formada por columnas, que describen sus atributos, y filas, que contienen los registros almacenados. Este modelo permite organizar la información de manera estructurada y establecer relaciones entre diferentes tablas.
 
-El sistema del taller utiliza una base de datos relacional para vincular clientes, equipos, órdenes, diagnósticos, cotizaciones, refacciones, pagos y garantías.
+Una de sus principales características es que permite relacionar los datos mediante campos que comparten información. De esta manera, no es necesario almacenar repetidamente todos los datos de una misma entidad en cada registro. Por ejemplo, los datos generales de un cliente pueden mantenerse en una tabla independiente y relacionarse con las órdenes de servicio que haya solicitado.
 
-El modelo de base de datos relacional, introducido formalmente por Edgar F. Codd en 1970, organiza la información en colecciones de tablas bidimensionales denominadas relaciones. Cada tabla se encuentra estructurada mediante columnas verticales que representan atributos o características de la entidad, y filas horizontales denominadas tuplas o registros que representan elementos individuales del mundo real~\cite{elmasri2016fundamentals}.
-
-Las bases de datos relacionales pueden aplicar las propiedades ACID para proteger transacciones. El sistema también utiliza transacciones de base de datos en operaciones que actualizan información relacionada, como el registro de pagos y movimientos de caja.
+El modelo relacional facilita la consulta y actualización de la información, así como la aplicación de restricciones para evitar inconsistencias. Por ello, es utilizado en diferentes sistemas de información que requieren administrar datos relacionados, como aplicaciones administrativas, comerciales y de gestión de servicios.
 
 \subsection{Modelo entidad-relación}
 
-El modelo entidad-relación (E-R) es una metodología de modelado conceptual ampliamente utilizada en la ingeniería de software para diseñar la arquitectura lógica de una base de datos antes de proceder a su implementación técnica. Mediante una representación gráfica intuitiva, este modelo identifica las entidades principales del dominio del problema, los atributos que las describen y las relaciones de asociación que existen entre ellas~\cite{elmasri2016fundamentals}.
+El modelo entidad-relación es una herramienta conceptual que permite representar la estructura de una base de datos antes de implementarla. Su propósito es identificar los elementos principales sobre los que se almacenará información, sus características y las relaciones que existen entre ellos.
 
-El diseño de datos del sistema incluye entidades como Cliente, Equipo, Orden de Servicio, Técnico y Refacción. Sus relaciones permiten asociar cada equipo con su cliente y cada orden con el equipo atendido.
+Este modelo se compone principalmente de tres elementos:
+
+\begin{itemize}
+    \item \textbf{Entidades:} representan objetos, personas, conceptos o elementos sobre los cuales se necesita almacenar información. Por ejemplo, un cliente, un equipo o una orden de servicio.
+    \item \textbf{Atributos:} describen las propiedades de una entidad. En el caso de un cliente, pueden ser su nombre, correo electrónico y número telefónico.
+    \item \textbf{Relaciones:} representan las asociaciones entre dos o más entidades. Por ejemplo, un cliente puede solicitar diferentes órdenes de servicio y cada orden corresponde a un cliente.
+\end{itemize}
+
+Las relaciones pueden clasificarse de acuerdo con la cantidad de elementos que participan en ellas. Entre las más comunes se encuentran uno a uno, uno a muchos y muchos a muchos. Esta clasificación permite establecer cómo se vinculan los registros y determinar la estructura de las tablas que posteriormente formarán parte de la base de datos.
+
+El modelo entidad-relación facilita la planificación de la estructura de almacenamiento, ya que permite identificar los datos necesarios y sus dependencias antes de crear las tablas. También contribuye a reducir la duplicidad de información y a establecer una organización coherente entre los elementos del sistema.
 
 \subsection{Tablas, registros y relaciones}
 
-En la estructura física de una base de datos relacional, la tabla constituye la unidad básica de almacenamiento dedicada a un tipo de entidad en particular, como la tabla de clientes o la de órdenes de servicio. Cada registro o fila dentro de dicha tabla almacena un elemento específico con toda su información particular, mientras que cada campo o columna delimita un dato concreto sujeto a un tipo de dato predefinido, como texto, número entero o fecha~\cite{elmasri2016fundamentals}.
+Las tablas constituyen la estructura principal de una base de datos relacional. Cada una almacena información correspondiente a una entidad específica y se organiza mediante columnas y filas. Las columnas representan los campos o atributos, mientras que las filas corresponden a los registros individuales.
 
-Las relaciones representan los vínculos lógicos que conectan registros de distintas tablas mediante la correspondencia de valores comunes. Esta capacidad relacional permite consultar la información de un servicio técnico de forma integral: al consultar una orden de trabajo, la base de datos asocia instantáneamente los datos del cliente, la ficha del equipo y el nombre del técnico responsable sin necesidad de replicar innecesariamente los nombres o teléfonos en múltiples lugares.
+Por ejemplo, una tabla de clientes puede contener campos para identificar a cada persona, almacenar su nombre, correo electrónico y teléfono. Cada fila representa a un cliente registrado. De forma similar, una tabla de órdenes de servicio puede almacenar el folio, la fecha de recepción, el estado de la reparación y otros datos relacionados con el servicio solicitado.
+
+Las relaciones permiten vincular los registros de distintas tablas mediante campos comunes. Estas asociaciones hacen posible consultar información que se encuentra distribuida en diferentes estructuras. En un sistema de gestión para talleres, una orden de servicio puede relacionarse con el cliente que solicitó la reparación, el equipo recibido y el técnico responsable de atenderla.
+
+Una estructura organizada mediante tablas y relaciones permite mantener la información separada de acuerdo con su función, facilitar las consultas y evitar que los datos se encuentren dispersos o duplicados innecesariamente.
 
 \subsection{Llaves primarias y foráneas}
 
-La clave primaria (\textit{Primary Key}) identifica de manera única cada registro de una tabla. Una clave foránea (\textit{Foreign Key}) permite relacionar ese registro con datos de otra tabla~\cite{elmasri2016fundamentals}.
+Las llaves son elementos utilizados en las bases de datos relacionales para identificar registros y establecer relaciones entre tablas. Las dos principales son la llave primaria y la llave foránea.
 
-Por su parte, la clave foránea (\textit{Foreign Key}) es un campo dentro de una tabla cuyos valores coinciden exactamente con la clave primaria de otra tabla relacionada. Este mecanismo establece la integridad referencial de la base de datos, asegurando que no puedan registrarse órdenes de servicio asociadas a un identificador de cliente ficticio, y previniendo que se borre accidentalmente un registro del cual dependen otros expedientes activos en el sistema.
+La llave primaria (\textit{Primary Key}) es un campo, o conjunto de campos, que identifica de manera única cada registro de una tabla. Sus valores no deben repetirse y no pueden ser nulos. Generalmente, se utiliza un identificador numérico para distinguir cada registro, como el identificador de un cliente o el número interno de una orden.
+
+La llave foránea (\textit{Foreign Key}) es un campo que establece una relación con la llave primaria de otra tabla. Su función consiste en vincular registros y ayudar a mantener la integridad referencial, evitando que se establezcan relaciones con registros inexistentes. Por ejemplo, una orden de servicio puede contener el identificador del cliente al que pertenece, utilizando una llave foránea que referencia la tabla de clientes.
+
+Las llaves primarias y foráneas permiten mantener la consistencia de la información y establecer vínculos entre las diferentes entidades de una base de datos. Asimismo, los gestores de bases de datos pueden aplicar restricciones y acciones referenciales para controlar qué sucede cuando se actualizan o eliminan registros relacionados~\cite{mysql_pk, mysql_fk}.
 
 \subsection{MySQL}
 
-MySQL es un sistema gestor de bases de datos relacional de código abierto. Permite definir, consultar y administrar información mediante SQL (\textit{Structured Query Language}), organiza los datos en tablas relacionadas y ofrece mecanismos para mantener su integridad y consistencia.
+MySQL es un sistema gestor de bases de datos relacional que permite almacenar, organizar, consultar y administrar información mediante el lenguaje SQL (\textit{Structured Query Language}). Se utiliza ampliamente en el desarrollo de aplicaciones web debido a que permite trabajar con múltiples tablas, establecer relaciones entre ellas y ejecutar operaciones sobre los datos almacenados.
 
-El proyecto utiliza MySQL tanto en el entorno local con Docker como en el entorno de producción desplegado en Hostinger. Laravel se conecta al motor mediante el controlador MySQL de PDO. Eloquent y las migraciones administran las consultas y la estructura de tablas que almacenan clientes, equipos, órdenes, inventario, pagos y garantías. La estructura y los datos fueron validados para garantizar la compatibilidad entre el entorno de desarrollo y el entorno de alojamiento.
+Entre sus características se encuentran el manejo de bases de datos relacionales, la definición de estructuras mediante tablas, el uso de llaves primarias y foráneas, la aplicación de restricciones y la ejecución de consultas para recuperar o modificar información. También dispone de diferentes motores de almacenamiento, entre ellos InnoDB, que proporciona soporte para transacciones y restricciones de integridad referencial~\cite{mysql_refman}.
+
+MySQL puede utilizarse en conjunto con diferentes lenguajes de programación y frameworks para desarrollar aplicaciones que requieren almacenamiento persistente. En este tipo de integración, la aplicación envía consultas al gestor de bases de datos y recibe los resultados para procesarlos y presentarlos al usuario.
+
+En el sistema TecnoFix Solutions, MySQL se utiliza como gestor de bases de datos tanto en el entorno local como en el despliegue en la nube. Su función es almacenar la información relacionada con los usuarios, clientes, equipos, órdenes de servicio, inventario y demás registros necesarios para el funcionamiento de los módulos del sistema.
 
 \subsection{Operaciones CRUD}
 
-CRUD reúne cuatro operaciones habituales con datos: crear (\textit{Create}), consultar (\textit{Read}), actualizar (\textit{Update}) y eliminar (\textit{Delete}). Estas operaciones se usan, por ejemplo, para administrar clientes y órdenes.
+Las operaciones CRUD corresponden a cuatro acciones fundamentales que permiten administrar la información almacenada en una base de datos. El término se forma a partir de las palabras en inglés \textit{Create}, \textit{Read}, \textit{Update} y \textit{Delete}, que representan las operaciones de crear, leer, actualizar y eliminar registros.
 
-En el sistema, las funciones para crear, consultar y actualizar datos se utilizan en módulos como clientes, equipos, órdenes e inventario. La aplicación no conserva automáticamente los registros eliminados mediante un mecanismo general de borrado lógico.
+Estas operaciones permiten que una aplicación interactúe con la información almacenada y realice las modificaciones necesarias de acuerdo con las acciones de los usuarios. Sus funciones principales son las siguientes:
+
+\begin{itemize}
+    \item \textbf{Create (Crear):} permite insertar nuevos registros en una tabla. Por ejemplo, registrar un cliente o generar una nueva orden de servicio.
+    \item \textbf{Read (Leer):} permite consultar y recuperar información almacenada. Se utiliza para visualizar los datos de los clientes, consultar órdenes o revisar la disponibilidad de refacciones.
+    \item \textbf{Update (Actualizar):} permite modificar los datos de un registro existente. Por ejemplo, actualizar el estado de una orden, corregir información de un cliente o modificar las existencias de un producto.
+    \item \textbf{Delete (Eliminar):} permite eliminar registros cuando las reglas del sistema lo permiten. Dependiendo de los requisitos de la aplicación, esta operación puede realizarse de manera permanente o mediante mecanismos de eliminación lógica, en los que el registro se conserva, pero deja de mostrarse como activo.
+\end{itemize}
+
+Las operaciones CRUD son esenciales para el funcionamiento de los sistemas de información, debido a que permiten administrar los datos durante todo su ciclo de uso. En una aplicación web, estas operaciones suelen estar relacionadas con formularios, tablas de consulta y acciones disponibles para los usuarios autorizados.
+
+En TecnoFix Solutions, las operaciones CRUD permiten gestionar la información de los diferentes módulos de acuerdo con los permisos establecidos para cada perfil. De esta manera, los usuarios pueden registrar, consultar o actualizar información según las responsabilidades que les corresponden, mientras que las acciones de eliminación se encuentran sujetas a las reglas definidas para cada tipo de registro.
 
 \section{Seguridad informática y control de acceso}
 
-La seguridad web reúne medidas para proteger las cuentas, los datos y las funciones de una aplicación frente a accesos no autorizados y otros riesgos. Estas medidas deben considerarse desde el diseño y mantenerse durante el desarrollo.
+La seguridad informática comprende el conjunto de medidas, procedimientos y mecanismos utilizados para proteger los sistemas de información, los equipos y los datos frente a accesos no autorizados, modificaciones indebidas, pérdidas o daños. Su propósito es mantener la confidencialidad, integridad y disponibilidad de la información durante el funcionamiento de una aplicación.
 
-En una plataforma destinada a coordinar un taller de reparación, la seguridad cobra un valor crítico debido a la naturaleza sensible de la información que se gestiona: datos de contacto de clientes, registros de dispositivos privados, diagnósticos técnicos y movimientos de cobranza. Cualquier brecha o vulnerabilidad en el sistema podría ocasionar pérdidas económicas directas, desprestigio comercial para el establecimiento o sanciones derivadas de normativas de protección de datos personales.
+En los sistemas web, la seguridad es un aspecto fundamental debido a que los usuarios acceden a la información mediante redes y dispositivos que pueden presentar diferentes riesgos. Entre las amenazas más comunes se encuentran el robo de credenciales, los intentos de acceso no autorizado, la manipulación de datos y la explotación de vulnerabilidades en los formularios o componentes de la aplicación.
+
+Para reducir estos riesgos, es necesario implementar mecanismos de autenticación, autorización, validación de datos, protección de contraseñas y administración de sesiones. También resulta importante mantener registros de las actividades relevantes y contar con mecanismos de respaldo que permitan recuperar la información ante posibles incidentes~\cite{owasp_authentication, nist_800_63_4}.
+
+En un sistema de gestión para un taller de reparación de equipos de TI, estas medidas contribuyen a proteger los datos de los clientes, la información de los equipos, las órdenes de servicio y los registros administrativos. Asimismo, permiten establecer límites sobre las acciones que puede realizar cada usuario dentro de la aplicación.
 
 \subsection{Seguridad informática}
 
-La seguridad informática se sustenta en el modelo clásico de la tríada de la seguridad de la información, conocida por las siglas CIA: Confidencialidad, Integridad y Disponibilidad. La confidencialidad asegura que la información sensible permanezca accesible exclusivamente para las personas y perfiles debidamente autorizados; la integridad garantiza que los datos no sufran modificaciones fraudulentas, accidentales o no autorizadas; y la disponibilidad procura que los sistemas y servicios informáticos permanezcan operativos cuando los usuarios autorizados los necesiten.
+La seguridad informática tiene como objetivo proteger los recursos tecnológicos y la información que utilizan las organizaciones. Para ello, se consideran tres principios fundamentales, conocidos como la triada de seguridad de la información:
 
-En el sistema del taller, el control de acceso busca limitar las funciones según el perfil. La disponibilidad depende del servidor y de la conexión; la aplicación no garantiza que el servicio esté siempre disponible.
+\begin{itemize}
+    \item \textbf{Confidencialidad:} garantiza que la información solamente pueda ser consultada por usuarios o entidades autorizadas. Su finalidad es evitar que personas ajenas tengan acceso a datos privados.
+    \item \textbf{Integridad:} busca mantener la exactitud y consistencia de la información, evitando modificaciones, alteraciones o eliminaciones que no hayan sido autorizadas.
+    \item \textbf{Disponibilidad:} procura que los sistemas y los datos se encuentren accesibles cuando los usuarios autorizados los necesiten.
+\end{itemize}
+
+Estos principios se complementan con medidas preventivas y mecanismos de protección que ayudan a disminuir los riesgos asociados con el uso de los sistemas de información. Entre ellos se encuentran la validación de datos, el control de permisos, el uso de conexiones seguras, la actualización del software y la realización de copias de seguridad.
+
+En una aplicación utilizada para administrar un taller de reparación, la confidencialidad permite proteger los datos personales de los clientes; la integridad ayuda a conservar registros correctos de las órdenes y los movimientos de inventario; mientras que la disponibilidad permite consultar la información necesaria para dar continuidad a las actividades del establecimiento.
 
 \subsection{Autenticación y autorización}
 
-La autenticación y la autorización son dos fases distintas pero íntimamente ligadas dentro del control de acceso de cualquier sistema informático. La autenticación es el procedimiento mediante el cual el sistema comprueba formalmente la identidad del usuario que intenta ingresar a la plataforma, comúnmente a través de un identificador único (como el correo electrónico institucional) y un secreto compartido conocido únicamente por la persona (su contraseña)~\cite{owasp_authentication, laravel_authentication}.
+La autenticación y la autorización son dos mecanismos relacionados con la seguridad de las aplicaciones, aunque cumplen funciones diferentes.
 
-La autorización determina qué acciones puede realizar una persona después de iniciar sesión. El sistema debe comprobar estos permisos en el servidor antes de procesar cada operación~\cite{owasp_authorization}.
+La autenticación es el proceso mediante el cual un sistema verifica la identidad de un usuario antes de permitirle ingresar a determinadas áreas de la aplicación. Generalmente, se realiza mediante credenciales, como un correo electrónico y una contraseña. Cuando los datos proporcionados coinciden con los registrados, el sistema reconoce al usuario y establece una sesión de acceso.
+
+La autorización, por su parte, determina qué recursos puede consultar y qué acciones tiene permitido realizar un usuario después de haber sido autenticado. Por ejemplo, una persona puede iniciar sesión correctamente, pero no necesariamente tendrá permisos para modificar información administrativa o consultar registros que pertenecen a otros usuarios.
+
+La diferencia entre ambos mecanismos es importante: la autenticación comprueba quién intenta ingresar, mientras que la autorización establece qué puede hacer dentro del sistema. Por ello, ambos deben trabajar de manera complementaria para evitar que una cuenta válida sea utilizada para acceder a funciones que no corresponden a sus responsabilidades~\cite{owasp_authentication, owasp_authorization}.
 
 \subsection{Control de acceso basado en roles (RBAC)}
 
-El control de acceso basado en roles agrupa permisos según las funciones de cada perfil. En el sistema del taller, los perfiles son Administrador, Recepción, Técnico, Almacén y Cliente~\cite{owasp_authorization}.
+El control de acceso basado en roles, conocido como RBAC (\textit{Role-Based Access Control}), es un modelo de seguridad que permite asignar permisos a los usuarios de acuerdo con el rol que desempeñan dentro de una organización. En lugar de definir individualmente cada permiso para cada persona, se establecen roles con un conjunto determinado de autorizaciones.
 
-El sistema utiliza cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil cuenta con funciones relacionadas con su trabajo. El Administrador gestiona cuentas y configuraciones; Recepción registra clientes, equipos y órdenes; el Técnico documenta diagnósticos y reparaciones; Almacén gestiona refacciones y herramientas; y el Cliente consulta información de sus servicios.
+Este modelo facilita la administración de los accesos, especialmente cuando una aplicación cuenta con diferentes tipos de usuarios. Cada rol puede tener permisos específicos para consultar, registrar, modificar o administrar información, de acuerdo con las funciones que le corresponden.
+
+Por ejemplo, en un sistema de gestión para un taller de reparación de equipos de TI pueden establecerse los siguientes roles:
+
+\begin{itemize}
+    \item \textbf{Administrador:} cuenta con permisos para gestionar usuarios, configurar el sistema y supervisar las operaciones generales.
+    \item \textbf{Recepción:} puede registrar clientes, recibir equipos y administrar las órdenes de servicio relacionadas con sus actividades.
+    \item \textbf{Técnico:} puede consultar los equipos asignados, registrar diagnósticos y actualizar el avance de las reparaciones.
+    \item \textbf{Almacén:} puede administrar la información relacionada con refacciones, herramientas y movimientos de inventario.
+    \item \textbf{Cliente:} puede consultar la información de sus propias órdenes, revisar cotizaciones y acceder a los datos relacionados con sus servicios.
+\end{itemize}
+
+La asignación de permisos por roles permite organizar el acceso a las funciones de la aplicación y reducir la posibilidad de que los usuarios realicen operaciones ajenas a sus responsabilidades. Además, contribuye a mantener una administración más clara y controlada de los recursos del sistema~\cite{owasp_authorization}.
 
 \subsection{Protección de contraseñas y validación}
 
-Las contraseñas representan la primera línea de defensa para la autenticación de usuarios y, por lo tanto, nunca deben almacenarse ni transmitirse en texto legible dentro de ningún medio digital. En su lugar, las contraseñas deben procesarse mediante funciones hash criptográficas unidireccionales de alta seguridad, las cuales generan una cadena de longitud fija a partir de la contraseña original que resulta matemáticamente irreversible, impidiendo que la clave pueda reconstruirse a partir del hash almacenado~\cite{owasp_password_storage}.
+Las contraseñas constituyen uno de los principales mecanismos utilizados para proteger las cuentas de los usuarios. Por esta razón, deben establecerse medidas que reduzcan el riesgo de que sean descubiertas, robadas o utilizadas por personas no autorizadas.
 
-Laravel almacena las contraseñas mediante funciones hash. La configuración de seguridad debe mantenerse actualizada y las credenciales no deben guardarse en texto legible.
+Una práctica fundamental consiste en evitar el almacenamiento de contraseñas en texto plano. En su lugar, deben protegerse mediante funciones de hashing diseñadas para contraseñas, como Argon2id o bcrypt. Este procedimiento transforma la contraseña en un valor derivado que no permite recuperar directamente el texto original. De esta manera, cuando un usuario intenta iniciar sesión, el sistema compara la contraseña proporcionada mediante el mecanismo de verificación correspondiente~\cite{owasp_password_storage}.
 
-La validación de datos comprueba que la información enviada a la aplicación tenga el formato y los valores esperados antes de procesarla o guardarla. El sistema realiza estas comprobaciones en el servidor; la validación del navegador no la sustituye.
+También es importante establecer políticas para la creación de contraseñas, considerando requisitos de longitud y evitando el uso de claves fáciles de adivinar. Como medida adicional, pueden aplicarse límites a los intentos de inicio de sesión para dificultar los ataques automatizados que prueban repetidamente diferentes combinaciones de credenciales.
 
-El sistema valida los datos en el servidor antes de procesar operaciones. Las validaciones en el navegador pueden ayudar al usuario, pero no sustituyen las validaciones del servidor.
+La validación de datos consiste en comprobar que la información proporcionada por los usuarios cumpla con las condiciones establecidas antes de ser procesada o almacenada. Puede incluir la verificación de campos obligatorios, formatos de correo electrónico, longitudes permitidas, tipos de datos y valores aceptados.
+
+La validación debe realizarse principalmente en el servidor, ya que las comprobaciones efectuadas únicamente en el navegador pueden ser modificadas o evitadas. Asimismo, los datos deben procesarse de forma segura para reducir riesgos como la inyección de código o la manipulación de consultas.
+
+Estas medidas permiten proteger las cuentas y disminuir los errores durante el registro y la actualización de información. En consecuencia, contribuyen a mantener la seguridad y confiabilidad de los datos administrados por una aplicación web~\cite{owasp_password_storage, owasp_input_validation}.
 
 \subsection{Protección de rutas y sesiones}
 
-Las rutas definen los puntos de acceso y las acciones que los usuarios pueden solicitar a la aplicación web. Para garantizar que las rutas privadas permanezcan inaccesibles para personas no autenticadas o usuarios sin los privilegios requeridos, se emplean componentes de software intermediarios denominados \textit{middlewares}, los cuales interceptan cada petición entrante, comprueban el estado de autenticación y autorizan o bloquean la ejecución antes de que la solicitud alcance el controlador correspondiente~\cite{laravel_doc, laravel_authentication}.
+Las rutas de una aplicación web representan las direcciones mediante las cuales los usuarios acceden a sus diferentes recursos y funcionalidades. Algunas rutas son públicas y pueden consultarse sin iniciar sesión, mientras que otras requieren autenticación y permisos específicos.
 
-Las sesiones permiten mantener el inicio de sesión entre solicitudes. La configuración de las cookies y la duración de las sesiones dependen del entorno de Laravel.
+La protección de rutas consiste en establecer restricciones para impedir que usuarios no autorizados accedan a determinadas secciones o ejecuten acciones que no les corresponden. Para ello, las aplicaciones pueden utilizar mecanismos de control que verifican la identidad y los permisos del usuario antes de permitir que una solicitud continúe hacia el recurso solicitado.
+
+En los frameworks de desarrollo web, este control puede implementarse mediante componentes conocidos como \textit{middleware}, que permiten revisar las solicitudes que ingresan a la aplicación y aplicar condiciones antes de ejecutar una ruta o un controlador. En Laravel, por ejemplo, existen mecanismos de autenticación y autorización que pueden utilizarse para proteger rutas y restringir determinadas operaciones~\cite{laravel_middleware}.
+
+Por otra parte, las sesiones permiten mantener el estado de un usuario mientras interactúa con la aplicación. Después de iniciar sesión, el sistema utiliza un identificador de sesión para reconocer las solicitudes posteriores y conservar la información necesaria para administrar el acceso.
+
+La protección de sesiones requiere utilizar identificadores seguros, evitar su exposición y establecer condiciones para su finalización. También es importante invalidar la sesión cuando el usuario cierra su cuenta y renovar el identificador después de determinados cambios de estado, como el inicio de sesión. Estas medidas ayudan a reducir riesgos relacionados con el uso indebido o la suplantación de sesiones~\cite{owasp_session}.
+
+En un sistema con diferentes perfiles, la protección de rutas y sesiones permite que cada usuario acceda únicamente a las secciones correspondientes a sus permisos, evitando que la navegación directa hacia una dirección interna sea suficiente para obtener acceso a información restringida.
 
 \subsection{Registro de actividades y copias de seguridad}
 
-La bitácora registra algunas acciones realizadas en el sistema, como cambios de estado y movimientos asociados con una orden. Estos registros ayudan a consultar quién realizó una acción y cuándo se registró.
+El registro de actividades, también conocido como bitácora de auditoría, consiste en conservar información sobre determinados eventos y operaciones realizadas dentro de un sistema. Su finalidad es facilitar el seguimiento de las acciones, identificar posibles irregularidades y contar con antecedentes que permitan revisar cómo se llevaron a cabo determinadas operaciones.
 
-La bitácora no reemplaza todos los documentos del servicio ni constituye un registro inalterable. Su alcance depende de las operaciones que cada módulo registra.
+Entre los datos que pueden formar parte de un registro de actividades se encuentran el usuario que realizó una acción, el tipo de operación, la fecha, la hora y el elemento sobre el cual se efectuó el cambio. Por ejemplo, puede registrarse la creación de una orden de servicio, la actualización del estado de una reparación o la modificación de información administrativa.
 
-Las copias de seguridad permiten recuperar datos después de una falla o una eliminación accidental. Son importantes para proteger los registros del taller.
+Los registros deben diseñarse cuidadosamente para evitar almacenar contraseñas, credenciales, datos de sesión u otra información sensible. Además, su consulta y modificación deben estar restringidas a los usuarios autorizados. La supervisión de eventos relevantes, como los intentos de autenticación fallidos y los accesos denegados, también puede ayudar a detectar comportamientos inusuales~\cite{owasp_logging}.
 
-El proyecto no automatiza copias de seguridad ni incluye un procedimiento de restauración. Estas tareas deberán configurarse en la infraestructura donde se aloje el sistema.
+Por otro lado, las copias de seguridad (\textit{backups}) consisten en generar duplicados de la información y de los recursos necesarios para facilitar su recuperación en caso de pérdida, daño o interrupción del servicio. Estas copias pueden incluir bases de datos, archivos y configuraciones importantes para el funcionamiento de una aplicación.
+
+La frecuencia de los respaldos debe establecerse considerando la importancia de la información y la cantidad de cambios que se producen. Asimismo, es recomendable conservar las copias en ubicaciones protegidas y verificar periódicamente que puedan utilizarse correctamente para recuperar los datos. Un respaldo que nunca se ha probado no garantiza por sí mismo que la información pueda restaurarse.
+
+Las copias de seguridad y los registros de actividades cumplen funciones complementarias: las primeras permiten recuperar información ante incidentes, mientras que los segundos ayudan a conocer las operaciones realizadas dentro del sistema. Ambos mecanismos contribuyen a fortalecer la administración y protección de los sistemas de información~\cite{nist_800_34}.
+
+En TecnoFix Solutions, estos conceptos constituyen fundamentos importantes para proteger la información de los clientes, controlar las operaciones de los distintos perfiles y mantener un seguimiento de las actividades realizadas en el sistema.
 
 \section{Control de versiones con Git y GitHub}
 
-En la práctica moderna de la ingeniería de software, el desarrollo de aplicaciones web complejas no se concibe como una labor artesanal y aislada, sino como un proceso colaborativo y disciplinado que requiere el uso de herramientas especializadas para gobernar el ciclo de vida del código fuente. Estas herramientas permiten a los desarrolladores coordinar sus esfuerzos de forma ordenada, mantener un historial cronológico de cada modificación y asegurar la estabilidad de las versiones que operan en producción.
+El control de versiones es un procedimiento utilizado durante el desarrollo de software para registrar y administrar los cambios realizados en los archivos de un proyecto. Su finalidad es conservar un historial de las modificaciones, identificar cuándo se realizaron, conocer quién las efectuó y facilitar la recuperación de versiones anteriores cuando sea necesario.
 
-El control de versiones representa la piedra angular sobre la cual se apoyan la integración continua, la detección temprana de defectos y la gestión organizada de ramas de trabajo. En el desarrollo del sistema de gestión para el taller, estas utilidades han permitido asegurar que los distintos módulos, como las interfaces, la lógica de negocio y la persistencia, se integren de manera cohesiva.
+En los proyectos de desarrollo web, el control de versiones permite organizar el trabajo, mantener un seguimiento de los avances y reducir los problemas que pueden surgir cuando varias personas modifican los mismos archivos. También facilita la revisión de los cambios y la colaboración entre los integrantes de un equipo.
 
-Git es un sistema distribuido de control de versiones. Registra los cambios realizados en los archivos y permite consultar el historial del proyecto~\cite{git_doc}.
+Entre las herramientas más utilizadas para este propósito se encuentran Git y GitHub. Aunque están relacionadas, cumplen funciones diferentes: Git es un sistema de control de versiones distribuido que permite administrar el historial de un proyecto, mientras que GitHub es una plataforma que aloja repositorios Git y proporciona herramientas para compartir código y colaborar con otros desarrolladores~\cite{git_doc_es, github_about_git_es}.
 
-Esta naturaleza distribuida confiere a Git una alta velocidad de procesamiento, ya que casi todas las operaciones, como consultar historiales, comparar versiones o crear ramas alternativas, se realizan localmente sin depender de una conexión continua a internet. Además, ofrece protección contra pérdidas de datos, ya que cada copia de trabajo de los colaboradores actúa como un respaldo del proyecto.
+\noindent\textbf{Git}
 
-GitHub permite alojar repositorios Git y compartir el código con integrantes autorizados. En este proyecto se utiliza para centralizar el repositorio y revisar el historial de cambios~\cite{github_repos}.
+Git es un sistema de control de versiones distribuido que permite registrar los cambios realizados en los archivos de un proyecto. Su funcionamiento se basa en la creación de confirmaciones de cambios, conocidas como \textit{commits}, que representan puntos específicos del historial del desarrollo.
 
-GitHub ofrece funciones como \textit{Pull Requests}, seguimiento de incidencias y tableros. La documentación del proyecto muestra el uso del repositorio y del tablero Kanban, pero no afirma que todas estas funciones de GitHub se hayan utilizado.
+Una de sus características principales es que cada integrante puede disponer de una copia local del repositorio y trabajar con ella sin necesidad de mantener una conexión permanente con un servidor remoto. Posteriormente, los cambios pueden compartirse con otros integrantes mediante operaciones de sincronización.
 
-El control de versiones es la disciplina metodológica que consiste en registrar, documentar y administrar la evolución de los archivos que integran un proyecto de software a lo largo del tiempo. Permite a los ingenieros comprender qué cambios se efectuaron en el código, cuándo ocurrieron, quién los implementó y cuál fue la motivación técnica detrás de cada ajuste realizado~\cite{git_doc}.
+Entre los conceptos y elementos principales de Git se encuentran:
 
-El historial de Git permite comparar cambios y recuperar versiones anteriores del código cuando sea necesario. En este proyecto, los cambios se administran con Git y se comparten mediante GitHub.
+\begin{itemize}
+    \item \textbf{Repositorio:} espacio donde se almacena el proyecto junto con su historial de cambios.
+    \item \textbf{Commit:} confirmación que registra un conjunto de modificaciones realizadas en un momento determinado.
+    \item \textbf{Rama (branch):} línea independiente de desarrollo que permite trabajar en cambios sin modificar directamente otra rama.
+    \item \textbf{Fusión (merge):} operación que integra los cambios realizados en diferentes ramas.
+    \item \textbf{Área de preparación (staging area):} espacio donde se seleccionan los archivos y modificaciones que formarán parte de una confirmación.
+\end{itemize}
 
-Un repositorio es el contenedor central donde reside la totalidad de los archivos que componen una aplicación de software, junto con sus metadatos, archivos de configuración, documentación y la base de datos histórica de todas las modificaciones realizadas. En el trabajo colaborativo, el repositorio remoto actúa como el punto de convergencia y verdad absoluta al cual concurren todos los integrantes del equipo para sincronizar su trabajo diario~\cite{git_doc, github_repos}.
+Git también proporciona comandos para consultar el estado del repositorio, revisar diferencias entre versiones, recuperar archivos y sincronizar los cambios con repositorios remotos. Estas funciones permiten mantener un historial organizado y tener mayor control sobre la evolución del proyecto~\cite{git_doc_es, github_about_git_es}.
 
-Las ramas permiten trabajar en cambios separados y después integrarlos. La existencia de Git no garantiza que el código esté libre de errores; por ello, los cambios deben revisarse y probarse.
+\noindent\textbf{GitHub}
+
+GitHub es una plataforma de alojamiento de repositorios basada en Git que permite almacenar proyectos y facilitar la colaboración entre desarrolladores. A través de ella, los integrantes de un equipo pueden consultar los archivos, revisar el historial de modificaciones y compartir los avances realizados desde sus equipos de trabajo.
+
+La plataforma ofrece herramientas que complementan las funciones de Git, entre las que destacan:
+
+\begin{itemize}
+    \item \textbf{Repositorios remotos:} permiten almacenar los archivos y el historial del proyecto en una plataforma accesible mediante internet.
+    \item \textbf{Colaboradores y permisos:} permiten establecer quiénes pueden consultar, modificar o administrar un repositorio.
+    \item \textbf{Solicitudes de cambios (Pull Requests):} facilitan la revisión de modificaciones antes de integrarlas en una rama principal.
+    \item \textbf{Seguimiento de incidencias (Issues):} permiten registrar errores, tareas pendientes y propuestas de mejora.
+    \item \textbf{Historial de cambios:} facilita la consulta de las confirmaciones realizadas por los integrantes del equipo.
+\end{itemize}
+
+GitHub permite mantener una copia remota del proyecto y facilita que los integrantes compartan sus modificaciones. Sin embargo, el alojamiento de un repositorio no sustituye la necesidad de realizar copias de seguridad ni garantiza por sí solo que el sistema esté libre de errores o vulnerabilidades~\cite{github_basics_es}.
+
+\noindent\textbf{Uso de Git y GitHub en el desarrollo de software}
+
+La combinación de Git y GitHub permite establecer un flujo de trabajo para registrar, compartir y revisar los cambios de un proyecto. Generalmente, el proceso comienza con la creación o clonación de un repositorio, continúa con la modificación de los archivos y el registro de las confirmaciones, y finaliza con la sincronización de los cambios en el repositorio remoto.
+
+Entre los comandos más utilizados se encuentran los siguientes:
+
+\begin{itemize}
+    \item \textbf{\texttt{git init}:} inicializa un repositorio local.
+    \item \textbf{\texttt{git clone}:} crea una copia local de un repositorio existente.
+    \item \textbf{\texttt{git status}:} muestra el estado de los archivos y las modificaciones.
+    \item \textbf{\texttt{git add}:} prepara los cambios que se incluirán en una confirmación.
+    \item \textbf{\texttt{git commit}:} registra los cambios preparados en el historial.
+    \item \textbf{\texttt{git pull}:} obtiene e integra los cambios disponibles en el repositorio remoto.
+    \item \textbf{\texttt{git push}:} envía las confirmaciones locales al repositorio remoto.
+\end{itemize}
+
+El uso adecuado de estas herramientas permite mantener un registro de los avances, organizar las modificaciones y facilitar la colaboración. También ayuda a identificar el origen de determinados cambios y a recuperar versiones anteriores cuando se presentan problemas durante el desarrollo~\cite{github_about_git_es, github_basics_es}.
+
+En el desarrollo de TecnoFix Solutions, Git se utilizó para llevar el control de versiones del proyecto, mientras que GitHub permitió alojar el repositorio y compartir los avances. Estas herramientas facilitaron la conservación del historial de modificaciones y la organización del trabajo realizado durante el desarrollo del sistema.
 
 \section{Contenedores con Docker}
 
-El despliegue de software (\textit{deployment}) es el conjunto de actividades técnicas y operativas necesarias para poner una aplicación terminada a disposición de sus usuarios finales en un entorno de producción seguro, estable y accesible a través de la red. Comprende la configuración del servidor, la preparación del entorno de ejecución, la vinculación con la base de datos, la gestión de dependencias y la verificación de las variables de entorno operativas.
+Docker es una plataforma que permite desarrollar, distribuir y ejecutar aplicaciones mediante contenedores. Su propósito es proporcionar entornos de ejecución aislados que incluyan los componentes y dependencias necesarios para que una aplicación funcione de manera consistente en diferentes equipos y sistemas.
 
-Tradicionalmente, el despliegue presentaba numerosas fricciones debido a las disparidades entre el entorno de desarrollo utilizado por los programadores y el servidor de producción donde se alojaba el sistema. La llegada de la tecnología de contenedores ha transformado radicalmente este panorama al permitir empaquetar la aplicación junto con todas sus dependencias y configuraciones en una unidad autónoma y reproducible en cualquier servidor.
+Los contenedores permiten separar una aplicación de las características particulares del equipo donde se ejecuta. Esto facilita la preparación de entornos de desarrollo y reduce los problemas relacionados con diferencias entre versiones de software, configuraciones o dependencias.
 
-La virtualización permite ejecutar entornos aislados sobre un mismo equipo. Las máquinas virtuales incluyen un sistema operativo invitado; los contenedores comparten el núcleo del sistema operativo anfitrión.
+A diferencia de las máquinas virtuales tradicionales, los contenedores comparten el núcleo del sistema operativo del equipo anfitrión, por lo que generalmente requieren menos recursos para ejecutarse. Sin embargo, cada contenedor mantiene un entorno aislado para sus procesos, archivos y configuraciones.
 
-Los contenedores aíslan procesos y dependencias, y pueden facilitar la ejecución de una aplicación en distintos entornos. No garantizan por sí solos que el comportamiento sea idéntico en todos los servidores.
+Docker resulta útil durante el desarrollo de aplicaciones web porque permite organizar los servicios que necesita un proyecto, como el servidor web, el entorno de ejecución del lenguaje de programación y el sistema gestor de bases de datos. De esta manera, los componentes pueden administrarse de forma independiente y ejecutarse dentro de un mismo entorno de trabajo~\cite{docker_container}.
 
-Docker es una plataforma para automatizar la creación, empaquetado, distribución y ejecución de aplicaciones dentro de contenedores de software. Utiliza un archivo declarativo denominado \texttt{Dockerfile} para construir imágenes de la aplicación y herramientas como Docker Compose para coordinar múltiples contenedores que interactúan entre sí dentro de una red privada~\cite{docker_php}.
+\subsection{Concepto de contenedor}
 
-En la solución del taller, Docker Compose coordina los servicios definidos para la aplicación: Nginx recibe las solicitudes web y las comunica con PHP-FPM, Laravel ejecuta la lógica de la aplicación y MySQL 8.4 almacena los datos. Los volúmenes conservan la información necesaria entre ejecuciones y una red interna permite la comunicación entre contenedores. Esta configuración facilita reproducir el entorno de ejecución en diferentes equipos.
+Un contenedor es una unidad de software que permite ejecutar una aplicación junto con los archivos, bibliotecas y dependencias que necesita para funcionar. Se ejecuta de manera aislada respecto de otros contenedores y del sistema anfitrión, aunque puede comunicarse con otros servicios cuando su configuración lo permite.
+
+Entre sus principales características se encuentran:
+
+\begin{itemize}
+    \item \textbf{Aislamiento:} permite ejecutar procesos y servicios dentro de entornos separados.
+    \item \textbf{Portabilidad:} facilita trasladar una aplicación entre diferentes entornos que cuentan con una plataforma compatible para ejecutar contenedores.
+    \item \textbf{Ligereza:} generalmente utiliza menos recursos que una máquina virtual completa.
+    \item \textbf{Reproducibilidad:} permite definir entornos con versiones y dependencias específicas para reducir diferencias entre instalaciones.
+    \item \textbf{Escalabilidad:} facilita iniciar varias instancias de un servicio cuando las necesidades de la aplicación lo requieren.
+\end{itemize}
+
+Los contenedores no sustituyen a los sistemas operativos ni representan máquinas virtuales completas. Su funcionamiento depende del motor de contenedores y de los recursos proporcionados por el equipo anfitrión.
+
+\subsection{Imágenes y contenedores}
+
+En Docker, las imágenes y los contenedores son dos elementos relacionados, pero cumplen funciones diferentes.
+
+Una imagen es un paquete que contiene los elementos necesarios para crear un contenedor. Incluye el sistema de archivos, las dependencias, los archivos de configuración y las instrucciones requeridas para ejecutar un servicio. Las imágenes pueden construirse a partir de un archivo denominado \texttt{Dockerfile} o descargarse desde un registro de imágenes, como Docker Hub.
+
+Un contenedor es una instancia ejecutable creada a partir de una imagen. Cuando se inicia, utiliza los elementos definidos en ella y mantiene su propio entorno de ejecución. Es posible crear varios contenedores a partir de una misma imagen, cada uno con sus propios procesos y configuraciones.
+
+Por ejemplo, un proyecto web puede utilizar una imagen que contenga PHP y sus extensiones necesarias para ejecutar la aplicación. A partir de ella se puede crear un contenedor que proporcione el entorno de ejecución correspondiente.
+
+Es importante considerar que los contenedores pueden ser eliminados y recreados durante las actividades de desarrollo o mantenimiento. Por esta razón, cuando se necesita conservar información, como los datos de una base de datos, se utilizan mecanismos de almacenamiento persistente, entre ellos los volúmenes de Docker~\cite{docker_container, docker_image}.
+
+\subsection{Docker Compose}
+
+Docker Compose es una herramienta que permite definir y administrar aplicaciones formadas por varios servicios mediante un archivo de configuración. Su función principal es facilitar la ejecución coordinada de los contenedores que necesita una aplicación, evitando tener que configurarlos y administrarlos individualmente.
+
+La configuración se establece generalmente en un archivo denominado \texttt{compose.yaml} o \texttt{docker-compose.yml}, donde se especifican los servicios, las imágenes, los puertos, las variables de entorno, las redes y los volúmenes que requiere el proyecto.
+
+Entre sus principales características se encuentran:
+
+\begin{itemize}
+    \item \textbf{Definición de servicios:} permite especificar los contenedores que forman parte de una aplicación.
+    \item \textbf{Configuración de redes:} facilita la comunicación entre los diferentes servicios.
+    \item \textbf{Administración de volúmenes:} permite conservar información fuera del ciclo de vida de los contenedores.
+    \item \textbf{Variables de entorno:} permite definir valores de configuración que utilizan los servicios.
+    \item \textbf{Ejecución coordinada:} facilita iniciar, detener y administrar varios contenedores mediante comandos comunes.
+\end{itemize}
+
+Una de sus ventajas es que permite describir el entorno de una aplicación en un archivo que puede compartirse con otros integrantes del equipo. Así, los servicios pueden ejecutarse utilizando una configuración común, lo que facilita la preparación y reproducción del entorno de desarrollo~\cite{docker_compose_doc}.
+
+\subsection{Uso de Docker en entornos de desarrollo}
+
+Docker puede utilizarse para preparar entornos de desarrollo que incluyan los componentes necesarios para ejecutar una aplicación. En lugar de instalar y configurar cada servicio directamente en el equipo, estos pueden ejecutarse mediante contenedores independientes.
+
+Por ejemplo, una aplicación web desarrollada con PHP puede requerir un servidor web, un entorno de ejecución compatible con PHP y un sistema gestor de bases de datos. Mediante Docker, cada componente puede configurarse como un servicio independiente y comunicarse con los demás a través de una red interna.
+
+Este enfoque permite mantener una estructura organizada y reducir las diferencias entre los entornos utilizados por los integrantes de un equipo. También facilita modificar versiones, actualizar dependencias y reproducir la configuración cuando se prepara otro equipo de desarrollo.
+
+No obstante, utilizar Docker no elimina la necesidad de configurar correctamente los servicios, proteger las credenciales, administrar los permisos y conservar los datos importantes. Por ello, es necesario establecer una configuración adecuada para cada entorno y evitar que información sensible se incluya en imágenes o archivos compartidos~\cite{docker_image, docker_compose_doc}.
+
+En el desarrollo de TecnoFix Solutions, Docker se utilizó para preparar el entorno local de ejecución del sistema. Mediante contenedores se organizaron los servicios necesarios para trabajar con PHP 8.4, Nginx y MySQL. Esta herramienta permitió mantener los componentes del entorno separados y facilitar la ejecución del proyecto durante su desarrollo.
 
 \section{Servicios de alojamiento y despliegue web}
 
+Los servicios de alojamiento y despliegue web permiten que una aplicación desarrollada y probada en un entorno local pueda estar disponible para los usuarios a través de internet. Para ello, se requiere contar con una infraestructura que almacene los archivos del proyecto, ejecute sus componentes y permita atender las solicitudes realizadas desde los navegadores.
+
+El alojamiento web proporciona los recursos necesarios para mantener disponible un sitio o una aplicación, mientras que el despliegue comprende las actividades necesarias para trasladar y configurar el proyecto en un servidor de producción. Ambos procesos son importantes para que una aplicación pueda utilizarse fuera del equipo donde fue desarrollada.
+
+Entre los elementos que intervienen se encuentran el servidor web, el lenguaje de programación, el sistema gestor de bases de datos, el dominio, los certificados de seguridad y los recursos de almacenamiento. La configuración de estos componentes depende de las características de la aplicación y del servicio de alojamiento seleccionado.
+
+En el caso de las aplicaciones web desarrolladas con frameworks como Laravel, es necesario disponer de un entorno compatible con PHP, configurar la conexión con la base de datos y establecer correctamente el directorio público desde el cual se atenderán las solicitudes. Estos elementos permiten que la aplicación funcione de manera adecuada una vez publicada~\cite{google_cloud_hosting, hostinger_laravel}.
+
 \subsection{Servidores web y alojamiento}
 
-Un servidor web es una aplicación de software, o el equipo físico que la alberga, cuya función consiste en escuchar solicitudes entrantes a través de los protocolos HTTP y HTTPS, procesarlas y devolver los recursos correspondientes hacia los navegadores de los clientes. En el caso de aplicaciones dinámicas desarrolladas en PHP, el servidor web delega la ejecución del código a un procesador de scripts antes de generar la respuesta final.
+Un servidor web es un software que recibe solicitudes realizadas mediante los protocolos HTTP o HTTPS y devuelve los recursos o las respuestas correspondientes. Su función consiste en atender las peticiones de los navegadores y facilitar la comunicación entre los usuarios y las aplicaciones alojadas en el servidor.
 
-Por su parte, el alojamiento web (\textit{web hosting}) constituye el servicio que provee la infraestructura tecnológica física o virtualizada, el almacenamiento en disco de alta velocidad, la dirección IP pública y la conectividad continua a internet necesarias para que la plataforma permanezca accesible las veinticuatro horas del día para los usuarios del taller y sus clientes.
+Entre los servidores web más utilizados se encuentran Nginx y Apache. Estas herramientas permiten recibir solicitudes, entregar archivos estáticos y, cuando se encuentran configuradas para ello, comunicarse con otros componentes que procesan la lógica de una aplicación. Por ejemplo, en una aplicación desarrollada con PHP, el servidor web puede enviar las solicitudes correspondientes al entorno de ejecución de PHP para generar una respuesta dinámica.
+
+Por otra parte, el alojamiento web es un servicio que proporciona los recursos necesarios para almacenar y ejecutar sitios o aplicaciones en un servidor conectado a internet. Estos recursos pueden incluir espacio de almacenamiento, procesamiento, memoria, bases de datos, cuentas de correo electrónico y herramientas de administración.
+
+Entre las modalidades de alojamiento más comunes se encuentran:
+
+\begin{itemize}
+    \item \textbf{Alojamiento compartido:} varios sitios web utilizan los recursos de un mismo servidor. El proveedor administra gran parte de la infraestructura y los usuarios cuentan con recursos y configuraciones establecidos por el plan contratado.
+    \item \textbf{Servidor privado virtual (VPS):} proporciona un entorno virtual con recursos asignados y mayor control sobre la configuración del sistema operativo y los servicios instalados.
+    \item \textbf{Alojamiento dedicado:} ofrece un servidor físico destinado a un solo cliente, quien dispone de mayor control sobre sus recursos y configuración.
+    \item \textbf{Alojamiento en la nube:} utiliza infraestructura de servidores y recursos virtualizados que pueden distribuirse o ajustarse de acuerdo con las características del servicio contratado.
+\end{itemize}
+
+La elección del alojamiento depende de factores como el presupuesto, el volumen de usuarios, los recursos necesarios, el nivel de administración requerido y las tecnologías utilizadas por la aplicación. Por ello, es importante verificar que el servicio seleccionado sea compatible con los lenguajes, frameworks y bases de datos del proyecto~\cite{google_cloud_hosting, google_cloud_server_hosting}.
 
 \subsection{Despliegue de aplicaciones web}
 
-El proceso de despliegue de una aplicación basada en Laravel demanda la ejecución metódica de diversas tareas de optimización orientadas a maximizar la seguridad y el rendimiento del sistema en producción. Esto comprende desactivar el modo de depuración visual para evitar la exposición pública de datos internos ante un error imprevisto, optimizar la carga del enrutador y compilar en caché los archivos de configuración y vistas del framework~\cite{laravel_doc}.
+El despliegue de una aplicación web es el proceso mediante el cual un proyecto desarrollado y probado se prepara para ejecutarse en un entorno de producción y quedar disponible para sus usuarios. Este proceso requiere trasladar los archivos, instalar o habilitar las dependencias necesarias y configurar los servicios que permiten su funcionamiento.
 
-Asimismo, el despliegue formal implica ejecutar las migraciones de la base de datos para crear o actualizar las tablas sin perder la información preexistente, configurar los enlaces simbólicos de almacenamiento para los archivos fotográficos de los dispositivos recibidos y asegurar que los permisos de lectura y escritura en los directorios del servidor sean estrictamente los necesarios para salvaguardar la integridad de los archivos.
+A diferencia del entorno de desarrollo, el entorno de producción está destinado al uso de la aplicación por parte de sus usuarios. Por esta razón, debe prepararse considerando aspectos como la seguridad, el rendimiento, la disponibilidad y la protección de la información.
+
+De manera general, el despliegue de una aplicación web comprende las siguientes actividades:
+
+\begin{itemize}
+    \item \textbf{Preparación del proyecto:} consiste en revisar el código, las dependencias y los archivos necesarios para ejecutar la aplicación.
+    \item \textbf{Configuración del alojamiento:} comprende la selección del dominio, la preparación del servidor y la habilitación de las tecnologías requeridas.
+    \item \textbf{Transferencia de archivos:} consiste en trasladar el proyecto al servidor mediante los mecanismos que proporciona el servicio de alojamiento.
+    \item \textbf{Configuración de la base de datos:} implica crear o preparar la base de datos de producción y establecer los parámetros de conexión correspondientes.
+    \item \textbf{Configuración de variables de entorno:} permite establecer valores específicos del entorno, como las credenciales de conexión, la dirección de la aplicación y otros parámetros necesarios para su ejecución.
+    \item \textbf{Pruebas de funcionamiento:} consiste en verificar que la aplicación responda correctamente, que sus módulos funcionen y que exista comunicación adecuada con la base de datos.
+    \item \textbf{Publicación y mantenimiento:} comprende habilitar el acceso de los usuarios y realizar actualizaciones, correcciones y tareas de supervisión cuando sean necesarias.
+\end{itemize}
+
+En aplicaciones desarrolladas con Laravel, el despliegue también requiere considerar la instalación de dependencias mediante Composer, la configuración del archivo de entorno y la ejecución de las migraciones correspondientes cuando se necesita preparar la estructura de la base de datos. Además, el servidor web debe dirigir las solicitudes al directorio público de Laravel, evitando exponer archivos internos de la aplicación~\cite{hostinger_laravel}.
+
+La publicación no representa el final del mantenimiento del sistema. Después del despliegue es necesario revisar su funcionamiento, mantener actualizadas las dependencias, proteger las credenciales y realizar respaldos periódicos de la información.
 
 \subsection{Alojamiento en la nube}
 
-La computación en la nube permite utilizar recursos de procesamiento, almacenamiento y redes mediante un proveedor conectado a internet.
+El alojamiento en la nube es una modalidad que utiliza infraestructura informática proporcionada a través de internet para almacenar, ejecutar y administrar aplicaciones. En lugar de depender exclusivamente de un servidor físico administrado por la organización, los recursos se proporcionan mediante servicios de un proveedor especializado.
 
-El alojamiento en la nube constituye la infraestructura de producción del sistema y permite el acceso remoto. La aplicación se encuentra desplegada en Hostinger, mientras que el entorno local continúa ejecutándose en contenedores Docker coordinados con Docker Compose.
+Entre sus características se encuentran la disponibilidad de recursos a través de internet, la administración de infraestructura por parte del proveedor y la posibilidad de contratar diferentes capacidades de almacenamiento y procesamiento. Dependiendo del servicio, también pueden ofrecerse herramientas para administrar dominios, bases de datos, certificados de seguridad y copias de respaldo.
 
-Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MySQL. El sistema Laravel se desplegó en Hostinger con una versión compatible de PHP y sus extensiones, las variables de entorno, las credenciales de la base de datos y el directorio público configurado en \texttt{public/}.
+El alojamiento en la nube puede presentarse mediante diferentes modelos de servicio. En la infraestructura como servicio (IaaS), el proveedor ofrece recursos virtualizados y el cliente administra gran parte del entorno. En la plataforma como servicio (PaaS), el proveedor administra una mayor parte de la infraestructura y proporciona un entorno preparado para ejecutar aplicaciones. También existen servicios de alojamiento administrado que simplifican las tareas de configuración y mantenimiento para el usuario.
 
-El despliegue del sistema en Hostinger se completó y el entorno de producción quedó disponible para los usuarios. La configuración permite que Laravel procese las solicitudes, MySQL conserve la información y el servidor entregue únicamente los recursos públicos definidos por la aplicación.
+Una de las ventajas de esta modalidad es que permite acceder a las aplicaciones desde diferentes ubicaciones con conexión a internet. Sin embargo, su funcionamiento depende de las condiciones del proveedor, los recursos contratados, la conectividad y las medidas de seguridad configuradas. Por ello, es necesario evaluar los requisitos técnicos y las necesidades del proyecto antes de seleccionar un servicio~\cite{google_cloud_server_hosting}.
+
+Entre los proveedores de alojamiento se encuentra Hostinger, que ofrece diferentes planes para publicar sitios y aplicaciones web. Sus servicios incluyen herramientas para administrar dominios, archivos, bases de datos y configuraciones relacionadas con el alojamiento. También proporciona documentación para desplegar aplicaciones desarrolladas con Laravel, incluyendo la preparación de archivos, la configuración de PHP y la conexión con bases de datos MySQL~\cite{hostinger_laravel, hostinger_setup}.
+
+En el desarrollo de TecnoFix Solutions se utilizó Hostinger como proveedor de alojamiento para publicar el sistema y permitir su acceso a través de internet. El despliegue requirió preparar el entorno de producción, configurar la aplicación y establecer la conexión con la base de datos MySQL. De esta manera, el sistema pudo utilizarse desde un entorno distinto al equipo local empleado durante su desarrollo.
+```[cite: 2, 3]
