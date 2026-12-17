@@ -1,272 +1,572 @@
 \chapter{Estado del arte y marco teórico}
 
-Este capítulo presenta los conceptos y las tecnologías que fundamentan el desarrollo del sistema web de gestión para la empresa Tecnofix, orientado a resolver las dificultades de organización, seguimiento y control derivadas de la operación manual o dispersa en un taller de reparación de equipos de Tecnologías de la Información (TI). Incluye los fundamentos de sistemas de información, sistemas de gestión, gestión de talleres de reparación, desarrollo web, bases de datos, seguridad, control de acceso y herramientas utilizadas en el proyecto.
+En este capítulo se presentan los antecedentes y fundamentos teóricos que sirven como base para el desarrollo del sistema de gestión para el taller de reparación de equipos de TI TecnoFix Solutions. En primer lugar, se analizan proyectos académicos relacionados con el desarrollo de sistemas web y la gestión de procesos, así como soluciones comerciales orientadas a los servicios de reparación y administración de talleres. Entre los referentes considerados se encuentran trabajos publicados en el Repositorio Institucional del Tecnológico Nacional de México y plataformas como Mr. Fix, RepairDesk y Orderry. Esta revisión permite identificar sus principales características, los procesos que atienden y su relación con el sistema propuesto.
 
-Estos fundamentos teóricos respaldan las decisiones técnicas y operativas tomadas durante la construcción de la plataforma. Asimismo, las características vinculadas con el sistema de Tecnofix se contrastan directamente con la implementación desarrollada y el entorno disponible, por lo que la exposición de conceptos generales no implica que todas las capacidades teóricas descritas se encuentren activas en esta versión del proyecto.
+Posteriormente, se abordan los conceptos relacionados con los sistemas de información y la gestión de talleres de reparación de equipos de TI, con el propósito de comprender los procesos que intervienen en la recepción, diagnóstico, reparación y entrega de los equipos. Asimismo, se desarrollan los fundamentos del desarrollo de aplicaciones web, las metodologías ágiles, la arquitectura de software y el patrón Modelo-Vista-Controlador (MVC).
+
+Finalmente, se describen las tecnologías y herramientas que sirven como fundamento para el desarrollo del sistema, incluyendo los lenguajes y frameworks de programación, las bases de datos, los mecanismos de seguridad y control de acceso, el control de versiones mediante Git y GitHub, la contenedorización con Docker y los servicios de alojamiento y despliegue web. En conjunto, estos temas proporcionan el sustento conceptual y tecnológico necesario para comprender las decisiones tomadas durante el desarrollo de TecnoFix Solutions.
 
 \section{Estado del arte}
 
-El estado del arte revisa investigaciones académicas y soluciones relacionadas con la gestión de talleres de reparación y soporte técnico de equipos de Tecnologías de la Información (TI). Esta revisión permite identificar los enfoques existentes, comparar sus características mediante una tabla estructurada, analizar sus diferencias y precisar la relación y aportaciones del proyecto Tecnofix Solutions.
+El estado del arte permite conocer los trabajos de investigación, proyectos tecnológicos y soluciones existentes que se relacionan con el problema que se busca atender mediante el desarrollo de un sistema. Su propósito es identificar los enfoques utilizados, las características de las propuestas y las aportaciones que pueden servir como referencia para la construcción de nuevas soluciones.
 
-\subsection{Sistemas existentes para la gestión de talleres}
+En el ámbito de la gestión de talleres de reparación de equipos de tecnologías de la información (TI), existen propuestas académicas y plataformas comerciales orientadas a mejorar la organización de los servicios, el seguimiento de las solicitudes y la administración de los recursos. Estas soluciones permiten reconocer diferentes formas de atender las necesidades relacionadas con la recepción de equipos, el control de actividades y la comunicación con los clientes.
 
-En el ámbito académico, Hernández Hernández~\cite{hernandez2025novatech} desarrolló NovaTech WebTech Manager para digitalizar la recepción y el seguimiento de equipos de cómputo mediante una plataforma web, mejorando la comunicación entre clientes y personal administrativo y reduciendo los registros manuales.
+Para el desarrollo del sistema de gestión de TecnoFix Solutions se revisaron tres trabajos académicos publicados en repositorios institucionales, así como tres referentes comerciales: Mr. Fix, RepairDesk y Orderry. El análisis de estas propuestas permite identificar sus principales características, comparar sus enfoques y reconocer elementos que pueden servir como referencia para el sistema desarrollado.
 
-Por su parte, Ramírez Silva~\cite{ramirez2020desarrollo} investigó el desarrollo de plataformas web orientadas al seguimiento, control y supervisión del mantenimiento preventivo y correctivo de equipo e infraestructura de cómputo, destacando el uso de arquitecturas cliente-servidor, folios únicos por servicio, documentación estructurada de incidencias y reportes operativos consolidados.
+\subsection{Investigaciones y sistemas relacionados}
 
-Asimismo, Vargas Muñoz~\cite{vargas2023sistema} diseñó un sistema automatizado de gestión de calidad sustentado en ISO 9001:2015, resaltando la estandarización documental, el control de versiones en cotizaciones y acuerdos, la trazabilidad de registros y el tratamiento formal de no conformidades ante fallas imprevistas o reingresos por garantía.
+Para identificar antecedentes relacionados con el proyecto, se seleccionaron tres investigaciones académicas y tres soluciones comerciales. Los trabajos académicos permiten conocer diferentes propuestas de desarrollo de sistemas de información web, mientras que las soluciones comerciales muestran funcionalidades utilizadas en el ámbito de los servicios técnicos y la administración de talleres.
 
-En el ámbito comercial, Mr Fix~\cite{mrfix2026} sirve como referencia de atención de equipos de cómputo (computadoras, laptops y tabletas) mediante servicios de diagnóstico, mantenimiento, actualización y reparación. RepairDesk~\cite{repairdesk2026} constituye la plataforma más cercana a la gestión de talleres al integrar tickets, punto de venta, inventario, pagos, citas, notificaciones a clientes, empleados y reportes. Finalmente, Orderry~\cite{orderry2026} ofrece una plataforma integral para ventas y servicios que vincula órdenes de trabajo, programación, comunicación con clientes, inventario y pagos.
+\noindent\textbf{NovaTech WebTech Manager}
+
+El proyecto \textit{NovaTech WebTech Manager}, desarrollado por Juan Manuel Hernández Cortez en el Instituto Tecnológico de Apizaco, presenta una solución web orientada a la administración de solicitudes y al seguimiento de equipos tecnológicos. El sistema contempla un portal público y un panel administrativo desde el cual se pueden gestionar solicitudes, notas de recepción y el seguimiento de los equipos.
+
+Para su desarrollo se utilizaron tecnologías como PHP, HTML, CSS y JavaScript, además de herramientas como Bootstrap y Google CAPTCHA. Este proyecto constituye un referente para TecnoFix Solutions debido a que aborda procesos relacionados con la recepción de equipos y el seguimiento de los servicios, aspectos que también se consideran dentro del sistema propuesto~\cite{hernandez2025novatech}.
+
+\noindent\textbf{Sistema Gestor de Incidencias para Servicios Telemáticos (SGIST)}
+
+El trabajo \textit{Sistema Gestor de Incidencias para Servicios Telemáticos (SGIST)}, elaborado por Jaime David Zacarías Jiménez en el Tecnológico de Estudios Superiores de Cuautitlán Izcalli, presenta una propuesta para administrar y dar seguimiento a incidencias relacionadas con servicios telemáticos.
+
+El sistema contempla funcionalidades como el registro, consulta y seguimiento de incidencias, así como herramientas de comunicación, reportes y administración de perfiles de usuario. Su propósito es facilitar la atención de solicitudes mediante un espacio centralizado donde se pueda consultar el estado de cada incidencia.
+
+Este trabajo se relaciona con TecnoFix Solutions porque permite identificar la importancia de mantener un registro organizado de las solicitudes y de su avance. Aunque las incidencias telemáticas no corresponden directamente a las órdenes de reparación de equipos, ambos sistemas requieren mecanismos para registrar solicitudes, asignar responsables y consultar su estado~\cite{zacarias2023sgist}.
+
+\noindent\textbf{Desarrollo de un sistema de información web para el seguimiento y control del mantenimiento de infraestructura y equipo}
+
+La investigación realizada por Rogelio Ramírez Silva, titulada \textit{Desarrollo de un sistema de información web para el seguimiento y control del mantenimiento de infraestructura y equipo. Caso: Instituto Tecnológico de San Marcos}, presenta un sistema orientado al registro y seguimiento de actividades de mantenimiento preventivo y correctivo.
+
+El proyecto utiliza ASP.NET Core MVC y permite centralizar información relacionada con anomalías detectadas en edificios y equipos, así como consultar los registros correspondientes a las actividades de mantenimiento realizadas.
+
+Este antecedente se relaciona con TecnoFix Solutions debido a que ambos proyectos buscan mejorar la organización y el seguimiento de los servicios de mantenimiento. Su revisión permite reconocer la utilidad de contar con registros centralizados para consultar el historial de atención y dar continuidad a los trabajos realizados~\cite{ramirez2020desarrollo}.
+
+\noindent\textbf{Mr. Fix}
+
+Mr. Fix es una empresa que ofrece servicios de diagnóstico, mantenimiento, actualización y reparación de dispositivos tecnológicos, entre ellos computadoras, laptops, tabletas y teléfonos celulares.
+
+Este referente permite identificar algunos de los servicios que forman parte del ámbito de reparación de equipos de TI, así como la importancia de proporcionar información sobre las soluciones y los servicios disponibles para los clientes.
+
+A diferencia de los proyectos académicos y de las plataformas de gestión, Mr. Fix se considera un referente del modelo de prestación de servicios de reparación, no un software de administración de talleres. Su relación con TecnoFix Solutions se encuentra principalmente en el tipo de servicios que se busca organizar mediante el sistema~\cite{mrfix2026}.
+
+\noindent\textbf{RepairDesk}
+
+RepairDesk es una plataforma comercial diseñada para la administración de negocios dedicados a la reparación de dispositivos tecnológicos. Entre sus funcionalidades se encuentran la gestión de órdenes de reparación, el control de inventario, la administración de empleados, el registro de pagos, la programación de citas y la generación de informes.
+
+La plataforma integra diferentes actividades administrativas y operativas en un mismo entorno, lo que permite mantener organizada la información de los servicios y facilitar su consulta.
+
+Este sistema representa un referente importante para TecnoFix Solutions, ya que contempla procesos similares a los que se requieren para administrar un taller de reparación, especialmente en lo relacionado con las órdenes de servicio, el inventario y el seguimiento de los trabajos~\cite{repairdesk2026}.
+
+\noindent\textbf{Orderry}
+
+Orderry es un software comercial orientado a la gestión de talleres y negocios de reparación. Ofrece herramientas para registrar órdenes de trabajo, organizar las etapas de atención, asignar actividades a técnicos, controlar inventarios y administrar citas, pagos y notificaciones.
+
+También incorpora mecanismos visuales para consultar el avance de los trabajos, lo que facilita la supervisión de las actividades pendientes y de aquellas que se encuentran en proceso.
+
+Su relación con TecnoFix Solutions se encuentra en la organización de los procesos operativos del taller, principalmente en la administración de órdenes, la asignación de responsables y el seguimiento de las reparaciones. Estas características permiten identificar funcionalidades que pueden considerarse al diseñar un sistema de gestión para este tipo de establecimientos~\cite{orderry2026}.
 
 \subsection{Comparación de sistemas relacionados}
 
-Las soluciones académicas se concentran principalmente en el seguimiento de servicios, la organización de registros y la gestión de calidad. NovaTech destaca por digitalizar la recepción y la comunicación con el cliente, Ramírez Silva aporta la estructuración de folios e incidencias mediante tecnologías web y Vargas Muñoz enfatiza la trazabilidad documental y el control de versiones. Estas aportaciones ofrecen una base funcional y técnica que puede adaptarse a las operaciones de un taller de TI.
+Los referentes revisados presentan características diferentes de acuerdo con sus objetivos y el contexto en el que se utilizan. Mientras que los proyectos académicos se enfocan en resolver necesidades específicas mediante sistemas de información, las plataformas comerciales integran herramientas destinadas a administrar las operaciones de negocios de reparación.
 
-Por su parte, las plataformas comerciales presentan una cobertura operativa más amplia. Mr Fix sirve como referencia de atención y diagnóstico, mientras que RepairDesk integra herramientas directamente relacionadas con la administración de tickets, inventario, pagos y citas. Orderry también amplía la gestión mediante la coordinación de órdenes, recursos, agenda y comunicación con los clientes.
-
-En comparación con Tecnofix Solutions, las referencias académicas coinciden en el registro estructurado y el seguimiento del servicio, pero no integran de manera conjunta todos los perfiles y procesos propios del taller. Las soluciones comerciales ofrecen una gestión integral, aunque están orientadas a modelos SaaS y pueden incluir funciones como el punto de venta que están fuera del alcance del proyecto. Tecnofix Solutions adapta los elementos comunes a sus cinco perfiles, sus reglas de cobro y garantía, y su control específico de almacén y cotizaciones.
-
-A continuación se presenta una tabla comparativa con el enfoque, la tecnología/modelo, los resultados o capacidades documentadas y la relación con \textbf{Tecnofix Solutions} de los trabajos revisados en el documento.
+Por su parte, Mr. Fix representa un ejemplo de prestación de servicios técnicos, mientras que RepairDesk y Orderry ofrecen funcionalidades de administración para talleres. Esta distinción permite comparar los referentes considerando sus características y su relación con el sistema desarrollado para TecnoFix Solutions.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Tabla del estado del arte de sistemas y proyectos relacionados con la gestión de talleres de TI}}
+\caption{\textbf{Comparación de investigaciones y sistemas relacionados}}
 \label{tab:estado_arte}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{|c|p{2.0cm}|p{2.4cm}|p{2.2cm}|p{2.4cm}|p{2.7cm}|}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{2.8cm}|p{3.1cm}|X|X|}
 \hline
-\textbf{Ref.} & \textbf{Autor(es) / Año} & \textbf{Enfoque / Objetivo} & \textbf{Tecnología / Modelo} & \textbf{Aspectos destacados} & \textbf{Relación con el proyecto} \\ \hline
-[1] & Hernández Hernández (2025) & Digitalizar la recepción y el seguimiento de equipos de cómputo. & Web con PHP, HTML, CSS, JavaScript y Bootstrap. & Mejora la comunicación cliente-administración y reduce procesos manuales. & Comparte el seguimiento web de equipos; se diferencia por integrar almacén, pagos, garantías y cinco perfiles RBAC. \\ \hline
-[2] & Ramírez Silva (2020) & Seguimiento, control y supervisión de mantenimiento preventivo y correctivo. & Arquitectura cliente-servidor basada en tecnologías web. & Folios únicos por servicio, bitácoras estructuradas de incidencias y reportes operativos. & Aporta base para folios, bitácoras e incidencias; se diferencia por enfocarse en taller TI con cotizaciones y anticipos. \\ \hline
-[3] & Vargas Muñoz (2023) & Gestión automatizada de calidad bajo la norma ISO 9001:2015. & Sistema de gestión de calidad documental. & Control de versiones en cotizaciones, trazabilidad y tratamiento de no conformidades. & Comparte control de versiones, trazabilidad y garantías; se adapta al flujo operativo de un taller TI. \\ \hline
-[4] & Mr Fix (2026) & Diagnóstico, mantenimiento, actualización y reparación de cómputo. & Referencia comercial web de servicios TI. & Atención diferenciada de computadoras, laptops y tabletas y seguimiento al cliente. & Sirve como referencia de servicio y atención; no es una plataforma interna de gestión operativa. \\ \hline
-[5] & RepairDesk (2026) & Gestión integral de talleres de reparación. & Plataforma comercial especializada en talleres. & Tickets, inventario, pagos, citas, notificaciones, empleados y reportes. & Coincide en centralizar tickets, inventario, pagos y avisos; se diferencia por ser SaaS comercial con POS. \\ \hline
-[6] & Orderry (2026) & Gestión integral de ventas y servicios técnicos. & Plataforma comercial de órdenes, agenda y recursos. & Órdenes de trabajo, programación, comunicación, inventario y pagos. & Coincide en coordinar órdenes, recursos y pagos; se adapta a las reglas y perfiles específicos de Tecnofix. \\ \hline
-\end{tabular}
+\textbf{Referente} & \textbf{Enfoque principal} & \textbf{Características relevantes} & \textbf{Relación con TecnoFix Solutions} \\ \hline
+NovaTech WebTech Manager & Gestión de solicitudes y seguimiento de equipos. & Portal público, panel administrativo, recepción y seguimiento. & Registro y seguimiento de equipos recibidos. \\ \hline
+SGIST & Gestión de incidencias telemáticas. & Registro, consulta, seguimiento, comunicación y reportes. & Administración de solicitudes y consulta de estados. \\ \hline
+Sistema de seguimiento y control del mantenimiento & Gestión del mantenimiento de infraestructura y equipo. & Registro de anomalías, mantenimiento preventivo y correctivo. & Control de actividades e historial de mantenimiento. \\ \hline
+Mr. Fix & Prestación de servicios de reparación. & Diagnóstico, mantenimiento, actualización y reparación de dispositivos. & Referente del tipo de servicios ofrecidos. \\ \hline
+RepairDesk & Administración de talleres de reparación. & Órdenes, inventario, empleados, pagos, citas e informes. & Gestión integral de las actividades del taller. \\ \hline
+Orderry & Administración de servicios técnicos. & Órdenes de trabajo, asignación de técnicos, inventario y seguimiento. & Organización y supervisión de las reparaciones. \\ \hline
+\end{tabularx}
 \end{table}
 
-\subsection{Aportaciones de Tecnofix Solutions}
+A partir de la comparación se observa que los proyectos académicos aportan referencias sobre el registro y seguimiento de solicitudes, incidencias y actividades de mantenimiento. En cambio, las plataformas comerciales presentan funcionalidades más específicas para la administración de talleres, como el control de órdenes de reparación, inventarios, asignación de técnicos y gestión de pagos.
 
-A partir de las referencias revisadas, \textbf{Tecnofix Solutions} retoma de los antecedentes académicos~\cite{hernandez2025novatech, ramirez2020desarrollo, vargas2023sistema} la arquitectura web cliente-servidor, la organización estructurada de registros e incidencias, el control de versiones en cotizaciones y el seguimiento formal de garantías vinculadas a la orden original, y de las plataformas comerciales~\cite{mrfix2026, repairdesk2026, orderry2026} la centralización del ciclo de atención, la gestión de inventario y pagos, y la comunicación con el cliente.
+También se identifica que los referentes no necesariamente integran todos los procesos que requiere un taller en una sola solución. Por ello, su análisis permite reconocer diferentes funcionalidades que pueden servir como base para estructurar un sistema que atienda las necesidades administrativas y operativas de TecnoFix Solutions.
 
-Como aportación propia, el sistema se desarrolla con \textbf{Laravel} y \textbf{PHP 8.4} bajo el patrón \textbf{MVC} con base de datos relacional (\textbf{MySQL 8.4} en entorno local con \textbf{Docker} y \textbf{MySQL} en \textbf{Hostinger}), integrando cinco perfiles (\textbf{Administrador, Recepción, Técnico, Almacén y Cliente}), evidencias fotográficas y accesorios al recibir y entregar, cotizaciones versionadas con aprobación previa, regla general de anticipo del 50\,\% (con excepción autorizada por el Administrador), descuentos por fidelidad y control de refacciones, reservas y préstamos de herramientas.
+\subsection{Análisis de diferencias y aportaciones de TecnoFix Solutions}
+
+Los trabajos académicos y las soluciones comerciales revisadas presentan aportaciones importantes en el desarrollo de sistemas de información y en la administración de servicios técnicos. Sin embargo, cada referente se concentra en determinados procesos. Por ejemplo, NovaTech WebTech Manager aborda la gestión de solicitudes y el seguimiento de equipos; SGIST se enfoca en la administración de incidencias; y el sistema desarrollado por Rogelio Ramírez Silva se orienta al mantenimiento de infraestructura y equipo.
+
+En cuanto a las soluciones comerciales, Mr. Fix representa un modelo de prestación de servicios de reparación, mientras que RepairDesk y Orderry incorporan herramientas para administrar las operaciones de talleres. Estas últimas contemplan funciones relacionadas con las órdenes de trabajo, el inventario y el seguimiento de las actividades.
+
+A partir de esta revisión, TecnoFix Solutions se plantea como un sistema que integra diferentes procesos relacionados con la operación de un taller de reparación de equipos de TI. Su propuesta contempla la participación de distintos perfiles de usuario, entre ellos el administrador, recepción, técnico, almacén y cliente, con funciones y permisos de acuerdo con las actividades que realiza cada uno.
+
+Entre sus aportaciones se encuentra la integración de procesos como el registro de clientes y equipos, la generación y administración de órdenes de servicio, el diagnóstico técnico, la elaboración y autorización de cotizaciones, el control de refacciones y herramientas, así como el seguimiento de las reparaciones hasta la entrega del equipo.
+
+Asimismo, el sistema contempla un espacio para que los clientes consulten información relacionada con sus órdenes de servicio y puedan dar seguimiento a las etapas de atención. De esta manera, se busca mantener organizada la información y facilitar la comunicación entre las personas que intervienen en el proceso.
+
+Por lo tanto, la principal aportación de TecnoFix Solutions consiste en reunir en una misma plataforma los procesos administrativos y operativos necesarios para gestionar un taller de reparación de equipos de TI, considerando las actividades de cada perfil y la relación existente entre las distintas etapas del servicio.
 
 \section{Sistemas de información}
 
-Un sistema de información reúne personas, procedimientos, datos y tecnología para registrar y compartir información. Ayuda a organizar las actividades diarias y a tomar decisiones con base en los datos disponibles~\cite{laudon2020management, stair2018principles}.
+Los sistemas de información constituyen una herramienta importante para el funcionamiento de las organizaciones, debido a que permiten administrar los datos que se generan durante sus actividades y transformarlos en información útil. Su utilización facilita la organización de los procesos, el acceso a los registros y la coordinación de las tareas que realizan las personas involucradas.
 
-En un taller, un sistema de información puede ayudar a coordinar las tareas de Recepción, el personal Técnico y Almacén. En este proyecto, los usuarios registran y consultan los datos de las órdenes desde las funciones disponibles para su perfil.
+En el ámbito empresarial, estos sistemas permiten reunir información de diferentes áreas para mantener un control sobre las operaciones y apoyar la toma de decisiones. Su funcionamiento no depende únicamente de los recursos tecnológicos, sino también de las personas, los procedimientos y la forma en que se administra la información. Por esta razón, es necesario comprender su definición, sus características y los componentes que intervienen en su funcionamiento~\cite{openstax_fis11, uaeh_sistemas_info}.
 
-\subsection{Definición de los sistemas de información}
+\subsection{Definición y características}
 
-Un sistema de información recibe datos, los procesa, los almacena y presenta resultados a sus usuarios. También puede usar la información obtenida para revisar o ajustar los procesos de una organización~\cite{laudon2020management, stair2018principles}.
+Un sistema de información se define como un conjunto de componentes relacionados que permiten recopilar, procesar, almacenar y distribuir datos para generar información que apoye las actividades de una organización. Su propósito es facilitar la coordinación de los procesos, el control de las operaciones y la toma de decisiones mediante información organizada y disponible para los usuarios que la necesitan~\cite{openstax_fis11}.
 
-En el sistema del taller, Recepción registra los datos del cliente y del equipo. El sistema crea una orden y conserva su folio, mientras que el personal autorizado agrega diagnósticos y actualiza la información del servicio. Los usuarios consultan esos datos desde las pantallas del sistema.
+Es importante distinguir entre los datos y la información. Los datos representan hechos o valores que, por sí solos, pueden no tener un significado suficiente para comprender una situación. En cambio, la información se obtiene cuando esos datos son organizados y procesados para proporcionar un contexto y facilitar su interpretación. Por ejemplo, el registro de una fecha de recepción, los datos de un cliente y la descripción de un equipo son datos que, al relacionarse, permiten consultar la información de una orden de servicio.
 
-\subsection{Características y componentes}
+Los sistemas de información pueden presentar distintas características de acuerdo con las necesidades de la organización en la que se utilizan. Entre las principales se encuentran las siguientes:
 
-Un sistema de información puede incluir personas, procedimientos, datos, programas y equipos. Estos elementos trabajan en conjunto para registrar y consultar la información de una organización~\cite{laudon2020management, stair2018principles}.
+\begin{itemize}
+    \item \textbf{Integración:} relacionan información procedente de diferentes actividades o áreas de una organización, lo que permite mantener registros vinculados y evitar que los datos permanezcan aislados.
+    \item \textbf{Procesamiento de datos:} transforman los datos ingresados en información organizada mediante operaciones y procedimientos establecidos.
+    \item \textbf{Almacenamiento:} conservan los registros para que puedan consultarse y utilizarse posteriormente durante las actividades de la organización.
+    \item \textbf{Disponibilidad:} permiten que los usuarios autorizados accedan a la información cuando la necesitan para realizar sus actividades.
+    \item \textbf{Precisión y confiabilidad:} requieren que los datos se registren correctamente y que la información obtenida corresponda con las operaciones realizadas.
+    \item \textbf{Adaptabilidad:} deben responder a las necesidades y características de la organización, considerando los procesos que se realizan y los cambios que puedan presentarse.
+    \item \textbf{Apoyo a la toma de decisiones:} proporcionan información que permite revisar las operaciones, identificar situaciones y tomar decisiones con mayor fundamento.
+\end{itemize}
 
-En este proyecto, las personas registran la información mediante las interfaces disponibles y la aplicación la guarda en una base de datos. El sistema conserva datos como las órdenes, sus estados y las acciones relacionadas, que pueden consultarse según los permisos del usuario.
+Además, el funcionamiento de un sistema de información puede comprender cuatro actividades generales: entrada, procesamiento, salida y retroalimentación. La entrada consiste en recopilar los datos necesarios; el procesamiento permite organizarlos y transformarlos; la salida presenta la información obtenida a los usuarios; y la retroalimentación permite revisar los resultados y realizar ajustes cuando se identifican errores o necesidades de mejora~\cite{uaeh_sistemas_info}.
 
-\subsection{Importancia de los sistemas de información}
+Estas características permiten comprender que un sistema de información no consiste únicamente en almacenar datos, sino en relacionarlos y procesarlos para que tengan utilidad dentro de las actividades de una organización.
 
-Los sistemas de información reúnen datos y facilitan su consulta. En un taller, esto puede ayudar a encontrar la información de una orden y conocer su estado sin depender de varios registros separados~\cite{laudon2020management, stair2018principles}.
+\subsection{Componentes e importancia}
 
-En el sistema del taller, las órdenes reúnen información de los equipos y las actividades realizadas. El personal puede consultar los datos registrados y los clientes pueden revisar la información disponible sobre sus servicios.
+Un sistema de información está integrado por diferentes componentes que trabajan de manera conjunta para recopilar, procesar, almacenar y proporcionar información. De acuerdo con OpenStax, entre sus componentes principales se encuentran el hardware, el software, los datos, las personas y los procedimientos~\cite{openstax_fis11}.
+
+\noindent\textbf{Hardware:} comprende los elementos físicos utilizados para operar el sistema, como computadoras, servidores, dispositivos de almacenamiento y equipos de red. Estos recursos permiten ingresar, procesar y consultar la información.
+
+\noindent\textbf{Software:} está formado por los programas y aplicaciones que permiten realizar las operaciones del sistema. Incluye tanto el software necesario para el funcionamiento de los equipos como las aplicaciones destinadas a administrar los procesos de una organización.
+
+\noindent\textbf{Datos:} representan los registros que se recopilan durante las actividades de la organización. Pueden incluir información de clientes, productos, servicios, empleados, operaciones y otros elementos necesarios para el funcionamiento del sistema.
+
+\noindent\textbf{Personas:} son los usuarios que interactúan con el sistema, ingresan información, realizan consultas y utilizan los resultados obtenidos. También se incluyen las personas responsables de diseñar, desarrollar, administrar y mantener el sistema.
+
+\noindent\textbf{Procedimientos:} comprenden las instrucciones, reglas y actividades que establecen cómo debe utilizarse el sistema y cómo debe manejarse la información. Su aplicación permite mantener un funcionamiento ordenado y uniforme.
+
+Estos componentes mantienen una relación entre sí, ya que la tecnología proporciona los medios para procesar y almacenar los datos, mientras que las personas y los procedimientos determinan la manera en que se utilizan los recursos y la información generada. Por ello, la efectividad de un sistema depende de que sus componentes funcionen de manera coordinada y respondan a los objetivos de la organización~\cite{openstax_fis11, uaeh_sistemas_info}.
+
+La importancia de los sistemas de información se encuentra principalmente en su capacidad para mejorar la organización de las actividades y proporcionar información útil para el desarrollo de las operaciones. Su implementación puede contribuir a reducir la duplicidad de registros, facilitar la consulta de datos, mantener un historial de las actividades y mejorar la coordinación entre las diferentes áreas de trabajo.
+
+En una organización dedicada a la reparación de equipos de TI, estos sistemas permiten relacionar información correspondiente a clientes, equipos recibidos, órdenes de servicio, diagnósticos, cotizaciones, refacciones y entregas. De esta manera, los registros pueden consultarse de forma organizada y utilizarse para conocer el estado de los servicios, revisar las actividades pendientes y dar seguimiento a las operaciones.
+
+En el caso de TecnoFix Solutions, los fundamentos de los sistemas de información permiten comprender la necesidad de integrar los datos y procesos que intervienen en la operación del taller. La información relacionada con los clientes, las órdenes de servicio, los técnicos, el inventario y los pagos requiere mantenerse organizada para facilitar su consulta y apoyar las actividades de cada perfil de usuario. Por lo tanto, el sistema de información constituye la base conceptual para centralizar los registros y mejorar la administración de los procesos del taller.
 
 \section{Gestión de talleres de reparación de equipos de TI}
 
-Un sistema de gestión reúne políticas, objetivos, procesos y recursos que una organización utiliza para coordinar su trabajo y alcanzar sus metas. Sus procesos pueden relacionarse: el resultado de una actividad puede ser el punto de partida de otra~\cite{iso9001_2015}.
+La gestión de un taller de reparación de equipos de tecnologías de la información comprende un conjunto de actividades administrativas y técnicas que permiten organizar los servicios solicitados por los clientes. Estas actividades incluyen la recepción de los equipos, el registro de sus características, la identificación de fallas, la asignación de trabajos al personal técnico, el control de los materiales necesarios y la entrega de los dispositivos reparados.
 
-En un taller, un sistema de gestión puede ayudar a establecer pasos comunes para recibir equipos, registrar diagnósticos y atender garantías. El sistema del proyecto permite guardar información de estas actividades, pero no sustituye los procedimientos ni las decisiones del personal.
+Para realizar estas actividades de manera organizada, es necesario mantener información relacionada con los clientes, los equipos, las órdenes de servicio, los recursos disponibles y el avance de las reparaciones. La documentación de cada etapa permite consultar los trabajos pendientes, conocer las actividades realizadas y conservar un historial de los servicios proporcionados.
 
-\subsection{Concepto de los sistemas de gestión}
+De acuerdo con los principios de la gestión del mantenimiento, un proceso organizado requiere identificar las necesidades de atención, establecer prioridades, planificar los recursos, ejecutar las actividades y registrar los resultados obtenidos. Estas etapas permiten mantener un seguimiento de los trabajos y facilitar su control~\cite{who2011cmm}.
 
-Un sistema de gestión ayuda a definir cómo se realiza el trabajo, quién es responsable y cómo se revisan los resultados. En un taller, por ejemplo, puede establecer pasos para recibir equipos, registrar diagnósticos y atender garantías~\cite{iso9001_2015}.
+\subsection{Sistemas de gestión}
 
-Cada proceso tiene una finalidad y una serie de actividades. En este sistema, la atención de una orden puede incluir el registro del equipo, el diagnóstico, la cotización, la reparación, las pruebas finales y la entrega. El personal realiza las tareas técnicas; la aplicación registra la información asociada.
+Los sistemas de gestión son herramientas que permiten organizar, controlar y supervisar las actividades que se realizan dentro de una organización. En el contexto de los talleres de reparación de equipos de TI, estos sistemas facilitan la administración de los servicios solicitados, los recursos utilizados y la información generada durante cada reparación.
 
-\subsection{Características y automatización de procesos}
+Un sistema de gestión para talleres permite centralizar los registros relacionados con los clientes, los equipos recibidos, las órdenes de servicio, los diagnósticos, las cotizaciones y los materiales necesarios para realizar los trabajos. De esta manera, la información puede consultarse desde un mismo entorno, lo que contribuye a mantener un control sobre las operaciones.
 
-Un sistema de gestión puede definir responsabilidades, conservar documentos y registrar el avance de las actividades. En el proyecto, la aplicación genera folios, guarda cambios de estado y crea notificaciones internas para algunos eventos~\cite{laudon2020management, iso9001_2015}.
+Entre las principales funciones que puede incorporar un sistema de gestión de talleres se encuentran las siguientes:
 
-La aplicación registra información de las operaciones, pero el personal sigue siendo responsable de evaluar los equipos, decidir las reparaciones y atender a los clientes.
+\begin{itemize}
+    \item \textbf{Administración de clientes:} permite registrar y consultar los datos de las personas que solicitan los servicios de reparación.
+    \item \textbf{Registro de equipos:} facilita almacenar información sobre los dispositivos recibidos, como su tipo, marca, modelo, número de serie y condiciones físicas.
+    \item \textbf{Gestión de órdenes de servicio:} permite documentar las solicitudes de reparación y relacionarlas con el cliente, el equipo y las actividades que deben realizarse.
+    \item \textbf{Asignación de trabajos:} facilita distribuir las actividades entre los técnicos de acuerdo con las necesidades del servicio y los recursos disponibles.
+    \item \textbf{Control de inventario:} permite consultar las existencias de refacciones, herramientas y materiales utilizados durante las reparaciones.
+    \item \textbf{Seguimiento de servicios:} proporciona información sobre el estado de las órdenes y las actividades que se han realizado.
+    \item \textbf{Administración de pagos:} permite registrar los importes correspondientes a los servicios y consultar los movimientos relacionados con cada orden.
+    \item \textbf{Generación de reportes:} facilita obtener información sobre los servicios realizados, los trabajos pendientes y las operaciones del taller.
+\end{itemize}
 
-\subsection{Beneficios}
+La utilización de este tipo de sistemas permite relacionar las diferentes actividades del taller y reducir la dispersión de información en registros independientes. Asimismo, facilita la consulta del historial de los equipos y el seguimiento de los trabajos desde su recepción hasta su entrega. Los sistemas de gestión del mantenimiento también utilizan las órdenes de trabajo y los registros históricos como elementos fundamentales para organizar las actividades y los recursos necesarios~\cite{who2011cmm, microsoft_repair_management}.
 
-Un sistema de gestión puede facilitar el registro de las actividades, el seguimiento de materiales y la consulta del historial de un servicio~\cite{laudon2020management, iso9001_2015}.
+\subsection{Procesos de un taller de reparación}
 
-En el proyecto, las funciones de órdenes, inventario e historial reúnen información relacionada con cada reparación. No se han medido cambios en los tiempos de atención ni en la satisfacción de los clientes.
+Un taller de reparación de equipos de TI desarrolla diferentes procesos que se encuentran relacionados entre sí. Estos procesos comienzan cuando un cliente solicita un servicio y continúan hasta que el equipo es reparado, verificado y entregado. Su organización permite establecer responsabilidades, controlar las actividades y mantener información sobre cada etapa de atención.
 
-\subsection{Concepto de taller de reparación}
+Aunque los procedimientos pueden variar según el tamaño y las características del establecimiento, generalmente se identifican las siguientes etapas:
 
-Un taller de reparación atiende equipos que presentan fallas de hardware o software. Además del trabajo técnico, debe registrar la información del cliente, el equipo, las refacciones y las actividades del servicio. El sistema del proyecto ayuda a mantener esos registros.
+\begin{enumerate}
+    \item \textbf{Solicitud del servicio:} el proceso comienza cuando el cliente comunica que necesita revisar o reparar un equipo. Durante esta etapa se identifica el tipo de dispositivo, el problema reportado y los datos necesarios para registrar la solicitud.
+    \item \textbf{Recepción del equipo:} el personal encargado recibe el dispositivo y registra sus características generales, accesorios y condiciones físicas. Esta información permite identificar el equipo durante las siguientes etapas y dejar constancia de las condiciones en las que fue entregado.
+    \item \textbf{Diagnóstico técnico:} el técnico realiza una revisión para identificar las posibles causas de la falla. Para ello puede efectuar pruebas, inspecciones y verificaciones de los componentes del equipo.
+    \item \textbf{Elaboración de la cotización:} una vez identificadas las necesidades de reparación, se determinan las actividades, los materiales, las refacciones y los costos correspondientes. La cotización se presenta al cliente para que conozca las condiciones del servicio.
+    \item \textbf{Autorización del servicio:} el cliente revisa la cotización y comunica si acepta o rechaza el trabajo propuesto. La autorización permite continuar con las actividades de reparación conforme a las condiciones acordadas.
+    \item \textbf{Reparación del equipo:} el personal técnico realiza las actividades necesarias para solucionar la falla. Estas pueden incluir ajustes, mantenimiento, sustitución de componentes, instalación de software y otras intervenciones de acuerdo con el diagnóstico.
+    \item \textbf{Pruebas y verificación:} después de la reparación se comprueba el funcionamiento del equipo para verificar que las actividades realizadas hayan solucionado el problema identificado y que el dispositivo se encuentre en condiciones adecuadas para su entrega.
+    \item \textbf{Entrega del equipo:} una vez concluido el servicio, se informa al cliente que el dispositivo está disponible. Durante esta etapa se registra la entrega y, cuando corresponde, se proporciona información sobre las condiciones de garantía del trabajo realizado.
+\end{enumerate}
 
-El historial de las órdenes permite consultar los datos que el personal registró sobre cada servicio y equipo.
+Estas etapas permiten establecer una secuencia de actividades que facilita la organización de los servicios. La documentación de las solicitudes, los trabajos ejecutados y sus resultados también permite conservar un historial de mantenimiento y consultar los antecedentes de cada equipo~\cite{who2011cmm, microsoft_repair_management}.
 
-\subsection{Recepción y registro de equipos}
+\subsection{Recepción, diagnóstico y órdenes de servicio}
 
-Durante la recepción se registran los datos del cliente, el tipo de equipo, su marca y modelo, el número de serie cuando está disponible y el problema reportado.
+La recepción de equipos es una etapa fundamental dentro de un taller de reparación, debido a que representa el inicio del proceso de atención. Durante esta actividad se recopilan los datos necesarios para identificar al cliente y al dispositivo, así como la descripción del problema que motiva la solicitud del servicio.
 
-El sistema permite registrar la condición del equipo, los accesorios entregados y fotografías de recepción. Estos datos sirven como referencia durante el seguimiento de la orden.
+El registro de recepción debe permitir reconocer de manera clara el equipo que ingresa al taller. Por esta razón, es conveniente documentar información como:
 
-\subsection{Diagnóstico y reparación}
+\begin{itemize}
+    \item Datos de identificación del cliente.
+    \item Tipo de equipo, marca y modelo.
+    \item Número de serie, cuando se encuentre disponible.
+    \item Descripción de la falla reportada.
+    \item Accesorios entregados junto con el dispositivo.
+    \item Condiciones físicas observadas durante la recepción.
+    \item Fecha de ingreso.
+    \item Observaciones adicionales relacionadas con el equipo.
+\end{itemize}
 
-El diagnóstico técnico consiste en revisar el equipo y registrar la falla detectada, las pruebas realizadas y las posibles soluciones. El sistema permite guardar esta información y asociarla con una orden.
+La documentación de estas características permite mantener una referencia sobre las condiciones iniciales del dispositivo y facilita su identificación durante las actividades posteriores. También ayuda a evitar confusiones cuando el taller atiende varios equipos de manera simultánea.
 
-La reparación física la realiza el personal técnico. En la aplicación se pueden registrar el trabajo realizado, las refacciones utilizadas, las incidencias y las pruebas finales.
+Después de la recepción se realiza el diagnóstico técnico, cuyo propósito es identificar la causa del problema reportado y determinar las acciones necesarias para solucionarlo. Esta actividad puede incluir inspecciones físicas, pruebas de funcionamiento, revisión de componentes y comprobaciones de software.
 
-\subsection{Órdenes de servicio}
+El diagnóstico debe quedar documentado para conservar información sobre la falla identificada, las pruebas realizadas y la solución propuesta. De acuerdo con la documentación de Microsoft sobre la gestión de reparaciones, el registro de síntomas, diagnósticos y resoluciones permite organizar la atención de los problemas y consultar las etapas por las que pasa cada reparación~\cite{microsoft_repair_management}.
 
-La orden de servicio reúne información del cliente, el equipo, la recepción y las actividades relacionadas con la reparación. También conserva el técnico asignado, los cambios de estado y los datos de diagnóstico y cotización disponibles.
+Con base en el diagnóstico se puede elaborar una cotización que describa las actividades requeridas, los materiales o componentes necesarios y el costo estimado del servicio. Esta información debe presentarse al cliente para obtener su autorización antes de continuar con los trabajos correspondientes.
 
-Cada orden tiene un folio y puede registrar una prioridad. El folio permite localizar el servicio en las pantallas que tienen acceso a esa orden.
+La orden de servicio es el documento o registro mediante el cual se concentra la información relacionada con una solicitud de reparación. Su función es mantener vinculados los datos del cliente, el equipo recibido, el diagnóstico, las actividades autorizadas y el avance del trabajo.
 
-\subsection{Control de inventario y refacciones}
+Una orden de servicio puede incluir los siguientes elementos:
 
-El módulo de inventario registra refacciones, existencias y movimientos de entrada y salida. También permite consultar los artículos que alcanzan el nivel mínimo configurado.
+\begin{itemize}
+    \item Número o folio de identificación.
+    \item Datos del cliente y del equipo.
+    \item Fecha de recepción.
+    \item Descripción del problema reportado.
+    \item Diagnóstico técnico.
+    \item Cotización y autorización del cliente.
+    \item Técnico responsable.
+    \item Actividades realizadas.
+    \item Estado actual de la reparación.
+    \item Fecha de finalización y entrega.
+\end{itemize}
 
-El sistema permite asociar refacciones con una orden y registrar solicitudes de materiales. La compra de piezas y la comunicación con proveedores se realizan fuera de la aplicación.
+El uso de órdenes de servicio permite dar continuidad a las actividades y conservar un registro de las intervenciones realizadas. Además, facilita la asignación de responsabilidades y la consulta del historial de cada reparación. En los sistemas de gestión del mantenimiento, las órdenes de trabajo también funcionan como registros centrales para planificar, ejecutar y documentar las actividades de servicio~\cite{who2011cmm, microsoft_repair_management}.
 
-\subsection{Seguimiento y entrega}
+\subsection{Inventario, seguimiento y entrega}
 
-El sistema guarda el estado de cada orden y permite consultarlo desde las pantallas correspondientes. La información se actualiza al realizar operaciones en el sistema; no se presenta como una transmisión en tiempo real.
+El control de inventario es una actividad necesaria para mantener disponibles los recursos que se utilizan durante las reparaciones. En un taller de equipos de TI, estos recursos pueden incluir componentes electrónicos, refacciones, cables, herramientas, dispositivos auxiliares y materiales de uso frecuente.
 
-Antes de registrar una entrega, el sistema requiere que exista una prueba final y que el saldo esté liquidado. La prueba y la garantía se registran en la aplicación; el personal entrega físicamente el equipo al cliente.
+Una administración adecuada del inventario permite conocer qué recursos se encuentran disponibles, cuáles se han utilizado y qué materiales necesitan reponerse. Para ello, es importante mantener registros que incluyan la descripción de los artículos, las cantidades existentes, las entradas, las salidas y los movimientos relacionados con su utilización.
+
+El inventario también debe relacionarse con las órdenes de servicio cuando se utilizan refacciones o materiales para una reparación. Esta relación permite identificar qué recursos fueron empleados en cada trabajo y facilita el seguimiento de su consumo. Los sistemas de gestión del mantenimiento consideran el inventario de equipos, las refacciones y el historial de reparaciones como elementos relacionados para organizar los servicios~\cite{who2011cmm}.
+
+Por otra parte, el seguimiento de las reparaciones consiste en registrar los cambios que ocurren durante la atención de cada equipo. Para ello, pueden establecerse diferentes estados que representen el avance del servicio, por ejemplo:
+
+\begin{itemize}
+    \item Recibido.
+    \item Pendiente de diagnóstico.
+    \item En diagnóstico.
+    \item En espera de autorización.
+    \item Autorizado.
+    \item En reparación.
+    \item En pruebas.
+    \item Listo para entrega.
+    \item Entregado.
+\end{itemize}
+
+La definición de estados permite identificar la situación de cada orden y distinguir los trabajos que requieren atención. Además, facilita que el personal del taller consulte las actividades pendientes y conozca cuáles se encuentran en proceso. La documentación de las etapas de reparación y sus fechas también contribuye a mantener un historial de las intervenciones realizadas~\cite{microsoft_repair_management}.
+
+La entrega del equipo representa la etapa final del proceso de reparación. Antes de realizarla, es necesario verificar que el dispositivo corresponda con la orden de servicio, que las pruebas hayan concluido y que se encuentre registrado el resultado de los trabajos realizados.
+
+Durante esta etapa se puede documentar la fecha de entrega, la persona que recibe el equipo, las observaciones finales y las condiciones de garantía, cuando correspondan. Asimismo, es importante conservar el registro de la reparación para que pueda consultarse posteriormente en caso de que el cliente solicite una revisión o se presente alguna situación relacionada con el servicio.
+
+En conjunto, el control de inventario, el seguimiento de las órdenes y el registro de las entregas permiten mantener continuidad entre las actividades administrativas y técnicas de un taller. Estos procesos contribuyen a organizar los recursos, documentar las reparaciones y conservar información que puede utilizarse para consultar el historial de atención de cada equipo.
 
 \section{Desarrollo de aplicaciones web}
 
-El desarrollo de aplicaciones web es la disciplina de la ingeniería de software orientada a concebir, programar, probar y mantener sistemas informáticos que residen en servidores remotos y cuyos servicios se consumen a través de navegadores web conectados a una red de comunicaciones. Gracias a la universalidad de los estándares web, estas aplicaciones eliminan la necesidad de distribuir e instalar programas ejecutables en cada uno de los dispositivos cliente, facilitando su adopción inmediata.
+El desarrollo de aplicaciones web comprende el proceso de creación de sistemas y herramientas digitales que funcionan mediante tecnologías web y pueden utilizarse a través de un navegador. Estas aplicaciones permiten que los usuarios interactúen con información y realicen diferentes actividades sin necesidad de instalar el programa completo en cada dispositivo.
 
-En el ámbito empresarial, las aplicaciones web han adquirido un papel protagónico al permitir que una única instancia del software sirva a múltiples usuarios simultáneamente con interfaces adaptadas a sus necesidades específicas. Para un taller de soporte técnico, esta tecnología brinda la posibilidad de que recepcionistas, técnicos y directivos trabajen sobre una misma fuente centralizada de datos desde computadoras de escritorio o dispositivos móviles dentro del taller, al tiempo que los clientes consultan sus servicios desde sus hogares.
+A diferencia de los sitios destinados principalmente a presentar información, las aplicaciones web pueden incorporar funciones que permiten registrar datos, consultar información, modificar registros y ejecutar procesos de acuerdo con las necesidades de una organización. Su funcionamiento requiere la participación de diferentes tecnologías y componentes que permiten establecer la comunicación entre los usuarios, los servidores y las bases de datos.
 
-\subsection{Página web}
+Para comprender su desarrollo, es necesario conocer los conceptos relacionados con las páginas, los sitios y las aplicaciones web, así como los mecanismos de comunicación utilizados en internet, la arquitectura cliente-servidor y la división de las funciones entre el frontend y el backend. También es importante considerar el diseño responsivo y la accesibilidad para facilitar su utilización desde diferentes dispositivos y por distintos usuarios~\cite{mdn_web_works}.
 
-Una página web es un documento electrónico identificado por una dirección URL y presentado por un navegador. Su contenido puede incluir texto, imágenes, enlaces, formularios y elementos multimedia. Normalmente se estructura con HTML y se complementa con hojas de estilo CSS y, cuando se requiere interactividad en el navegador, con JavaScript~\cite{mdn_web_dev}.
+\subsection{Conceptos de página, sitio, aplicación y sistema web}
 
-En el sistema del taller, cada pantalla que presenta información o permite realizar una operación constituye una página web, como la vista de recepción de equipos, el panel de inventario o la consulta de cotizaciones.
+En el entorno de internet se utilizan diferentes términos para describir los recursos y herramientas que se encuentran disponibles mediante un navegador. Aunque están relacionados, los conceptos de página web, sitio web, aplicación web y sistema web tienen características particulares.
 
-\subsection{Sitio web}
+\noindent\textbf{Página web:} es un documento digital que puede consultarse mediante un navegador y que generalmente contiene información organizada en texto, imágenes, enlaces y otros elementos multimedia. Cada página puede tener una dirección específica que permite acceder a ella.
 
-Un sitio web es un conjunto organizado de páginas y recursos relacionados, publicados bajo un dominio o dirección común y enlazados entre sí mediante mecanismos de navegación. Puede ofrecer contenido informativo, servicios interactivos o ambos. La página de inicio suele funcionar como punto de entrada, pero cada página puede tener una dirección propia dentro del sitio.
+\noindent\textbf{Sitio web:} es un conjunto de páginas web relacionadas entre sí que comparten un dominio y una estructura de navegación. Su contenido puede estar organizado en diferentes secciones para presentar información sobre una persona, empresa, institución o servicio.
 
-El proyecto reúne páginas públicas e internas bajo una misma aplicación. El portal público presenta información del taller y permite el acceso al seguimiento de servicios, mientras que las páginas internas ofrecen funciones según el perfil autenticado.
+\noindent\textbf{Aplicación web:} es un programa que funciona mediante un navegador y permite que los usuarios realicen acciones e interactúen con la información. Puede incluir formularios, consultas, registros, operaciones y otras funcionalidades que responden a las solicitudes de los usuarios.
 
-\subsection{Aplicación web}
+\noindent\textbf{Sistema web:} es una solución informática accesible mediante tecnologías web que integra diferentes funcionalidades, procesos, usuarios y fuentes de información para atender las necesidades de una organización. Puede incorporar módulos relacionados entre sí, mecanismos de autenticación, administración de datos y control de operaciones.
 
-Una aplicación web es un programa informático que se utiliza a través del navegador y permite a los usuarios realizar acciones, enviar datos y obtener respuestas dinámicas desde un servidor. A diferencia de un sitio compuesto únicamente por contenido informativo, una aplicación web incorpora lógica de negocio, interacción con datos y control de acceso.
+La principal diferencia entre estos conceptos se encuentra en su propósito y nivel de funcionalidad. Una página web presenta información específica; un sitio web reúne varias páginas relacionadas; una aplicación web permite realizar operaciones mediante la interacción del usuario; y un sistema web puede integrar diferentes procesos y módulos para administrar las actividades de una organización.
 
-Al estar alojada centralmente, sus actualizaciones y correcciones se realizan en el servidor y quedan disponibles para los usuarios sin instalar el programa en cada dispositivo. En el taller, esta característica permite que recepción, técnicos, almacén, administración y clientes accedan a las funciones que les corresponden desde computadoras o dispositivos móviles.
+Esta distinción permite comprender que una solución web puede combinar elementos informativos y funcionales. Por ejemplo, un sistema destinado a un taller de reparación puede incluir un sitio público para presentar sus servicios y una aplicación privada para administrar clientes, órdenes de servicio, inventario y actividades del personal~\cite{mdn_web_standards}.
 
-\subsection{Sistema web}
+\subsection{URL y protocolo HTTP}
 
-Un sistema web es una solución más amplia que integra una aplicación web con sus componentes de software, datos, usuarios, procesos, reglas de negocio y servicios de infraestructura. Su propósito es apoyar un conjunto de actividades organizacionales y no solamente mostrar páginas o ejecutar una función aislada.
+Para acceder a los recursos disponibles en internet se utilizan direcciones que permiten identificar su ubicación. Una de las principales es la URL (\textit{Uniform Resource Locator}), que corresponde a la dirección mediante la cual se localiza un recurso dentro de la web.
 
-El sistema del taller es una solución web de gestión porque relaciona clientes, equipos, órdenes de servicio, diagnósticos, cotizaciones, inventario, pagos y garantías en un mismo flujo operativo. Laravel procesa las solicitudes, MySQL conserva la información y los perfiles de usuario controlan las operaciones disponibles.
+Una URL puede estar formada por diferentes componentes, entre los que se encuentran el esquema o protocolo, el nombre del dominio, el puerto, la ruta y los parámetros de consulta. Estos elementos permiten identificar cómo debe realizarse el acceso y qué recurso se desea consultar~\cite{mdn_web_works}.
 
-\subsection{URL y sus componentes}
-
-Una URL (\textit{Uniform Resource Locator}) es la dirección que permite localizar un recurso en una red e indica el protocolo que se utilizará para solicitarlo. Su estructura puede representarse de forma general como \texttt{protocolo://servidor:puerto/recurso?consulta\#fragmento}. El esquema indica el protocolo; el servidor identifica el anfitrión; el puerto señala el servicio de red; y la ruta identifica el recurso solicitado. Los parámetros de consulta se ubican después del signo de interrogación y el fragmento, después del símbolo numeral. Este último identifica una sección del documento y normalmente es interpretado por el navegador.
-
-En el proyecto, las rutas de Laravel asocian las solicitudes recibidas con la pantalla o acción que corresponde. Docker Compose publica el servicio web para que los usuarios puedan acceder a la aplicación desde un navegador, sin que este capítulo incluya direcciones de acceso al sistema.
-
-\subsection{Protocolo HTTP y métodos de solicitud}
-
-HTTP (\textit{Hypertext Transfer Protocol}) es el protocolo de comunicación mediante el cual un cliente, generalmente el navegador, solicita recursos o envía información a un servidor web. Cada solicitud incluye un método, una dirección y, cuando corresponde, encabezados y datos. El servidor procesa la petición y devuelve una respuesta con un código de estado y contenido, por ejemplo HTML.
-
-Los métodos HTTP expresan la intención de la solicitud. Los más utilizados en las operaciones web del sistema son:
+Por ejemplo, en la dirección \texttt{https://www.ejemplo.com/servicios}, se pueden identificar los siguientes elementos:
 
 \begin{itemize}
-    \item \textbf{GET.} Solicita información sin pretender modificarla. Se utiliza para mostrar páginas, consultar órdenes, revisar cotizaciones y obtener listados.
-    \item \textbf{POST.} Envía datos al servidor para crear un registro o ejecutar una operación. En el sistema se emplea, por ejemplo, al registrar equipos, enviar cotizaciones o aceptar una respuesta del cliente.
-    \item \textbf{PUT.} Solicita actualizar un recurso identificado por una ruta. Se utiliza en operaciones como la actualización de datos del perfil o de un artículo del inventario.
-    \item \textbf{DELETE.} Solicita eliminar un recurso. En las aplicaciones se recomienda restringir esta operación a usuarios autorizados y conservar registros cuando sea necesario mantener el historial. Laravel incluye rutas DELETE, por ejemplo, para la eliminación de un perfil.
+    \item \textbf{Protocolo:} \texttt{https}, que establece el mecanismo de comunicación utilizado.
+    \item \textbf{Dominio:} \texttt{www.ejemplo.com}, que identifica el sitio al que se desea acceder.
+    \item \textbf{Ruta:} \texttt{/servicios}, que señala el recurso o sección solicitada.
 \end{itemize}
 
-Los formularios HTML admiten de manera nativa los métodos GET y POST. Para enviar solicitudes PUT o DELETE desde formularios, Laravel permite incluir un campo oculto de suplantación del método, generado en Blade con la directiva \texttt{@method('PUT')} o \texttt{@method('DELETE')}. El enrutador interpreta este valor y ejecuta la ruta correspondiente. En el sistema se definen rutas en \texttt{routes/web.php} y \texttt{routes/auth.php}, donde cada método se vincula con una función o controlador. Las solicitudes que modifican datos deben además incluir las medidas de protección contra falsificación de peticiones, como el token CSRF de Laravel~\cite{mdn_web_dev, laravel_doc}.
+El protocolo HTTP (\textit{Hypertext Transfer Protocol}) es un protocolo de comunicación utilizado para intercambiar información entre clientes y servidores web. Mediante este mecanismo, el navegador puede enviar solicitudes y recibir respuestas del servidor para acceder a páginas, enviar formularios y consultar recursos~\cite{mdn_web_works}.
+
+Entre los métodos HTTP más utilizados se encuentran:
+
+\begin{itemize}
+    \item \textbf{GET:} permite solicitar información o consultar un recurso.
+    \item \textbf{POST:} se utiliza para enviar información al servidor, por ejemplo, los datos de un formulario.
+    \item \textbf{PUT:} permite crear o reemplazar el contenido de un recurso mediante una solicitud.
+    \item \textbf{PATCH:} permite modificar parcialmente un recurso.
+    \item \textbf{DELETE:} solicita la eliminación de un recurso.
+\end{itemize}
+
+Además de los métodos, HTTP utiliza códigos de estado para indicar el resultado de las solicitudes. Estos códigos se agrupan en diferentes categorías:
+
+\begin{itemize}
+    \item \textbf{100:} respuestas informativas.
+    \item \textbf{200:} indican que la solicitud se procesó correctamente.
+    \item \textbf{300:} señalan que se requiere una redirección.
+    \item \textbf{400:} representan errores relacionados con la solicitud del cliente.
+    \item \textbf{500:} indican errores ocurridos durante el procesamiento en el servidor.
+\end{itemize}
+
+Una versión protegida de este protocolo es HTTPS (\textit{Hypertext Transfer Protocol Secure}), que utiliza mecanismos de cifrado mediante TLS para proteger la comunicación entre el navegador y el servidor. Esto permite reducir el riesgo de que terceros puedan interceptar o modificar la información transmitida.
+
+El uso de URL y HTTP resulta fundamental para el funcionamiento de las aplicaciones web, debido a que permite localizar recursos, enviar información y establecer la comunicación necesaria para realizar las operaciones solicitadas por los usuarios.
 
 \subsection{Arquitectura cliente-servidor}
 
-La arquitectura cliente-servidor distribuye el trabajo entre un cliente, que solicita información, y un servidor, que la procesa y responde. En una aplicación web, el navegador envía solicitudes HTTP o HTTPS al servidor y recibe páginas o datos.
+La arquitectura cliente-servidor es un modelo de organización en el que las actividades de un sistema se distribuyen entre dos componentes principales: el cliente y el servidor. El cliente solicita recursos o servicios, mientras que el servidor recibe las solicitudes, las procesa y devuelve una respuesta.
 
-En el sistema del taller, el navegador muestra las interfaces y el servidor ejecuta la aplicación Laravel y consulta la base de datos. El servidor también aplica controles de acceso a las rutas protegidas.
+En el desarrollo web, el cliente generalmente corresponde al navegador utilizado por una persona para acceder a una aplicación. Desde este entorno se pueden visualizar las interfaces, completar formularios y realizar solicitudes para consultar o modificar información.
+
+Por su parte, el servidor es el equipo o entorno informático encargado de atender las solicitudes recibidas. Puede ejecutar la lógica de la aplicación, consultar una base de datos, validar la información y generar las respuestas que posteriormente se envían al cliente~\cite{mdn_web_works, mdn_client_server}.
+
+El funcionamiento general de esta arquitectura puede describirse mediante las siguientes etapas:
+
+\begin{enumerate}
+    \item El usuario accede a una dirección web mediante su navegador.
+    \item El navegador envía una solicitud al servidor utilizando el protocolo HTTP o HTTPS.
+    \item El servidor recibe la solicitud y determina qué operación debe realizar.
+    \item Cuando es necesario, la aplicación procesa la información y consulta o modifica los datos almacenados en una base de datos.
+    \item El servidor genera una respuesta y la envía al navegador.
+    \item El navegador interpreta la respuesta y presenta el resultado al usuario.
+\end{enumerate}
+
+Esta comunicación se realiza continuamente mientras el usuario interactúa con la aplicación. Por ejemplo, cuando una persona inicia sesión, el navegador envía los datos correspondientes al servidor, donde se verifican las credenciales. Posteriormente, el servidor devuelve una respuesta que permite continuar con el acceso o informa que los datos proporcionados no son correctos.
+
+La arquitectura cliente-servidor facilita la centralización de los procesos y la información, debido a que las operaciones principales pueden ejecutarse desde el servidor y ser utilizadas por diferentes clientes. También permite administrar los recursos de manera centralizada y establecer mecanismos para proteger el acceso a los datos.
 
 \subsection{Frontend y backend}
 
-En la ingeniería de software web contemporánea, el desarrollo se divide funcionalmente en dos capas colaborativas: el \textit{frontend} y el \textit{backend}. El \textit{frontend} corresponde a la capa de presentación visual y experiencia de usuario que se ejecuta directamente en el navegador web; su cometido es presentar la información de forma clara, estética y amigable, capturar las acciones del usuario y ofrecer una navegación intuitiva y responsiva.
+\noindent\textbf{Frontend}
 
-Por el contrario, el \textit{backend} constituye el motor lógico y operativo que se ejecuta en el servidor. Es el responsable de procesar las transacciones comerciales, verificar la autenticación del usuario, gestionar las sesiones de trabajo, aplicar las reglas del taller y comunicarse de forma segura con la base de datos. Ambas capas deben coordinarse estrechamente para que los formularios completados por el recepcionista o el técnico se transformen en registros persistentes y coherentes en el sistema.
+El frontend corresponde a la parte de una aplicación web con la que interactúa directamente el usuario. Comprende la estructura visual, los elementos de navegación, los formularios, los botones, las tablas y los demás componentes que permiten utilizar las funcionalidades del sistema.
 
-\subsection{Funcionamiento de una aplicación web}
+Su propósito es presentar la información de manera organizada y facilitar que las personas realicen las acciones disponibles. Para ello, se utilizan tecnologías que permiten estructurar el contenido, definir su apariencia y agregar comportamientos interactivos.
 
-El ciclo operativo de una aplicación web comienza cuando un usuario realiza una acción en la interfaz, como autenticarse en el sistema o buscar una orden por folio. El navegador empaqueta esta instrucción en una solicitud HTTP/HTTPS y la transmite a través de la red hacia el servidor; al recibirla, el servidor web enruta la petición hacia la capa de la aplicación, la cual valida los datos de entrada, ejecuta la lógica pertinente y realiza las consultas requeridas sobre la base de datos relacional.
+Entre sus principales responsabilidades se encuentran:
 
-Una vez que el servidor procesa la información y obtiene los resultados, genera una respuesta codificada, habitualmente en forma de documento HTML estructurado o datos en formato JSON, y la envía de vuelta al navegador del cliente. Este último interpreta el contenido y actualiza la pantalla del usuario en cuestión de fracciones de segundo, garantizando un flujo interactivo ágil y seguro siempre que se mantengan controles estrictos de validación en el servidor para evitar peticiones maliciosas.
+\begin{itemize}
+    \item Presentar la información de manera clara y organizada.
+    \item Facilitar la navegación entre las diferentes secciones.
+    \item Mostrar formularios para ingresar y consultar datos.
+    \item Proporcionar elementos para interactuar con las funcionalidades.
+    \item Adaptar la presentación del contenido a diferentes tamaños de pantalla.
+\end{itemize}
+
+\noindent\textbf{Backend}
+
+El backend corresponde a la parte de la aplicación que se ejecuta en el servidor y se encarga de procesar las solicitudes realizadas por los usuarios. En esta área se implementan las operaciones necesarias para administrar la información, aplicar las reglas de negocio y establecer la comunicación con las bases de datos.
+
+Entre sus principales responsabilidades se encuentran:
+
+\begin{itemize}
+    \item Recibir y procesar las solicitudes del usuario.
+    \item Validar los datos proporcionados mediante formularios.
+    \item Ejecutar las operaciones correspondientes a cada proceso.
+    \item Consultar, registrar, actualizar y eliminar información.
+    \item Aplicar mecanismos de autenticación y autorización.
+    \item Generar respuestas para el frontend.
+\end{itemize}
+
+Ambas áreas trabajan de manera complementaria. El frontend permite que el usuario interactúe con la aplicación, mientras que el backend procesa las operaciones y administra la información necesaria para responder a sus solicitudes. Esta división facilita la organización del desarrollo y permite mantener una separación entre la presentación de los datos y el procesamiento de las operaciones~\cite{mdn_web_works, mdn_client_server}.
+
+En una aplicación destinada a la gestión de un taller, el frontend puede presentar una tabla con las órdenes de servicio registradas, mientras que el backend se encarga de recuperar los datos correspondientes, verificar los permisos del usuario y proporcionar la información que debe mostrarse.
 
 \subsection{Diseño responsivo y accesibilidad}
 
-El diseño web responsivo es una técnica de desarrollo que garantiza que las páginas e interfaces de una aplicación adapten fluidamente su disposición, dimensiones y tipografías a las características de la pantalla desde la cual se accede, ya sea una computadora de escritorio con monitor amplio, una tableta en el área de almacén o un teléfono inteligente utilizado por un cliente. Para lograrlo, se utilizan sistemas de cuadrículas flexibles, dimensiones relativas y hojas de estilo basadas en \textit{media queries}.
+El diseño responsivo es un enfoque de desarrollo web que busca adaptar la presentación y distribución de los elementos de una interfaz a las características de la pantalla desde la que se consulta. Su propósito es permitir que una página o aplicación pueda utilizarse adecuadamente en computadoras de escritorio, laptops, tabletas y teléfonos móviles.
 
-Por su parte, la accesibilidad web se orienta a diseñar sistemas informáticos que puedan ser percibidos, comprendidos, navegados e interactuados por todas las personas, independientemente de sus capacidades físicas, visuales o cognitivas. Aplicar directrices de accesibilidad, tales como contrastes de color adecuados, jerarquías visuales claras, navegación integral mediante teclado y textos descriptivos en botones y controles, mejora la experiencia de uso general y facilita una adopción rápida del sistema por parte del personal del taller.
+Este enfoque considera que los dispositivos tienen diferentes dimensiones y resoluciones, por lo que una interfaz no debe depender exclusivamente de un tamaño fijo. Para conseguirlo, se utilizan técnicas de diseño que permiten reorganizar los elementos, ajustar las dimensiones y modificar la distribución del contenido según el espacio disponible~\cite{mdn_responsive_design}.
+
+Entre las principales características del diseño responsivo se encuentran:
+
+\begin{itemize}
+    \item \textbf{Diseños flexibles:} permiten que los elementos de la interfaz se ajusten al espacio disponible.
+    \item \textbf{Imágenes adaptables:} evitan que los recursos visuales excedan las dimensiones de la pantalla.
+    \item \textbf{Consultas de medios:} permiten aplicar diferentes reglas de presentación según las características del dispositivo.
+    \item \textbf{Navegación adaptable:} facilita el acceso a las opciones del sistema desde pantallas de distintos tamaños.
+    \item \textbf{Contenido legible:} procura mantener tamaños de texto y espacios adecuados para facilitar la lectura.
+\end{itemize}
+
+Por otra parte, la accesibilidad web consiste en desarrollar contenidos y herramientas digitales que puedan ser utilizados por la mayor cantidad de personas posible, incluidas aquellas que presentan alguna discapacidad o requieren tecnologías de asistencia.
+
+Las Pautas de Accesibilidad para el Contenido Web (WCAG), desarrolladas por el World Wide Web Consortium (W3C), establecen recomendaciones para mejorar la accesibilidad de los contenidos digitales. Estas pautas se organizan en cuatro principios fundamentales: perceptible, operable, comprensible y robusto~\cite{w3c_wcag21}.
+
+\noindent\textbf{Perceptible:} la información y los componentes de la interfaz deben presentarse de manera que los usuarios puedan identificarlos mediante los sentidos disponibles. Esto incluye proporcionar alternativas textuales para las imágenes y mantener un contraste adecuado entre el texto y el fondo.
+
+\noindent\textbf{Operable:} los elementos de navegación y las funciones de la aplicación deben poder utilizarse mediante diferentes mecanismos de interacción. Por ejemplo, las funciones principales deben estar disponibles mediante el teclado y contar con indicadores visibles de enfoque.
+
+\noindent\textbf{Comprensible:} la información y el funcionamiento de la interfaz deben ser claros y predecibles. Para ello, es importante utilizar instrucciones comprensibles, etiquetas descriptivas y mensajes que ayuden a identificar y corregir errores.
+
+\noindent\textbf{Robusto:} el contenido debe desarrollarse de manera que pueda interpretarse correctamente mediante diferentes navegadores y tecnologías de asistencia, tanto actuales como futuras.
+
+El diseño responsivo y la accesibilidad contribuyen a mejorar la experiencia de uso de una aplicación web. Mientras que el primero permite adaptar la interfaz a distintos dispositivos, la segunda busca reducir las barreras que pueden dificultar el acceso y la interacción con los contenidos digitales~\cite{mdn_responsive_design, w3c_wcag21}.
+
+En el desarrollo de sistemas web, ambos aspectos deben considerarse desde el diseño de las interfaces, especialmente cuando la aplicación será utilizada por personas con diferentes dispositivos y necesidades. De esta manera, se favorece que las funcionalidades estén disponibles y puedan utilizarse de forma clara y organizada.
 
 \section{Metodologías ágiles de desarrollo}
 
-Las metodologías ágiles son enfoques de trabajo que organizan el desarrollo de software mediante ciclos cortos, colaboración continua y revisión frecuente de los resultados. Su propósito es responder a cambios en los requerimientos, mantener comunicación entre los integrantes del equipo y entregar incrementos funcionales que puedan evaluarse antes de completar el proyecto.
+Las metodologías ágiles de desarrollo son enfoques utilizados para organizar proyectos de software mediante la colaboración, la adaptación a los cambios y la entrega progresiva de resultados. A diferencia de los modelos tradicionales que establecen una planificación detallada desde el inicio, los enfoques ágiles permiten revisar las actividades durante el desarrollo y realizar ajustes de acuerdo con las necesidades que se presentan.
 
-En el desarrollo de una aplicación web, estas metodologías ayudan a dividir el trabajo en actividades pequeñas, establecer prioridades, revisar el avance y detectar obstáculos. Scrum y Kanban son dos enfoques que pueden utilizarse de manera complementaria: Scrum proporciona una estructura de planificación y revisión por ciclos, mientras que Kanban facilita la visualización y el control del flujo de tareas.
+Estos enfoques buscan mejorar la comunicación entre los integrantes del equipo, facilitar la identificación de problemas y mantener una visión clara de los objetivos del proyecto. Para conseguirlo, se utilizan prácticas de planificación, seguimiento y evaluación que permiten organizar el trabajo y revisar los avances.
+
+Dentro del desarrollo de software existen diferentes marcos de trabajo y métodos ágiles. Entre ellos se encuentran Scrum y Kanban, los cuales ofrecen herramientas para organizar las actividades, administrar las tareas y supervisar el avance de un proyecto. Aunque tienen características diferentes, pueden utilizarse de manera complementaria para mejorar la coordinación del equipo y mantener un control sobre el trabajo realizado~\cite{scrum_guide_2020, coleman_vacanti_kanban_2025}.
 
 \subsection{Scrum}
 
-Scrum es un marco de trabajo ágil que organiza el desarrollo mediante ciclos de trabajo llamados \textit{sprints}. Cada \textit{sprint} tiene una duración definida y permite producir una versión incremental del producto que puede revisarse. El equipo selecciona las tareas prioritarias, desarrolla el incremento, verifica el resultado y analiza las mejoras necesarias para el siguiente ciclo.
+Scrum es un marco de trabajo ágil utilizado para desarrollar productos y gestionar proyectos que presentan necesidades complejas o pueden cambiar durante su ejecución. Se basa en un enfoque iterativo e incremental, mediante el cual el trabajo se organiza en periodos definidos llamados \textit{Sprints}. Al finalizar cada periodo, se busca obtener un incremento del producto que pueda revisarse y evaluarse~\cite{scrum_guide_2020}.
 
-Scrum se apoya en roles, eventos y artefactos. Los roles principales son el \textbf{Product Owner}, responsable de representar las necesidades del producto y ordenar las prioridades; el \textbf{Scrum Master}, encargado de facilitar el proceso y eliminar impedimentos; y el \textbf{Equipo de Desarrollo}, que realiza las tareas técnicas. En el proyecto, estas responsabilidades pueden distribuirse entre los integrantes según las funciones establecidas en el equipo.
+Este marco de trabajo se fundamenta en tres pilares: transparencia, inspección y adaptación. La transparencia permite que los integrantes del equipo comprendan el estado del proyecto y sus actividades; la inspección consiste en revisar periódicamente los avances y resultados; y la adaptación permite realizar ajustes cuando se identifican problemas o cambios necesarios.
 
-Los eventos principales son la planificación del \textit{sprint}, las reuniones de seguimiento diario, la revisión del incremento y la retrospectiva. La planificación define qué trabajo se realizará; el seguimiento permite identificar avances y obstáculos; la revisión presenta los resultados obtenidos; y la retrospectiva analiza el proceso para introducir mejoras.
+Scrum establece responsabilidades, eventos y artefactos que permiten organizar el desarrollo del producto.
 
-Los artefactos principales son el \textbf{Product Backlog}, que reúne las necesidades y funciones pendientes del producto; el \textbf{Sprint Backlog}, que contiene las tareas seleccionadas para el ciclo actual; y el \textbf{Incremento}, que corresponde al resultado funcional obtenido al finalizar el \textit{sprint}. Estos elementos permiten mantener una visión común de las prioridades y del avance.
+\noindent\textbf{Responsabilidades del equipo Scrum}
+
+El equipo Scrum está integrado por tres responsabilidades principales:
+
+\begin{itemize}
+    \item \textbf{Product Owner:} es responsable de maximizar el valor del producto y administrar el Product Backlog. Se encarga de establecer y comunicar los objetivos del producto, así como de organizar los elementos pendientes de acuerdo con su importancia.
+    \item \textbf{Scrum Master:} es responsable de ayudar a establecer Scrum y mejorar su aplicación. Facilita la comprensión del marco de trabajo, apoya al equipo y contribuye a eliminar obstáculos que afectan su desempeño.
+    \item \textbf{Developers:} son los integrantes encargados de crear el incremento del producto durante cada Sprint. Organizan su trabajo, establecen el plan para alcanzar el objetivo del periodo y mantienen la calidad de los resultados.
+\end{itemize}
+
+Estas responsabilidades permiten distribuir las actividades de acuerdo con las necesidades del proyecto y promover la colaboración entre sus integrantes~\cite{scrum_guide_2020}.
+
+\noindent\textbf{Eventos de Scrum}
+
+Scrum establece diferentes eventos que permiten planificar, revisar y mejorar el trabajo durante el desarrollo del producto:
+
+\begin{itemize}
+    \item \textbf{Sprint:} es un periodo de duración fija, de un mes o menos, durante el cual se trabaja para alcanzar un objetivo y obtener un incremento del producto. Los Sprints permiten dividir el desarrollo en ciclos y revisar los resultados de manera periódica.
+    \item \textbf{Sprint Planning:} es la reunión en la que se establece el objetivo del Sprint, se seleccionan los elementos que se trabajarán y se organiza el plan para desarrollarlos.
+    \item \textbf{Daily Scrum:} es un evento breve en el que los Developers revisan el progreso hacia el objetivo del Sprint y ajustan su plan de trabajo cuando es necesario.
+    \item \textbf{Sprint Review:} permite revisar el incremento obtenido y analizar los resultados con las partes interesadas. También se consideran posibles cambios en las necesidades del producto.
+    \item \textbf{Sprint Retrospective:} es una reunión destinada a revisar la manera en que se desarrolló el trabajo durante el Sprint e identificar oportunidades de mejora para los siguientes ciclos.
+\end{itemize}
+
+Estos eventos proporcionan momentos definidos para organizar las actividades, revisar los resultados y realizar ajustes durante el desarrollo~\cite{scrum_guide_2020}.
+
+\noindent\textbf{Artefactos de Scrum}
+
+Los artefactos representan información importante para mantener la transparencia del trabajo y facilitar su seguimiento. Scrum establece tres elementos principales:
+
+\begin{itemize}
+    \item \textbf{Product Backlog:} es una lista ordenada de los elementos necesarios para mejorar el producto. Incluye funcionalidades, requisitos, correcciones y otras actividades que pueden incorporarse durante el desarrollo.
+    \item \textbf{Sprint Backlog:} contiene el objetivo del Sprint, los elementos seleccionados del Product Backlog y el plan de trabajo que seguirá el equipo para alcanzar dicho objetivo.
+    \item \textbf{Increment:} representa el resultado funcional obtenido durante un Sprint. Debe cumplir con los criterios de calidad establecidos y poder integrarse con los incrementos anteriores.
+\end{itemize}
+
+Los artefactos permiten mantener organizada la información del proyecto y conocer qué actividades deben realizarse, cuáles se encuentran en desarrollo y qué resultados se han obtenido~\cite{scrum_guide_2020}.
+
+En el desarrollo de software, Scrum facilita la organización del trabajo mediante ciclos de duración definida, promueve la revisión frecuente de los avances y permite adaptar la planificación cuando surgen nuevas necesidades. Por ello, resulta útil en proyectos donde las funcionalidades pueden desarrollarse progresivamente y requieren evaluación durante su construcción.
 
 \subsection{Kanban}
 
-Kanban es un método visual para gestionar el flujo de trabajo. Su finalidad es hacer visibles las tareas, identificar cuellos de botella y mejorar la continuidad de las actividades. Para ello, utiliza un tablero dividido en columnas que representan los estados de una tarea, como \textit{Por hacer}, \textit{En progreso} y \textit{Hecho}.
+Kanban es un método para gestionar y mejorar el flujo de trabajo mediante la visualización de las actividades y el seguimiento de su avance. Su propósito es facilitar la identificación de las tareas pendientes, las actividades en proceso y los trabajos que ya fueron completados.
 
-Cada tarea se representa mediante una tarjeta que contiene su descripción, responsable, prioridad o condición de finalización. El movimiento de las tarjetas entre columnas permite conocer qué actividades están pendientes, cuáles se encuentran en ejecución y cuáles han concluido. También facilita reconocer tareas detenidas, trabajos acumulados en una etapa o responsabilidades que requieren atención.
+Este método permite representar el trabajo mediante un tablero dividido en columnas que corresponden a los diferentes estados de un proceso. Las tareas se representan mediante tarjetas que se desplazan entre las columnas conforme avanzan. De esta manera, los integrantes pueden consultar el estado de las actividades y reconocer cuáles requieren atención~\cite{coleman_vacanti_kanban_2025}.
 
-Kanban utiliza el límite de trabajo en proceso (\textit{Work In Progress}, WIP) para evitar que el equipo inicie más tareas de las que puede completar. El límite ayuda a concentrar el esfuerzo, reducir esperas y mantener un flujo estable. El equipo revisa regularmente el tablero para ajustar prioridades, resolver impedimentos y mejorar el proceso.
+Un tablero Kanban puede organizarse mediante columnas como las siguientes:
 
-\subsection{Relación entre Scrum y Kanban}
+\begin{itemize}
+    \item \textbf{Por hacer:} contiene las actividades que todavía no han comenzado.
+    \item \textbf{En proceso:} reúne las tareas que se encuentran en desarrollo.
+    \item \textbf{En revisión:} incluye las actividades que requieren comprobación o validación.
+    \item \textbf{Terminado:} contiene las tareas que han sido completadas y cumplen con los criterios establecidos.
+\end{itemize}
 
-Scrum y Kanban pueden emplearse juntos porque atienden aspectos diferentes del desarrollo. Scrum establece ciclos de trabajo, roles y reuniones para planificar y revisar los resultados; Kanban proporciona una representación visual del flujo de tareas y permite controlar el trabajo en proceso.
+La organización de las columnas puede modificarse de acuerdo con las características y necesidades de cada proyecto. Lo importante es que los estados representen claramente el flujo de trabajo y que los integrantes comprendan las condiciones para mover una actividad de una etapa a otra.
 
-En este proyecto, Scrum sirve para organizar el desarrollo en fases de planificación, construcción y revisión, mientras que el tablero Kanban permite consultar el estado de las actividades, reconocer tareas pendientes o detenidas y mantener actualizado el avance. Esta combinación aporta una estructura temporal mediante los \textit{sprints} y una visión continua del trabajo mediante el tablero.
+Entre las principales prácticas de Kanban se encuentran:
 
-\section{Arquitectura cliente-servidor y MVC}
+\begin{itemize}
+    \item \textbf{Visualizar el trabajo:} representar las actividades mediante un tablero para facilitar su consulta y seguimiento.
+    \item \textbf{Gestionar el flujo:} observar cómo avanzan las tareas e identificar retrasos o dificultades que afectan su finalización.
+    \item \textbf{Limitar el trabajo en progreso:} establecer límites para evitar que se acumulen demasiadas actividades sin terminar.
+    \item \textbf{Definir políticas de trabajo:} establecer reglas claras sobre cómo deben realizarse y trasladarse las tareas entre los diferentes estados.
+    \item \textbf{Mejorar continuamente:} revisar el funcionamiento del proceso e identificar cambios que permitan organizar mejor las actividades.
+\end{itemize}
+
+La Guía Kanban también contempla el uso de métricas para comprender el comportamiento del flujo de trabajo. Entre ellas se encuentran el trabajo en progreso (WIP), la cantidad de elementos terminados durante un periodo, la antigüedad de los elementos que continúan en desarrollo y el tiempo de ciclo, que representa el periodo transcurrido desde que una actividad comienza hasta que finaliza~\cite{coleman_vacanti_kanban_2025}.
+
+El uso de Kanban permite mantener una visión general del trabajo, identificar actividades pendientes y reconocer posibles acumulaciones de tareas. Además, facilita la comunicación entre los integrantes, debido a que todos pueden consultar el estado de las actividades mediante un mismo recurso visual.
+
+\subsection{Uso complementario de Scrum y Kanban}
+
+Scrum y Kanban presentan características diferentes, pero pueden utilizarse de manera complementaria cuando las necesidades de un proyecto requieren tanto una planificación por periodos como un seguimiento visual de las actividades.
+
+Scrum proporciona una estructura para organizar el desarrollo mediante Sprints, objetivos definidos, responsabilidades y eventos de revisión. Por su parte, Kanban permite visualizar el flujo de trabajo, consultar el estado de las tareas e identificar actividades que presentan retrasos o permanecen pendientes.
+
+La utilización conjunta de ambos enfoques puede contribuir a mantener una planificación organizada sin perder visibilidad sobre las actividades que realiza el equipo. En este sentido, Scrum puede utilizarse para establecer los objetivos y periodos de trabajo, mientras que Kanban puede servir como apoyo para representar y supervisar las tareas correspondientes.
+
+Entre las ventajas de utilizar ambos enfoques de manera complementaria se encuentran:
+
+\begin{itemize}
+    \item \textbf{Organización del desarrollo:} Scrum permite establecer objetivos y distribuir las actividades en periodos de trabajo.
+    \item \textbf{Seguimiento visual:} Kanban facilita consultar el estado de las tareas y reconocer el avance de cada actividad.
+    \item \textbf{Identificación de problemas:} la revisión de los Sprints y la observación del tablero permiten detectar retrasos, dificultades y actividades pendientes.
+    \item \textbf{Coordinación del equipo:} ambos enfoques favorecen la comunicación y permiten que los integrantes conozcan las responsabilidades y el estado general del proyecto.
+    \item \textbf{Mejora continua:} la evaluación de los resultados y del flujo de trabajo facilita identificar oportunidades para mejorar la organización de las actividades.
+\end{itemize}
+
+La combinación de Scrum y Kanban no representa un marco de trabajo único con reglas obligatorias, sino una forma de aprovechar prácticas de ambos enfoques de acuerdo con las características del proyecto. Por esta razón, es importante establecer cómo se utilizarán los Sprints, los objetivos, las reuniones y el tablero para evitar confusiones en la organización del equipo.
+
+En el desarrollo de proyectos de software, esta combinación permite mantener una planificación por periodos y, al mismo tiempo, contar con un recurso visual para supervisar las actividades. De esta manera, se facilita el control del avance y la coordinación de los integrantes durante las diferentes etapas del desarrollo.
+
+\section{Arquitectura de software y patrón MVC}
 
 La arquitectura de software constituye el mapa fundamental que describe la estructura organizativa de un sistema computacional, definiendo sus módulos componentes, las propiedades visibles de los mismos y las relaciones e interfaces que permiten su interacción armónica. Lejos de constituir un aspecto puramente estético o secundario, las decisiones arquitectónicas condicionan profundamente la estabilidad, la capacidad de crecimiento, la seguridad y el costo de mantenimiento de un proyecto de software a mediano y largo plazo.
 
 Una arquitectura de software cuidadosamente concebida actúa como un andamio que guía a los desarrolladores durante la construcción del sistema, evitando que el código de la aplicación se vuelva caótico y difícil de interpretar. En un sistema de gestión empresarial, una sólida arquitectura asegura que la lógica de negocio se conserve aislada de la capa visual y de la tecnología de base de datos elegida, protegiendo la inversión de desarrollo ante futuras evoluciones tecnológicas.
 
-\subsection{Concepto de arquitectura de software}
+\subsection{Arquitectura de software}
 
 La arquitectura de software describe cómo se organizan los componentes de una aplicación y cómo se relacionan entre sí. Estas decisiones ayudan a atender las funciones del sistema y a facilitar su mantenimiento.
 
 En este proyecto, Laravel organiza las rutas, los modelos, los servicios y las vistas que participan en las funciones del taller. Los cambios pueden requerir ajustes en más de un componente, según la operación.
 
-\subsection{Modelo Vista Controlador (MVC)}
+\subsection{Modelo-Vista-Controlador}
 
 El patrón Modelo-Vista-Controlador (MVC) separa una aplicación en tres partes. El Modelo trabaja con los datos, la Vista presenta la información y el Controlador coordina las solicitudes del usuario~\cite{laravel_doc}.
 
 Laravel utiliza componentes de este patrón. Por ejemplo, al consultar una orden, el sistema obtiene los datos necesarios y los muestra en una vista Blade en el navegador.
 
-\subsection{Separación de responsabilidades}
+\subsection{Separación de responsabilidades y ventajas}
 
 La separación de responsabilidades consiste en organizar el código para que cada componente atienda una función concreta. Así, las consultas de datos, las reglas de operación y la presentación de las pantallas pueden mantenerse en componentes distintos.
 
 Esta organización facilita encontrar el código relacionado con una función. Un cambio en una pantalla puede requerir también ajustes en las rutas o en la lógica que procesa sus datos.
-
-\subsection{Ventajas del modelo MVC}
 
 MVC separa la gestión de datos, la presentación y la atención de las solicitudes. En este proyecto, Laravel usa modelos, vistas Blade y controladores; algunas operaciones también se definen directamente en las rutas~\cite{laravel_doc}.
 
@@ -278,13 +578,11 @@ Una aplicación web combina lenguajes y herramientas para presentar información
 
 En el presente proyecto se ha seleccionado un conjunto de tecnologías de amplia adopción en la industria de las tecnologías de la información, combinando lenguajes estándar de la web con el ecosistema de desarrollo estructurado que ofrece el lenguaje PHP y su framework líder, Laravel. A continuación, se detallan las características y el rol de cada una de estas herramientas.
 
-\subsection{HTML5}
+\subsection{HTML5 y formularios}
 
 HTML5 (\textit{HyperText Markup Language}, en su quinta versión) constituye el lenguaje estándar de marcado utilizado universalmente para estructurar y organizar el contenido de los documentos que se publican en la web. Mediante una jerarquía clara de etiquetas, elementos y atributos, HTML5 permite definir el significado semántico de cada parte de una página web, distinguiendo encabezados, párrafos, tablas de datos, formularios interactivos y contenedores estructurales~\cite{mdn_web_dev}.
 
 La semántica enriquecida de HTML5 aporta ventajas decisivas en términos de accesibilidad y claridad en la interpretación del contenido por parte de navegadores y herramientas de asistencia. En el sistema de gestión del taller, este estándar se emplea para modelar formularios limpios y accesibles que guían al personal en la captura de información de clientes, el registro de fallas de equipos y la consulta organizada de expedientes de servicio.
-
-\subsection{Formularios HTML}
 
 Un formulario HTML es un componente de una página web que permite capturar y enviar datos del usuario al servidor. Se define mediante el elemento \texttt{form}, que agrupa controles como campos de texto, selectores, casillas de verificación y botones. Sus atributos principales son \texttt{action}, que indica la URL destinataria de los datos, y \texttt{method}, que define el método HTTP utilizado para enviarlos. Cada control debe contar con un atributo \texttt{name} para que su valor pueda identificarse en la solicitud.
 
@@ -308,13 +606,11 @@ PHP (\textit{Hypertext Preprocessor}) es un lenguaje que se ejecuta en el servid
 
 El proyecto utiliza PHP 8.4 para ejecutar Laravel en el servidor. La versión requerida por Composer es PHP 8.3 o posterior.
 
-\subsection{Framework Laravel}
+\subsection{Laravel}
 
 Laravel es un framework de desarrollo web de código abierto para PHP que implementa el patrón de arquitectura Modelo-Vista-Controlador (MVC), destacándose por una sintaxis elegante, expresiva y diseñada para maximizar la productividad y la calidad del código. Proporciona de fábrica soluciones integrales para los desafíos más habituales en la ingeniería de software web, incluyendo un sistema de enrutamiento robusto, el motor de plantillas Blade y mecanismos avanzados de seguridad~\cite{laravel_doc}.
 
 Laravel incluye Eloquent, que permite consultar y modificar datos mediante modelos relacionados con las tablas de la base de datos. Las migraciones describen los cambios en la estructura de esas tablas y ayudan a aplicarlos en los entornos del proyecto.
-
-\subsection{Estructura de un proyecto Laravel}
 
 La estructura de un proyecto Laravel organiza el código por responsabilidades para facilitar su mantenimiento, pruebas y crecimiento. El framework proporciona directorios para las funciones comunes y permite agregar otros cuando las necesidades de la aplicación lo requieren~\cite{laravel_doc, norvic_estructura_laravel}. En el sistema del taller, cada directorio concentra componentes relacionados con una función específica:
 
@@ -346,13 +642,11 @@ Una base de datos es una colección organizada, estructurada y sistemática de i
 
 Para gestionar de forma segura y eficiente esta información se emplean los Sistemas Gestores de Bases de Datos (SGBD), herramientas de software especializadas que intermedian entre las aplicaciones y los archivos físicos en disco. En un taller de reparación, el SGBD garantiza que los registros de clientes, los expedientes de dispositivos y el catálogo de piezas se almacenen con absoluta integridad, evitando la corrupción de datos ante cortes eléctricos o accesos simultáneos.
 
-\subsection{Concepto de bases de datos}
+\subsection{Bases de datos relacionales}
 
 Una base de datos relacional organiza información en tablas y establece vínculos entre ellas. En el sistema, estos vínculos permiten consultar los datos asociados con clientes, equipos y órdenes~\cite{elmasri2016fundamentals}.
 
 El sistema del taller utiliza una base de datos relacional para vincular clientes, equipos, órdenes, diagnósticos, cotizaciones, refacciones, pagos y garantías.
-
-\subsection{Bases de datos relacionales}
 
 El modelo de base de datos relacional, introducido formalmente por Edgar F. Codd en 1970, organiza la información en colecciones de tablas bidimensionales denominadas relaciones. Cada tabla se encuentra estructurada mediante columnas verticales que representan atributos o características de la entidad, y filas horizontales denominadas tuplas o registros que representan elementos individuales del mundo real~\cite{elmasri2016fundamentals}.
 
@@ -364,7 +658,7 @@ El modelo entidad-relación (E-R) es una metodología de modelado conceptual amp
 
 El diseño de datos del sistema incluye entidades como Cliente, Equipo, Orden de Servicio, Técnico y Refacción. Sus relaciones permiten asociar cada equipo con su cliente y cada orden con el equipo atendido.
 
-\subsection{Tablas, registros, campos y relaciones}
+\subsection{Tablas, registros y relaciones}
 
 En la estructura física de una base de datos relacional, la tabla constituye la unidad básica de almacenamiento dedicada a un tipo de entidad en particular, como la tabla de clientes o la de órdenes de servicio. Cada registro o fila dentro de dicha tabla almacena un elemento específico con toda su información particular, mientras que cada campo o columna delimita un dato concreto sujeto a un tipo de dato predefinido, como texto, número entero o fecha~\cite{elmasri2016fundamentals}.
 
@@ -376,7 +670,7 @@ La clave primaria (\textit{Primary Key}) identifica de manera única cada regist
 
 Por su parte, la clave foránea (\textit{Foreign Key}) es un campo dentro de una tabla cuyos valores coinciden exactamente con la clave primaria de otra tabla relacionada. Este mecanismo establece la integridad referencial de la base de datos, asegurando que no puedan registrarse órdenes de servicio asociadas a un identificador de cliente ficticio, y previniendo que se borre accidentalmente un registro del cual dependen otros expedientes activos en el sistema.
 
-\subsection{Características de MySQL}
+\subsection{MySQL}
 
 MySQL es un sistema gestor de bases de datos relacional de código abierto. Permite definir, consultar y administrar información mediante SQL (\textit{Structured Query Language}), organiza los datos en tablas relacionadas y ofrece mecanismos para mantener su integridad y consistencia.
 
@@ -412,13 +706,11 @@ El control de acceso basado en roles agrupa permisos según las funciones de cad
 
 El sistema utiliza cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil cuenta con funciones relacionadas con su trabajo. El Administrador gestiona cuentas y configuraciones; Recepción registra clientes, equipos y órdenes; el Técnico documenta diagnósticos y reparaciones; Almacén gestiona refacciones y herramientas; y el Cliente consulta información de sus servicios.
 
-\subsection{Protección de contraseñas}
+\subsection{Protección de contraseñas y validación}
 
 Las contraseñas representan la primera línea de defensa para la autenticación de usuarios y, por lo tanto, nunca deben almacenarse ni transmitirse en texto legible dentro de ningún medio digital. En su lugar, las contraseñas deben procesarse mediante funciones hash criptográficas unidireccionales de alta seguridad, las cuales generan una cadena de longitud fija a partir de la contraseña original que resulta matemáticamente irreversible, impidiendo que la clave pueda reconstruirse a partir del hash almacenado~\cite{owasp_password_storage}.
 
 Laravel almacena las contraseñas mediante funciones hash. La configuración de seguridad debe mantenerse actualizada y las credenciales no deben guardarse en texto legible.
-
-\subsection{Validación de datos}
 
 La validación de datos comprueba que la información enviada a la aplicación tenga el formato y los valores esperados antes de procesarla o guardarla. El sistema realiza estas comprobaciones en el servidor; la validación del navegador no la sustituye.
 
@@ -430,13 +722,11 @@ Las rutas definen los puntos de acceso y las acciones que los usuarios pueden so
 
 Las sesiones permiten mantener el inicio de sesión entre solicitudes. La configuración de las cookies y la duración de las sesiones dependen del entorno de Laravel.
 
-\subsection{Registro de actividades y auditoría}
+\subsection{Registro de actividades y copias de seguridad}
 
 La bitácora registra algunas acciones realizadas en el sistema, como cambios de estado y movimientos asociados con una orden. Estos registros ayudan a consultar quién realizó una acción y cuándo se registró.
 
 La bitácora no reemplaza todos los documentos del servicio ni constituye un registro inalterable. Su alcance depende de las operaciones que cada módulo registra.
-
-\subsection{Copias de seguridad}
 
 Las copias de seguridad permiten recuperar datos después de una falla o una eliminación accidental. Son importantes para proteger los registros del taller.
 
@@ -448,25 +738,17 @@ En la práctica moderna de la ingeniería de software, el desarrollo de aplicaci
 
 El control de versiones representa la piedra angular sobre la cual se apoyan la integración continua, la detección temprana de defectos y la gestión organizada de ramas de trabajo. En el desarrollo del sistema de gestión para el taller, estas utilidades han permitido asegurar que los distintos módulos, como las interfaces, la lógica de negocio y la persistencia, se integren de manera cohesiva.
 
-\subsection{Git}
-
 Git es un sistema distribuido de control de versiones. Registra los cambios realizados en los archivos y permite consultar el historial del proyecto~\cite{git_doc}.
 
 Esta naturaleza distribuida confiere a Git una alta velocidad de procesamiento, ya que casi todas las operaciones, como consultar historiales, comparar versiones o crear ramas alternativas, se realizan localmente sin depender de una conexión continua a internet. Además, ofrece protección contra pérdidas de datos, ya que cada copia de trabajo de los colaboradores actúa como un respaldo del proyecto.
-
-\subsection{GitHub}
 
 GitHub permite alojar repositorios Git y compartir el código con integrantes autorizados. En este proyecto se utiliza para centralizar el repositorio y revisar el historial de cambios~\cite{github_repos}.
 
 GitHub ofrece funciones como \textit{Pull Requests}, seguimiento de incidencias y tableros. La documentación del proyecto muestra el uso del repositorio y del tablero Kanban, pero no afirma que todas estas funciones de GitHub se hayan utilizado.
 
-\subsection{Control de versiones}
-
 El control de versiones es la disciplina metodológica que consiste en registrar, documentar y administrar la evolución de los archivos que integran un proyecto de software a lo largo del tiempo. Permite a los ingenieros comprender qué cambios se efectuaron en el código, cuándo ocurrieron, quién los implementó y cuál fue la motivación técnica detrás de cada ajuste realizado~\cite{git_doc}.
 
 El historial de Git permite comparar cambios y recuperar versiones anteriores del código cuando sea necesario. En este proyecto, los cambios se administran con Git y se comparten mediante GitHub.
-
-\subsection{Repositorios y trabajo colaborativo}
 
 Un repositorio es el contenedor central donde reside la totalidad de los archivos que componen una aplicación de software, junto con sus metadatos, archivos de configuración, documentación y la base de datos histórica de todas las modificaciones realizadas. En el trabajo colaborativo, el repositorio remoto actúa como el punto de convergencia y verdad absoluta al cual concurren todos los integrantes del equipo para sincronizar su trabajo diario~\cite{git_doc, github_repos}.
 
@@ -478,13 +760,9 @@ El despliegue de software (\textit{deployment}) es el conjunto de actividades t�
 
 Tradicionalmente, el despliegue presentaba numerosas fricciones debido a las disparidades entre el entorno de desarrollo utilizado por los programadores y el servidor de producción donde se alojaba el sistema. La llegada de la tecnología de contenedores ha transformado radicalmente este panorama al permitir empaquetar la aplicación junto con todas sus dependencias y configuraciones en una unidad autónoma y reproducible en cualquier servidor.
 
-\subsection{Virtualización y contenedores}
-
 La virtualización permite ejecutar entornos aislados sobre un mismo equipo. Las máquinas virtuales incluyen un sistema operativo invitado; los contenedores comparten el núcleo del sistema operativo anfitrión.
 
 Los contenedores aíslan procesos y dependencias, y pueden facilitar la ejecución de una aplicación en distintos entornos. No garantizan por sí solos que el comportamiento sea idéntico en todos los servidores.
-
-\subsection{Docker y sus características}
 
 Docker es una plataforma para automatizar la creación, empaquetado, distribución y ejecución de aplicaciones dentro de contenedores de software. Utiliza un archivo declarativo denominado \texttt{Dockerfile} para construir imágenes de la aplicación y herramientas como Docker Compose para coordinar múltiples contenedores que interactúan entre sí dentro de una red privada~\cite{docker_php}.
 
@@ -509,8 +787,6 @@ Asimismo, el despliegue formal implica ejecutar las migraciones de la base de da
 La computación en la nube permite utilizar recursos de procesamiento, almacenamiento y redes mediante un proveedor conectado a internet.
 
 El alojamiento en la nube constituye la infraestructura de producción del sistema y permite el acceso remoto. La aplicación se encuentra desplegada en Hostinger, mientras que el entorno local continúa ejecutándose en contenedores Docker coordinados con Docker Compose.
-
-\subsection{Hostinger como servicio de alojamiento web}
 
 Hostinger es un proveedor de alojamiento web que ofrece infraestructura para publicar aplicaciones PHP y conectarlas con bases de datos relacionales, incluido MySQL. El sistema Laravel se desplegó en Hostinger con una versión compatible de PHP y sus extensiones, las variables de entorno, las credenciales de la base de datos y el directorio público configurado en \texttt{public/}.
 
