@@ -1,201 +1,32 @@
 \chapter{Desarrollo}
 
-En este capítulo se describe el proceso de desarrollo del sistema web TecnoFix Solutions, desde la organización y planificación del proyecto hasta la implementación de sus principales módulos. Se presentan la metodología de trabajo, los requerimientos, el diseño de la solución, las funcionalidades desarrolladas y las actividades de verificación y despliegue, con el propósito de explicar cómo se llevó a cabo la construcción del sistema.
-
-\section{Metodología de desarrollo y organización del proyecto}
-
-Para organizar el desarrollo de TecnoFix Solutions se utilizó Scrum como metodología de trabajo, complementada con un tablero Kanban para visualizar el estado de las actividades y dar seguimiento a los avances. Asimismo, se emplearon Git y GitHub para gestionar las versiones del código fuente y mantener un repositorio centralizado del proyecto.
-
-La planificación se estructuró en tres fases: inicio y planificación, diseño y funcionalidad, y cierre y entrega. Cada fase comprendió actividades relacionadas con la organización del proyecto, el desarrollo de los módulos, la integración de funcionalidades, las pruebas, la configuración de los entornos y la elaboración de la documentación técnica.
-
-\subsection{Aplicación de Scrum}
-
-Scrum se empleó como referencia para organizar el trabajo del equipo mediante ciclos de planificación, desarrollo y revisión. En las primeras actividades se identificaron las necesidades del taller, se definieron los requerimientos y las reglas de negocio, y se establecieron las funciones que debía contemplar el sistema.
-
-Posteriormente, el trabajo se distribuyó en actividades relacionadas con el diseño de la base de datos, la configuración de los mecanismos de acceso, el desarrollo de los módulos y la integración de los procesos principales. Esta organización permitió dividir el proyecto en tareas específicas y dar seguimiento a su avance.
-
-Durante el desarrollo también se realizaron reuniones para revisar el estado del sistema, analizar las mejoras necesarias y coordinar las actividades pendientes. De esta manera, el equipo pudo ajustar el trabajo conforme avanzaba la construcción de la aplicación y mantener una referencia común de los objetivos establecidos.
-
-\subsection{Roles y responsabilidades}
-
-Las responsabilidades del proyecto se distribuyeron entre los integrantes del equipo de acuerdo con las funciones establecidas en el acta constitutiva. Esta organización permitió asignar actividades relacionadas con el desarrollo, la seguridad, las pruebas, la planificación y la documentación.
-
-\begin{itemize}
-    \item \textbf{Asesor académico.} Supervisa los entregables académicos, proporciona orientación metodológica y revisa los avances del proyecto.
-    \item \textbf{Desarrollador del sistema, Ángel Francisco Ávila Vargas.} Se encarga de implementar la lógica de negocio y desarrollar componentes como migraciones, modelos, middleware, servicios, controladores y vistas. También participa en la coordinación del repositorio de GitHub.
-    \item \textbf{Responsable de seguridad y pruebas, José Emilio Fernández González.} Participa en la implementación de controles de seguridad y mecanismos de acceso, así como en la realización de pruebas funcionales y en las actividades de configuración y despliegue del sistema.
-    \item \textbf{Responsable de planificación y documentación, Ana Lucía Delgado Villagarcia.} Organiza las actividades del proyecto, elabora el acta constitutiva y el cronograma, da seguimiento al tablero Kanban, redacta la memoria técnica en \LaTeX{} y recopila las evidencias del desarrollo.
-    \item \textbf{Equipo de proyecto.} Los integrantes colaboran en las actividades generales, la elaboración del modelo entidad-relación, la revisión de los avances y la integración de los componentes de la aplicación.
-\end{itemize}
-
-La \textbf{acta constitutiva del proyecto} El acta constitutiva del proyecto establece los objetivos, el alcance, los entregables, las responsabilidades de los integrantes y las tecnologías consideradas para el desarrollo. Este documento se incluye en los anexos y puede consultarse mediante el código QR presentado como evidencia en el Anexo~\ref{anexo:acta-constitutiva}.
-
-\subsection{Cronograma de actividades}
-
-La planificación del proyecto se distribuyó en tres fases. La primera, denominada \textit{Inicio y planificación}, del 30 de septiembre al 24 de octubre de 2026.Durante esta etapa se realizaron actividades de organización, investigación, definición de requerimientos, establecimiento de reglas de negocio y preparación de los recursos necesarios para iniciar el desarrollo.
-
-La segunda fase, \textit{Diseño y funcionalidad}, se desarrolló del 25 de octubre al 6 de noviembre de 2026. En ella se trabajó en la estructura de la base de datos, la configuración de los componentes de Laravel, el diseño de las interfaces y la implementación de los módulos correspondientes a los distintos perfiles del sistema. También se contemplaron actividades de integración y pruebas.
-
-Finalmente, la fase de \textit{Cierre y entrega} se programó del 6 de noviembre al 24 de diciembre de 2026. Esta etapa comprende las actividades de ajuste y revisión del sistema, configuración de los entornos de ejecución, despliegue, verificación del funcionamiento, elaboración de la documentación técnica y preparación de la entrega final.
-
-El cronograma detalla las actividades de cada fase, sus fechas de inicio y finalización y los responsables asignados. También permite visualizar la distribución temporal del trabajo y relacionar las tareas con los entregables del proyecto.
-
-La Figura~\ref{fig:cronograma-proyecto} presenta el cronograma general, en el que se muestra la organización de las actividades y su distribución durante el periodo de desarrollo.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/cronograma-proyecto.pdf}
-    \caption{Cronograma detallado del proyecto, con actividades, responsables, fechas y distribución semanal.}
-    \label{fig:cronograma-proyecto}
-\end{figure}
-
-\subsection{Seguimiento mediante tablero Kanban}
-
-Como complemento a la planificación, se utilizó un tablero Kanban para organizar las actividades y visualizar su estado durante el desarrollo del sistema. Este recurso permitió identificar las tareas pendientes, aquellas que se encontraban en proceso y las que habían sido completadas o aprobadas.
-
-El tablero se organizó en cuatro columnas: Por hacer, En progreso, Hecho y Aprobado. Las actividades registradas abarcaron distintas etapas del proyecto, entre ellas el análisis de requerimientos, el diseño de la base de datos, la creación de migraciones y seeders, la elaboración de vistas, la implementación de servicios, las pruebas y la preparación del despliegue.
-
-La actualización del tablero permitió mantener un seguimiento de las actividades y relacionar su avance con las fechas establecidas en el cronograma. De esta forma, los integrantes contaron con una referencia compartida para consultar el estado del trabajo.
-
-La Figura~\ref{fig:tablero-kanban} muestra la distribución de las tareas en las columnas Por hacer, En progreso, Hecho y Aprobado.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/tablero-kanban.png}
-    \caption{Tablero Kanban del proyecto con las tareas distribuidas según su estado.}
-    \label{fig:tablero-kanban}
-\end{figure}
-
-Para mostrar el avance del seguimiento, las Figuras~\ref{fig:seguimiento-kanban-9-noviembre} y~\ref{fig:seguimiento-kanban-23-noviembre} presentan las capturas correspondientes al 9 y al 23 de noviembre de 2026. La Figura~\ref{fig:seguimiento-kanban-tercera-revision} muestra la tercera revisión del tablero Kanban y del cronograma de actividades, realizada el 7 de diciembre de 2026.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/seguimiento-kanban-9-noviembre.png}
-    \caption{Primer seguimiento del tablero Kanban, realizado el 9 de noviembre de 2026.}
-    \label{fig:seguimiento-kanban-9-noviembre}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/seguimiento-kanban-23-noviembre.png}
-    \caption{Segundo seguimiento del tablero Kanban, realizado el 23 de noviembre de 2026.}
-    \label{fig:seguimiento-kanban-23-noviembre}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/seguimiento-kanban-tercera-revision.png}
-    \caption{Tercera revisión del tablero Kanban y del cronograma de actividades, realizada el 7 de diciembre de 2026.}
-    \label{fig:seguimiento-kanban-tercera-revision}
-\end{figure}
-
-\subsection{Reuniones de seguimiento}
-
-Durante noviembre de 2026 se realizaron reuniones de seguimiento para revisar los avances del sistema, analizar aspectos de su funcionamiento y coordinar las actividades del equipo.
-
-En la cuarta reunión, realizada el 22 de noviembre, se revisó la presentación preparada para exponer los avances del proyecto. Asimismo, se efectuó la segunda revisión de las actividades registradas en el cronograma y el tablero Kanban.
-
-Las Figuras~\ref{fig:reunion-1}--\ref{fig:reunion-4} reúnen las evidencias visuales proporcionadas por el equipo. Las capturas muestran la sesión y el contenido compartido durante cada reunión; los temas y las fechas se describen conforme al registro de actividades informado por el equipo.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.72\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/reunion-1-3-noviembre.jpeg}
-    \caption{Primera reunión de seguimiento, realizada el 3 de noviembre de 2026; se revisó el funcionamiento del sistema.}
-    \label{fig:reunion-1}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.72\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/reunion-2-7-noviembre.png}
-    \caption{Segunda reunión de seguimiento, realizada el 7 de noviembre de 2026; se revisaron mejoras para el funcionamiento del sistema.}
-    \label{fig:reunion-2}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.72\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/reunion-3-21-noviembre.png}
-    \caption{Tercera reunión de seguimiento, realizada el 21 de noviembre de 2026; se revisaron el flujo del sistema, mejoras en Almacén y Técnico y cambios de color en las interfaces.}
-    \label{fig:reunion-3}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.94\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/reunion-4-22-noviembre.jpeg}
-    \caption{Cuarta reunión de seguimiento, realizada el 22 de noviembre de 2026; se revisó la presentación de avances y se efectuó la segunda revisión del cronograma y del tablero Kanban.}
-    \label{fig:reunion-4}
-\end{figure}
-
-\subsection{Uso de Git y GitHub}
-
-Para administrar los cambios realizados durante el desarrollo se utilizó Git, una herramienta de control de versiones que permite registrar las modificaciones del código fuente y conservar un historial de los cambios efectuados. Esto facilita la consulta de versiones anteriores y el seguimiento de la evolución del proyecto.
-
-Por otra parte, GitHub se utilizó como repositorio remoto para centralizar los archivos del sistema y facilitar la colaboración entre los integrantes. En este repositorio se almacenan los componentes de la aplicación desarrollada con Laravel, incluyendo migraciones, vistas, pruebas y archivos de configuración.
-
-El uso conjunto de Git y GitHub permitió organizar las modificaciones realizadas por los integrantes y mantener una versión centralizada del proyecto. Además, el historial de cambios proporciona información sobre las actualizaciones registradas, sus autores y las fechas correspondientes.
-
-La Figura~\ref{fig:repositorio-github-actual} muestra el repositorio del proyecto en GitHub, donde se observan la estructura de carpetas, la rama principal y el historial de cambios. Esta evidencia ilustra el uso del repositorio remoto para centralizar el código y dar seguimiento a sus actualizaciones.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/repositorio-github-actual.png}
-    \caption{Repositorio del proyecto en GitHub, con la estructura del código y el historial de cambios.}
-    \label{fig:repositorio-github-actual}
-\end{figure}
-
-La Figura~\ref{fig:commits-github} presenta el historial de commits de la rama principal. Los registros muestran las modificaciones realizadas al proyecto, sus autores, fechas y códigos identificadores, lo que permite consultar la evolución del código y recuperar versiones anteriores.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/commits-github.png}
-    \caption{Historial de commits del proyecto en GitHub.}
-    \label{fig:commits-github}
-\end{figure}
-
-La Figura~\ref{fig:colaboradores-github} muestra la actividad colaborativa registrada por GitHub. El gráfico de commits por semana y las contribuciones individuales evidencian la participación de los integrantes del equipo en el desarrollo del proyecto.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/colaboradores-github.png}
-    \caption{Evidencia del trabajo colaborativo y de las contribuciones al repositorio de GitHub.}
-    \label{fig:colaboradores-github}
-\end{figure}
+En este capítulo se describe el proceso de desarrollo del sistema web TecnoFix Solutions, desde el análisis de las necesidades del taller hasta la implementación y verificación de sus funcionalidades. Se presentan los requerimientos, el diseño de la solución, la construcción de los módulos y las actividades realizadas para comprobar su funcionamiento y llevarlo a un entorno de producción.
 
 \section{Análisis y especificación del sistema}
 
-El análisis del sistema se realizó tomando como referencia la problemática del taller y las necesidades relacionadas con la administración de los servicios de reparación de equipos de TI. A partir de este análisis se identificaron los procesos que debían organizarse mediante la aplicación, la información necesaria para dar seguimiento a cada servicio y las condiciones que debían establecerse para mantener la integridad de los registros y controlar el acceso a la información.
+El análisis del sistema se realizó a partir de las necesidades de TecnoFix Solutions y de los procesos relacionados con la administración de los servicios de reparación de equipos de Tecnologías de la Información. Durante esta etapa se identificó la información necesaria para dar seguimiento a cada servicio, las funciones que debía ofrecer la aplicación y las condiciones que debían respetarse durante su funcionamiento.
 
-Como resultado, se definieron los actores del sistema, los requerimientos funcionales y no funcionales, las reglas de negocio y los procesos principales. Estos elementos sirvieron como base para establecer las funciones de cada perfil y orientar el diseño y desarrollo de los módulos de TecnoFix Solutions.
+Como resultado, se establecieron los actores, los requerimientos funcionales y no funcionales, las reglas de negocio y los permisos correspondientes a cada perfil. Estos elementos sirvieron como base para definir el alcance de la solución y orientar el diseño de los módulos que conforman el sistema.
 
 \subsection{Actores del sistema}
 
-El sistema contempla cinco perfiles de usuario, cada uno con responsabilidades específicas dentro de los procesos del taller:
+El sistema contempla cinco perfiles de usuario, cada uno con responsabilidades específicas dentro de los procesos de TecnoFix Solutions. Estos perfiles permiten organizar el acceso a las funciones de acuerdo con las actividades que realiza cada usuario.
 
 \begin{itemize}
-    \item \textbf{Administrador.} Tiene a su cargo la administración general del sistema. Gestiona las cuentas internas, configura los servicios y permisos, supervisa las órdenes y autoriza las excepciones contempladas en las reglas de negocio.
-    \item \textbf{Recepción.} Registra clientes y equipos, captura evidencias, genera órdenes, consulta su estado y formaliza la entrega.
-    \item \textbf{Técnico.} Se encarga de registrar a los clientes y los equipos que ingresan al taller. Captura sus características, accesorios y condiciones físicas, genera las órdenes de servicio y participa en el registro de las entregas.
-    \item \textbf{Almacén.} Administra las refacciones y herramientas utilizadas durante las reparaciones. Registra los movimientos de inventario, controla las existencias, gestiona las reservas vinculadas a las órdenes y da seguimiento a los préstamos y devoluciones de herramientas.
-    \item \textbf{Cliente.} Puede crear una cuenta desde el portal público y acceder a su espacio privado. Desde este perfil consulta sus órdenes, diagnósticos, cotizaciones, pagos y garantías; además, puede aprobar o rechazar las cotizaciones correspondientes a sus servicios.
+    \item \textbf{Administrador:} se encarga de la administración general del sistema. Gestiona las cuentas internas, configura los permisos, supervisa las órdenes de servicio y autoriza las excepciones contempladas en las reglas de negocio.
+    \item \textbf{Recepción:} registra a los clientes y los equipos que ingresan al taller. Captura sus características, accesorios y condiciones físicas, genera las órdenes de servicio y participa en el registro de las entregas.
+    \item \textbf{Técnico:} realiza la revisión de los equipos, registra los diagnósticos, prepara las cotizaciones y documenta las actividades de reparación. También registra los avances, las incidencias y las pruebas finales correspondientes a cada servicio.
+    \item \textbf{Almacén:} administra las refacciones y herramientas utilizadas durante las reparaciones. Registra los movimientos de inventario, controla las existencias, gestiona las reservas relacionadas con las órdenes y da seguimiento a los préstamos y devoluciones de herramientas.
+    \item \textbf{Cliente:} puede crear una cuenta desde el portal público y acceder a su espacio privado. Desde este perfil consulta sus órdenes, diagnósticos, cotizaciones, pagos y garantías; además, puede aprobar o rechazar las cotizaciones correspondientes a sus servicios.
 \end{itemize}
 
-\subsection{Requerimientos funcionales}
+\subsection{Requerimientos funcionales y no funcionales}
 
-Los requerimientos funcionales describen las operaciones y los servicios que el sistema debe proporcionar a sus usuarios. Para facilitar su identificación y organización, se agruparon de acuerdo con los principales procesos de TecnoFix Solutions.
+Los requerimientos del sistema se establecieron a partir de las necesidades identificadas en TecnoFix Solutions. Estos describen las operaciones que debe proporcionar la aplicación y las condiciones que se consideran para su funcionamiento.
 
-\begin{itemize}
-    \item \textbf{RF-01. Gestión de usuarios y acceso.} Permitir el registro de clientes, el inicio y cierre de sesión, la verificación de cuentas, la recuperación de contraseña y la administración de usuarios internos y permisos según el perfil correspondiente.
-    \item \textbf{RF-02. Gestión de clientes.} Registrar, actualizar y consultar la información de los clientes, así como relacionarlos con sus equipos y órdenes de servicio. También debe permitir consultar su historial de atención y antigüedad en el taller.
-    \item \textbf{RF-03. Recepción de equipos y accesorios.} Registrar los equipos que ingresan al taller, incluyendo tipo, marca, modelo, número de serie, accesorios, prioridad, condiciones físicas y evidencias fotográficas. El sistema debe generar un folio único por orden y permitir la emisión del comprobante de recepción en formato PDF.
-    \item \textbf{RF-04. Diagnóstico técnico.} Permitir el registro de fallas, pruebas realizadas, observaciones, evidencias fotográficas y recomendaciones técnicas en el Banco Técnico, así como la administración de las órdenes asignadas en la Cola Activa.
-    \item \textbf{RF-05. Gestión de cotizaciones.} Generar cotizaciones que incluyan mano de obra, refacciones, descuentos, importe total, vigencia y anticipo. También debe conservar las distintas versiones de cada cotización cuando se realicen modificaciones.
-    \item \textbf{RF-06. Aprobaciones y rechazos.} Registrar las respuestas de los clientes ante las cotizaciones, incluyendo su aprobación, rechazo o cancelación. El sistema debe conservar la fecha, el usuario y el motivo correspondiente, de acuerdo con las reglas establecidas.
-    \item \textbf{RF-07. Gestión de reparaciones.} Administrar las actividades relacionadas con la reparación de los equipos, incluyendo asignaciones, avances, tareas, tiempos, incidencias y cambios de estado, hasta llegar a las pruebas finales y la conclusión del servicio.
-    \item \textbf{RF-08. Control de almacén y herramientas.} Gestionar las refacciones, herramientas y proveedores, así como registrar entradas, salidas, existencias mínimas, reservas relacionadas con órdenes, préstamos, devoluciones y notificaciones de faltantes.
-    \item \textbf{RF-09. Gestión de pagos.} Registrar anticipos, pagos parciales autorizados y liquidaciones, así como calcular los saldos pendientes y aplicar los descuentos correspondientes. También debe permitir generar comprobantes de los pagos registrados.
-    \item \textbf{RF-10. Entrega y garantías.} Registrar las pruebas finales, la entrega formal del equipo y la liquidación correspondiente. Asimismo, permitir la emisión del comprobante de entrega y la gestión de garantías vinculadas con la orden de servicio original.
-    \item \textbf{RF-11. Portal y consulta del cliente.} Proporcionar una interfaz pública con información del taller y un espacio privado para que los clientes consulten sus órdenes, diagnósticos, cotizaciones, pagos y garantías. También debe permitir responder cotizaciones y consultar o descargar sus comprobantes.
-    \item \textbf{RF-12. Reportes, notificaciones y bitácora.} Proporcionar información para la consulta de las operaciones del taller, generar reportes operativos y financieros, emitir notificaciones relacionadas con los procesos y conservar un registro de las acciones relevantes realizadas en el sistema.
-\end{itemize}
+\subsubsection{Requerimientos funcionales}
+
+Los requerimientos funcionales especifican las operaciones que ofrece el sistema y los perfiles responsables de realizarlas. Se organizaron de acuerdo con los principales procesos del taller, como se muestra en la Tabla~\ref{tab:requerimientos-funcionales}.
 
 \begin{table}[H]
 \centering
@@ -212,32 +43,19 @@ RF-02 & Administrar datos e historial de clientes y vincularlos con sus equipos 
 RF-03 & Registrar equipos, accesorios, prioridad, estado físico y evidencias, y generar folios únicos. & Recepción \\ \hline
 RF-04 & Registrar fallas, pruebas, observaciones y recomendaciones técnicas de una orden. & Técnico \\ \hline
 RF-05 & Crear cotizaciones con refacciones, mano de obra, descuentos, vigencia y versiones. & Técnico \\ \hline
-RF-06 & Registrar aprobación, rechazo o cancelación de cotizaciones con fecha y motivo. & Cliente / Administrador \\ \hline
+RF-06 & Registrar la aprobación, el rechazo o la cancelación de cotizaciones con fecha y motivo. & Cliente / Administrador \\ \hline
 RF-07 & Asignar reparaciones y registrar avances, tareas, tiempos, incidencias y estados. & Técnico / Administrador \\ \hline
 RF-08 & Gestionar proveedores, refacciones, herramientas, movimientos, reservas y préstamos. & Almacén \\ \hline
 RF-09 & Registrar anticipos, pagos parciales, saldos, liquidaciones y comprobantes internos. & Recepción / Administrador \\ \hline
 RF-10 & Registrar pruebas finales, entrega, comprobante de entrega y garantías vinculadas. & Técnico / Recepción \\ \hline
-RF-11 & Consultar información pública y permitir al Cliente consultar órdenes, documentos y pagos. & Cliente \\ \hline
+RF-11 & Consultar información pública y permitir al cliente consultar órdenes, documentos y pagos. & Cliente \\ \hline
 RF-12 & Generar reportes, emitir notificaciones y conservar la bitácora de acciones relevantes. & Administrador / Sistema \\ \hline
 \end{tabularx}
 \end{table}
 
-\subsection{Requerimientos no funcionales}
+\subsubsection{Requerimientos no funcionales}
 
-Los requerimientos no funcionales establecen las características de calidad, seguridad y operación que se consideran para el sistema. Estos permiten definir las condiciones que debe cumplir la aplicación durante su utilización.
-
-\begin{itemize}
-    \item \textbf{RNF-01. Seguridad.} Proteger la información de las cuentas mediante el almacenamiento seguro de contraseñas, la administración de sesiones y el uso de mecanismos de verificación y recuperación de acceso.
-    \item \textbf{RNF-02. Control de acceso.} Restringir las vistas y operaciones de acuerdo con los permisos asignados a cada perfil, evitando que los usuarios accedan a información o funciones que no correspondan a sus responsabilidades.
-    \item \textbf{RNF-03. Integridad de datos.} Mantener relaciones válidas entre clientes, equipos, órdenes, usuarios, pagos e inventario. También contemplar restricciones que eviten folios duplicados y operaciones que incumplan las reglas de negocio.
-    \item \textbf{RNF-04. Disponibilidad.} Permitir el acceso al sistema durante los periodos de operación del taller, considerando la disponibilidad del servidor y de la conexión de red.
-    \item \textbf{RNF-05. Usabilidad.} Presentar interfaces organizadas y comprensibles en español, con formularios, buscadores, filtros y elementos de navegación que faciliten la realización de las actividades de cada perfil. También contempla la disponibilidad de los modos claro y oscuro.
-    \item \textbf{RNF-06. Compatibilidad.} Permitir el acceso mediante navegadores web modernos desde computadoras, tabletas y teléfonos, procurando que las interfaces se adapten a diferentes tamaños de pantalla.
-    \item \textbf{RNF-07. Rendimiento.} Proporcionar tiempos de respuesta adecuados para las consultas, búsquedas por folio y operaciones habituales de recepción, reparación y almacén.
-    \item \textbf{RNF-08. Respaldo.} Contemplar procedimientos de respaldo de la información almacenada en la base de datos y mecanismos para su recuperación ante posibles incidentes.
-    \item \textbf{RNF-09. Trazabilidad.} Conservar registros de las acciones relevantes realizadas en el sistema, identificando al usuario, la operación y la fecha correspondiente.
-    \item \textbf{RNF-10. Mantenibilidad.} Mantener una estructura modular y organizada mediante Laravel y el patrón MVC, con el propósito de facilitar la revisión, corrección y ampliación de la aplicación.
-\end{itemize}
+Los requerimientos no funcionales establecen las características de calidad, seguridad y operación que debe considerar la aplicación. Estos se presentan en la Tabla~\ref{tab:requerimientos-no-funcionales}.
 
 \begin{table}[H]
 \centering
@@ -249,50 +67,48 @@ Los requerimientos no funcionales establecen las características de calidad, se
 \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
 \hline
 \textbf{ID} & \textbf{Característica} & \textbf{Descripción} \\ \hline
-RNF-01 & Seguridad & Proteger contraseñas mediante hash y sesiones mediante tokens o enlaces temporales de un solo uso. \\ \hline
-RNF-02 & Control de acceso & Restringir rutas y operaciones según el rol y separar la información entre cada usuario. \\ \hline
-RNF-03 & Integridad de datos & Mantener folios únicos y relaciones válidas entre órdenes, pagos, aprobaciones y inventario. \\ \hline
-RNF-04 & Disponibilidad & Mantener el servicio disponible según la continuidad del servidor y la conectividad de red. \\ \hline
-RNF-05 & Usabilidad & Mostrar interfaces claras en español, con búsquedas, filtros, modales y tema claro u oscuro. \\ \hline
+RNF-01 & Seguridad & Proteger las contraseñas mediante funciones de hash, administrar las sesiones y utilizar mecanismos seguros para la recuperación de acceso. \\ \hline
+RNF-02 & Control de acceso & Restringir las rutas y operaciones de acuerdo con los permisos de cada perfil, evitando el acceso a información no autorizada. \\ \hline
+RNF-03 & Integridad de datos & Mantener folios únicos y relaciones válidas entre órdenes, pagos, aprobaciones e inventario. \\ \hline
+RNF-04 & Disponibilidad & Permitir el acceso al sistema durante los periodos de operación, sujeto a la disponibilidad del servidor y la conexión de red. \\ \hline
+RNF-05 & Usabilidad & Presentar interfaces claras en español, con herramientas de búsqueda, filtros, elementos de navegación y opciones de visualización. \\ \hline
 RNF-06 & Compatibilidad & Permitir el acceso desde navegadores modernos en computadoras, tabletas y teléfonos. \\ \hline
-RNF-07 & Rendimiento & Responder de forma ágil ante consultas y operaciones frecuentes del taller. \\ \hline
-RNF-08 & Respaldo & Ejecutar copias periódicas de la base de datos y mantener un procedimiento de recuperación. \\ \hline
-RNF-09 & Trazabilidad & Registrar usuario, operación, fecha y resultado de las acciones relevantes del sistema. \\ \hline
-RNF-10 & Mantenibilidad & Utilizar una arquitectura modular MVC que facilite pruebas, correcciones y ampliaciones. \\ \hline
+RNF-07 & Rendimiento & Proporcionar tiempos de respuesta adecuados para las consultas y operaciones habituales del taller. \\ \hline
+RNF-08 & Respaldo & Contemplar copias de seguridad de la base de datos y procedimientos para recuperar la información. \\ \hline
+RNF-09 & Trazabilidad & Registrar el usuario, la operación y la fecha de las acciones relevantes realizadas en el sistema. \\ \hline
+RNF-10 & Mantenibilidad & Mantener una estructura modular basada en Laravel y el patrón MVC que facilite las pruebas, correcciones y futuras ampliaciones. \\ \hline
 \end{tabularx}
 \end{table}
 
+La definición de estos requerimientos permitió establecer las funciones y condiciones que orientaron el diseño y la implementación de TecnoFix Solutions.
+
 \subsection{Reglas de negocio}
 
-Las reglas de negocio establecen las condiciones que deben respetarse durante la atención de los servicios del taller. Su propósito es mantener un procedimiento organizado desde el registro del cliente y la recepción del equipo hasta la reparación, el pago y la entrega
+Las reglas de negocio establecen las condiciones que deben cumplirse durante los procesos de atención de TecnoFix Solutions. Estas permiten mantener el control de las órdenes de servicio, regular las operaciones de los usuarios y conservar la información relacionada con cada reparación.
 
 \begin{itemize}
-    \item \textbf{RN-01. Registro y asignación de roles.} Los usuarios que se registran desde el portal público reciben automáticamente el perfil de Cliente. No pueden seleccionar ni asignarse permisos administrativos. Las cuentas internas correspondientes a Administrador, Recepción, Técnico y Almacén son creadas y administradas por un Administrador autorizado.
-    \item \textbf{RN-02. Verificación y recuperación de cuentas.} Las cuentas de los clientes requieren verificación mediante correo electrónico. La recuperación de contraseña debe utilizar un token o código temporal de un solo uso y con vigencia limitada.
-    \item \textbf{RN-03. Recepción y folio único.} Cada equipo que ingresa al taller debe contar con una orden de servicio identificada mediante un folio único. Durante la recepción se registran sus características, marca, modelo, número de serie, accesorios, condiciones físicas y evidencias fotográficas. Cuando existe un número de serie, se contempla su validación para evitar registros duplicados por propietario.
-    \item \textbf{RN-04. Ingreso de múltiples equipos.} Cuando un cliente solicita ingresar varios equipos en una misma solicitud, se requiere autorización previa del Administrador antes de que Recepción realice el registro correspondiente.
-    \item \textbf{RN-05. Diagnóstico inicial sin costo.} La revisión y el diagnóstico inicial del equipo son gratuitos antes de cualquier autorización de cobro. El Técnico debe documentar las fallas identificadas, las pruebas realizadas, las observaciones y las evidencias correspondientes en el Banco Técnico.
-    \item \textbf{RN-06. Asignación exclusiva del técnico.} Cuando un Técnico toma una orden de la Cola Activa, esta queda asignada exclusivamente a dicho usuario, salvo que exista una reasignación administrativa.
-    \item \textbf{RN-07. Cotizaciones y control de versiones.} Cada cotización debe incluir fecha, número de versión, vigencia, mano de obra, refacciones, descuentos e importe total. Cuando se modifica el precio, los materiales, la mano de obra o el alcance del servicio, debe generarse una nueva versión sin eliminar el historial de las anteriores.
-    \item \textbf{RN-08. Aprobación y rechazo de cotizaciones.} Las reparaciones presupuestadas no pueden comenzar sin la aceptación de una cotización vigente, las autorizaciones internas correspondientes y el cumplimiento de las condiciones de pago establecidas. Cuando el cliente rechaza o cancela una cotización, debe registrarse el motivo y la fecha.
-    \item \textbf{RN-09. Trabajos adicionales.} Si durante una reparación se identifican fallas adicionales o se requieren refacciones que no estaban contempladas en la cotización aceptada, el Técnico debe documentar los cambios y obtener la aprobación del cliente antes de realizar dichos trabajos.
-    \item \textbf{RN-10. Cancelación después del inicio de la reparación.} Una vez iniciada la reparación, la orden no puede cancelarse mediante el procedimiento ordinario. Cualquier interrupción debe registrarse como incidencia y resolverse de acuerdo con las políticas del taller y los recursos o trabajos aplicados. Las órdenes canceladas conservan el motivo y no permiten modificaciones técnicas posteriores.
-    \item \textbf{RN-11. Anticipo y liquidación.} Después de aprobar la cotización, el cliente debe cubrir un anticipo equivalente al 50\,\% del importe total antes de iniciar la reparación, salvo que exista una excepción autorizada por el Administrador. El saldo pendiente debe liquidarse al momento de la entrega y quedar respaldado por su comprobante correspondiente.
-    \item \textbf{RN-12. Descuentos por fidelidad.} El sistema contempla un descuento del 15\,\% a partir de la sexta orden, una vez que el cliente ha completado cinco reparaciones. Se debe registrar el porcentaje aplicado, el monto descontado y la autorización correspondiente. Los descuentos no se acumulan automáticamente.
-    \item \textbf{RN-13. Control de almacén y reservas.} El área de Almacén administra las entradas, salidas, existencias mínimas y reservas de refacciones relacionadas con órdenes autorizadas.Las piezas reservadas no deben asignarse a otras órdenes cuando no exista disponibilidad suficiente. Si una orden se cancela antes de utilizar las piezas, estas pueden liberarse. También deben registrarse los faltantes y las herramientas que requieran reemplazo.
-    \item \textbf{RN-14. Pruebas finales, entrega y garantías.} Antes de entregar un equipo, el Técnico debe registrar las pruebas finales o indicar la causa por la que no pudo repararse. Recepción registra la entrega y el comprobante correspondiente. Las garantías deben vincularse con la orden original y conservar sus condiciones y vigencia para permitir el seguimiento de posibles reingresos.
-    \item \textbf{RN-15. Segregación de funciones y trazabilidad.} Cada usuario puede acceder únicamente a las operaciones permitidas por su perfil. Los clientes solo pueden consultar sus propios datos, órdenes y comprobantes. El sistema contempla el registro histórico de cambios de estado, aprobaciones, rechazos, pagos, cancelaciones y movimientos de inventario.
+    \item \textbf{RN-01. Registro y asignación de roles.} Los usuarios que se registran desde el portal público reciben automáticamente el perfil de Cliente y no pueden asignarse otros permisos. Las cuentas internas de Administrador, Recepción, Técnico y Almacén son creadas y administradas por un Administrador autorizado.
+    \item \textbf{RN-02. Verificación y recuperación de cuentas.} Las cuentas de cliente requieren verificación mediante correo electrónico. La recuperación de contraseña utiliza un token o código temporal de un solo uso y con vigencia limitada.
+    \item \textbf{RN-03. Recepción y folio único.} Cada equipo recibido debe contar con una orden de servicio y un folio único. Durante el registro se deben capturar sus características, marca, modelo, número de serie, accesorios, estado físico y evidencias fotográficas. Cuando el equipo cuenta con número de serie, se valida que no esté duplicado para el mismo propietario.
+    \item \textbf{RN-04. Registro de múltiples equipos.} Cuando un cliente solicita ingresar varios equipos en una misma solicitud, debe contar con autorización previa del Administrador antes de que Recepción realice el registro.
+    \item \textbf{RN-05. Diagnóstico inicial sin costo.} La revisión y el diagnóstico inicial no generan un cobro. El técnico debe registrar las fallas detectadas, las pruebas realizadas, las observaciones y las evidencias correspondientes.
+    \item \textbf{RN-06. Asignación exclusiva de órdenes.} Cuando un técnico toma una orden para atenderla, esta queda asignada exclusivamente a dicho usuario para evitar que otro técnico realice modificaciones simultáneas. La asignación puede cambiar mediante una reasignación administrativa.
+    \item \textbf{RN-07. Cotizaciones y control de versiones.} Toda cotización debe incluir fecha, versión, vigencia, mano de obra, refacciones, descuentos e importe total. Si se modifica el precio, las refacciones, la mano de obra o el alcance del servicio, se genera una nueva versión y se conserva el historial de las anteriores.
+    \item \textbf{RN-08. Aprobación y rechazo de cotizaciones.} Ninguna reparación presupuestada puede comenzar sin la aceptación de una cotización vigente por parte del cliente, las autorizaciones internas correspondientes y el cumplimiento de las condiciones de pago. Cuando una cotización se rechaza o cancela, se debe registrar el motivo y la fecha.
+    \item \textbf{RN-09. Autorización de trabajos adicionales.} Si durante la reparación se detectan fallas adicionales o se requieren refacciones que no estaban contempladas en la cotización aceptada, el técnico debe documentar los cambios y obtener la aprobación del cliente antes de realizarlos.
+    \item \textbf{RN-10. Cancelación después del inicio de la reparación.} Una vez iniciada la reparación, la orden no puede cancelarse mediante el procedimiento ordinario. Cualquier interrupción debe registrarse como una incidencia y resolverse conforme a las políticas del taller y a los trabajos o recursos utilizados. Las órdenes canceladas conservan el motivo y bloquean modificaciones técnicas posteriores.
+    \item \textbf{RN-11. Anticipo y liquidación.} Después de aprobar la cotización, el cliente debe cubrir un anticipo del 50\,\% del importe total antes de iniciar la reparación, salvo que el Administrador autorice una excepción. El saldo pendiente debe liquidarse al momento de la entrega y quedar respaldado por el comprobante correspondiente.
+    \item \textbf{RN-12. Descuentos por fidelidad.} Cuando un cliente alcanza su sexta orden de servicio, obtiene un descuento del 15\,\% en el importe de la cotización. Este beneficio se determina de acuerdo con la cantidad de órdenes registradas por el cliente. El sistema registra el porcentaje aplicado, el importe descontado y la autorización correspondiente. Este descuento no se acumula automáticamente con otros.
+    \item \textbf{RN-13. Control de almacén y reservas.} El área de Almacén controla las entradas, salidas, existencias mínimas y reservas de refacciones vinculadas con órdenes autorizadas. Las piezas reservadas no pueden asignarse a otras órdenes si no existe disponibilidad suficiente. Cuando una orden se cancela antes de utilizar las piezas, estas se liberan. También se notifican los faltantes y las herramientas que requieren reemplazo.
+    \item \textbf{RN-14. Pruebas finales, entrega y garantías.} Antes de entregar un equipo, el técnico debe registrar las pruebas finales o indicar la causa por la que no pudo repararse. Recepción registra la entrega y genera el comprobante correspondiente. Las garantías deben vincularse con la orden original, conservar sus condiciones y vigencia, y permitir el seguimiento de posibles reingresos.
+    \item \textbf{RN-15. Control de acceso y trazabilidad.} Cada usuario puede acceder únicamente a las funciones y datos permitidos por su perfil. Los clientes solo pueden consultar su propia información, órdenes y comprobantes. Además, el sistema conserva el historial de las acciones relevantes, como cambios de estado, aprobaciones, rechazos, pagos, cancelaciones y movimientos de inventario.
 \end{itemize}
 
-\subsection{Casos de uso o historias de usuario}
+\subsection{Casos de uso e historias de usuario}
 
-Los casos de uso permiten representar las interacciones entre los actores y las funciones disponibles en el sistema. Se derivan de los requerimientos funcionales y describen las operaciones que cada perfil puede realizar de acuerdo con sus responsabilidades.
+Los casos de uso representan las interacciones entre los actores y las funciones disponibles en el sistema. A partir de los requerimientos funcionales, permiten identificar las operaciones que realiza cada perfil de acuerdo con sus responsabilidades.
 
-Entre los principales casos de uso se encuentran el registro de clientes, la recepción de equipos, la generación de órdenes de servicio, el registro de diagnósticos, la elaboración de cotizaciones, la aprobación o rechazo de servicios, la asignación de técnicos, el control de refacciones y herramientas, el registro de pagos y la entrega de equipos.
-
-Por su parte, las historias de usuario expresan las necesidades de cada perfil desde su perspectiva y permiten relacionar una acción con el resultado esperado. Por ejemplo, Recepción necesita registrar los equipos para generar órdenes de servicio; el Técnico requiere documentar diagnósticos y reparaciones; el Cliente necesita consultar el avance de sus equipos y responder las cotizaciones; y Almacén requiere controlar las refacciones y herramientas utilizadas en los servicios.
-
-Estos elementos permiten identificar las funciones principales de la aplicación y establecer la relación entre las necesidades de los usuarios y los requerimientos definidos.
+Las historias de usuario describen estas necesidades desde la perspectiva de quien utiliza la aplicación y señalan el resultado que espera obtener. En la Tabla~\ref{tab:casos-uso-historias} se presentan las principales historias de usuario consideradas para el desarrollo de TecnoFix Solutions.
 
 \begin{table}[H]
 \centering
@@ -304,28 +120,30 @@ Estos elementos permiten identificar las funciones principales de la aplicación
 \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
 \textbf{ID} & \textbf{Actor} & \textbf{Acción} & \textbf{Resultado esperado} \\ \hline
-HU-01 & Cliente & Registrar una cuenta desde el portal público. & Se crea una cuenta con rol Cliente y el usuario puede iniciar sesión. \\ \hline
-HU-02 & Administrador & Crear o administrar cuentas internas. & Los perfiles internos quedan registrados con permisos según su rol. \\ \hline
-HU-03 & Recepción & Registrar un cliente y el ingreso de un equipo. & Se crea una orden con folio, datos, accesorios y evidencias. \\ \hline
-HU-04 & Recepción & Consultar el historial y antigüedad de un cliente. & Se muestran sus servicios anteriores y equipos asociados. \\ \hline
-HU-05 & Técnico & Registrar fallas, pruebas y recomendaciones. & El diagnóstico queda documentado y vinculado a la orden. \\ \hline
-HU-06 & Técnico & Generar una cotización versionada. & El Cliente puede revisar costos, vigencia y anticipo requerido. \\ \hline
-HU-07 & Cliente & Aprobar o rechazar una cotización. & Se conserva la respuesta, fecha y motivo; la reparación avanza o se bloquea. \\ \hline
-HU-08 & Administrador & Asignar o reasignar un técnico. & La orden queda atribuida al técnico autorizado sin duplicar asignaciones. \\ \hline
+HU-01 & Cliente & Registrar una cuenta desde el portal público. & Se crea una cuenta con el rol Cliente y el usuario puede iniciar sesión. \\ \hline
+HU-02 & Administrador & Crear o administrar cuentas internas. & Los perfiles internos quedan registrados con los permisos correspondientes a su rol. \\ \hline
+HU-03 & Recepción & Registrar un cliente y el ingreso de un equipo. & Se genera una orden con folio, datos del equipo, accesorios y evidencias. \\ \hline
+HU-04 & Recepción & Consultar el historial de servicios de un cliente. & Se muestran sus órdenes anteriores y los equipos asociados. \\ \hline
+HU-05 & Técnico & Registrar fallas, pruebas y recomendaciones. & El diagnóstico queda documentado y vinculado con la orden. \\ \hline
+HU-06 & Técnico & Generar una cotización con control de versiones. & El cliente puede consultar los costos, la vigencia y el anticipo requerido. \\ \hline
+HU-07 & Cliente & Aprobar o rechazar una cotización. & Se conserva la respuesta, la fecha y el motivo; la reparación puede avanzar o permanecer bloqueada. \\ \hline
+HU-08 & Administrador & Asignar o reasignar un técnico. & La orden queda asignada al técnico correspondiente. \\ \hline
 HU-09 & Técnico & Registrar avances, incidencias y pruebas finales. & La bitácora refleja el estado y el resultado técnico de la reparación. \\ \hline
-HU-10 & Almacén & Registrar movimientos y reservar refacciones. & Las existencias y reservas se actualizan sin asignar piezas inexistentes. \\ \hline
-HU-11 & Recepción & Registrar pagos y comprobar la liquidación. & Se actualiza el saldo y se habilita la entrega si cumple las reglas. \\ \hline
-HU-12 & Recepción & Registrar la entrega y la garantía. & La entrega queda documentada y la garantía se vincula con la orden original. \\ \hline
+HU-10 & Almacén & Registrar movimientos y reservar refacciones. & Se actualizan las existencias y las reservas, evitando asignar piezas inexistentes. \\ \hline
+HU-11 & Recepción & Registrar pagos y comprobar la liquidación. & Se actualiza el saldo y se habilita la entrega cuando se cumplen las condiciones establecidas. \\ \hline
+HU-12 & Recepción & Registrar la entrega del equipo y su garantía. & La entrega queda documentada y la garantía se vincula con la orden original. \\ \hline
 \end{tabularx}
 \end{table}
 
+Estas historias permiten relacionar las necesidades de los actores con las funciones del sistema. Además, sirven como referencia para organizar los permisos y comprender las operaciones que se representan en los diagramas de diseño.
+
 \subsection{Matriz de roles y permisos}
 
-La matriz de roles y permisos permite organizar las operaciones disponibles para cada perfil y establecer los límites de acceso dentro del sistema. Su propósito es mantener una separación de responsabilidades y evitar que los usuarios realicen actividades que no correspondan a sus funciones.
+La matriz de roles y permisos permite establecer las operaciones disponibles para cada perfil y delimitar sus responsabilidades dentro del sistema. Su finalidad es organizar el acceso a las funciones de acuerdo con las actividades que realiza cada usuario.
 
-El perfil Administrador tiene permisos para gestionar cuentas internas, configurar opciones y supervisar las operaciones generales. Recepción puede registrar clientes y equipos, generar órdenes y gestionar las entregas. Técnico puede consultar las órdenes asignadas, documentar diagnósticos, cotizaciones y reparaciones. Almacén administra las refacciones, herramientas y movimientos de inventario. Finalmente, Cliente puede consultar únicamente su información, sus órdenes, cotizaciones, pagos y garantías.
+El perfil Administrador cuenta con permisos de gestión y supervisión general. Recepción se encarga de las operaciones relacionadas con clientes, equipos, órdenes, pagos y entregas. Técnico consulta las órdenes correspondientes y registra diagnósticos, cotizaciones y reparaciones. Almacén administra las refacciones, herramientas y movimientos de inventario. Por su parte, Cliente consulta la información de sus propios servicios y realiza las acciones que le corresponden, como responder cotizaciones.
 
-La asignación de permisos se relaciona con los mecanismos de autenticación, las rutas protegidas y los controles de acceso de la aplicación. De esta manera, las operaciones disponibles dependen del perfil con el que el usuario inicia sesión y de las restricciones establecidas para cada función.
+La Tabla~\ref{tab:matriz-roles-permisos} presenta la distribución de permisos considerada para los cinco perfiles del sistema.
 
 \begin{table}[H]
 \centering
@@ -334,18 +152,18 @@ La asignación de permisos se relaciona con los mecanismos de autenticación, la
 \scriptsize
 \setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|c|c|c|c|c|c|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|c|c|c|c|c|}
 \hline
-\textbf{Operación} & \textbf{Admin.} & \textbf{Recepción} & \textbf{Técnico} & \textbf{Almacén} & \textbf{Cliente} \\ \hline
+\textbf{Operación} & \textbf{Administrador} & \textbf{Recepción} & \textbf{Técnico} & \textbf{Almacén} & \textbf{Cliente} \\ \hline
 Administrar usuarios y roles internos & Sí & No & No & No & No \\ \hline
-Registrar y actualizar clientes & Sí & Sí & No & No & Propio \\ \hline
+Registrar y actualizar clientes & Sí & No & No & No & Propio \\ \hline
 Registrar equipos y evidencias & Sí & Sí & No & No & No \\ \hline
 Crear, asignar y supervisar órdenes & Sí & Sí & Consulta & Consulta & Propias \\ \hline
-Registrar diagnóstico y cotización & Sí & No & Sí & No & No \\ \hline
-Aprobar o rechazar cotización & Sí & No & No & No & Propia \\ \hline
-Registrar reparación y pruebas finales & Sí & No & Sí & No & No \\ \hline
+Registrar diagnósticos y cotizaciones & Sí & No & Sí & No & No \\ \hline
+Aprobar o rechazar cotizaciones & Sí & No & No & No & Propia \\ \hline
+Registrar reparaciones y pruebas finales & Sí & No & Sí & No & No \\ \hline
 Registrar incidencias y avances & Sí & No & Sí & No & No \\ \hline
-Gestionar proveedores y movimientos & Sí & No & No & Sí & No \\ \hline
+Gestionar proveedores y movimientos de inventario & Sí & No & No & Sí & No \\ \hline
 Reservar y entregar refacciones & Sí & No & Solicita & Sí & No \\ \hline
 Administrar herramientas y préstamos & Sí & No & Solicita & Sí & No \\ \hline
 Registrar pagos y comprobantes & Sí & Sí & No & No & Consulta \\ \hline
@@ -355,521 +173,294 @@ Consultar reportes y bitácora & Sí & Limitado & Limitado & Limitado & Propios 
 \end{tabular}
 \end{table}
 
+Para interpretar la tabla se utilizan los siguientes criterios:
+
+\begin{itemize}
+    \item \textbf{Sí:} el perfil tiene autorización para realizar la operación.
+    \item \textbf{No:} el perfil no tiene autorización para realizarla.
+    \item \textbf{Consulta:} puede visualizar la información, pero no modificarla.
+    \item \textbf{Propio o propias:} el acceso se limita a los registros relacionados con el usuario.
+    \item \textbf{Solicita:} puede realizar una solicitud, pero la operación depende de la autorización o gestión del perfil responsable.
+    \item \textbf{Prueba:} puede realizar o registrar las pruebas técnicas correspondientes.
+    \item \textbf{Limitado:} puede consultar únicamente la información relacionada con sus responsabilidades.
+\end{itemize}
+
+La asignación de estos permisos se relaciona con los mecanismos de autenticación, las rutas protegidas y los controles de acceso de la aplicación. De esta manera, las operaciones disponibles dependen del perfil con el que inicia sesión cada usuario y de las restricciones establecidas para cada función.
+
 \subsection{Descripción del proceso principal}
 
-El proceso principal de TecnoFix Solutions comprende las actividades necesarias para atender un equipo desde su ingreso al taller hasta su entrega. Inicia con el registro del cliente y la recepción del equipo, etapa en la que se documentan sus características, accesorios, condiciones físicas y evidencias. Posteriormente, Recepción genera la orden de servicio con su folio correspondiente.
+El proceso principal de TecnoFix Solutions comprende las actividades necesarias para atender un equipo desde su ingreso al taller hasta su entrega al cliente. Inicia con el registro del cliente y la recepción del equipo, durante la cual se documentan sus características, accesorios, condiciones físicas y evidencias. Posteriormente, el personal de Recepción genera la orden de servicio con su folio correspondiente.
 
-Una vez registrada la orden, el Técnico realiza la revisión inicial y documenta el diagnóstico en el Banco Técnico. Con base en los resultados, prepara una cotización que incluye los conceptos del servicio y las condiciones de pago. El Cliente puede consultar la propuesta y aprobarla o rechazarla desde su portal.
+Una vez creada la orden, el Técnico realiza la revisión inicial y registra el diagnóstico en el Banco Técnico. Con base en los resultados, elabora una cotización que incluye los conceptos del servicio y las condiciones de pago. El Cliente puede consultar la propuesta desde su portal y aprobarla o rechazarla.
 
-Cuando la cotización es aceptada y se cumplen las condiciones de autorización y anticipo, comienza la reparación. Durante esta etapa, el Técnico registra las actividades realizadas y puede solicitar a Almacén las refacciones o herramientas necesarias. Al concluir los trabajos, se registran las pruebas finales para documentar el resultado de la reparación.
+Cuando la cotización es aceptada y se cumplen las condiciones establecidas para iniciar el trabajo, comienza la reparación. Durante esta etapa, el Técnico documenta las actividades realizadas y puede solicitar a Almacén las refacciones o herramientas necesarias. Al finalizar, registra las pruebas correspondientes para dejar constancia del resultado del servicio.
 
-Finalmente, Recepción realiza el proceso de entrega, registra la liquidación del saldo pendiente y genera el comprobante correspondiente. Si el servicio contempla una garantía, esta queda relacionada con la orden original para facilitar su consulta y seguimiento.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth,height=0.48\textheight,keepaspectratio]{imagenes/evidencias/flujo-trabajo.png}
-    \caption{Flujo de trabajo del proceso de atención del taller.}
-    \label{fig:flujo-trabajo}
-\end{figure}
+Finalmente, Recepción lleva a cabo la entrega del equipo, registra la liquidación del saldo pendiente y genera el comprobante correspondiente. Cuando el servicio incluye una garantía, esta queda vinculada con la orden original para facilitar su consulta y seguimiento.
 
 \subsection{Estados y transiciones de las órdenes}
 
-Las órdenes de servicio utilizan estados para representar su avance dentro del proceso de atención del taller. Estos estados permiten identificar la situación de cada equipo desde su recepción hasta la conclusión del servicio y su entrega al cliente.
+Las órdenes de servicio utilizan estados para representar su avance durante el proceso de atención del taller. Estos permiten identificar la situación de cada equipo desde su recepción hasta la conclusión del servicio y su entrega al cliente.
 
-Las transiciones se relacionan con las actividades realizadas por los perfiles correspondientes. Entre ellas se encuentran el registro de la recepción, la revisión y el diagnóstico, la elaboración y respuesta de la cotización, la autorización de la reparación, el registro de los trabajos, las pruebas finales, el pago y la entrega.
+Las transiciones entre estados se realizan conforme se completan las actividades correspondientes, como la revisión inicial, el registro del diagnóstico, la elaboración y aprobación de la cotización, el inicio de la reparación, las pruebas finales y la entrega del equipo.
 
-Cada cambio de estado permite mantener el seguimiento de la orden y conservar información relacionada con la fecha y el usuario que realizó la operación, cuando corresponde. Además, las reglas de negocio establecen condiciones para determinadas transiciones, como la aprobación de la cotización y el registro del anticipo antes de iniciar una reparación, así como la realización de las pruebas finales y la liquidación antes de formalizar la entrega.
+Cada cambio de estado permite dar seguimiento a la orden y conservar información sobre la operación realizada, así como la fecha y el usuario responsable cuando corresponde. Además, las reglas de negocio establecen condiciones que deben cumplirse antes de avanzar a determinadas etapas. Por ejemplo, la reparación requiere la aprobación de la cotización y el cumplimiento de las condiciones de anticipo; mientras que la entrega requiere completar las pruebas finales y registrar la liquidación del saldo pendiente.
+
+El diagrama de estados presentado en el apartado de diseño representa las situaciones por las que puede pasar una orden y las condiciones que determinan sus transiciones.
 
 \section{Diseño de la solución}
 
-El diseño de la solución se realizó a partir de los requerimientos y las reglas de negocio definidos durante el análisis del sistema. En esta etapa se estableció la estructura de la aplicación web, considerando la arquitectura de software, el modelo de datos, las interfaces de usuario y los mecanismos de control de acceso.
+El diseño de la solución se realizó tomando como referencia los requerimientos y las reglas de negocio establecidos durante el análisis. En esta etapa se definió la estructura de la aplicación web, la organización de sus componentes, el modelo de datos y las interfaces correspondientes a los distintos perfiles de usuario.
 
-La aplicación se desarrolló con Laravel, utilizando el patrón Modelo-Vista-Controlador (MVC) para organizar sus componentes y separar las responsabilidades. Asimismo, se diseñaron interfaces diferenciadas para los perfiles de Administrador, Recepción, Técnico, Almacén y Cliente.
-
-La solución utiliza una base de datos MySQL tanto en el entorno local como en el entorno de producción alojado en Hostinger. Esta organización permite mantener la información de los clientes, equipos, órdenes y demás procesos relacionados con la operación del taller.
+También se representaron los procesos y las relaciones del sistema mediante diagramas, con el propósito de mostrar cómo se organiza la solución y cómo interactúan sus elementos. Estos diseños sirvieron como guía para la implementación de TecnoFix Solutions.
 
 \subsection{Diagrama de contexto}
 
-El diagrama de contexto representa al sistema como una unidad central que intercambia información con los actores involucrados en las actividades del taller. En él se identifican los cinco perfiles que interactúan con la aplicación: Administrador, Recepción, Técnico, Almacén y Cliente.
+El diagrama de contexto presenta a TecnoFix Solutions como un sistema central y muestra su relación con los cinco perfiles que interactúan con la aplicación: Administrador, Recepción, Técnico, Almacén y Cliente.
 
-Cada actor se relaciona con el sistema mediante las funciones correspondientes a sus responsabilidades. El Administrador gestiona la configuración y supervisa las operaciones; Recepción registra clientes y equipos; el Técnico documenta diagnósticos y reparaciones; Almacén administra refacciones y herramientas; y el Cliente consulta la información de sus servicios y responde a las cotizaciones.
+Mediante las conexiones se representan los principales intercambios de información entre los usuarios y el sistema, como el registro y consulta de datos, la gestión de órdenes, el seguimiento de reparaciones y la administración de recursos del taller. También se muestra la base de datos, que permite almacenar y recuperar la información generada durante las operaciones.
 
-La base de datos constituye el elemento encargado de conservar la información generada durante estos procesos. De esta manera, el diagrama permite identificar los límites del sistema, sus actores externos y los principales intercambios de información.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.90\textwidth,height=0.50\textheight,keepaspectratio]{imagenes/evidencias/diagrama-contexto.png}
-    \caption{Diagrama de contexto de Tecnofix Solutions y sus actores externos.}
-    \label{fig:diagrama-contexto}
-\end{figure}
+Este diagrama permite identificar los límites de la aplicación y comprender de manera general cómo se relacionan los usuarios con la solución propuesta.
 
 \subsection{Diagrama de casos de uso}
 
-El diagrama de casos de uso representa las funciones disponibles en el sistema y las relaciones entre estas y los actores que las realizan. Su finalidad es mostrar las operaciones principales de la aplicación de acuerdo con los permisos y responsabilidades de cada perfil.
+En este apartado se explica cómo se distribuyen las funciones de TecnoFix Solutions de acuerdo con los perfiles que utilizan el sistema. A diferencia del diagrama de contexto, que muestra la relación general entre los usuarios y la aplicación, el diagrama de casos de uso detalla las operaciones en las que participa cada actor.
 
-Entre los casos de uso considerados se encuentran el registro de clientes y equipos, la generación y consulta de órdenes de servicio, el registro de diagnósticos, la elaboración de cotizaciones, la aprobación o rechazo de servicios, la administración del inventario, el registro de pagos y la entrega de equipos.
+Entre las principales funciones representadas se encuentran la administración de usuarios, el registro de clientes y equipos, la generación de órdenes de servicio, el registro de diagnósticos y reparaciones, la gestión de refacciones y herramientas, así como la consulta de órdenes, cotizaciones, pagos y garantías.
 
-Cada actor participa únicamente en las operaciones que corresponden a sus funciones. Por ejemplo, el Cliente puede consultar sus órdenes y responder cotizaciones, mientras que el Técnico registra diagnósticos y avances de reparación. Esta distribución permite representar de manera organizada las interacciones entre los usuarios y la aplicación.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/diagrama-casos-uso.png}
-    \caption{Diagrama de casos de uso según los perfiles del sistema.}
-    \label{fig:diagrama-casos-uso}
-\end{figure}
+Cada actor se relaciona únicamente con las operaciones que corresponden a sus responsabilidades y permisos. De esta manera, el diagrama permite visualizar el alcance funcional del sistema y la participación de cada perfil en los procesos del taller.
 
 \subsection{Diagramas de actividades}
 
-Los diagramas de actividades describen la secuencia de acciones que forman parte de los procesos principales del taller. Mediante ellos se representan las operaciones realizadas por los distintos perfiles y las decisiones que determinan la continuidad de cada procedimiento.
+Los diagramas de actividades representan la secuencia de acciones que conforman los principales procesos de TecnoFix Solutions. En ellos se muestran las tareas realizadas por los distintos perfiles, el orden en que se ejecutan y las decisiones que determinan la continuidad de cada procedimiento.
 
-El flujo general comienza con la recepción del equipo y la creación de la orden de servicio. Después se realiza el diagnóstico y se genera la cotización correspondiente, que debe ser revisada por el Cliente. Según su respuesta, el proceso continúa con la autorización de la reparación o se mantiene sin iniciar el trabajo presupuestado.
+El flujo contempla las actividades de recepción y registro de equipos, diagnóstico, elaboración y respuesta de cotizaciones, reparación y control de los recursos necesarios. También representa las pruebas finales y las condiciones que deben cumplirse para completar el pago y realizar la entrega del equipo.
 
-Cuando la cotización es aceptada y se cumplen las condiciones establecidas, comienza la reparación. Durante esta etapa se contempla la participación de Almacén para proporcionar los recursos necesarios. Finalmente, se realizan las pruebas correspondientes, se registra el pago y se formaliza la entrega del equipo.
-
-Estos diagramas permiten visualizar las actividades, las decisiones y la participación de cada perfil dentro del proceso de atención.
+Mediante estos diagramas es posible identificar las responsabilidades de cada perfil y comprender cómo se relacionan las actividades durante la atención de una orden de servicio. Asimismo, permiten visualizar las decisiones que condicionan el avance del proceso, de acuerdo con las reglas de negocio establecidas.
 
 \subsection{Diagrama de estados}
 
-El diagrama de estados representa las diferentes situaciones por las que puede pasar una orden de servicio durante su atención en el taller. Su propósito es mostrar cómo cambia su condición a partir de las acciones realizadas por los usuarios y del cumplimiento de las reglas de negocio.
+El diagrama de estados representa las diferentes situaciones por las que puede pasar una orden de servicio durante su atención en TecnoFix Solutions. Su finalidad es mostrar los cambios de estado que se producen conforme se realizan las actividades del taller y se cumplen las condiciones establecidas para cada etapa.
 
-El ciclo contempla las etapas relacionadas con la recepción, el diagnóstico, la elaboración de la cotización, la autorización, la reparación, las pruebas finales y la entrega. También considera las situaciones relacionadas con la garantía del servicio.
+El ciclo de la orden contempla las etapas de recepción, diagnóstico, elaboración de cotización, autorización, reparación, pruebas finales y entrega. También considera las situaciones relacionadas con la cancelación del servicio y el seguimiento de garantías, de acuerdo con las condiciones definidas en el sistema.
 
-Las transiciones entre estados dependen de las condiciones establecidas para cada operación. Por ejemplo, una orden no debe avanzar al proceso de reparación sin la aceptación de la cotización y el cumplimiento de las condiciones de anticipo. De igual forma, la entrega requiere el registro de las pruebas finales y la liquidación del saldo correspondiente.
+Las transiciones entre estados dependen de las acciones realizadas por los usuarios y de las reglas de negocio correspondientes. Por ejemplo, una orden no puede avanzar a la reparación sin la aprobación de la cotización y el cumplimiento de las condiciones de anticipo. De igual manera, para completar la entrega deben registrarse las pruebas finales y la liquidación del saldo pendiente.
+
+Este diagrama permite comprender cómo se controla el avance de las órdenes y cómo se conserva su estado durante las distintas etapas del servicio.
 
 \subsection{Arquitectura del sistema}
 
-La aplicación utiliza la arquitectura Modelo-Vista-Controlador (MVC), que permite separar los componentes de acuerdo con sus responsabilidades. Esta organización facilita la administración del código y la relación entre la información almacenada, las operaciones del sistema y las interfaces que utilizan los usuarios.
+La arquitectura de TecnoFix Solutions se basa en el patrón Modelo-Vista-Controlador (MVC), utilizado por Laravel para organizar los componentes de la aplicación y separar sus responsabilidades. Esta estructura permite mantener el código organizado y facilita la modificación de los módulos conforme se realizan ajustes al sistema.
 
-Los principales componentes son:
-\begin{itemize}
-    \item \textbf{Modelo:} representa las entidades de la aplicación y administra su relación con la base de datos mediante Eloquent, el sistema de mapeo objeto-relacional de Laravel.
-    \item \textbf{Vista:} presenta la información al usuario mediante plantillas Blade, formularios, tablas y elementos de navegación.
-    \item \textbf{Controlador:} recibe las solicitudes, coordina las operaciones correspondientes y devuelve las vistas o respuestas necesarias.
-\end{itemize}
+Dentro de la aplicación, los modelos se encargan de representar la información y establecer su relación con la base de datos MySQL. Los controladores reciben las solicitudes de los usuarios, procesan las operaciones correspondientes y coordinan la comunicación entre los modelos y las vistas. Por su parte, las vistas, desarrolladas con Blade, presentan la información y los elementos de interacción en la interfaz web.
 
-Además, la aplicación utiliza servicios para organizar operaciones que pueden reutilizarse en diferentes partes del sistema y middleware para aplicar controles de autenticación, roles y permisos.
+La arquitectura también contempla las rutas, que permiten dirigir las solicitudes hacia los controladores correspondientes, así como los mecanismos de autenticación y autorización que regulan el acceso de acuerdo con los perfiles del sistema.
 
-El funcionamiento general comienza cuando el navegador envía una solicitud HTTP. Laravel identifica la ruta correspondiente y aplica los controles de acceso definidos. Posteriormente, el controlador coordina la operación con los modelos y servicios necesarios y devuelve la respuesta correspondiente a la interfaz.
-
-En el entorno local, Nginx atiende las solicitudes web, PHP-FPM procesa la aplicación Laravel y MySQL almacena la información. Esta distribución permite separar las responsabilidades de los componentes que intervienen en la ejecución del sistema.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.90\textwidth,height=0.50\textheight,keepaspectratio]{imagenes/evidencias/arquitectura-mvc.png}
-    \caption{Arquitectura Modelo-Vista-Controlador de Tecnofix Solutions.}
-    \label{fig:arquitectura-mvc}
-\end{figure}
+Esta organización permite separar la presentación, el procesamiento de las solicitudes y la gestión de los datos, manteniendo una estructura modular para el funcionamiento de TecnoFix Solutions.
 
 \subsection{Modelo entidad-relación}
 
-El modelo entidad-relación representa la estructura de la base de datos y las asociaciones entre los elementos que intervienen en los procesos del taller. Su diseño considera las entidades necesarias para administrar clientes, equipos, órdenes de servicio, usuarios y las operaciones relacionadas con cada reparación.
+El modelo entidad-relación representa la estructura de la base de datos de TecnoFix Solutions y las asociaciones entre la información que se genera durante las operaciones del taller. Su diseño contempla las entidades necesarias para administrar usuarios, clientes, equipos, órdenes de servicio y los procesos relacionados con cada reparación.
 
-Entre las entidades principales se encuentran Usuario, Rol, Cliente, Equipo y Orden de Servicio. El Cliente se relaciona con los equipos registrados y estos, a su vez, se vinculan con las órdenes correspondientes para conservar la información de cada servicio.
+Entre las entidades principales se encuentran Usuario, Rol, Cliente, Equipo y Orden de Servicio. Estas permiten relacionar a los clientes con sus equipos y vincular cada equipo con las órdenes correspondientes. A partir de estas últimas se organizan otras entidades, como diagnósticos, cotizaciones, aprobaciones, reparaciones, incidencias, pruebas finales, pagos, entregas y garantías.
 
-A partir de las órdenes se relacionan otras entidades, como diagnósticos, cotizaciones, detalles de mano de obra y refacciones, aprobaciones, reparaciones, incidencias, pruebas finales, pagos, entregas y garantías. También se contemplan las entidades relacionadas con el inventario, las herramientas, las reservas, los préstamos, las notificaciones y los registros de auditoría.
-
-Esta estructura permite mantener las relaciones entre los datos y conservar el historial de las operaciones realizadas durante la atención de los equipos.
+El modelo también contempla las entidades relacionadas con la administración del inventario, las refacciones, las herramientas, las reservas, los préstamos, las notificaciones y los registros de auditoría. De esta manera, la información de los distintos módulos mantiene relaciones que permiten consultar los datos y conservar el historial de las operaciones.
 
 \subsection{Diccionario de datos y relaciones}
 
-El diseño de la base de datos contempla las tablas, los campos y las relaciones necesarios para almacenar la información del sistema. Las entidades se relacionan mediante claves primarias y foráneas, con el propósito de mantener la integridad de los registros y facilitar las consultas entre los diferentes módulos.
+El diccionario de datos describe la organización de la información almacenada en la base de datos de TecnoFix Solutions. En él se identifican las tablas, los campos y las relaciones que permiten registrar y consultar los datos utilizados por los diferentes módulos del sistema.
 
-Las estructuras de las tablas se definen mediante migraciones de Laravel, las cuales permiten administrar de forma organizada la creación y modificación de la base de datos. Entre las relaciones consideradas se encuentran las de usuarios y roles, clientes y equipos, equipos y órdenes, así como las asociaciones de las órdenes con diagnósticos, cotizaciones, pagos, reparaciones y garantías.
+La estructura de la base de datos se define mediante las migraciones de Laravel, que permiten crear y modificar las tablas. Para establecer la relación entre la información, se utilizan claves primarias y foráneas. Entre las asociaciones principales se encuentran las de usuarios y roles, clientes y equipos, equipos y órdenes de servicio, así como las relaciones de las órdenes con diagnósticos, cotizaciones, pagos, reparaciones y garantías.
 
-Los modelos Eloquent permiten acceder a las entidades y establecer sus relaciones dentro de la aplicación. Asimismo, los seeders se utilizan para preparar los datos iniciales necesarios para el funcionamiento del sistema.
+Por otra parte, los modelos Eloquent permiten representar las tablas dentro de la aplicación y establecer las relaciones necesarias para consultar y administrar los registros. También se utilizan seeders para preparar los datos iniciales requeridos por el sistema.
 
-La base de datos utiliza MySQL en ambos entornos de ejecución: local y producción. Esta decisión permite mantener el mismo gestor de bases de datos durante el desarrollo y el despliegue de la aplicación.
+La base de datos utiliza MySQL tanto en el entorno local como en el entorno de producción. Esto permite mantener el mismo gestor de bases de datos durante el desarrollo y el despliegue de la aplicación.
 
 \subsection{Diseño de interfaces y navegación}
 
-Las interfaces del sistema se organizaron en una sección pública y un conjunto de vistas privadas, de acuerdo con los perfiles de usuario. La sección pública presenta información general de TecnoFix Solutions y proporciona opciones de consulta, registro e inicio de sesión.
+El diseño de las interfaces de TecnoFix Solutions contempla una sección pública y un conjunto de vistas privadas, organizadas de acuerdo con los perfiles de usuario. La sección pública se diseñó para presentar información general del taller y proporcionar opciones de consulta, registro e inicio de sesión.
 
-Una vez autenticados, los usuarios acceden a las funciones correspondientes a su perfil. El Administrador dispone de opciones para supervisar y gestionar el sistema; Recepción cuenta con herramientas para registrar equipos y administrar entregas; el Técnico accede a las funciones de diagnóstico y reparación; Almacén gestiona las refacciones y herramientas; y el Cliente consulta el seguimiento de sus servicios.
+Para las vistas privadas se consideraron las responsabilidades de cada perfil. El Administrador dispone de opciones de gestión y supervisión; Recepción cuenta con funciones relacionadas con el registro de clientes, equipos y órdenes; el Técnico accede a las herramientas de diagnóstico y reparación; Almacén administra las refacciones y herramientas; y el Cliente consulta la información relacionada con sus servicios.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/interfaz-admin.jpeg}
-    \caption{Interfaz del perfil Administrador, con el panel de control, la cola de órdenes y los accesos a los módulos de gestión.}
-    \label{fig:interfaz-admin}
-\end{figure}
+La navegación se organizó mediante paneles y opciones de acceso a los módulos correspondientes a cada perfil, con el propósito de facilitar la localización de las funciones y mantener separados los permisos de los usuarios.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/interfaz-recepcion.jpeg}
-    \caption{Interfaz  del perfil Recepción, con el panel de control, la cola de órdenes y las opciones de recepción y garantías.}
-    \label{fig:interfaz-recepcion}
-\end{figure}
+Las interfaces se desarrollaron mediante plantillas Blade y utilizan componentes como formularios, tablas y elementos de navegación. Para la gestión de los recursos de la interfaz se emplearon Vite y Tailwind CSS.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/interfaz-tecnico.jpeg}
-    \caption{Interfaz  del perfil Técnico, con la cola activa de órdenes, el banco técnico y los accesos a cotizaciones y garantías.}
-    \label{fig:interfaz-tecnico}
-\end{figure}
+Las capturas de las interfaces implementadas y de la portada pública se presentan en el capítulo 4, correspondiente a los resultados del sistema.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/interfaz-almacen.jpeg}
-    \caption{Interfaz  del perfil Almacén, con el control de refacciones, herramientas, existencias y entregas pendientes.}
-    \label{fig:interfaz-almacen}
-\end{figure}
+\subsection{Diagrama de despliegue}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/interfaz-cliente.jpeg}
-    \caption{Interfaz del perfil Cliente, con el seguimiento de equipos, cotizaciones pendientes, historial de pedidos y opciones de perfil.}
-    \label{fig:interfaz-cliente}
-\end{figure}
+El diagrama de despliegue representa los entornos tecnológicos en los que se ejecuta TecnoFix Solutions y la distribución de sus principales componentes. Para el desarrollo se utiliza un entorno local configurado mediante Docker, mientras que para su publicación se emplea el servicio de alojamiento de Hostinger.
 
-Las vistas se desarrollaron mediante plantillas Blade e incorporan formularios y listados para realizar operaciones relacionadas con clientes, equipos, diagnósticos, cotizaciones, pagos y movimientos de inventario. Para la administración de los recursos de interfaz se utilizaron Vite y Tailwind CSS.
+En ambos entornos, la aplicación desarrollada con Laravel procesa las solicitudes recibidas desde el navegador y se comunica con la base de datos MySQL para almacenar y consultar la información. El servidor web se encarga de atender las solicitudes y proporcionar los recursos necesarios para visualizar la aplicación.
 
-\begin{figure}[H]
-   \centering
-   \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/vista-publica.jpeg}
-   \caption{Vista pública del proyecto, con información general y opciones de consulta y acceso.}
-   \label{fig:vista-publica}
-\end{figure}
-
-\subsection{Diseño de despliegue}
-
-El diseño de despliegue contempla la ejecución de la aplicación en dos entornos: uno local, preparado mediante Docker, y otro de producción, alojado en Hostinger. En ambos casos se utiliza Laravel para procesar las solicitudes, MySQL para almacenar la información y un servidor web para atender el acceso a la aplicación.
-
-En el entorno local, Docker Compose permite organizar los servicios necesarios para ejecutar el sistema, entre ellos Nginx, PHP-FPM y MySQL. Esta configuración facilita la administración de los componentes y proporciona un entorno de trabajo para el desarrollo y la revisión de la aplicación.
-
-En el entorno de producción, la aplicación se encuentra alojada en Hostinger, donde se configura el servicio para permitir su acceso mediante un navegador web. La base de datos MySQL conserva la información generada durante las operaciones del sistema.
-
-El diseño también contempla el control de acceso basado en roles (RBAC, por sus siglas en inglés). Mediante este esquema, los permisos se asignan de acuerdo con el perfil del usuario. La autenticación permite identificar a la persona que accede y los middleware verifican si cuenta con autorización para consultar una ruta o realizar una operación.
-
-Asimismo, el acceso a los registros de los clientes debe limitarse a la información correspondiente a cada cuenta. De esta manera, se mantiene la separación de responsabilidades entre Administrador, Recepción, Técnico, Almacén y Cliente, y se establecen controles para proteger la información administrada por la aplicación.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.55\textheight,keepaspectratio]{imagenes/evidencias/diagrama-despliegue.png}
-    \caption{Diagrama de despliegue en el entorno de producción de Hostinger.}
-    \label{fig:diagrama-despliegue}
-\end{figure}
-
-El diseño RBAC asigna permisos a partir del rol y no de manera indiscriminada a cada usuario. La autenticación identifica a la persona y los middleware comprueban si su rol puede acceder a la ruta o ejecutar la operación solicitada. Para los recursos de clientes, las verificaciones también deben asegurar que el usuario consulte únicamente información propia.
-
-El Administrador cuenta con funciones de supervisión y configuración; Recepción administra ingresos y entregas; el Técnico registra diagnósticos, trabajo y pruebas; Almacén gestiona piezas, herramientas y movimientos; y el Cliente consulta y responde únicamente sobre sus servicios. Esta separación reduce accesos indebidos y mantiene responsabilidades verificables en las operaciones del taller.
+Esta representación permite identificar los elementos que intervienen en la ejecución del sistema y comprender cómo se relacionan la aplicación, el servidor web y la base de datos durante el desarrollo y en el entorno de producción.
 
 \section{Implementación del sistema}
 
-La implementación del sistema se organizó en módulos relacionados con el proceso de atención del taller. Cada módulo se desarrolló de acuerdo con las funciones y responsabilidades de los perfiles de usuario, utilizando las rutas, controladores, modelos, servicios, vistas y mecanismos de seguridad proporcionados por Laravel. La información se comparte mediante las órdenes de servicio y las relaciones establecidas en la base de datos, lo que permite mantener la continuidad de las operaciones desde la recepción de un equipo hasta su entrega.
+La implementación de TecnoFix Solutions consistió en construir los componentes definidos durante las etapas de análisis y diseño. Para ello, se utilizaron Laravel 13 y PHP 8.4, con MySQL como sistema gestor de base de datos. El desarrollo se organizó mediante la estructura del framework y sus herramientas para gestionar las rutas, los datos, las vistas y las operaciones de cada módulo.
 
-\subsection{Configuración del entorno y estructura de Laravel}
+En esta etapa se configuró el entorno de desarrollo, se preparó la estructura del proyecto y se implementaron las funciones relacionadas con la administración de usuarios, la atención de órdenes de servicio y el seguimiento de las operaciones del taller.
 
-La configuración del entorno de desarrollo se realizó utilizando PHP 8.4, Composer, Laravel, Vite y Tailwind CSS. La estructura del proyecto se organizó mediante los directorios y componentes propios de Laravel, separando las rutas, controladores, modelos, servicios, middleware, vistas Blade, migraciones y pruebas de acuerdo con sus responsabilidades.
+\subsection{Configuración del entorno de desarrollo}
 
-Para la ejecución local se utilizó Docker Compose, mediante el cual se coordinan los servicios de Nginx, PHP-FPM y MySQL. Esta configuración permite mantener los componentes del entorno separados y facilita la ejecución de la aplicación durante las actividades de desarrollo y revisión.
+El entorno de desarrollo se preparó para disponer de las herramientas necesarias para construir y ejecutar la aplicación. Se utilizó PHP 8.4 como lenguaje de programación y Laravel 13 como framework principal. Para la gestión de la información se configuró MySQL, mientras que Docker Compose se empleó para organizar los servicios y la configuración necesarios para el entorno local.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/estructura-laravel.png}
-    \caption{Estructura de carpetas del proyecto Laravel utilizada para organizar el código, las vistas, las migraciones y los recursos del sistema.}
-    \label{fig:codigo-estructura-laravel}
-\end{figure}
+La configuración permitió mantener organizados los componentes requeridos para ejecutar el sistema durante su desarrollo y facilitar la preparación del entorno. Además, se utilizaron Composer para administrar las dependencias de PHP y las herramientas del ecosistema de Laravel para ejecutar los comandos y tareas del proyecto.
+
+La configuración de Docker Compose se presenta de manera conjunta, ya que concentra los servicios necesarios para el entorno local.
+
+\subsection{Estructura del proyecto Laravel}
+
+El proyecto TecnoFix Solutions se organizó siguiendo la estructura proporcionada por Laravel 13, incorporando directorios y componentes destinados a las operaciones del taller. Esta organización permite separar la lógica de la aplicación, la presentación de la información y el acceso a la base de datos.
+
+Entre los principales elementos utilizados se encuentran:
+
+\begin{itemize}
+    \item \texttt{app/Models/}: contiene los modelos que representan la información del sistema y permiten interactuar con las tablas de MySQL.
+    \item \texttt{app/Http/Controllers/}: reúne los controladores encargados de procesar las solicitudes y coordinar las operaciones de los distintos módulos.
+    \item \texttt{app/Services/}: organiza la lógica de operaciones específicas, como la gestión de órdenes, pagos, inventario, cotizaciones y notificaciones.
+    \item \texttt{app/Http/Middleware/}: contiene los mecanismos utilizados para comprobar la autenticación, los perfiles y las restricciones de acceso.
+    \item \texttt{routes/}: contiene las definiciones de las rutas que permiten acceder a las funciones de la aplicación.
+    \item \texttt{resources/views/}: almacena las plantillas Blade utilizadas para presentar las interfaces del sistema, organizadas de acuerdo con sus diferentes módulos.
+    \item \texttt{database/migrations/}: contiene los archivos que definen la creación y modificación de las tablas de la base de datos.
+    \item \texttt{database/seeders/}: permite preparar los datos iniciales necesarios para el funcionamiento de la aplicación.
+    \item \texttt{public/}: contiene el punto de entrada de la aplicación y los recursos públicos necesarios para su ejecución.
+\end{itemize}
+
+Esta estructura permitió organizar los componentes de TecnoFix Solutions por responsabilidades y mantener separados los elementos que intervienen en el procesamiento de las solicitudes, la presentación de las interfaces y la administración de los datos.
 
 \subsection{Implementación de la base de datos}
 
-La base de datos se implementó mediante migraciones de Laravel, en las que se definieron las tablas necesarias para almacenar la información de clientes, equipos, órdenes de servicio, diagnósticos, cotizaciones, pagos, inventario, herramientas, garantías y registros de actividad.
+La base de datos de TecnoFix Solutions se implementó utilizando MySQL y las herramientas de gestión de datos proporcionadas por Laravel. Mediante las migraciones se definieron las tablas necesarias para almacenar la información de clientes, equipos, órdenes de servicio, diagnósticos, cotizaciones, pagos, inventario, herramientas, garantías y registros de actividad.
 
-Las relaciones entre las tablas se establecieron mediante claves primarias y foráneas, además de las restricciones correspondientes para mantener la integridad de la información. Los modelos Eloquent permiten interactuar con las entidades de la base de datos, mientras que los seeders facilitan la preparación de datos iniciales para el entorno de desarrollo.
+Las relaciones entre las tablas se establecieron mediante claves primarias y foráneas, además de las restricciones necesarias para mantener la integridad de la información. Los modelos Eloquent permiten interactuar con las entidades de la base de datos desde la aplicación, mientras que los seeders facilitan la preparación de los datos iniciales requeridos para el entorno de desarrollo.
 
-En las operaciones que involucran varios registros relacionados se utilizan validaciones y transacciones cuando corresponde, con el propósito de mantener la consistencia de la información durante el procesamiento de las solicitudes.
+Asimismo, se incorporaron validaciones en las operaciones que modifican la información y se utilizan transacciones cuando una operación requiere actualizar varios registros relacionados. Esto permite mantener la consistencia de los datos durante el procesamiento de las solicitudes.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/migraciones.png}
-    \caption{Listado de migraciones utilizadas para crear las tablas y relaciones de la base de datos.}
-    \label{fig:codigo-migraciones}
-\end{figure}
+\subsection{Autenticación y control de acceso}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/seeders.png}
-    \caption{Implementación del seeder principal para crear los roles y los datos iniciales del sistema.}
-    \label{fig:codigo-seeders}
-\end{figure}
+La autenticación de TecnoFix Solutions permite identificar a los usuarios que ingresan al sistema mediante sus credenciales. Una vez iniciada la sesión, la aplicación utiliza el perfil asignado a cada cuenta para determinar las funciones y los módulos a los que puede acceder.
 
-\subsection{Autenticación y administración de cuentas}
+El control de acceso se organizó mediante los mecanismos de autenticación y middleware de Laravel, junto con las restricciones establecidas en las rutas de la aplicación. De esta manera, las operaciones administrativas, las actividades de Recepción, las funciones del Técnico y Almacén, así como las consultas del Cliente, se encuentran delimitadas de acuerdo con los permisos correspondientes.
 
-La lógica del servidor concentra el procesamiento de las solicitudes, la aplicación de las reglas de negocio, el acceso a los datos y la autorización de las operaciones. Los módulos utilizan rutas, controladores, modelos Eloquent, servicios y middleware de Laravel para atender las funciones correspondientes a cada perfil.
+Las cuentas internas son administradas por el perfil Administrador, mientras que los clientes pueden registrarse desde el portal público. Esta separación permite distinguir el acceso de los usuarios externos del personal que participa en las operaciones del taller.
 
-\subsubsection{Administración de usuarios y clientes}
+Además, el sistema contempla mecanismos relacionados con la verificación de cuentas y la recuperación de contraseñas. Sin embargo, el envío del código personalizado de recuperación por correo electrónico o SMS.
 
-El módulo de usuarios permite administrar las cuentas internas, sus roles y su estado dentro del sistema. Por otra parte, el módulo de clientes almacena los datos de contacto y mantiene la relación de cada persona con sus equipos y órdenes de servicio.
+\subsection{Desarrollo del sitio público}
 
-Esta información permite identificar a los clientes durante el registro de un equipo, consultar su historial de servicios y aplicar las reglas relacionadas con los descuentos por fidelidad o antigüedad.
+El sitio público de TecnoFix Solutions se desarrolló como punto de entrada para las personas interesadas en los servicios del taller. Su contenido presenta información general de la organización y permite a los visitantes conocer los servicios disponibles antes de acceder a las funciones del sistema.
 
-La administración de cuentas considera los permisos asignados a cada perfil. El registro realizado desde el portal público genera una cuenta con el rol de Cliente, mientras que las cuentas internas se encuentran bajo la administración del Administrador. De esta manera, los usuarios registrados públicamente no pueden asignarse permisos administrativos ni acceder a información perteneciente a otras cuentas.
+La interfaz se implementó mediante vistas Blade, integradas con los recursos administrados por Vite y Tailwind CSS. Esta estructura permite organizar los elementos de navegación y presentación, además de adaptar la visualización a diferentes tamaños de pantalla.
 
-\subsection{Seguridad y control de permisos}
+Desde el sitio público se puede acceder a las opciones de registro e inicio de sesión. Cuando una persona crea una cuenta mediante el registro público, el sistema le asigna el perfil Cliente. En cambio, las cuentas del personal interno son administradas por el usuario con perfil Administrador.
 
-La seguridad del sistema se implementó mediante mecanismos de autenticación, almacenamiento de contraseñas mediante hash, protección CSRF, validación de datos y middleware para controlar el acceso a las rutas.
+De esta manera, el sitio público facilita el acceso a la información del taller y conecta a los visitantes con las funciones de registro y autenticación de TecnoFix Solutions.
 
-Los permisos se aplican de acuerdo con el perfil del usuario, de modo que cada integrante del taller pueda utilizar únicamente las funciones relacionadas con sus responsabilidades. Asimismo, las consultas y operaciones sobre los recursos de los clientes consideran la relación entre la cuenta autenticada y la información solicitada.
+\subsection{Administración de usuarios}
 
-Las operaciones relevantes mantienen registros de actividad para facilitar el seguimiento de los cambios realizados. Estos mecanismos forman parte de la protección de la información y del control de las actividades efectuadas dentro del sistema.
+La administración de usuarios permite gestionar las cuentas del personal que utiliza TecnoFix Solutions para realizar las actividades del taller. La creación de cuentas internas es una función exclusiva del perfil Administrador, quien registra al personal y asigna el rol correspondiente según sus responsabilidades.
 
-Las Figuras~\ref{fig:middleware-restriccion-roles} y~\ref{fig:middleware-verificacion-roles} muestran los middleware que restringen el acceso a las rutas y verifican el rol del usuario autenticado.
+Los usuarios internos pueden recibir los perfiles de Recepción, Técnico o Almacén. Esta asignación permite organizar el acceso a los módulos y delimitar las operaciones disponibles para cada integrante del taller.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/middleware-restriccion-roles.png}
-    \caption{Código del middleware \texttt{CheckRole.php}, que restringe las rutas según los roles permitidos.}
-    \label{fig:middleware-restriccion-roles}
-\end{figure}
+Por otra parte, las personas externas pueden crear su propia cuenta desde el sitio público. Durante este registro, el sistema asigna automáticamente el rol Cliente, sin permitir que el usuario seleccione perfiles internos o administrativos.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/middleware-verificacion-roles.png}
-    \caption{Código del middleware \texttt{RoleMiddleware.php}, que verifica el rol del usuario autenticado antes de autorizar una solicitud.}
-    \label{fig:middleware-verificacion-roles}
-\end{figure}
+Esta separación permite mantener el control sobre las cuentas del personal y distinguirlas de las cuentas utilizadas por los clientes para consultar la información de sus servicios.
 
-\subsection{Sitio público y autenticación}
+\subsection{Gestión de clientes y recepción de equipos}
 
-El frontend se desarrolló mediante vistas Blade, integradas con los recursos compilados por Vite y Tailwind CSS. Esta combinación permite organizar las interfaces, los formularios y los elementos de navegación, manteniendo una presentación coherente y adaptable a diferentes dispositivos.
+El módulo de gestión de clientes y recepción permite registrar la información de las personas que solicitan un servicio y de los equipos que ingresan a TecnoFix Solutions. Estas operaciones son realizadas principalmente por el personal de Recepción y permiten mantener relacionados los datos del cliente con los dispositivos que lleva al taller.
 
-\subsubsection{Interfaz pública y autenticación}
+Durante el registro de un equipo se capturan sus características, como el tipo de dispositivo, la marca, el modelo y el número de serie, cuando corresponda. También se registra información sobre los accesorios incluidos, las condiciones físicas del equipo, la falla reportada y la prioridad de atención.
 
-El sitio público presenta información general de TecnoFix Solutions y funciona como punto de entrada para visitantes y clientes. Desde esta sección se puede acceder a las opciones de registro e inicio de sesión, así como a las funciones disponibles según el tipo de usuario.
+Una vez recopilada esta información, se genera una orden de servicio con un folio único, que permite identificar el equipo y consultar el avance de su atención. El sistema también contempla la validación del número de serie para evitar registros duplicados que correspondan al mismo propietario.
 
-El sistema contempla los procesos de registro, inicio y cierre de sesión, verificación de identidad y administración de sesiones. Durante el registro público se asigna automáticamente el perfil Cliente, mientras que las cuentas correspondientes al personal interno son administradas por el Administrador.
+La información registrada sirve como referencia para las siguientes etapas del proceso, especialmente el diagnóstico técnico, la elaboración de cotizaciones y el seguimiento de la reparación. De esta manera, se conserva la relación entre el cliente, su equipo y la orden de servicio correspondiente.
 
-También se incorpora una opción de recuperación de contraseña mediante un formulario específico y mecanismos de recuperación proporcionados por Laravel, cuya operación depende de la configuración del entorno.
+\subsection{Diagnóstico técnico y elaboración de cotizaciones}
 
-La Figura~\ref{fig:acceso-sistema} muestra la pantalla de acceso, con campos de identificación y contraseña, la opción para recordar la terminal, el enlace de recuperación y el acceso al registro de cuenta.
+El módulo Técnico permite dar seguimiento a las órdenes de servicio asignadas al personal encargado de revisar y reparar los equipos. Para organizar estas actividades, el sistema dispone de una Cola Activa, desde la cual el técnico puede consultar las órdenes que requieren atención, y del Banco Técnico, donde registra la información obtenida durante la revisión de los dispositivos.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/acceso-sistema.png}
-    \caption{Pantalla de acceso al sistema, con opciones para iniciar sesión, recuperar la contraseña y registrar una cuenta.}
-    \label{fig:acceso-sistema}
-\end{figure}
+En el Banco Técnico se documentan las fallas identificadas, las pruebas realizadas, las observaciones y las recomendaciones correspondientes. Esta información permite conservar los resultados de la revisión inicial y sirve como referencia para determinar los trabajos que requiere cada equipo.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-login.png}
-    \caption{Código de la vista \texttt{login.blade.php}, que implementa el formulario de acceso y los mensajes de estado de la sesión.}
-    \label{fig:codigo-login}
-\end{figure}
+Con base en el diagnóstico, el técnico puede elaborar una cotización que contempla los conceptos del servicio, como la mano de obra, las refacciones necesarias, los descuentos aplicables, el importe total, la vigencia y el anticipo correspondiente. Cuando se realizan modificaciones, se contempla conservar las versiones anteriores para mantener el historial de la propuesta.
 
-\subsection{Módulo Administrador}
+Una vez generada, la cotización queda disponible para que el cliente la consulte desde su espacio privado y registre su respuesta. La reparación se encuentra condicionada a la aprobación de la propuesta y al cumplimiento de las condiciones establecidas para iniciar el servicio.
 
-El módulo Administrador concentra las funciones de configuración y supervisión del sistema. Desde este espacio se administran los usuarios, los roles y los permisos, además de consultar las órdenes de servicio y los indicadores generales relacionados con las actividades del taller.
+De esta manera, el diagnóstico y la cotización permiten relacionar la evaluación técnica del equipo con la autorización del cliente antes de comenzar los trabajos de reparación.
 
-También contempla la autorización de excepciones a determinadas reglas de negocio y la supervisión de las operaciones realizadas por los demás perfiles. De esta manera, el Administrador dispone de herramientas para coordinar las actividades y mantener el control general de la información registrada.
+\subsection{Gestión y seguimiento de reparaciones}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-admin.png}
-    \caption{Código de la vista de gestión de personal del perfil Administrador.}
-    \label{fig:codigo-vista-admin}
-\end{figure}
+El módulo de reparaciones permite documentar los trabajos realizados en los equipos después de que el cliente ha autorizado la cotización y se han cumplido las condiciones establecidas para iniciar el servicio. Estas actividades son responsabilidad del perfil Técnico y se relacionan directamente con las órdenes de servicio registradas en el sistema.
 
-\subsection{Módulo Recepción}
+Durante el proceso, el técnico puede registrar los avances de la reparación, las tareas realizadas, los tiempos de trabajo y las incidencias que se presenten. Esta información permite mantener actualizado el seguimiento de cada orden y conservar un historial de las actividades efectuadas sobre el equipo.
 
-El módulo de Recepción permite registrar los datos del cliente y del equipo que ingresa al taller. Durante este proceso se captura información como el tipo de dispositivo, marca, modelo, número de serie cuando está disponible, accesorios entregados y condiciones físicas del equipo.
+El módulo también contempla la actualización del estado de las órdenes conforme avanza el trabajo. Cuando la reparación concluye, el técnico debe registrar las pruebas finales correspondientes para documentar el resultado obtenido y determinar si el equipo se encuentra en condiciones de ser entregado.
 
-Cuando es necesario, se incorporan fotografías y observaciones para documentar el estado del dispositivo al momento de su recepción. Una vez registrado el ingreso, el sistema genera un folio único que permite identificar la orden de servicio durante las distintas etapas de atención.
+La información generada durante esta etapa permite dar continuidad al proceso de atención, ya que los resultados de la reparación y las pruebas finales sirven como referencia para las actividades de entrega y, cuando corresponde, para el seguimiento de una garantía.
 
-La orden concentra información sobre el problema reportado, la prioridad, las observaciones y el estado del servicio. Además, mantiene la relación con el cliente, el equipo y las actividades posteriores, lo que permite consultar el historial desde los perfiles autorizados.
+\subsection{Administración de inventario, refacciones y herramientas}
 
-La Figura~\ref{fig:codigo-vista-recepcion} presenta el código de la vista utilizada para consultar el expediente de servicio desde Recepción.
+El módulo de Almacén permite controlar las refacciones y herramientas utilizadas durante los servicios de reparación de TecnoFix Solutions. Su propósito es mantener organizada la información de los recursos disponibles y facilitar su seguimiento durante las actividades del taller.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-recepcion.png}
-    \caption{Código de la vista \texttt{ver\_orden.blade.php} para consultar el expediente de servicio desde Recepción.}
-    \label{fig:codigo-vista-recepcion}
-\end{figure}
+En el caso de las refacciones, el sistema contempla el registro de productos, el control de existencias y el seguimiento de los movimientos de inventario. También considera las reservas de materiales relacionadas con las órdenes de servicio, con el propósito de identificar los recursos destinados a cada reparación.
 
-\subsection{Módulo Técnico}
+Cuando las existencias alcanzan los niveles mínimos establecidos o no hay disponibilidad suficiente para atender una solicitud, se contempla la identificación de faltantes para facilitar su control. Asimismo, los movimientos de entrada y salida permiten mantener actualizado el inventario.
 
-El módulo Técnico permite gestionar las actividades relacionadas con el diagnóstico y la reparación de los equipos. Las órdenes se asignan a los técnicos de acuerdo con las necesidades y prioridades del taller. Durante la atención se registran las tareas realizadas, los tiempos de trabajo, las observaciones, las incidencias y los cambios de estado.
+Por otra parte, la administración de herramientas permite registrar los préstamos y las devoluciones realizados por el personal del taller. Esto facilita conocer qué recursos se encuentran disponibles y cuáles están asignados temporalmente a una actividad.
 
-Esta información permite dar seguimiento al avance de cada servicio y conservar un historial de las actividades efectuadas. Cuando se identifica una interrupción o una falla adicional, el técnico puede documentar la incidencia y solicitar las autorizaciones correspondientes antes de ampliar el trabajo.
+La información de este módulo se relaciona con las órdenes de servicio y las actividades de reparación, ya que permite identificar los materiales y herramientas requeridos para realizar los trabajos. De esta manera, se mantiene un control de los recursos utilizados en las operaciones del taller.
 
-\subsubsection{Diagnósticos técnicos y cotizaciones}
+\subsection{Gestión de pagos, entregas y garantías}
 
-El diagnóstico permite documentar las fallas detectadas, las pruebas realizadas y las posibles soluciones para el equipo. A partir de esta información se elabora una cotización que contempla los conceptos del servicio, las refacciones, la mano de obra, los descuentos aplicables y el importe total.
+Este módulo permite registrar las operaciones económicas relacionadas con las órdenes de servicio y documentar la conclusión de los trabajos realizados en TecnoFix Solutions. Sus funciones se relacionan con el seguimiento de los anticipos, los saldos pendientes y la entrega de los equipos a sus propietarios.
 
-La cotización se presenta al cliente para que pueda aceptarla o rechazarla. El sistema registra la respuesta correspondiente y la relaciona con la orden de servicio. La reparación requiere la aprobación de la cotización y el anticipo establecido por las reglas del taller. Si durante el proceso se identifica la necesidad de realizar trabajos adicionales, estos deben documentarse y contar con la autorización correspondiente antes de llevarse a cabo.
+El registro de pagos permite asociar los importes recibidos con la orden de servicio correspondiente, identificando los conceptos y el estado de los pagos. De acuerdo con las reglas de negocio, después de aprobar una cotización se contempla un anticipo del 50\,\% antes de iniciar la reparación, mientras que el saldo restante debe liquidarse al momento de la entrega, salvo las excepciones autorizadas por el Administrador.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-tecnico.png}
-    \caption{Código de la vista de perfil del Técnico, con la configuración de cuenta y las validaciones de datos.}
-    \label{fig:codigo-vista-tecnico}
-\end{figure}
+Una vez finalizada la reparación y registradas las pruebas correspondientes, el personal de Recepción puede llevar a cabo el proceso de entrega. Durante esta etapa se registra la información relacionada con la devolución del equipo y la liquidación del saldo pendiente, además de generar el comprobante correspondiente.
 
-\subsection{Módulo Almacén}
+Cuando el servicio incluye una garantía, esta se registra vinculada con la orden de servicio original. De esta manera, es posible consultar la información relacionada con el periodo y las condiciones de garantía, así como mantener un antecedente del servicio realizado.
 
-El módulo Almacén permite administrar las existencias y los movimientos de refacciones y herramientas utilizadas durante los servicios. Las necesidades identificadas por los técnicos se relacionan con la orden correspondiente, de modo que el personal de almacén pueda revisar las solicitudes y gestionar la disponibilidad de los recursos.
+La relación entre los pagos, las entregas y las garantías permite conservar la información de las operaciones que concluyen la atención de cada equipo y facilita su consulta posterior.
 
-El sistema contempla el registro de existencias, reservas y movimientos de inventario. Las reservas permiten relacionar las piezas disponibles con las órdenes que las requieren y evitar que una misma existencia sea asignada a diferentes servicios cuando no hay disponibilidad suficiente.
+\subsection{Portal privado del cliente}
 
-También se registran los préstamos y las devoluciones de herramientas, así como los faltantes y las existencias mínimas que requieren atención. Estas funciones permiten mantener un seguimiento de los recursos utilizados en las actividades del taller. La adquisición de piezas, la negociación con proveedores y la reposición física de los recursos permanecen bajo la responsabilidad del personal correspondiente.
+El portal privado permite que los clientes consulten la información relacionada con los servicios solicitados a TecnoFix Solutions. Una vez que ingresan con su cuenta, pueden acceder a un espacio donde se concentra la información de sus órdenes de servicio y el seguimiento de los equipos registrados.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-almacen.png}
-    \caption{Código de la vista de control de stock e inventario del módulo Almacén.}
-    \label{fig:codigo-vista-almacen}
-\end{figure}
+Desde este apartado, el cliente puede consultar el estado de sus órdenes, revisar los diagnósticos realizados y conocer las cotizaciones elaboradas por el personal técnico. También puede registrar su respuesta a las propuestas recibidas, mediante su aprobación o rechazo, de acuerdo con las condiciones del servicio.
 
-\subsubsection{Pagos, entregas y garantías}
+Asimismo, el portal permite consultar la información relacionada con los pagos y las garantías de los servicios realizados. Esta organización facilita que el cliente tenga acceso a los datos de sus propios servicios sin depender de las funciones administrativas o internas del taller.
 
-El sistema incorpora funciones para registrar anticipos, pagos, saldos y comprobantes internos relacionados con las órdenes de servicio. Como regla general, antes de iniciar una reparación se requiere un anticipo equivalente al 50 % del importe aprobado, aunque el Administrador puede autorizar una excepción conforme a las reglas establecidas.
+El acceso a la información se encuentra limitado a las órdenes y los registros relacionados con la cuenta del cliente, con el propósito de mantener la separación de datos entre los distintos usuarios del sistema.
 
-Asimismo, se consideran los descuentos aplicables de acuerdo con las condiciones de antigüedad o fidelidad del cliente.
+\subsection{Reportes, notificaciones y bitácora}
 
-Antes de entregar el equipo, el Técnico registra las pruebas finales realizadas para documentar las condiciones del dispositivo después de la reparación. Posteriormente, Recepción confirma los datos de entrega y el pago del saldo pendiente. La garantía generada conserva su folio, vigencia y condiciones, y se relaciona con la orden original para facilitar el seguimiento en caso de que el equipo regrese al taller.
+Este módulo reúne las herramientas destinadas a consultar información sobre las operaciones de TecnoFix Solutions y mantener un registro de las actividades realizadas dentro del sistema.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-nota-entrega.png}
-    \caption{Código de la vista \texttt{entrega.blade.php}, utilizada para generar la nota de entrega y conformidad del servicio.}
-    \label{fig:codigo-nota-entrega}
-\end{figure}
+Los reportes permiten consultar información relacionada con las órdenes de servicio, los tiempos de atención, las cotizaciones, los movimientos de refacciones, los pagos y las garantías. Estos datos facilitan la supervisión de las operaciones y proporcionan información de apoyo para la administración del taller.
 
-\subsection{Módulo Cliente}
+Por otra parte, el sistema incorpora notificaciones para informar a los usuarios sobre acontecimientos relacionados con los procesos de la aplicación. Estas permiten dar seguimiento a las actividades que requieren atención y mantener informados a los perfiles correspondientes.
 
-El módulo Cliente proporciona un espacio desde el cual cada usuario puede consultar la información relacionada con sus propios servicios. Entre las funciones contempladas se encuentran la consulta de órdenes, la revisión de diagnósticos y cotizaciones, la aceptación o el rechazo de propuestas, así como la consulta de pagos y garantías.
+La bitácora registra las acciones relevantes realizadas dentro del sistema, conservando información como el usuario responsable, la fecha y los cambios efectuados. Esto permite consultar el historial de las operaciones y dar seguimiento a las actividades realizadas por los distintos perfiles.
 
-El sistema también incorpora notificaciones internas relacionadas con determinados eventos, como la generación de una cotización, el registro de un pago o la actualización del estado de una orden. Estas opciones permiten mantener al cliente informado sobre los movimientos relacionados con sus servicios sin otorgarle acceso a información de otros usuarios.
+En conjunto, estas herramientas facilitan la supervisión de las operaciones, la consulta de información y la trazabilidad de las actividades realizadas en TecnoFix Solutions.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/codigo-vista-cliente.png}
-    \caption{Código del panel principal y barra lateral del portal Cliente.}
-    \label{fig:codigo-vista-cliente}
-\end{figure}
+\subsection{Seguridad de la aplicación}
 
-\subsection{Integración del proceso principal}
+La seguridad de TecnoFix Solutions se contempló para proteger la información almacenada y controlar las operaciones disponibles para cada usuario. Para ello, se utilizaron los mecanismos de autenticación y autorización de Laravel, junto con la asignación de roles y las restricciones de acceso establecidas en la aplicación.
 
-La integración del sistema conecta las interfaces de usuario con las rutas, controladores, servicios y modelos encargados de procesar la información. Las solicitudes enviadas desde los formularios son recibidas por el servidor, donde se aplican las validaciones y reglas de negocio correspondientes.
+El acceso a las funciones internas se encuentra limitado a los usuarios que han iniciado sesión y cuentan con los permisos correspondientes. De esta manera, cada perfil puede consultar y realizar únicamente las operaciones relacionadas con sus responsabilidades dentro del taller.
 
-El proceso principal se desarrolla mediante la relación entre los distintos módulos. Inicia con el registro del cliente y la recepción del equipo, continúa con la generación de la orden, el diagnóstico y la elaboración de la cotización, y posteriormente contempla la respuesta del cliente, el registro del anticipo, la asignación de recursos y las actividades de reparación.
+Asimismo, se incorporaron validaciones en los formularios y en el procesamiento de las solicitudes para evitar el registro de información incorrecta y restringir operaciones que no cumplen con las reglas de negocio. Estas medidas contribuyen a mantener la integridad de los datos y a reducir accesos o modificaciones no autorizadas.
 
-Finalmente, se consideran las pruebas del equipo, el registro de los pagos, la entrega y la generación de la garantía correspondiente. La información de cada etapa permanece relacionada con la orden de servicio, lo que permite conservar la continuidad del proceso y consultar su historial desde los perfiles autorizados.
+\section{Despliegue del sistema}
 
-\subsection{Consultas, reportes y tablero}
+El despliegue de TecnoFix Solutions consistió en publicar la aplicación web en un entorno de alojamiento que permitiera su acceso a través de internet. Para ello, se utilizó el servicio de Hostinger, mediante el plan Premium, y se configuró el dominio tecnofix.online.
 
-Los módulos se distribuyen de acuerdo con las responsabilidades de cada perfil. Esta organización permite que las operaciones disponibles correspondan con las funciones asignadas al usuario.
+En el entorno de producción se utilizaron PHP 8.4 y MySQL, manteniendo las tecnologías principales definidas durante el desarrollo del proyecto. También se preparó la aplicación Laravel 13 para ejecutarse en el servidor y conectarse con la base de datos correspondiente.
 
-\begin{itemize}
-    \item \textbf{Administrador.} Gestión de usuarios, roles, configuración y supervisión de órdenes.
-    \item \textbf{Recepción.} Registro de clientes, equipos, órdenes y seguimiento de las entregas.
-    \item \textbf{Técnico.} Consulta de órdenes asignadas, diagnósticos, cotizaciones, reparaciones, incidencias y pruebas finales.
-    \item \textbf{Almacén.} Consulta y administración de refacciones, herramientas, existencias, reservas y movimientos.
-    \item \textbf{Cliente.} Consulta de órdenes, documentos, pagos y garantías, además de la respuesta a cotizaciones.
-\end{itemize}
+Una vez realizada la publicación, el sistema quedó disponible mediante el dominio del proyecto. Posteriormente, se continuó con la revisión y corrección de algunos problemas detectados durante su funcionamiento en el entorno de producción.
 
-El tablero administrativo permite consultar información general sobre las órdenes y sus estados, mientras que los registros de actividad conservan información sobre cambios y movimientos relevantes. Estas funciones contribuyen al seguimiento de las operaciones y a la supervisión de las actividades realizadas dentro del taller.
+Este proceso permitió trasladar la aplicación desde el entorno local hacia un servidor accesible por internet, estableciendo las condiciones necesarias para utilizar TecnoFix Solutions fuera del entorno de desarrollo.
 
-\subsection{Integración de JavaScript y servicios JSON}
-
-Las interfaces incorporan JavaScript y Alpine.js para gestionar acciones de interacción en el navegador, como la actualización de elementos de la interfaz y el comportamiento de determinados componentes. Estas herramientas complementan las vistas Blade, mientras que las validaciones y reglas de negocio permanecen bajo la responsabilidad del servidor.
-
-Por otra parte, los servicios JSON permiten intercambiar información entre el navegador y la aplicación cuando una operación requiere consultar o actualizar datos sin recargar completamente la página. Las solicitudes realizadas mediante estos servicios deben conservar las validaciones y los controles de autorización establecidos para las rutas de la aplicación, de manera que las operaciones respeten los permisos asignados a cada perfil.
-
-\section{Verificación del funcionamiento y despliegue}
-
-La etapa de verificación y despliegue comprende las actividades destinadas a revisar la integración de los módulos, el cumplimiento de las reglas de negocio y la ejecución del sistema en los entornos local y de producción. Durante esta etapa se consideran las pruebas funcionales, los controles de acceso, las consultas y los procesos principales del taller.
-
-El proceso de revisión contempla tanto el comportamiento de las funciones individuales como la interacción entre los diferentes módulos. Asimismo, se documentan los entornos utilizados para ejecutar la aplicación y las evidencias relacionadas con su publicación.
-
-\subsection{Verificación del proceso principal}
-
-La verificación del proceso principal considera la secuencia de actividades que conforman la atención de un equipo en TecnoFix Solutions. Este recorrido inicia con el registro del cliente y la recepción del dispositivo, continúa con la creación de la orden de servicio, el diagnóstico y la elaboración de la cotización, y contempla la respuesta del cliente, el registro del anticipo, la asignación de recursos y la reparación.
-
-Las etapas finales comprenden las pruebas realizadas al equipo, el registro de los pagos, la entrega y la generación de la garantía correspondiente. Durante la revisión también se consideran las notificaciones y los registros de actividad asociados con cada orden, con el propósito de conservar la continuidad de la información.
-
-Las actividades de cierre y entrega del proyecto se contemplaron en el periodo del 6 de noviembre al 24 de diciembre de 2026. Por su parte, el despliegue en Hostinger se realizó del 30 de noviembre al 12 de diciembre del mismo año. Las evidencias reunidas incluyen el cronograma, las reuniones de seguimiento, el tablero Kanban, las interfaces del sistema, el entorno local de Docker y la versión publicada.
-
-\subsection{Validaciones y pruebas del sistema}
-
-El proyecto incorpora pruebas automatizadas mediante Pest y PHPUnit, herramientas utilizadas para revisar el comportamiento de los componentes de la aplicación. Para la ejecución de estas pruebas se configuró SQLite en memoria, lo que permite utilizar una base de datos independiente del entorno de desarrollo.
-
-Las pruebas contemplan diferentes áreas del sistema, entre ellas autenticación, registro de usuarios, órdenes de servicio, cotizaciones, diagnósticos, reparaciones, inventario, herramientas, pagos, descuentos, notificaciones e historial de actividades.
-
-Entre las reglas de negocio consideradas durante las validaciones se encuentran la necesidad de contar con una cotización aceptada y el anticipo correspondiente antes de iniciar una reparación, la restricción de entregar equipos con saldos pendientes o sin pruebas finales registradas y la asignación automática del perfil Cliente durante el registro público.
-
-Estas pruebas forman parte del proceso de revisión del sistema y permiten identificar los aspectos que requieren ajustes adicionales. Su seguimiento se realiza conforme se revisan los módulos y se integran las correcciones correspondientes.
-
-\subsection{Verificación de permisos entre roles}
-
-La revisión del control de acceso considera los mecanismos de autenticación y autorización implementados en la aplicación. Las contraseñas se almacenan mediante funciones de hash y el middleware de Laravel permite restringir las rutas de acuerdo con los permisos asignados a cada perfil.
-
-También se contempla la validación de las solicitudes en el servidor y la comprobación de que los usuarios únicamente puedan realizar las operaciones autorizadas. Para el perfil Cliente, se considera especialmente la relación entre la cuenta autenticada y los recursos consultados, con el propósito de limitar el acceso a la información de sus propias órdenes y servicios.
-
-La verificación de permisos permite revisar la separación de responsabilidades entre Administrador, Recepción, Técnico, Almacén y Cliente, así como el acceso a las funciones correspondientes a cada uno.
-
-\subsection{Verificación de consultas y reportes}
-
-La revisión de las consultas y los reportes considera que la información presentada corresponda con los registros almacenados y con los permisos del usuario que realiza la solicitud.
-
-Entre los elementos contemplados se encuentran las búsquedas por folio, los listados de órdenes de servicio, los filtros por estado y los indicadores presentados en el tablero administrativo. También se considera la correspondencia entre los resultados de las consultas y la información registrada durante las distintas etapas de atención.
-
-De igual manera, se revisa que el Cliente pueda consultar únicamente los servicios asociados con su cuenta y que el personal interno disponga de la información necesaria para realizar sus actividades.
-
-\subsection{Configuración del entorno local con Docker}
-
-El entorno local utiliza Docker Compose para coordinar los servicios necesarios para ejecutar la aplicación. La configuración contempla un contenedor de aplicación con PHP 8.4 y PHP-FPM para ejecutar Laravel, Nginx para recibir las solicitudes web y MySQL 8.4 para almacenar la información.
-
-La compilación de los recursos del frontend se realiza mediante Node.js, Vite y Tailwind CSS. Los servicios se comunican a través de una red interna y utilizan volúmenes para conservar los datos de la base de datos y los recursos necesarios para la ejecución.
-
-Esta configuración permite mantener los componentes del entorno separados y facilita que los integrantes del equipo puedan ejecutar la aplicación durante las actividades de desarrollo y revisión sin instalar individualmente todos los servicios en el sistema operativo anfitrión.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{imagenes/evidencias/configuracion-docker.png}
-    \caption{Configuración de Nginx incluida en el entorno Docker para publicar la aplicación Laravel.}
-    \label{fig:codigo-configuracion-docker}
-\end{figure}
-
-La Figura~\ref{fig:docker-contenedores-local} presenta la vista de contenedores del proyecto en Docker Desktop. En ella aparecen los contenedores \texttt{nginx}, \texttt{mysql} y \texttt{sistema\_tsu\_geti}, junto con el uso de CPU y memoria registrado por el entorno. La Figura~\ref{fig:docker-despliegue-local} muestra la aplicación \texttt{sistema\_tsu\_geti} abierta en Docker Desktop, con sus servicios \texttt{nginx}, \texttt{app} y \texttt{db} activos. En el panel derecho se observan los registros de inicialización de PHP-FPM y de los procesos \textit{worker}, que muestran que los componentes iniciaron su ejecución local.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{imagenes/evidencias/docker-contenedores-local.png}
-    \caption{Vista de contenedores del proyecto en Docker Desktop y uso de recursos durante la ejecución local.}
-    \label{fig:docker-contenedores-local}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{imagenes/evidencias/docker-despliegue-local.png}
-    \caption{Servicios \texttt{nginx}, \texttt{app} y \texttt{db} del proyecto ejecutándose en Docker Desktop y registros de inicialización.}
-    \label{fig:docker-despliegue-local}
-\end{figure}
-
-\subsection{Despliegue en Hostinger}
-
-El entorno local utiliza Docker Compose para coordinar los servicios necesarios para ejecutar la aplicación. La configuración contempla un contenedor de aplicación con PHP 8.4 y PHP-FPM para ejecutar Laravel, Nginx para recibir las solicitudes web y MySQL 8.4 para almacenar la información.
-
-La compilación de los recursos del frontend se realiza mediante Node.js, Vite y Tailwind CSS. Los servicios se comunican a través de una red interna y utilizan volúmenes para conservar los datos de la base de datos y los recursos necesarios para la ejecución.
-
-Esta configuración permite mantener los componentes del entorno separados y facilita que los integrantes del equipo puedan ejecutar la aplicación durante las actividades de desarrollo y revisión sin instalar individualmente todos los servicios en el sistema operativo anfitrión.
-
-\subsection{Verificación de la versión publicada}
-
-La revisión de la versión publicada contempla el acceso al sitio público, el inicio de sesión y la navegación por las principales rutas correspondientes a los perfiles del sistema. También considera la carga de los recursos visuales y la conexión con la base de datos MySQL configurada para el entorno de producción.
-
-Estas comprobaciones permiten revisar la correspondencia entre la versión desarrollada localmente y la aplicación publicada. Asimismo, se contempla repetir las verificaciones después de realizar actualizaciones, con el propósito de mantener la configuración, las dependencias y los permisos necesarios para su ejecución.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.96\textwidth,height=0.50\textheight,keepaspectratio]{imagenes/evidencias/evidencia-despliegue-hostinger.png}
-    \caption{Vista del portal público de TecnoFix Solutions utilizada para verificar la versión publicada en \texttt{tecnofix.online}.}
-    \label{fig:verificacion-version-publicada}
-\end{figure}
-
-\subsection{Matriz de trazabilidad}
-
-La matriz de trazabilidad relaciona los requerimientos funcionales, los requerimientos no funcionales y las reglas de negocio con los módulos del sistema y las actividades de verificación correspondientes. Su propósito es facilitar el seguimiento de las funciones establecidas durante el análisis y comprobar su correspondencia con los componentes desarrollados.
-
-La matriz permite identificar qué aspecto del sistema debe revisarse, dónde se encuentra implementado y qué evidencia puede utilizarse para documentar su verificación. El estado de cada elemento se actualizará conforme se realicen las pruebas y se revisen los ajustes correspondientes.
+El sistema se encuentra publicado y puede consultarse mediante el siguiente dominio: \url{https://tecnofix.online}. Este enlace permite acceder a la aplicación web de TecnoFix Solutions desde un navegador con conexión a internet.

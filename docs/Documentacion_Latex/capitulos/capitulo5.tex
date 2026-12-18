@@ -1,96 +1,87 @@
 \chapter{Conclusiones y recomendaciones}
-\enlargethispage{10cm}
 
 \section{Conclusiones generales}
 
-El desarrollo del sistema web TecnoFix Solutions permitió establecer una solución tecnológica orientada a organizar y centralizar las actividades relacionadas con la gestión de un taller de reparación de equipos de Tecnologías de la Información (TI). A través de una plataforma web, se integraron funciones para administrar clientes, registrar equipos, gestionar órdenes de servicio, documentar diagnósticos y cotizaciones, controlar recursos del almacén y dar seguimiento a los servicios de reparación.
+El desarrollo del sistema de gestión para el taller de reparación de equipos de Tecnologías de la Información (TI) TecnoFix Solutions permitió construir una herramienta web orientada a centralizar la información y organizar las actividades operativas y administrativas del taller. La propuesta surgió de la necesidad de contar con un medio que facilitara el control de los servicios, desde la recepción de los equipos hasta su entrega, y que redujera la dependencia de registros manuales o información dispersa.
 
-La organización del sistema mediante cinco perfiles de usuario —Administrador, Recepción, Técnico, Almacén y Cliente— permitió distribuir las funciones de acuerdo con las responsabilidades de cada área. Esta separación facilita la identificación de las operaciones correspondientes a cada usuario y establece una estructura para controlar el acceso a la información y a las funciones disponibles.
+Durante el proyecto se analizaron las necesidades del taller y se establecieron los requerimientos y las reglas de negocio que sirvieron como base para el diseño de la solución. A partir de este análisis, se desarrolló una aplicación con una estructura basada en el patrón Modelo-Vista-Controlador (MVC), utilizando Laravel y PHP 8.4, además de una base de datos relacional para organizar y relacionar la información.
 
-Uno de los principales resultados del proyecto fue la integración del proceso de atención de un equipo, desde su recepción hasta su reparación y entrega. La relación entre las órdenes de servicio, los diagnósticos, las cotizaciones, las solicitudes de recursos, los pagos y las garantías permite mantener información relacionada con cada servicio y dar continuidad a las actividades realizadas por las distintas áreas del taller.
+La implementación permitió integrar en una misma plataforma los procesos de administración de usuarios, recepción de equipos, diagnóstico, cotización, seguimiento de reparaciones, control de inventario, pagos y garantías. Asimismo, la separación de funciones mediante perfiles de usuario permite distribuir las responsabilidades de acuerdo con las actividades que realiza cada integrante del taller.
 
-Asimismo, la incorporación de una base de datos MySQL y de una arquitectura basada en el patrón Modelo-Vista-Controlador (MVC) permitió organizar la información y separar las responsabilidades de la aplicación. El uso de Laravel 13 y PHP 8.4 proporcionó la estructura de desarrollo del sistema, mientras que Docker Compose facilitó la preparación del entorno local y el alojamiento en Hostinger permitió disponer de una versión publicada.
+Otro aspecto importante fue la disponibilidad del sistema mediante un entorno de alojamiento en la nube, lo que permite acceder a la aplicación a través de internet. Esto amplía las posibilidades de consulta y facilita que los clientes puedan revisar la información relacionada con sus servicios sin depender exclusivamente de la atención presencial.
 
-La implementación de mecanismos de autenticación, autorización y asignación de permisos por roles también constituye un aspecto importante de la solución, ya que establece restricciones de acceso de acuerdo con las responsabilidades de los usuarios. De igual manera, las validaciones y reglas de negocio contribuyen a mantener un control sobre las operaciones relacionadas con las órdenes, las cotizaciones, los pagos, el inventario y las garantías.
-
-Finalmente, el proyecto permitió integrar los conocimientos relacionados con el análisis de requerimientos, el diseño de bases de datos, el desarrollo de aplicaciones web, la administración de versiones y la preparación de entornos de ejecución. Aunque el sistema cuenta con los módulos y procesos descritos, es necesario concluir las revisiones y validaciones pendientes para confirmar el comportamiento de todas sus funciones. Por ello, las actividades de verificación y mantenimiento forman parte de las acciones necesarias para consolidar la solución.
+En términos generales, el proyecto permitió aplicar los conocimientos adquiridos durante la formación académica en el análisis, diseño, desarrollo e implementación de aplicaciones web. No obstante, el sistema puede continuar mejorándose mediante la ejecución de pruebas integrales, la corrección de incidencias y la incorporación de nuevas funcionalidades conforme surjan otras necesidades.
 
 \section{Cumplimiento de los objetivos}
 
-El objetivo general del proyecto consistió en integrar y validar un sistema web para la gestión de un taller de reparación de equipos de Tecnologías de la Información (TI), mediante módulos relacionados con la atención al cliente, la recepción de equipos, la asignación de órdenes de trabajo, las actividades técnicas y la administración de almacén, con el propósito de mejorar el control y seguimiento de los servicios.
+El objetivo general del proyecto consistió en desarrollar un sistema web para el control y la administración de un taller de reparación de equipos de TI para TecnoFix Solutions. Para alcanzarlo, se establecieron objetivos específicos relacionados con el análisis de requerimientos, el diseño de la solución, su implementación, la verificación de su funcionamiento y el despliegue en un entorno de alojamiento en la nube.
 
-En relación con este objetivo, se desarrolló una plataforma web organizada en cinco módulos correspondientes a los perfiles de Administrador, Recepción, Técnico, Almacén y Cliente. Estos módulos contemplan funciones para administrar usuarios, registrar clientes y equipos, generar órdenes de servicio, documentar diagnósticos, gestionar cotizaciones, controlar solicitudes de recursos y consultar información relacionada con las reparaciones. Asimismo, se estableció un proceso que relaciona las actividades de las diferentes áreas, desde la recepción del equipo hasta su entrega.
+A continuación, se describe el avance alcanzado en cada uno de ellos:
 
-Respecto a los objetivos específicos, se obtuvieron los siguientes avances:
+\begin{enumerate}
+    \item \textbf{Analizar los requerimientos y las reglas de negocio de TecnoFix Solutions.}
 
-\begin{itemize}
-    \item \textbf{Revisión de los módulos existentes y su correspondencia con los requisitos del proyecto.} Se realizó una revisión de la estructura y las funcionalidades consideradas para el sistema, tomando como referencia los requerimientos funcionales, no funcionales y las reglas de negocio. Este análisis permitió organizar los módulos, identificar las relaciones entre sus operaciones y establecer las actividades que requerían ajustes o validaciones adicionales.
-    \item \textbf{Registro de cuentas de clientes y verificación de sus datos por Recepción.} Se incorporó el registro de cuentas para clientes y se estableció la separación entre el registro de usuarios y la recepción de equipos. El perfil Cliente puede crear una cuenta desde el sitio público, mientras que el personal de Recepción tiene asignadas las actividades relacionadas con la atención y el registro de equipos. La validación completa de los datos del cliente antes de registrar un equipo debe considerarse dentro de las comprobaciones finales del proceso.
-    \item \textbf{Registro de identificación, especificaciones y componentes de los equipos.} El sistema contempla el registro de información de los equipos recibidos, incluyendo datos de identificación y características necesarias para relacionarlos con las órdenes de servicio. Esta información permite distinguir los dispositivos atendidos y conservar sus datos dentro del historial correspondiente. La revisión de todos los campos y componentes solicitados forma parte de las validaciones del módulo de Recepción.
-    \item \textbf{Gestión de órdenes de trabajo mediante prioridades y asignación de técnicos.} Se desarrolló la gestión de órdenes de servicio y las funciones relacionadas con su seguimiento y asignación al personal técnico. El sistema contempla la identificación de las órdenes y su atención de acuerdo con los estados del proceso. La comprobación de los niveles de prioridad y de la asignación de varias órdenes a un mismo técnico debe realizarse mediante las pruebas correspondientes.
-    \item \textbf{Solicitud de refacciones y herramientas al área de Almacén.} Se incorporaron funciones para relacionar las actividades técnicas con las solicitudes de refacciones y herramientas. De esta manera, el personal técnico puede requerir recursos necesarios para atender una reparación y el área de Almacén participa en su seguimiento. La validación de los distintos tipos de solicitudes y sus movimientos relacionados debe respaldarse con las evidencias de las pruebas de integración.
-    \item \textbf{Gestión de proveedores, pedidos de compra y reposición de existencias.} La administración de inventario y el control de existencias forman parte del alcance del módulo de Almacén. También se contempló la gestión de proveedores y pedidos de compra para apoyar la reposición de recursos. Debido a que estas operaciones requieren comprobar la relación entre proveedores, pedidos y movimientos de inventario, su cumplimiento debe confirmarse de acuerdo con las funciones efectivamente integradas en la versión final.
-    \item \textbf{Realización de pruebas de integración, corrección de errores y preparación de la documentación y entrega.} Se preparó una estructura de verificación mediante pruebas del sistema, revisión de permisos, comprobación de procesos y una matriz de trazabilidad para relacionar los requisitos con sus módulos y evidencias. También se organizó la documentación técnica y académica del proyecto, así como la preparación de los entornos local y publicado. Las correcciones y validaciones finales deben completarse antes de considerar concluida esta etapa.
-\end{itemize}
+    Se realizó el análisis de las necesidades operativas del taller, identificando los procesos que debían considerarse en el sistema. Como resultado, se establecieron los requerimientos funcionales, las reglas de negocio y las responsabilidades de los distintos perfiles de usuario. Esta información sirvió como base para definir las características de la solución.
 
-En términos generales, el desarrollo permitió establecer la estructura principal del sistema y avanzar en la integración de los módulos que conforman la gestión de TecnoFix Solutions. Sin embargo, el cumplimiento definitivo de los objetivos relacionados con las validaciones de datos, prioridades, asignaciones, proveedores y reposición de existencias depende de la revisión de las funciones correspondientes y de las evidencias obtenidas durante las pruebas finales.
+    \item \textbf{Diseñar la arquitectura del sistema mediante el patrón Modelo-Vista-Controlador (MVC) y estructurar la base de datos relacional.}
+
+    Se definió la arquitectura de la aplicación utilizando el patrón MVC y se diseñó una base de datos relacional para organizar la información y establecer las relaciones entre sus registros. También se elaboraron los diagramas y modelos necesarios para representar la estructura y el funcionamiento del sistema.
+
+    \item \textbf{Desarrollar e implementar los módulos del sistema web.}
+
+    Se desarrollaron los módulos correspondientes a los perfiles de Administrador, Recepción, Técnico, Almacén y Cliente. Estos módulos integran las funciones necesarias para administrar usuarios, clientes, equipos, órdenes de servicio, diagnósticos, cotizaciones, reparaciones, inventario, pagos y garantías, de acuerdo con los permisos establecidos.
+
+    \item \textbf{Realizar pruebas para verificar el funcionamiento del sistema.}
+
+    Se contempló la verificación de las funciones implementadas y de su correspondencia con los requerimientos establecidos. Sin embargo, la validación integral requiere completar las pruebas de los distintos procesos, revisar los resultados obtenidos y atender las incidencias que puedan presentarse. Por ello, este objetivo debe considerarse sujeto a la conclusión de dichas actividades.
+
+    \item \textbf{Configurar y desplegar el sistema web en un entorno de alojamiento en la nube.}
+
+    Se configuró el entorno de producción y se desplegó la aplicación en el servicio de alojamiento Hostinger, utilizando el dominio \texttt{tecnofix.online}. Con ello, el sistema quedó disponible para su acceso mediante internet, mientras que el entorno local con Docker Compose se conserva como apoyo para las actividades de desarrollo.
+\end{enumerate}
+
+En conjunto, los avances obtenidos permiten considerar que se desarrollaron los componentes principales de la solución y se cumplió con las etapas de análisis, diseño, implementación y despliegue. La verificación integral del funcionamiento permanece como una actividad necesaria para confirmar el cumplimiento completo de los requerimientos.
 
 \section{Limitaciones identificadas}
 
-Durante el desarrollo del sistema web TecnoFix Solutions se establecieron determinados alcances y restricciones relacionados con las funcionalidades, los servicios externos y las actividades de validación. Estas limitaciones permiten delimitar las capacidades de la plataforma y reconocer los aspectos que podrían ampliarse en futuras versiones.
+Durante el desarrollo se identificaron algunas condiciones que deben considerarse para el uso y la evolución del sistema. Estas limitaciones no impiden su funcionamiento, pero representan aspectos que pueden influir en su operación y que deben atenderse mediante actividades de mantenimiento y mejora.
 
-Una de las principales limitaciones corresponde a la recuperación de contraseñas. El sistema contempla un mecanismo mediante códigos o tokens temporales; sin embargo, el envío externo de estos códigos por correo electrónico o mensajes SMS no forma parte de las funcionalidades integradas en el alcance actual. Por lo tanto, la recuperación mediante servicios externos requiere una configuración y una integración adicionales.
+Una de ellas es la dependencia de la información capturada por los usuarios. La utilidad de los registros de clientes, equipos, órdenes, diagnósticos y movimientos de inventario depende de que los datos se ingresen correctamente y se mantengan actualizados.
 
-En cuanto a las actividades técnicas, la plataforma funciona como una herramienta de registro y seguimiento de reparaciones. No realiza diagnósticos electrónicos ni identifica automáticamente las fallas físicas de los equipos. La evaluación de los dispositivos depende de la revisión y el criterio del personal técnico, quien registra los resultados y las observaciones correspondientes.
+Asimismo, el acceso a la aplicación requiere conexión a internet y disponibilidad del servidor. Una interrupción en alguno de estos servicios puede impedir temporalmente que los usuarios consulten o actualicen la información.
 
-Otra limitación se relaciona con el procesamiento de pagos. El sistema permite administrar importes, anticipos, pagos parciales, liquidaciones y saldos pendientes como parte del control interno del taller. No obstante, no contempla la conexión con pasarelas bancarias ni terminales físicas para procesar cobros electrónicos. De igual manera, los comprobantes generados tienen una finalidad administrativa y operativa, por lo que no sustituyen a los comprobantes fiscales digitales (CFDI).
+Por otra parte, la versión actual del sistema está delimitada por las funciones implementadas durante el proyecto. La incorporación de nuevas herramientas, automatizaciones o servicios externos requiere realizar modificaciones y ajustes adicionales en la aplicación.
 
-Respecto a la administración del almacén, el sistema contempla el control de existencias, la gestión de proveedores y el seguimiento de pedidos y solicitudes de recursos. Sin embargo, las compras externas y las negociaciones con proveedores no se realizan mediante integraciones automatizadas con plataformas externas. Estas actividades requieren la intervención del personal responsable.
+También es necesario considerar que la administración técnica del sistema requiere conocimientos para gestionar la base de datos, realizar actualizaciones, revisar la configuración del entorno y atender posibles incidencias. Por esta razón, su continuidad depende de que se lleven a cabo actividades periódicas de mantenimiento.
 
-También debe considerarse que la asignación de prioridades de las órdenes se realiza conforme a los criterios y reglas de operación establecidos para el taller. El sistema no incorpora algoritmos de inteligencia artificial para determinar automáticamente la prioridad de los servicios. Asimismo, la plataforma está enfocada en la gestión de servicios de soporte técnico, mantenimiento y reparación, por lo que no incluye un módulo de punto de venta para comercializar productos o accesorios adicionales.
-
-Por otra parte, debido a la integración de distintos módulos y procesos, es necesario completar las revisiones y pruebas correspondientes para confirmar el comportamiento de las funciones relacionadas con la verificación de clientes, el registro de especificaciones de los equipos, la asignación de órdenes, las solicitudes técnicas y los movimientos de inventario. Estas actividades permiten identificar ajustes necesarios antes de considerar consolidada la versión final.
-
-Finalmente, aunque el sistema dispone de un entorno local configurado con Docker Compose y una versión publicada en Hostinger, su continuidad requiere mantener actualizadas las dependencias, revisar la configuración del servidor, proteger las credenciales y realizar respaldos periódicos de la información. Estas tareas son necesarias para conservar la disponibilidad y seguridad de la aplicación.
-
-En conjunto, las limitaciones identificadas establecen los alcances actuales de TecnoFix Solutions y permiten reconocer oportunidades de mejora. Su consideración facilita planear futuras ampliaciones sin modificar el propósito principal del sistema: apoyar la organización, el control y el seguimiento de los servicios de reparación.
+Finalmente, la verificación de los procesos debe mantenerse como una actividad continua. Las pruebas integrales y las revisiones posteriores a cada actualización permitirán identificar errores, comprobar el comportamiento de las funciones y conservar la estabilidad de la aplicación.
 
 \section{Recomendaciones y trabajos futuros}
 
-A partir del desarrollo del sistema web TecnoFix Solutions y de las limitaciones identificadas, se establecen algunas recomendaciones orientadas a mejorar su funcionamiento, seguridad y mantenimiento. Estas propuestas pueden considerarse en futuras etapas del proyecto, de acuerdo con las necesidades operativas del taller y los recursos disponibles.
+A partir del desarrollo del sistema y de las limitaciones identificadas, se proponen algunas recomendaciones para fortalecer su funcionamiento y facilitar su evolución. Estas mejoras pueden incorporarse de manera gradual, de acuerdo con las necesidades del taller y los recursos disponibles.
 
 \subsection{Mejoras de infraestructura}
 
-Se recomienda establecer un procedimiento periódico de respaldos de la base de datos y de los archivos almacenados por la aplicación. Estos respaldos deben conservarse en una ubicación segura y someterse a pruebas de restauración para comprobar que la información pueda recuperarse en caso de pérdida o daño.
+Se recomienda mantener actualizado el entorno de alojamiento y revisar periódicamente la disponibilidad de los servicios necesarios para el funcionamiento de la aplicación. También es conveniente establecer una estrategia de copias de seguridad de la base de datos y de los archivos importantes, así como comprobar que los respaldos puedan recuperarse correctamente.
 
-También sería conveniente implementar mecanismos de monitoreo que permitan revisar la disponibilidad del servicio, el uso del almacenamiento y los recursos del servidor. Esto facilitaría la detección oportuna de situaciones que pudieran afectar el acceso a la plataforma.
-
-Asimismo, se recomienda mantener actualizado el certificado de seguridad HTTPS y verificar periódicamente la compatibilidad entre las versiones de PHP, Laravel, MySQL y los demás componentes utilizados en el servicio de alojamiento web. Como medida adicional, podría habilitarse un entorno de pruebas independiente para evaluar futuras modificaciones antes de incorporarlas a la versión publicada.
+De igual manera, se recomienda supervisar el consumo de recursos del servidor y evaluar la capacidad del alojamiento conforme aumente la cantidad de usuarios y registros almacenados.
 
 \subsection{Mejoras funcionales}
 
-En futuras versiones se podría ampliar la funcionalidad del sistema mediante la integración de servicios externos, siempre que representen una necesidad para las actividades del taller. Una posibilidad sería incorporar un servicio de correo electrónico que permita enviar automáticamente los códigos de recuperación de contraseña y las notificaciones relacionadas con las órdenes de servicio.
+Se propone ampliar las funciones del sistema conforme se identifiquen nuevas necesidades en la operación del taller. Entre las posibles mejoras se encuentran incorporar opciones adicionales de seguimiento de las órdenes, ampliar la generación de reportes y facilitar la consulta de información mediante filtros y herramientas de búsqueda.
 
-De igual manera, podría evaluarse la integración de una pasarela de pagos para facilitar el registro y procesamiento de cobros electrónicos. Esta ampliación requeriría considerar las condiciones del proveedor, la seguridad de las transacciones y las necesidades administrativas de TecnoFix Solutions.
-
-Otra mejora consistiría en ampliar las opciones de consulta y generación de reportes, incorporando filtros por periodos, estados de las órdenes, técnicos responsables y tipos de servicio. Esto permitiría obtener información más específica para apoyar la supervisión de las actividades y la toma de decisiones.
-
-También podría fortalecerse el sistema de notificaciones para informar oportunamente sobre cambios en el estado de las órdenes, solicitudes de refacciones, niveles bajos de inventario y garantías próximas a concluir. La incorporación de estas funciones dependería de las prioridades operativas que establezca el taller.
+También se recomienda revisar periódicamente la interfaz para mejorar la organización de los elementos, la claridad de los mensajes y la facilidad de navegación. Estas modificaciones pueden contribuir a que los usuarios realicen sus actividades de manera más sencilla.
 
 \subsection{Mejoras de seguridad}
 
-Se recomienda reforzar los mecanismos de protección de las cuentas mediante la incorporación de autenticación multifactor, especialmente para el perfil Administrador y los demás perfiles internos que tengan acceso a información o funciones importantes.
+Se recomienda revisar periódicamente los mecanismos de autenticación, autorización y control de acceso, verificando que cada perfil únicamente pueda utilizar las funciones correspondientes a sus responsabilidades.
 
-También sería conveniente establecer revisiones periódicas de los roles y permisos asignados, con el propósito de asegurar que cada usuario conserve únicamente los accesos necesarios para realizar sus actividades. Esta revisión debe considerar las cuentas que ya no se encuentren activas y los cambios en las responsabilidades del personal.
-
-Por otra parte, se recomienda realizar evaluaciones periódicas de seguridad que contemplen la protección de las rutas, la validación de formularios, el almacenamiento de archivos y el control de sesiones. Asimismo, es importante conservar registros de las operaciones relevantes para facilitar la revisión de actividades administrativas y detectar modificaciones que requieran atención.
+Asimismo, es conveniente mantener actualizadas las dependencias del proyecto, proteger las credenciales y variables de configuración, y revisar los registros de actividad para detectar comportamientos inusuales. También se recomienda comprobar que las medidas de protección de las comunicaciones y de la información se encuentren correctamente configuradas en el entorno de producción.
 
 \subsection{Mantenimiento y actualización del sistema}
 
-Para conservar la estabilidad de TecnoFix Solutions, se recomienda establecer un plan de mantenimiento que contemple la actualización periódica de Laravel, PHP, las dependencias administradas mediante Composer y los demás componentes utilizados en el proyecto. Antes de aplicar cualquier actualización, es conveniente revisar su compatibilidad y realizar pruebas en un entorno independiente.
+Se recomienda establecer un proceso periódico de mantenimiento que incluya la revisión de errores, actualización de dependencias, comprobación de respaldos y verificación del funcionamiento de los módulos.
 
-De igual manera, se recomienda mantener las pruebas automatizadas y complementarlas con pruebas de regresión después de realizar modificaciones. Esto permitiría comprobar que los cambios incorporados no afecten las funciones que ya se encontraban implementadas.
+Antes de publicar nuevas versiones, es conveniente realizar pruebas en el entorno de desarrollo para comprobar que los cambios no afecten las funciones existentes. Después de cada actualización, se deben revisar los procesos principales en el entorno de producción y documentar las modificaciones realizadas.
 
-También es importante mantener actualizada la documentación técnica y funcional del sistema, incluyendo la estructura de la base de datos, las reglas de negocio, los permisos de cada perfil y los procedimientos de instalación y despliegue. El uso de Git y GitHub debe continuar como parte del control de versiones, procurando registrar los cambios y conservar un historial que facilite su seguimiento.
-
-Finalmente, se recomienda revisar periódicamente las necesidades del taller para determinar qué mejoras deben incorporarse y establecer prioridades de desarrollo. De esta manera, las futuras actualizaciones podrán responder a las actividades reales de TecnoFix Solutions, sin ampliar innecesariamente el alcance de la plataforma.
+Finalmente, se propone conservar la documentación técnica y funcional del sistema, ya que facilitará su comprensión, mantenimiento y ampliación por parte de futuros desarrolladores.

@@ -118,7 +118,7 @@
 \begin{center}
 \textbf{\Large{UNIVERSIDAD POLITÉCNICA DE TEXCOCO}}\\
 \vspace*{2.0cm}
-\large{\textbf{Sistema de gestion para un taller de reparacion de equipos TI}}\\
+\large{\textbf{Sistema de gestión para un taller de reparación de equipos TI}}\\
 \vspace*{0.5cm}
 \large{\textbf{M E M O R I A}}\\
 \vspace*{0.5cm}
@@ -134,6 +134,7 @@
 \textbf{DIRECTOR DE MEMORIA}\\
 \vspace*{0.5cm}
 \textbf{Mtro(a).}\\
+\textbf{Angel Salazar Alvarez}\\
 \vspace*{1.5cm}
 TEXCOCO, EDO. MÉX. \hfill ENERO 2027
 \end{center}
@@ -174,17 +175,15 @@ TEXCOCO, EDO. MÉX. \hfill ENERO 2027
 \chapter*{Introducción}
 \addcontentsline{toc}{chapter}{Introducción}
 
-La administración de un taller de reparación de equipos de Tecnologías de la Información (TI) requiere coordinar diferentes actividades relacionadas con la recepción de dispositivos, el registro de clientes, los diagnósticos, las cotizaciones, las reparaciones, el control de refacciones, los pagos y la entrega de los equipos. Cada una de estas actividades genera información que debe organizarse adecuadamente para facilitar el seguimiento de los servicios y la consulta de sus antecedentes.
+Los talleres dedicados a la reparación de equipos de Tecnologías de la Información (TI) realizan actividades que requieren organización y coordinación, desde la recepción de los dispositivos hasta la conclusión del servicio. Durante este proceso se genera información relacionada con los clientes, los equipos y los trabajos realizados, por lo que mantener registros ordenados resulta importante para consultar antecedentes, dar continuidad a las solicitudes y coordinar las tareas del personal.
 
-En TecnoFix Solutions, la gestión de estas actividades presenta dificultades relacionadas con la dispersión de los registros, el seguimiento de las órdenes de servicio y la consulta del historial de los clientes y sus equipos. Además, el control de cotizaciones, pagos, refacciones y herramientas requiere mantener información organizada que permita coordinar las actividades administrativas y técnicas del taller.
+En este contexto, el uso de herramientas digitales permite mejorar la administración de la información y reducir las dificultades que pueden presentarse cuando los registros se encuentran dispersos o no existe un mecanismo centralizado para consultarlos. La incorporación de sistemas de información en este tipo de establecimientos representa una alternativa para organizar sus operaciones y facilitar el acceso a los datos necesarios durante la atención de los servicios.
 
-Ante esta situación, se desarrolló un sistema web para apoyar la administración de TecnoFix Solutions mediante la centralización de la información y la organización de sus procesos de atención. La aplicación contempla cinco perfiles de usuario: Administrador, Recepción, Técnico, Almacén y Cliente, con funciones y permisos establecidos de acuerdo con las responsabilidades de cada uno.
+El proyecto se desarrolla en TecnoFix Solutions, un taller de reparación de equipos TI en el que se identificó la necesidad de mejorar la organización de sus actividades administrativas y técnicas. Entre las principales dificultades se encuentran la dispersión de la información, el seguimiento de las órdenes de servicio y la consulta del historial de los clientes y sus equipos. Esta situación puede complicar la continuidad de los trabajos y la coordinación entre las personas que participan en el proceso de reparación.
 
-El sistema fue desarrollado con Laravel 13 y PHP 8.4, utilizando MySQL como sistema gestor de bases de datos y el patrón arquitectónico Modelo-Vista-Controlador (MVC). Para la organización de las actividades se empleó Scrum, con apoyo de un tablero Kanban, mientras que Git y GitHub se utilizaron para el control de versiones y la colaboración entre los integrantes del equipo. El entorno local se configuró mediante Docker Compose y la versión de producción se desplegó en Hostinger.
+Ante esta problemática, se planteó como objetivo desarrollar un sistema de gestión que permitiera organizar la información y apoyar los procesos de operación del taller. El proyecto comprende el análisis de las necesidades del establecimiento, el diseño de la solución, su implementación y la puesta en funcionamiento de este sistema. Su alcance considera la integración de los procesos necesarios para administrar los servicios de reparación, así como el acceso a la información de acuerdo con las responsabilidades de los usuarios.
 
-La presente memoria se encuentra organizada en cinco capítulos. El Capítulo 1 presenta los antecedentes, el planteamiento del problema, la justificación, los objetivos, los usuarios beneficiados, el alcance y las limitaciones del proyecto. El Capítulo 2 desarrolla el estado del arte y los fundamentos teóricos relacionados con los sistemas de información, la gestión de talleres, el desarrollo web, las metodologías ágiles, la arquitectura MVC, las bases de datos, la seguridad informática, el control de versiones, Docker y los servicios de alojamiento.
-
-El Capítulo 3 describe el desarrollo del sistema, desde la organización del proyecto y el análisis de requerimientos hasta el diseño, la implementación, la verificación del funcionamiento y el despliegue. El Capítulo 4 presenta los resultados obtenidos mediante las funciones implementadas y sus evidencias. Finalmente, el Capítulo 5 expone las conclusiones, el cumplimiento de los objetivos, las limitaciones identificadas y las recomendaciones para futuras mejoras.
+La presente memoria se estructura en cinco capítulos que abordan los antecedentes y fundamentos teóricos del proyecto, el proceso de desarrollo del sistema, los resultados obtenidos y las conclusiones derivadas de su implementación.
 
 \include{capitulos/capitulo1}
 \include{capitulos/capitulo2}
