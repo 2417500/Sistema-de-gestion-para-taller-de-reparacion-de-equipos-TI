@@ -313,9 +313,9 @@
 
     <!-- BARRA LATERAL NAVEGACIÓN CON ICONOS SVG POR ROL -->
     <!-- OVERLAY OSCURO PARA MENÚ EN CELULAR -->
-    <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden transition-opacity"></div>
+    <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden transition-opacity"></div>
 
-    <aside id="mobile-sidebar" class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 fixed inset-y-0 left-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:sticky md:top-0 md:translate-x-0 h-screen overflow-y-auto shrink-0">
+    <aside id="mobile-sidebar" class="admin-sidebar w-64 border-r flex flex-col justify-between p-4 flex-shrink-0 fixed inset-y-0 left-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 h-[100dvh] overflow-y-auto shrink-0">
         <div class="space-y-6">
             <!-- LOGO / ENCABEZADO SISTEMA -->
             <div class="flex items-center justify-between pb-4 border-b border-[#588157]">
@@ -328,7 +328,7 @@
                         <span class="text-sm font-subtitulos uppercase dynamic-muted">SOPORTEC</span>
                     </div>
                 </div>
-                <button type="button" id="btn-open-mobile-sidebar" onclick="window.toggleMobileSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0 cursor-pointer relative z-50" aria-label="Abrir menú"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                <button type="button" id="btn-open-mobile-sidebar" onclick="window.toggleMobileSidebar()" class="lg:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0 cursor-pointer relative z-50" aria-label="Abrir menú"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             </div>
 
             <!-- ETIQUETA LIMPIA DEL ROL ACTUAL -->
@@ -472,7 +472,7 @@
         <header class="min-h-[4rem] border-b border-[#588157] px-3 sm:px-6 py-2 flex items-center justify-between gap-2 admin-sidebar sticky top-0 z-30">
     <!-- IZQUIERDA: BOTÓN MENÚ MÓVIL + RUTA -->
     <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-sm min-w-0">
-        <button type="button" id="btn-open-mobile-sidebar" onclick="window.toggleMobileSidebar()" class="md:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0 cursor-pointer" aria-label="Abrir menú">
+        <button type="button" id="btn-open-mobile-sidebar-header" onclick="window.toggleMobileSidebar()" class="lg:hidden p-2 rounded border border-[#588157] bg-[#18261f] text-[#a3b18a] hover:bg-[#588157] hover:text-white flex-shrink-0 cursor-pointer" aria-label="Abrir menú">
             <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <span class="font-bold text-[#a3b18a] truncate">SOPORTEC</span>

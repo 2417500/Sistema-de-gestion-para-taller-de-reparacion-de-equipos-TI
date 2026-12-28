@@ -17,6 +17,9 @@ class PrestamoHerramienta extends Model
         'tecnico_id',
         'cantidad_prestada',
         'estado_prestamo',
+        'estado_entrega',
+        'estado_devolucion',
+        'observaciones',
         'fecha_prestamo',
         'fecha_devolucion',
     ];

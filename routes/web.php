@@ -271,7 +271,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 ->where('equipos.cliente_id', $cliente->id ?? 0)
                 ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
                 ->orderBy('orden_servicios.id', 'desc')
-                ->get();
+                ->paginate(10)->withQueryString();
 
             return view('cliente.dashboard', compact('ordenes'));
         }
@@ -295,7 +295,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 'tecnico.name as tecnico_nombre'
             )
             ->orderBy('orden_servicios.id', 'desc')
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
         return view('dashboard', compact('ordenes'));
     })->name('dashboard');
@@ -382,7 +383,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->where('equipos.cliente_id', $cliente->id ?? 0)
             ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
             ->orderBy('orden_servicios.id', 'desc')
-            ->get();
+            ->paginate(10)->withQueryString();
 
         $ordenesIds = $ordenes->pluck('id')->toArray();
 
@@ -406,7 +407,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->where('equipos.cliente_id', $cliente->id ?? 0)
             ->select('orden_servicios.*', 'equipos.cliente_id', 'equipos.marca', 'equipos.modelo', 'equipos.numero_serie', 'equipos.tipo_equipo')
             ->orderBy('orden_servicios.id', 'desc')
-            ->get();
+            ->paginate(10)->withQueryString();
 
         return view('cliente.historial', compact('ordenes'));
     })->name('cliente.historial');
@@ -446,8 +447,83 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->orderBy('solicitudes_repuestos.id', 'desc')
             ->get();
 
-        return view('almacen.index', compact('refacciones', 'herramientas', 'herramientasParaEnviar', 'prestamosActivos', 'solicitudesAutorizadas'));
+        $historialBajas = DB::table('herramientas')
+            ->leftJoin('users', 'herramientas.baja_por_id', '=', 'users.id')
+            ->where(function ($q) {
+                $q->where('herramientas.estado_inventario', 'baja')
+                  ->orWhereNotNull('herramientas.fecha_baja');
+            })
+            ->select('herramientas.*', 'users.name as baja_por_nombre')
+            ->orderBy('herramientas.fecha_baja', 'desc')
+            ->get();
+
+        $herramientasActivas = DB::table('herramientas')
+            ->where('estado_inventario', '!=', 'baja')
+            ->whereNull('fecha_baja')
+            ->orderBy('nombre', 'asc')
+            ->orderBy('numero_serie', 'asc')
+            ->get();
+
+                $herramientasVacias = DB::table('herramientas')
+            ->where('herramientas.estado_inventario', 'agotado')
+            ->whereNull('herramientas.fecha_baja')
+            ->get()
+            ->map(function ($h) {
+                $ultimoReporte = DB::table('prestamos_herramientas')
+                    ->leftJoin('users', 'prestamos_herramientas.tecnico_id', '=', 'users.id')
+                    ->where('prestamos_herramientas.herramienta_id', $h->id)
+                    ->where('prestamos_herramientas.estado', 'DEVUELTO_FINALIZADO')
+                    ->orderBy('prestamos_herramientas.id', 'desc')
+                    ->select(
+                        'users.name as tecnico_nombre',
+                        'prestamos_herramientas.observaciones_devolucion',
+                        'prestamos_herramientas.updated_at as fecha_reporte'
+                    )
+                    ->first();
+
+                $h->tecnico_reporte = $ultimoReporte->tecnico_nombre ?? 'Sin registro';
+                $h->observaciones_reporte = $ultimoReporte->observaciones_devolucion ?? 'Reportada como vacía/dañada';
+                $h->fecha_reporte = $ultimoReporte->fecha_reporte ?? $h->updated_at;
+                return $h;
+            });
+
+                $historialDevoluciones = DB::table('prestamos_herramientas')
+            ->join('users', 'prestamos_herramientas.tecnico_id', '=', 'users.id')
+            ->join('inventario', 'prestamos_herramientas.item_id', '=', 'inventario.id')
+            ->where('prestamos_herramientas.estado', 'DEVUELTO_FINALIZADO')
+            ->select(
+                'prestamos_herramientas.*',
+                'users.name as tecnico_nombre',
+                'inventario.nombre as herramienta_nombre'
+            )
+            ->orderBy('prestamos_herramientas.updated_at', 'desc')
+            ->limit(30)
+            ->get();
+
+        return view('almacen.index', compact('refacciones', 'herramientas', 'herramientasParaEnviar', 'prestamosActivos', 'solicitudesAutorizadas', 'historialBajas', 'herramientasActivas', 'herramientasVacias', 'historialDevoluciones'));
     })->name('almacen.index');
+
+    Route::post('/almacen/herramientas/{id}/baja', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'almacen'])) {
+            return redirect()->route('dashboard')->with('error', 'Acceso exclusivo para Almacén.');
+        }
+
+        $motivo = trim(request('motivo_baja', ''));
+        if ($motivo === '') {
+            return back()->with('error', 'Debes indicar el motivo de la baja.');
+        }
+
+        DB::table('herramientas')->where('id', $id)->update([
+            'estado_inventario' => 'baja',
+            'stock_disponible' => 0,
+            'motivo_baja' => $motivo,
+            'baja_por_id' => Auth::id(),
+            'fecha_baja' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return back()->with('success', 'Herramienta dada de baja y registrada en el historial.');
+    })->name('almacen.herramientas.baja');
 
     // REABASTECER STOCK DE UN ÍTEM EXISTENTE EN ALMACÉN
     Route::post('/almacen/reabastecer/{id}', function ($id) use ($obtenerRolNormalizado) {
@@ -477,17 +553,50 @@ Route::middleware(['auth', 'verified'])->group(function () {
         $tipo = request('tipo');
         $precio = ($tipo === 'refaccion') ? floatval(request('precio_unitario', 0)) : 0.00;
 
+        $nombreItem = trim(request('nombre'));
+        $cantidadStock = intval(request('stock_actual'));
+
         DB::table('inventario')->insert([
-            'nombre' => request('nombre'),
+            'nombre' => $nombreItem,
             'tipo' => $tipo,
-            'stock_actual' => intval(request('stock_actual')),
+            'stock_actual' => $cantidadStock,
             'stock_minimo' => intval(request('stock_minimo')),
             'precio_unitario' => $precio,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        return back()->with('success', '¡Nuevo ítem registrado exitosamente en el catálogo de Almacén!');
+        if ($tipo === 'herramienta' && $cantidadStock > 0) {
+            $prefijo = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $nombreItem), 0, 3));
+            if (strlen($prefijo) < 2) {
+                $prefijo = 'HER';
+            }
+
+            $contador = 1;
+            for ($i = 0; $i < $cantidadStock; $i++) {
+                do {
+                    $numeroSerie = $prefijo . '-' . str_pad($contador, 3, '0', STR_PAD_LEFT);
+                    $existe = DB::table('herramientas')->where('numero_serie', $numeroSerie)->exists();
+                    $contador++;
+                } while ($existe);
+
+                DB::table('herramientas')->insert([
+                    'nombre' => $nombreItem,
+                    'marca' => '',
+                    'modelo' => '',
+                    'numero_serie' => $numeroSerie,
+                    'tipo' => 'consumible',
+                    'estado_inventario' => 'disponible',
+                    'nivel_actual' => 'lleno',
+                    'stock_total' => 1,
+                    'stock_disponible' => 1,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        }
+
+        return back()->with('success', '¡Nuevo ítem registrado exitosamente en el catálogo de Almacén con sus IDs de serie únicos!');
     })->name('almacen.nuevoItem');
 
     // EDITAR ÍTEM DE ALMACÉN (REFACCIÓN: NOMBRE Y PRECIO | HERRAMIENTA: SOLO NOMBRE)
@@ -542,10 +651,57 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     throw new \RuntimeException('STOCK_INSUFICIENTE');
                 }
                 DB::table('inventario')->where('id', $item->id)->decrement('stock_actual', $prestamo->cantidad);
-                DB::table('prestamos_herramientas')->where('id', $id)->update([
+
+                $nombreLimpio = trim($item->nombre);
+                $unidadHerr = DB::table('herramientas')
+                    ->where('nombre', 'like', '%' . $nombreLimpio . '%')
+                    ->where('estado_inventario', 'disponible')
+                    ->where('stock_disponible', '>', 0)
+                    ->orderBy('id', 'asc')
+                    ->lockForUpdate()
+                    ->first();
+
+                $datosUpdate = [
                     'estado' => 'ENVIADO_TECNICO',
                     'updated_at' => now()
-                ]);
+                ];
+
+                if (!$unidadHerr) {
+                    $prefijo = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $item->nombre), 0, 3));
+                    if (strlen($prefijo) < 2) {
+                        $prefijo = 'HER';
+                    }
+                    $conteo = DB::table('herramientas')->where('numero_serie', 'like', $prefijo . '-%')->count();
+                    $numeroSerie = $prefijo . '-' . str_pad($conteo + 1, 3, '0', STR_PAD_LEFT);
+
+                    $nuevoId = DB::table('herramientas')->insertGetId([
+                        'nombre' => $item->nombre,
+                        'marca' => '',
+                        'modelo' => '',
+                        'numero_serie' => $numeroSerie,
+                        'tipo' => 'consumible',
+                        'estado_inventario' => 'en_uso',
+                        'nivel_actual' => 'lleno',
+                        'stock_total' => 1,
+                        'stock_disponible' => 0,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+
+                    $datosUpdate['herramienta_id'] = $nuevoId;
+                    $datosUpdate['numero_serie_asignado'] = $numeroSerie;
+                } else {
+                    $datosUpdate['herramienta_id'] = $unidadHerr->id;
+                    $datosUpdate['numero_serie_asignado'] = $unidadHerr->numero_serie;
+
+                    DB::table('herramientas')->where('id', $unidadHerr->id)->update([
+                        'estado_inventario' => 'en_uso',
+                        'stock_disponible' => max(0, $unidadHerr->stock_disponible - 1),
+                        'updated_at' => now()
+                    ]);
+                }
+
+                DB::table('prestamos_herramientas')->where('id', $id)->update($datosUpdate);
             });
             return back()->with('success', 'Herramienta ENVIADA al Técnico. Stock actualizado en Almacén.');
         } catch (\RuntimeException $e) {
@@ -614,7 +770,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
             if ($prestamo) {
                 DB::table('inventario')->where('id', $prestamo->item_id)->increment('stock_actual', $prestamo->cantidad);
                 DB::table('prestamos_herramientas')->where('id', $id)->update([
-                    'estado' => 'DEVUELTO_FINALIZADO',
+                'estado' => 'DEVUELTO_FINALIZADO',
+                'estado_devolucion' => request('estado_devolucion', 'bien'),
+                'observaciones_devolucion' => request('observaciones_devolucion'),
                     'updated_at' => now()
                 ]);
             }
@@ -1111,9 +1269,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }
         $prestamo = DB::table('prestamos_herramientas')->where('id', $id)->where('tecnico_id', Auth::id())->first();
         if ($prestamo && $prestamo->estado === 'EN_USO') {
+            $estadoDev = request('estado_devolucion', 'bien');
+            $mapaNivel = ['bien' => 'lleno', 'medio' => 'medio', 'vacio' => 'vacio'];
+            $nuevoNivel = $mapaNivel[$estadoDev] ?? 'lleno';
+
             DB::table('inventario')->where('id', $prestamo->item_id)->increment('stock_actual', $prestamo->cantidad);
+
+            if (!empty($prestamo->herramienta_id)) {
+                DB::table('herramientas')->where('id', $prestamo->herramienta_id)->update([
+                    'estado_inventario' => $estadoDev === 'vacio' ? 'agotado' : 'disponible',
+                    'nivel_actual' => $nuevoNivel,
+                    'stock_disponible' => $estadoDev === 'vacio' ? 0 : 1,
+                    'updated_at' => now()
+                ]);
+            }
+
             DB::table('prestamos_herramientas')->where('id', $id)->update([
                 'estado' => 'DEVUELTO_FINALIZADO',
+                'estado_devolucion' => $estadoDev,
+                'observaciones_devolucion' => request('observaciones_devolucion'),
                 'updated_at' => now()
             ]);
             return back()->with('success', 'Herramientas DEVUELTAS al Almacén correctamente.');
@@ -1323,7 +1497,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 'cliente_user.name as cliente_nombre'
             )
             ->orderBy('orden_servicios.id', 'desc')
-            ->get();
+            ->paginate(10)->withQueryString();
 
         return view('cotizaciones.index', compact('cotizaciones'));
     })->name('cotizaciones.index');
@@ -1600,3 +1774,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// Módulo de Herramientas y Consumibles (Trazabilidad, Devoluciones y Bajas)
+Route::middleware(['auth'])->group(function () {
+    // Vista del Técnico
+    Route::get('/herramientas', [\App\Http\Controllers\HerramientaController::class, 'indexTecnico'])->name('herramientas.index');
+    Route::post('/herramientas/solicitar', [\App\Http\Controllers\HerramientaController::class, 'solicitar'])->name('herramientas.solicitar');
+    Route::post('/herramientas/devolver/{prestamo}', [\App\Http\Controllers\HerramientaController::class, 'devolver'])->name('herramientas.devolver');
+
+    // Vista de Almacén / Admin
+    Route::get('/almacen/herramientas', [\App\Http\Controllers\HerramientaController::class, 'historialAlmacen'])->name('almacen.herramientas');
+    Route::post('/almacen/herramientas/{herramienta}/baja', [\App\Http\Controllers\HerramientaController::class, 'darDeBaja'])->name('almacen.herramientas.baja');
+});

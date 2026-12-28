@@ -56,3 +56,19 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Endpoint JSON
+
+- **Búsqueda de clientes en recepción:** GET /recepcion/buscar-cliente
+  - **Acceso:** Requiere sesión iniciada con rol de recepción/admin.
+  - **Uso:** Devuelve resultados en formato JSON para autocompletar datos del cliente al registrar órdenes de servicio.
+
+## Credenciales y Cuentas Demo
+
+Todas las cuentas de prueba definidas en database/seeders/DatabaseSeeder.php comparten la contraseña: password123
+
+- **Administrador:** dmin@soportec.com (Aprobaciones y control total)
+- **Recepción:** ecepcion@soportec.com (Recepción de equipos y atención)
+- **Técnico:** 	ecnico@soportec.com (Diagnóstico y reparación)
+- **Almacén:** lmacen@soportec.com (Gestión de refacciones y herramientas)
+- **Cliente:** cliente@soportec.com (Consulta de estados y cotizaciones)

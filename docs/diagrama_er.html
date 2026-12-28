@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagrama Entidad-Relación Completo (3FN) — SoporTec</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #334155; }
+        button { background: #588157; color: white; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 8px; }
+        button:hover { background: #3a5a40; }
+        #canvas { background: #ffffff; padding: 24px; border-radius: 10px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div>
+            <strong>Diagrama Relacional Completo (3FN) — SoporTec / TecnoFix Solutions</strong>
+            <div style="font-size: 12px; color: #94a3b8;">MySQL 8.4 · 17 Entidades Activas · Todas las PK, FK y UK</div>
+        </div>
+        <div>
+            <button onclick="downloadSVG()">Descargar SVG</button>
+            <button onclick="downloadPNG()">Descargar PNG (Alta Calidad)</button>
+        </div>
+    </div>
+
+    <div id="canvas">
+        <pre class="mermaid">
+erDiagram
+    ROLES ||--o{ USERS : "role_id"
+    USERS ||--o| CLIENTES : "user_id"
+    CLIENTES ||--o{ EQUIPOS : "cliente_id"
+    EQUIPOS ||--o{ ORDEN_SERVICIOS : "equipo_id"
+    USERS ||--o{ ORDEN_SERVICIOS : "recepcion_id / tecnico_id"
+
+    ORDEN_SERVICIOS ||--o{ EVIDENCIA_INGRESOS : "orden_servicio_id"
+    ORDEN_SERVICIOS ||--o{ DIAGNOSTICOS : "orden_servicio_id"
+    USERS ||--o{ DIAGNOSTICOS : "tecnico_id"
+
+    ORDEN_SERVICIOS ||--o{ COTIZACIONS : "orden_servicio_id"
+    COTIZACIONS ||--o{ DETALLE_COTIZACIONS : "cotizacion_id"
+    REFACCIONS ||--o{ DETALLE_COTIZACIONS : "refaccion_id"
+
+    ORDEN_SERVICIOS ||--o{ PRESTAMO_HERRAMIENTAS : "orden_servicio_id"
+    HERRAMIENTAS ||--o{ PRESTAMO_HERRAMIENTAS : "herramienta_id"
+    USERS ||--o{ PRESTAMO_HERRAMIENTAS : "tecnico_id"
+
+    ORDEN_SERVICIOS ||--o{ APROBACION_ADMINS : "orden_servicio_id"
+    USERS ||--o{ APROBACION_ADMINS : "admin_id"
+
+    ORDEN_SERVICIOS ||--o{ HISTORIAL_ESTADOS : "orden_servicio_id"
+    USERS ||--o{ HISTORIAL_ESTADOS : "usuario_id"
+
+    ORDEN_SERVICIOS ||--o| TICKET_PAGOS : "orden_servicio_id"
+    ORDEN_SERVICIOS ||--o{ GARANTIAS : "orden_id"
+    CLIENTES ||--o{ GARANTIAS : "cliente_id"
+    EQUIPOS ||--o{ GARANTIAS : "equipo_id"
+
+    ROLES {
+        bigint id PK
+        string nombre UK
+        string descripcion
+        timestamp created_at
+    }
+    USERS {
+        bigint id PK
+        bigint role_id FK
+        string name
+        string email UK
+        string telefono
+        boolean activo
+        string password
+    }
+    CLIENTES {
+        bigint id PK
+        bigint user_id FK
+        int equipos_reparados_count
+        boolean aplica_descuento
+    }
+    EQUIPOS {
+        bigint id PK
+        bigint cliente_id FK
+        string tipo_equipo
+        string marca
+        string modelo
+        string numero_serie UK
+    }
+    ORDEN_SERVICIOS {
+        bigint id PK
+        string codigo_servicio UK
+        bigint equipo_id FK
+        bigint recepcion_id FK
+        bigint tecnico_id FK
+        enum tipo_servicio
+        string prioridad
+        text falla_reportada
+        text diagnostico
+        enum estado
+        decimal costo_mano_obra
+        decimal costo_refacciones
+        decimal descuento_porcentaje
+        decimal descuento_monto
+        decimal costo_total
+        decimal anticipo
+        boolean requiere_aprobacion_admin
+    }
+    EVIDENCIA_INGRESOS {
+        bigint id PK
+        bigint orden_servicio_id FK
+        string ruta_imagen
+        text descripcion_estado
+    }
+    DIAGNOSTICOS {
+        bigint id PK
+        bigint orden_servicio_id FK
+        bigint tecnico_id FK
+        text hallazgos
+        text solucion_propuesta
+        decimal costo_diagnostico
+    }
+    COTIZACIONS {
+        bigint id PK
+        bigint orden_servicio_id FK
+        int version
+        decimal costo_mano_obra
+        decimal subtotal
+        enum estado
+    }
+    REFACCIONS {
+        bigint id PK
+        string nombre
+        string marca
+        string modelo
+        decimal precio_unitario
+        int stock_disponible
+    }
+    DETALLE_COTIZACIONS {
+        bigint id PK
+        bigint cotizacion_id FK
+        bigint refaccion_id FK
+        int cantidad
+        decimal precio_unitario
+        decimal subtotal
+    }
+    INVENTARIO {
+        bigint id PK
+        string nombre
+        enum tipo
+        int stock_actual
+        int stock_minimo
+        decimal precio_unitario
+    }
+    HERRAMIENTAS {
+        bigint id PK
+        string nombre
+        string marca
+        string modelo
+        string numero_serie
+        int stock_total
+        int stock_disponible
+    }
+    PRESTAMO_HERRAMIENTAS {
+        bigint id PK
+        bigint orden_servicio_id FK
+        bigint herramienta_id FK
+        bigint tecnico_id FK
+        int cantidad_prestada
+        enum estado_prestamo
+        timestamp fecha_prestamo
+        timestamp fecha_devolucion
+    }
+    APROBACION_ADMINS {
+        bigint id PK
+        bigint admin_id FK
+        bigint orden_servicio_id FK
+        string tipo_solicitud
+        enum estado
+        text motivo
+    }
+    HISTORIAL_ESTADOS {
+        bigint id PK
+        bigint orden_servicio_id FK
+        string modulo
+        string estado
+        text comentarios
+        bigint usuario_id FK
+    }
+    TICKET_PAGOS {
+        bigint id PK
+        bigint orden_servicio_id FK
+        decimal subtotal
+        decimal porcentaje_descuento
+        decimal monto_descuento
+        decimal total_pagar
+        enum metodo_pago
+        timestamp fecha_pago
+    }
+    GARANTIAS {
+        bigint id PK
+        string folio UK
+        bigint orden_id FK
+        bigint cliente_id FK
+        bigint equipo_id FK
+        int dias_garantia
+        date fecha_inicio
+        date fecha_fin
+        string estado
+        text motivo_reclamo
+        text resolucion
+    }
+        </pre>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        function downloadSVG() {
+            const svg = document.querySelector('#canvas svg');
+            const source = new XMLSerializer().serializeToString(svg);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
+            a.download = 'diagrama_relacional_soportec.svg';
+            a.click();
+        }
+        function downloadPNG() {
+            const svg = document.querySelector('#canvas svg');
+            const bbox = svg.getBBox();
+            const scale = 2;
+            const canvas = document.createElement('canvas');
+            canvas.width = (svg.viewBox.baseVal.width || bbox.width + 40) * scale;
+            canvas.height = (svg.viewBox.baseVal.height || bbox.height + 40) * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const svgStr = new XMLSerializer().serializeToString(svg);
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const a = document.createElement('a');
+                a.download = 'diagrama_relacional_soportec.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            };
+            img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
+        }
+    </script>
+</body>
+</html>

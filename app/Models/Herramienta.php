@@ -14,8 +14,14 @@ class Herramienta extends Model
         'marca',
         'modelo',
         'numero_serie',
+        'tipo',
+        'estado_inventario',
+        'nivel_actual',
         'stock_total',
         'stock_disponible',
+        'motivo_baja',
+        'baja_por_id',
+        'fecha_baja',
     ];
 
     protected function casts(): array
@@ -23,6 +29,7 @@ class Herramienta extends Model
         return [
             'stock_total' => 'integer',
             'stock_disponible' => 'integer',
+            'fecha_baja' => 'datetime',
         ];
     }
 
@@ -31,14 +38,25 @@ class Herramienta extends Model
         return $this->hasMany(PrestamoHerramienta::class, 'herramienta_id');
     }
 
-    public function scopeDisponibles($query)
+    public function dadaDeBajaPor()
     {
-        return $query->where('stock_disponible', '>', 0);
+        return $this->belongsTo(User::class, 'baja_por_id');
     }
 
-    public function prestar(int $cantidad): bool
+    public function scopeDisponibles($query)
     {
-        if ($this->stock_disponible < $cantidad) {
+        return $query->where('estado_inventario', 'disponible')
+                     ->where('stock_disponible', '>', 0);
+    }
+
+    public function scopeDadasDeBaja($query)
+    {
+        return $query->where('estado_inventario', 'baja');
+    }
+
+    public function prestar(int $cantidad = 1): bool
+    {
+        if ($this->estado_inventario !== 'disponible' || $this->stock_disponible < $cantidad) {
             return false;
         }
 
@@ -46,7 +64,7 @@ class Herramienta extends Model
         return true;
     }
 
-    public function devolver(int $cantidad): void
+    public function devolver(int $cantidad = 1): void
     {
         $this->increment('stock_disponible', $cantidad);
     }

@@ -37,7 +37,7 @@
     <!-- 1. ALMACÉN DE REFACCIONES -->
     <div class="noir-card bg-[#111318] border border-[#2d3038] p-6 space-y-4 rounded">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#2d3038]">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-col gap-1.5 min-w-[160px]">
                 <svg class="w-5 h-5 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg>
                 <h3 class="text-sm font-bold text-white uppercase tracking-wider">ALMACÉN DE REFACCIONES</h3>
             </div>
@@ -120,7 +120,7 @@
     <!-- 2. ALMACÉN DE HERRAMIENTAS -->
     <div class="noir-card bg-[#111318] border border-[#2d3038] p-6 space-y-4 rounded">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#2d3038]">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-col gap-1.5 min-w-[160px]">
                 <svg class="w-5 h-5 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.4-2.4c.4-.4.4-1 0-1.3z"/></svg>
                 <h3 class="text-sm font-bold text-white uppercase tracking-wider">ALMACÉN DE HERRAMIENTAS DE TALLER</h3>
             </div>
@@ -260,7 +260,7 @@
 <div id="modal-nuevo-item" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="noir-card bg-[#111318] border border-[#2d3038] p-6 max-w-md w-full space-y-4 font-mono text-sm rounded text-white shadow-2xl">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#2d3038]">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-col gap-1.5 min-w-[160px]">
                 <svg class="w-5 h-5 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
                 <h3 class="text-sm font-bold uppercase tracking-wider">REGISTRAR EN CATÁLOGOS DE ALMACÉN</h3>
             </div>
@@ -324,7 +324,7 @@
 <div id="modal-editar-item" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="noir-card bg-[#111318] border border-[#2d3038] p-6 max-w-md w-full space-y-4 font-mono text-sm rounded text-white shadow-2xl">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#2d3038]">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-col gap-1.5 min-w-[160px]">
                 <svg class="w-5 h-5 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                 <h3 id="titulo_modal_editar" class="text-sm font-bold uppercase tracking-wider">EDITAR ÍTEM DE ALMACÉN</h3>
             </div>
@@ -419,4 +419,206 @@ function abrirModalEditar(btn) {
     document.getElementById('modal-editar-item').classList.remove('hidden');
 }
 </script>
+
+<!-- HERRAMIENTAS VACÍAS / DAÑADAS PENDIENTES DE BAJA -->
+<div class="mt-8 bg-[#111318] border border-amber-500/40 rounded p-6 shadow-xl">
+    <div class="flex items-center justify-between border-b border-[#2d3038] pb-3 mb-4">
+        <h3 class="text-amber-400 font-bold text-sm uppercase tracking-wider">
+            HERRAMIENTAS VACÍAS / DAÑADAS PENDIENTES DE BAJA
+        </h3>
+        <span class="text-xs font-mono text-[#8a8e9b]">
+            PENDIENTES: {{ isset($herramientasVacias) ? $herramientasVacias->count() : 0 }}
+        </span>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-[#2d3038] text-[#8a8e9b] text-xs uppercase font-mono">
+                    <th class="py-2 px-3">Herramienta</th>
+                    <th class="py-2 px-3">Núm. Serie</th>
+                    <th class="py-2 px-3">Reportada Por</th>
+                    <th class="py-2 px-3">Observaciones</th>
+                    <th class="py-2 px-3">Acción / Baja</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2d3038] text-sm">
+                @forelse($herramientasVacias ?? [] as $hv)
+                    <tr class="hover:bg-[#181a20] transition-colors">
+                        <td class="py-3 px-3 text-white font-bold">
+                            {{ $hv->nombre }}
+                            <span class="block text-xs text-[#8a8e9b] font-normal">
+                                {{ $hv->marca }} {{ $hv->modelo }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3">
+                            <span class="px-2 py-0.5 text-xs font-bold font-mono bg-amber-500/15 text-amber-400 border border-amber-500/40 rounded whitespace-nowrap">
+                                {{ $hv->numero_serie }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-white font-semibold">
+                            {{ $hv->tecnico_reporte }}
+                            <span class="block text-[10px] text-[#8a8e9b] font-mono">
+                                {{ $hv->fecha_reporte }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-[#d1d5db] text-xs">
+                            {{ $hv->observaciones_reporte }}
+                        </td>
+                        <td class="py-3 px-3">
+                            <form action="{{ route('almacen.herramientas.baja', $hv->id) }}" method="POST" class="flex flex-col gap-1.5 min-w-[160px]">
+                                @csrf
+                                <input type="text" name="motivo_baja" required maxlength="255"
+                                       placeholder="Motivo de la baja..."
+                                       class="w-full bg-[#0d0f12] border border-[#2d3038] rounded px-2 py-1 text-white text-xs focus:border-rose-500 outline-none">
+                                <button type="submit"
+                                        class="px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold uppercase rounded whitespace-nowrap transition-colors">
+                                    DAR DE BAJA
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="py-6 text-center text-[#8a8e9b] text-xs uppercase">
+                            No hay herramientas vacías o dañadas pendientes de baja.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- HISTORIAL DE HERRAMIENTAS DADAS DE BAJA -->
+<div class="mt-8 bg-[#111318] border border-[#2d3038] rounded p-6 shadow-xl">
+    <div class="flex items-center justify-between border-b border-[#2d3038] pb-3 mb-4">
+        <h3 class="text-white font-bold text-sm uppercase tracking-wider">
+            HISTORIAL DE HERRAMIENTAS DADAS DE BAJA
+        </h3>
+        <span class="text-xs font-mono text-[#8a8e9b]">
+            TOTAL: {{ isset($historialBajas) ? $historialBajas->count() : 0 }} REGISTROS
+        </span>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-[#2d3038] text-[#8a8e9b] text-xs uppercase font-mono">
+                    <th class="py-2 px-3">Herramienta</th>
+                    <th class="py-2 px-3">Núm. Serie</th>
+                    <th class="py-2 px-3">Motivo de Baja</th>
+                    <th class="py-2 px-3">Autorizada Por</th>
+                    <th class="py-2 px-3">Fecha de Baja</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2d3038] text-sm">
+                @forelse($historialBajas ?? [] as $baja)
+                    <tr class="hover:bg-[#181a20] transition-colors">
+                        <td class="py-3 px-3 text-white font-bold">
+                            {{ $baja->nombre }}
+                            <span class="block text-xs text-[#8a8e9b] font-normal">
+                                {{ $baja->marca }} {{ $baja->modelo }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3">
+                            <span class="px-2 py-0.5 text-xs font-bold font-mono bg-rose-500/15 text-rose-400 border border-rose-500/40 rounded">
+                                {{ $baja->numero_serie }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-[#d1d5db]">
+                            {{ $baja->motivo_baja ?? 'Sin motivo registrado' }}
+                        </td>
+                        <td class="py-3 px-3 text-[#8a8e9b]">
+                            {{ $baja->baja_por_nombre ?? 'Sistema' }}
+                        </td>
+                        <td class="py-3 px-3 text-[#8a8e9b] font-mono text-xs">
+                            {{ $baja->fecha_baja ?? '-' }}
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="py-6 text-center text-[#8a8e9b] text-xs uppercase">
+                            No hay herramientas dadas de baja registradas.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- HISTORIAL DE DEVOLUCIONES DE HERRAMIENTAS -->
+<div class="mt-8 bg-[#111318] border border-[#2d3038] rounded p-6 shadow-xl">
+    <div class="flex items-center justify-between border-b border-[#2d3038] pb-3 mb-4">
+        <h3 class="text-white font-bold text-sm uppercase tracking-wider">
+            HISTORIAL DE DEVOLUCIONES (TÉCNICOS)
+        </h3>
+        <span class="text-xs font-mono text-[#8a8e9b]">
+            ÚLTIMOS {{ isset($historialDevoluciones) ? $historialDevoluciones->count() : 0 }} REGISTROS
+        </span>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-[#2d3038] text-[#8a8e9b] text-xs uppercase font-mono">
+                    <th class="py-2 px-3">Herramienta</th>
+                    <th class="py-2 px-3">Núm. Serie</th>
+                    <th class="py-2 px-3">Técnico</th>
+                    <th class="py-2 px-3">Estado Reportado</th>
+                    <th class="py-2 px-3">Observaciones</th>
+                    <th class="py-2 px-3">Fecha Devolución</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2d3038] text-sm">
+                @forelse($historialDevoluciones ?? [] as $dev)
+                    @php
+                        $est = strtolower($dev->estado_devolucion ?? 'sin_reportar');
+                        $badgeClase = match($est) {
+                            'bien' => 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40',
+                            'medio' => 'bg-amber-500/15 text-amber-400 border-amber-500/40',
+                            'vacio', 'agotado', 'dañado' => 'bg-rose-500/15 text-rose-400 border-rose-500/40',
+                            default => 'bg-slate-500/15 text-slate-400 border-slate-500/40',
+                        };
+                    @endphp
+                    <tr class="hover:bg-[#181a20] transition-colors">
+                        <td class="py-3 px-3 text-white font-bold">
+                            {{ $dev->herramienta_nombre }}
+                        </td>
+                        <td class="py-3 px-3">
+                            @if(!empty($dev->numero_serie_asignado))
+                                <span class="px-2 py-0.5 text-xs font-bold font-mono bg-[#181a20] text-[#a3b18a] border border-[#588157]/40 rounded whitespace-nowrap">
+                                    {{ $dev->numero_serie_asignado }}
+                                </span>
+                            @else
+                                <span class="text-xs text-[#8a8e9b] font-mono">N/A</span>
+                            @endif
+                        </td>
+                        <td class="py-3 px-3 text-white">
+                            {{ $dev->tecnico_nombre }}
+                        </td>
+                        <td class="py-3 px-3">
+                            <span class="px-2 py-0.5 text-xs font-bold uppercase border rounded whitespace-nowrap {{ $badgeClase }}">
+                                {{ strtoupper(str_replace('_', ' ', $est)) }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-[#d1d5db] text-xs">
+                            {{ $dev->observaciones_devolucion ?: 'Sin observaciones' }}
+                        </td>
+                        <td class="py-3 px-3 text-[#8a8e9b] font-mono text-xs whitespace-nowrap">
+                            {{ $dev->updated_at }}
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="py-6 text-center text-[#8a8e9b] text-xs uppercase">
+                            Aún no hay devoluciones registradas.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 @endsection

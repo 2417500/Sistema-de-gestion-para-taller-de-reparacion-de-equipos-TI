@@ -40,21 +40,56 @@
             </button>
         </div>
 
-        <form action="{{ route('banco.herramientas.solicitar') }}" method="POST" class="space-y-4">
+        <form action="{{ route('banco.herramientas.solicitar') }}" method="POST" id="form_peticion_herramientas" class="space-y-4">
             @csrf
-            
+
             <div id="contenedor_herramientas" class="space-y-3">
-                <div class="fila-herramienta grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                    <div class="sm:col-span-8">
-                        <label class="block text-[#8a8e9b] mb-1 font-bold uppercase text-sm">SELECCIONAR HERRAMIENTA:</label>
-                        <select name="items_id[]" required class="select_herramienta w-full bg-[#0d0f12] border border-[#2d3038] rounded p-2.5 text-white focus:border-[#ffb800]">
-                            <option value="">-- Seleccione del Catálogo --</option>
+                <div class="fila-herramienta grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+                    <div class="sm:col-span-8 relative">
+                        <label class="block text-[#8a8e9b] mb-1 font-bold uppercase text-sm">BUSCAR Y SELECCIONAR HERRAMIENTA:</label>
+
+                        <!-- ID oculto que se envía al servidor -->
+                        <input type="hidden" name="items_id[]" class="input_item_id" required>
+
+                        <!-- Caja de búsqueda -->
+                        <div class="flex gap-2">
+                            <input type="text"
+                                   autocomplete="off"
+                                   placeholder="Escribe nombre, marca o modelo..."
+                                   class="input_busqueda_h w-full bg-[#0d0f12] border border-[#2d3038] rounded p-2.5 text-white focus:border-[#ffb800] outline-none">
+                            <button type="button"
+                                    onclick="limpiarSeleccion(this)"
+                                    class="btn_limpiar_h hidden px-3 bg-[#1a1c23] text-[#ffb800] border border-[#2d3038] hover:border-[#ffb800] rounded text-xs font-bold uppercase whitespace-nowrap">
+                                CAMBIAR
+                            </button>
+                        </div>
+
+                        <!-- Etiqueta de herramienta seleccionada -->
+                        <div class="seleccion_actual hidden mt-1.5 text-xs text-emerald-400 font-bold"></div>
+
+                        <!-- Lista de coincidencias con botón SELECCIONAR -->
+                        <div class="resultados_busqueda hidden absolute z-30 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-[#0d0f12] border border-[#ffb800]/50 rounded shadow-xl divide-y divide-[#2d3038]">
                             @foreach($catHerramientas as $h)
-                                <option value="{{ $h->id }}">
-                                    {{ $h->nombre }} (Stock Disp: {{ $h->stock_actual }})
-                                </option>
+                                <div class="opcion_h p-2.5 flex items-center justify-between gap-2 hover:bg-[#16181f] transition-colors"
+                                     data-id="{{ $h->id }}"
+                                     data-nombre="{{ $h->nombre }}"
+                                     data-stock="{{ $h->stock_actual }}"
+                                     data-search="{{ strtolower($h->nombre) }}">
+                                    <div class="min-w-0">
+                                        <div class="text-white font-bold text-xs truncate">{{ $h->nombre }}</div>
+                                        <div class="text-[#8a8e9b] text-[11px]">Stock Disp: <span class="text-emerald-400 font-bold">{{ $h->stock_actual }}</span></div>
+                                    </div>
+                                    <button type="button"
+                                            onclick="seleccionarHerramienta(this)"
+                                            class="px-3 py-1 bg-[#ffb800] text-[#0d0f12] hover:bg-white font-bold text-[11px] uppercase rounded whitespace-nowrap transition-colors">
+                                        SELECCIONAR
+                                    </button>
+                                </div>
                             @endforeach
-                        </select>
+                            <div class="sin_coincidencias hidden p-3 text-center text-[#8a8e9b] text-xs uppercase">
+                                Sin coincidencias en el catálogo.
+                            </div>
+                        </div>
                     </div>
 
                     <div class="sm:col-span-3">
@@ -62,7 +97,7 @@
                         <input type="number" name="cantidades[]" value="1" min="1" required class="cant_herramienta w-full bg-[#0d0f12] border border-[#2d3038] rounded p-2.5 text-white focus:border-[#ffb800]">
                     </div>
 
-                    <div class="sm:col-span-1 text-right">
+                    <div class="sm:col-span-1 text-right sm:pt-6">
                         <button type="button" onclick="eliminarFilaHerramienta(this)" class="btn_eliminar_h hidden w-full py-2.5 bg-red-500/20 text-red-400 border border-red-500/40 rounded hover:bg-red-500/30 font-bold">
                             ✕
                         </button>
@@ -98,7 +133,12 @@
                 <tbody class="divide-y divide-[#2d3038] text-white">
                     @forelse($misPrestamos as $p)
                         <tr class="hover:bg-[#16181f]/50 transition-colors">
-                            <td class="p-3 text-white font-bold">{{ $p->herramienta_nombre }}</td>
+                            <td class="p-3 text-white font-bold">{{ $p->herramienta_nombre }}
+                                    @if(!empty($p->numero_serie_asignado))
+                                        <span class="ml-2 inline-block px-2 py-0.5 text-[10px] font-bold bg-[#ffb800]/15 text-[#ffb800] border border-[#ffb800]/40 rounded">
+                                            {{ $p->numero_serie_asignado }}
+                                        </span>
+                                    @endif</td>
                             <td class="p-3 text-[#ffb800] font-bold">{{ $p->cantidad }} pza(s)</td>
                             <td class="p-3">
                                 @if($p->estado === 'PENDIENTE_ADMIN')
@@ -128,12 +168,11 @@
 
                                 <!-- BOTÓN 2: REGRESAR HERRAMIENTAS -->
                                 @if($p->estado === 'EN_USO')
-                                    <form action="{{ route('banco.herramientas.devolver', $p->id) }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1 text-xs uppercase rounded transition-colors">
-                                            REGRESAR HERRAMIENTAS
-                                        </button>
-                                    </form>
+                                    <button type="button"
+                                            onclick="abrirModalDevolucion('{{ route('banco.herramientas.devolver', $p->id) }}', '{{ addslashes($p->herramienta_nombre) }}')"
+                                            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1 text-xs uppercase rounded transition-colors">
+                                        REGRESAR HERRAMIENTAS
+                                    </button>
                                 @else
                                     <button disabled class="bg-[#1a1c23] text-[#5c606e] font-bold px-3 py-1 text-xs uppercase border border-[#2d3038] rounded cursor-not-allowed">
                                         REGRESAR HERRAMIENTAS
@@ -153,25 +192,211 @@
 </div>
 
 <script>
+const normalizarTexto = (txt) => (txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+function vincularBuscador(fila) {
+    const input = fila.querySelector('.input_busqueda_h');
+    const lista = fila.querySelector('.resultados_busqueda');
+    const opciones = Array.from(fila.querySelectorAll('.opcion_h'));
+    const sinRes = fila.querySelector('.sin_coincidencias');
+
+    const filtrar = () => {
+        const q = normalizarTexto(input.value.trim());
+        let visibles = 0;
+
+        opciones.forEach(op => {
+            const match = q === '' || normalizarTexto(op.dataset.search).includes(q);
+            op.classList.toggle('hidden', !match);
+            if (match) visibles++;
+        });
+
+        sinRes.classList.toggle('hidden', visibles > 0);
+        lista.classList.remove('hidden');
+    };
+
+    input.addEventListener('focus', () => {
+        if (!input.readOnly) filtrar();
+    });
+    input.addEventListener('input', filtrar);
+}
+
+function seleccionarHerramienta(btn) {
+    const opcion = btn.closest('.opcion_h');
+    const fila = btn.closest('.fila-herramienta');
+
+    fila.querySelector('.input_item_id').value = opcion.dataset.id;
+    const input = fila.querySelector('.input_busqueda_h');
+    input.value = opcion.dataset.nombre;
+    input.readOnly = true;
+
+    const tag = fila.querySelector('.seleccion_actual');
+    tag.textContent = `SELECCIONADA: ${opcion.dataset.nombre} (Stock Disp: ${opcion.dataset.stock})`;
+    tag.classList.remove('hidden');
+
+    fila.querySelector('.btn_limpiar_h').classList.remove('hidden');
+    fila.querySelector('.resultados_busqueda').classList.add('hidden');
+}
+
+function limpiarSeleccion(btn) {
+    const fila = btn.closest('.fila-herramienta');
+    fila.querySelector('.input_item_id').value = '';
+    const input = fila.querySelector('.input_busqueda_h');
+    input.value = '';
+    input.readOnly = false;
+    input.focus();
+
+    fila.querySelector('.seleccion_actual').classList.add('hidden');
+    btn.classList.add('hidden');
+}
+
+// Cerrar dropdown si el usuario hace clic fuera
+document.addEventListener('click', (e) => {
+    document.querySelectorAll('.fila-herramienta').forEach(fila => {
+        if (!fila.contains(e.target)) {
+            fila.querySelector('.resultados_busqueda').classList.add('hidden');
+        }
+    });
+});
+
+// Inicializar la primera fila
+document.querySelectorAll('.fila-herramienta').forEach(vincularBuscador);
+
+// Agregar nueva fila
 document.getElementById('btn_add_herramienta').addEventListener('click', function() {
     const contenedor = document.getElementById('contenedor_herramientas');
     const primeraFila = contenedor.querySelector('.fila-herramienta');
     const nuevaFila = primeraFila.cloneNode(true);
-    
-    // Limpiar selección y valor de la nueva fila
-    nuevaFila.querySelector('.select_herramienta').value = "";
+
+    nuevaFila.querySelector('.input_item_id').value = '';
+    const input = nuevaFila.querySelector('.input_busqueda_h');
+    input.value = '';
+    input.readOnly = false;
+
+    nuevaFila.querySelector('.seleccion_actual').classList.add('hidden');
+    nuevaFila.querySelector('.btn_limpiar_h').classList.add('hidden');
+    nuevaFila.querySelector('.resultados_busqueda').classList.add('hidden');
     nuevaFila.querySelector('.cant_herramienta').value = 1;
-    
-    // Mostrar el botón de eliminar fila en las filas dinámicas
-    const btnEliminar = nuevaFila.querySelector('.btn_eliminar_h');
-    btnEliminar.classList.remove('hidden');
-    
+    nuevaFila.querySelector('.btn_eliminar_h').classList.remove('hidden');
+
+    vincularBuscador(nuevaFila);
     contenedor.appendChild(nuevaFila);
 });
 
 function eliminarFilaHerramienta(btn) {
-    const fila = btn.closest('.fila-herramienta');
-    fila.remove();
+    btn.closest('.fila-herramienta').remove();
+}
+
+// Validar antes de enviar que todas las filas tengan una herramienta seleccionada
+document.getElementById('form_peticion_herramientas').addEventListener('submit', function(e) {
+    const ids = Array.from(this.querySelectorAll('.input_item_id'));
+    if (ids.some(el => !el.value)) {
+        e.preventDefault();
+        alert('Por favor busca y presiona el botón SELECCIONAR en cada fila antes de enviar la petición.');
+    }
+});
+</script>
+
+<!-- MODAL DEVOLUCIÓN DE HERRAMIENTA -->
+<div id="modal_devolucion" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 font-mono">
+    <div class="w-full max-w-md bg-[#111318] border border-[#ffb800]/60 rounded p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-[#2d3038] pb-3">
+            <h3 class="text-white font-bold text-sm uppercase">REGISTRAR ESTADO AL DEVOLVER</h3>
+            <button type="button" onclick="cerrarModalDevolucion()" class="text-[#8a8e9b] hover:text-white font-bold">✕</button>
+        </div>
+
+        <p id="modal_dev_nombre" class="text-[#ffb800] text-xs font-bold uppercase"></p>
+
+        <form id="form_modal_devolucion" method="POST" class="space-y-4" onsubmit="return validarDevolucion()">
+            @csrf
+            <input type="hidden" name="estado_devolucion" id="estado_devolucion_input" value="">
+
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-estado="bien" onclick="seleccionarEstadoDev('bien')"
+                        class="btn-estado-dev py-2.5 px-2 text-xs font-bold uppercase rounded border border-[#2d3038] bg-[#0d0f12] text-[#8a8e9b] hover:border-emerald-500 transition cursor-pointer">
+                    BIEN / LLENO
+                </button>
+                <button type="button" data-estado="medio" onclick="seleccionarEstadoDev('medio')"
+                        class="btn-estado-dev py-2.5 px-2 text-xs font-bold uppercase rounded border border-[#2d3038] bg-[#0d0f12] text-[#8a8e9b] hover:border-amber-400 transition cursor-pointer">
+                    MEDIO
+                </button>
+                <button type="button" data-estado="vacio" onclick="seleccionarEstadoDev('vacio')"
+                        class="btn-estado-dev py-2.5 px-2 text-xs font-bold uppercase rounded border border-[#2d3038] bg-[#0d0f12] text-[#8a8e9b] hover:border-rose-500 transition cursor-pointer">
+                    VACÍO / DAÑADA
+                </button>
+            </div>
+
+            <p id="error_estado_dev" class="hidden text-rose-400 text-xs font-bold uppercase">
+                Selecciona una opción antes de confirmar.
+            </p>
+
+            <div>
+                <label class="block text-[#8a8e9b] text-xs font-bold uppercase mb-1">OBSERVACIONES (OPCIONAL):</label>
+                <textarea name="observaciones_devolucion" id="observaciones_dev_input" rows="2" maxlength="500"
+                          placeholder="Ej. Queda poco producto, cable con desgaste..."
+                          class="w-full bg-[#0d0f12] border border-[#2d3038] rounded p-2 text-white text-xs focus:border-[#ffb800] outline-none"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[#2d3038]">
+                <button type="button" onclick="cerrarModalDevolucion()"
+                        class="px-4 py-2 bg-[#1a1c23] text-[#8a8e9b] hover:text-white border border-[#2d3038] rounded text-xs font-bold uppercase">
+                    CANCELAR
+                </button>
+                <button type="submit"
+                        class="px-4 py-2 bg-[#ffb800] text-[#0d0f12] hover:bg-white rounded text-xs font-bold uppercase transition-colors">
+                    CONFIRMAR DEVOLUCIÓN
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function seleccionarEstadoDev(valor) {
+    document.getElementById('estado_devolucion_input').value = valor;
+    document.getElementById('error_estado_dev').classList.add('hidden');
+
+    const estilosActivos = {
+        bien:  ['bg-emerald-600', 'text-white', 'border-emerald-500'],
+        medio: ['bg-amber-500', 'text-[#0d0f12]', 'border-amber-400'],
+        vacio: ['bg-rose-600', 'text-white', 'border-rose-500']
+    };
+
+    document.querySelectorAll('.btn-estado-dev').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'bg-amber-500', 'bg-rose-600', 'text-white', 'text-[#0d0f12]', 'border-emerald-500', 'border-amber-400', 'border-rose-500');
+        btn.classList.add('bg-[#0d0f12]', 'text-[#8a8e9b]', 'border-[#2d3038]');
+
+        if (btn.dataset.estado === valor) {
+            btn.classList.remove('bg-[#0d0f12]', 'text-[#8a8e9b]', 'border-[#2d3038]');
+            btn.classList.add(...estilosActivos[valor]);
+        }
+    });
+}
+
+function abrirModalDevolucion(url, nombre) {
+    document.getElementById('form_modal_devolucion').action = url;
+    document.getElementById('modal_dev_nombre').textContent = 'HERRAMIENTA: ' + nombre;
+    document.getElementById('estado_devolucion_input').value = '';
+    document.getElementById('observaciones_dev_input').value = '';
+    document.getElementById('error_estado_dev').classList.add('hidden');
+
+    document.querySelectorAll('.btn-estado-dev').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'bg-amber-500', 'bg-rose-600', 'text-white', 'text-[#0d0f12]', 'border-emerald-500', 'border-amber-400', 'border-rose-500');
+        btn.classList.add('bg-[#0d0f12]', 'text-[#8a8e9b]', 'border-[#2d3038]');
+    });
+
+    document.getElementById('modal_devolucion').classList.remove('hidden');
+}
+
+function cerrarModalDevolucion() {
+    document.getElementById('modal_devolucion').classList.add('hidden');
+}
+
+function validarDevolucion() {
+    if (!document.getElementById('estado_devolucion_input').value) {
+        document.getElementById('error_estado_dev').classList.remove('hidden');
+        return false;
+    }
+    return true;
 }
 </script>
 @endsection

@@ -197,6 +197,9 @@
                     </tr>
                 </tbody>
             </table>
+    <div class="mt-4">
+        {{ $ordenes->links() }}
+    </div>
         </div>
     </div>
 </div>

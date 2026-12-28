@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -104,10 +104,10 @@
         }
     </style>
 </head>
-<body class="min-h-screen pl-16 flex flex-col justify-between selection:bg-[#588157] selection:text-white">
+<body class="min-h-screen lg:pl-16 flex flex-col justify-between selection:bg-[#588157] selection:text-white overflow-x-hidden">
 
     <!-- NAVBAR VERTICAL INTERACTIVO (FIJO A LA IZQUIERDA - INTACTO) -->
-    <aside class="group dynamic-sidebar fixed left-0 top-0 h-full w-16 hover:w-64 border-r transition-all duration-300 ease-in-out z-50 flex flex-col justify-between p-3 overflow-hidden shadow-2xl">
+    <aside class="hidden lg:flex group dynamic-sidebar fixed left-0 top-0 h-full w-16 hover:w-64 border-r transition-all duration-300 ease-in-out z-50 flex-col justify-between p-3 overflow-hidden shadow-2xl">
         
         <div class="space-y-6">
             <!-- LOGO/MARCA -->
@@ -204,10 +204,10 @@
 
     <!-- BANNER SUPERIOR TIPO PORTAL COMERCIAL (ESTILO WALMART EN VERDE SOPORTEC) -->
     <header class="w-full bg-[#344e41] border-b border-[#588157] text-[#dad7cd] shadow-lg sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 md:px-10 py-2.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 py-2.5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3">
             
             <!-- 1. Logo + Píldora de Modalidad/Taller (estilo "¿Cómo quieres tus artículos?") -->
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="w-full lg:w-auto flex items-center justify-between lg:justify-start gap-2 sm:gap-3">
                 <a href="#" class="flex items-center gap-2 group">
                     <div class="w-9 h-9 rounded-full bg-[#588157] text-white font-titulos font-bold flex items-center justify-center text-base shadow border border-[#a3b18a]/50">
                         SF
@@ -219,7 +219,7 @@
                 </a>
 
                 <!-- Píldora verde redondeada estilo Walmart -->
-                <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Federal+los+Reyes+-+Texcoco+14.200+San+Miguel+Coatlinchan%2C+56250+Texcoco+de+Mora%2C+Mex." target="_blank" rel="noopener noreferrer" title="Ver ubicación en Google Maps" class="flex items-center gap-2.5 bg-[#588157] hover:bg-[#3a5a40] text-white px-3.5 py-1.5 rounded-full transition-colors border border-[#a3b18a]/40 shadow-sm">
+                <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Federal+los+Reyes+-+Texcoco+14.200+San+Miguel+Coatlinchan%2C+56250+Texcoco+de+Mora%2C+Mex." target="_blank" rel="noopener noreferrer" title="Ver ubicación en Google Maps" class="flex-1 lg:flex-initial min-w-0 flex items-center gap-2 bg-[#588157] hover:bg-[#3a5a40] text-white px-3 py-1.5 rounded-full transition-colors border border-[#a3b18a]/40 shadow-sm">
                     <div class="w-7 h-7 rounded-full bg-[#344e41] flex items-center justify-center text-[#a3b18a] shrink-0">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                     </div>
@@ -228,7 +228,7 @@
                             <span>¿Cómo entregamos tu equipo?</span>
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
                         </div>
-                        <div class="text-[11px] text-[#dad7cd] truncate max-w-[190px] sm:max-w-[230px]">
+                        <div class="text-[11px] text-[#dad7cd] truncate max-w-[165px] sm:max-w-[200px] xl:max-w-[230px]">
                             Carr. Fed. Los Reyes - Texcoco Km 14.2 • Coatlinchán
                         </div>
                     </div>
@@ -236,8 +236,8 @@
             </div>
 
             <!-- 2. Barra Central Limpia y Espaciada -->
-            <nav class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 flex justify-center">
-                <div class="flex items-center justify-center gap-5 sm:gap-8 bg-[#1d2e26]/90 rounded-full px-6 py-2 border border-[#588157] shadow-inner">
+            <nav class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 flex flex-wrap justify-center">
+                <div class="w-full sm:w-auto flex items-center justify-center gap-3 sm:gap-5 xl:gap-8 bg-[#1d2e26]/90 rounded-full px-3 sm:px-5 xl:px-6 py-2 border border-[#588157] shadow-inner">
                     <a href="#especialidades" class="text-xs font-subtitulos font-bold uppercase tracking-wider text-white hover:text-[#a3b18a] transition-colors whitespace-nowrap">Servicios</a>
                     <a href="#taller" class="text-xs font-subtitulos font-bold uppercase tracking-wider text-white hover:text-[#a3b18a] transition-colors whitespace-nowrap">Etapas</a>
                     <a href="#info-taller" class="text-xs font-subtitulos font-bold uppercase tracking-wider text-white hover:text-[#a3b18a] transition-colors whitespace-nowrap">Horarios y Garantías</a>
@@ -245,12 +245,25 @@
             </nav>
 
             <!-- 3. Accesos Rápidos a la Derecha -->
-            <div class="order-2 lg:order-3 flex items-center gap-3 sm:gap-5 shrink-0">
+            <div class="order-2 lg:order-3 w-full lg:w-auto flex items-center justify-between lg:justify-end gap-3 sm:gap-4 pt-1 lg:pt-0 px-1 lg:px-0">
+                <!-- Botón Modo Claro / Oscuro (SVG) -->
+                <button type="button" onclick="toggleTheme()" class="order-2 lg:order-1 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1d2e26]/90 hover:bg-[#588157] border border-[#588157] text-[#dad7cd] hover:text-white text-xs font-bold transition-colors cursor-pointer shrink-0" aria-label="Cambiar tema claro u oscuro">
+                    <!-- Icono Sol (visible en modo oscuro para cambiar a claro) -->
+                    <svg id="theme-icon-sun" class="w-4 h-4 text-[#a3b18a] fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Icono Luna (visible en modo claro para cambiar a oscuro) -->
+                    <svg id="theme-icon-moon" class="w-4 h-4 text-[#a3b18a] fill-none stroke-current hidden" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="theme-label" class="whitespace-nowrap">Claro</span>
+                </button>
 
 
                 <!-- Iniciar Sesión / Cuenta -->
                 @auth
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2 hover:bg-[#588157]/30 px-2.5 py-1.5 rounded-full transition-colors">
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2 hover:bg-[#588157]/30 px-2.5 py-1.5 rounded-full transition-colors shrink-0 whitespace-nowrap">
                         <svg class="w-5 h-5 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                         <div class="leading-tight text-left">
                             <div class="text-[11px] text-[#dad7cd]">Bienvenido</div>
@@ -258,7 +271,7 @@
                         </div>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="flex items-center gap-2 hover:bg-[#588157]/30 px-2.5 py-1.5 rounded-full transition-colors">
+                    <a href="{{ route('login') }}" class="flex items-center gap-2 hover:bg-[#588157]/30 px-2.5 py-1.5 rounded-full transition-colors shrink-0 whitespace-nowrap">
                         <svg class="w-5 h-5 fill-current text-[#a3b18a]" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                         <div class="leading-tight text-left">
                             <div class="text-[11px] text-[#dad7cd]">Iniciar sesión</div>
@@ -297,7 +310,7 @@
                         </span>
                     </div>
 
-                    <h1 class="font-titulos font-bold tracking-tight dynamic-title uppercase text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.15]">
+                    <h1 class="font-titulos font-bold tracking-tight dynamic-title uppercase text-3xl sm:text-2xl sm:text-4xl lg:text-5xl break-words lg:text-[2.65rem] leading-[1.15]">
                         Reparación Profesional y Confiable para tus Computadoras y Equipos.
                     </h1>
 
@@ -818,5 +831,33 @@
             document.getElementById('step-deliverable').textContent = stepsData[index].deliverable;
         }
     </script>
+<script>
+function syncThemeButton() {
+    const isLight = document.documentElement.classList.contains('light-mode');
+    const sun = document.getElementById('theme-icon-sun');
+    const moon = document.getElementById('theme-icon-moon');
+    const label = document.getElementById('theme-label');
+    if (sun && moon) {
+        sun.classList.toggle('hidden', isLight);
+        moon.classList.toggle('hidden', !isLight);
+    }
+    if (label) {
+        label.textContent = isLight ? 'Oscuro' : 'Claro';
+    }
+}
+document.addEventListener('DOMContentLoaded', syncThemeButton);
+const _origToggleTheme = window.toggleTheme;
+window.toggleTheme = function () {
+    if (typeof _origToggleTheme === 'function') {
+        _origToggleTheme();
+    } else {
+        document.documentElement.classList.toggle('light-mode');
+        try {
+            localStorage.setItem('theme', document.documentElement.classList.contains('light-mode') ? 'light' : 'dark');
+        } catch (e) {}
+    }
+    syncThemeButton();
+};
+</script>
 </body>
 </html>

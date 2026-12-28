@@ -67,7 +67,7 @@
     <!-- ========================================== -->
     <!-- TECHNICAL NOIR SIDEBAR (0px RADIUS)        -->
     <!-- ========================================== -->
-    <aside class="fixed top-0 left-0 h-screen w-[280px] z-40 bg-black border-r border-[#14213d] flex flex-col justify-between py-5 px-4 select-none">
+    <aside class="hidden lg:flex fixed top-0 left-0 h-[100dvh] w-[280px] z-40 bg-black border-r border-[#14213d] flex-col justify-between py-5 px-4 select-none">
         <div class="flex flex-col space-y-6">
             <!-- Brand Header -->
             <a href="{{ url('/') }}" class="flex items-center gap-3 px-2 border-b border-[#14213d] pb-4">
@@ -121,7 +121,7 @@
     <!-- ========================================== -->
     <!-- MAIN NOIR WORKSPACE                        -->
     <!-- ========================================== -->
-    <div class="flex-1 flex flex-col min-w-0 pl-[280px]">
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-[280px]">
         <header class="sticky top-0 z-30 flex items-center justify-between w-full h-14 px-8 bg-[#080d18] border-b border-[#14213d]">
             <div class="flex items-center gap-3 flex-1 max-w-md">
                 <input type="text" placeholder="BUSCAR SERIAL / IMEI / MAC / ORDEN..."

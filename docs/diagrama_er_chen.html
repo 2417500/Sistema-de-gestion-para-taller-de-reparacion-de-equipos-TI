@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagrama Entidad-Relación Completo (Notación Chen) — SoporTec</title>
+    <style>
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px 22px; border-radius: 10px; margin-bottom: 18px; border: 1px solid #334155; }
+        .legend { display: flex; gap: 18px; font-size: 12px; color: #cbd5e1; margin-top: 6px; }
+        .legend span { display: inline-flex; align-items: center; gap: 6px; }
+        button { background: #588157; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 8px; font-size: 13px; }
+        button:hover { background: #3a5a40; }
+        .canvas-wrap { background: #ffffff; border-radius: 10px; padding: 15px; overflow: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        svg { display: block; margin: 0 auto; background: #ffffff; }
+        .entity-rect { fill: #fbbf24; stroke: #b45309; stroke-width: 2.2; }
+        .entity-text { font-size: 12.5px; font-weight: 800; fill: #111827; text-anchor: middle; dominant-baseline: central; letter-spacing: 0.3px; }
+        .rel-diamond { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2.2; }
+        .rel-text { font-size: 11.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+        .attr-oval { fill: #ffffff; stroke: #475569; stroke-width: 1.5; }
+        .attr-oval-fk { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; stroke-dasharray: 4 2; }
+        .attr-text { font-size: 10.5px; font-weight: 600; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
+        .attr-pk { text-decoration: underline; font-weight: 800; fill: #000000; }
+        .attr-fk { font-weight: 700; fill: #1d4ed8; }
+        .card-text { font-size: 11px; font-weight: 800; fill: #0f172a; }
+        .conn-line { stroke: #334155; stroke-width: 1.6; fill: none; }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div>
+            <strong style="font-size: 16px;">Diagrama Entidad-Relación Completo (Notación Chen) — SoporTec (17 Entidades)</strong>
+            <div class="legend">
+                <span>■ <strong>Rectángulo:</strong> Entidad</span>
+                <span>◆ <strong>Rombo:</strong> Relación y Cardinalidad</span>
+                <span>⬭ <strong>Óvalo Subrayado:</strong> Llave Primaria (PK)</span>
+                <span>⬭ <strong>Óvalo Azul Punteado:</strong> Llave Foránea (FK)</span>
+            </div>
+        </div>
+        <div>
+            <button onclick="downloadSVG()">Descargar SVG</button>
+            <button onclick="downloadPNG()">Descargar PNG (Alta Resolución)</button>
+        </div>
+    </div>
+
+    <div class="canvas-wrap">
+        <svg id="erSvg" width="2350" height="1750" viewBox="0 0 2350 1750" xmlns="http://www.w3.org/2000/svg">
+            <style>
+                .entity-rect { fill: #fbbf24; stroke: #b45309; stroke-width: 2.2; }
+                .entity-text { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; font-weight: 800; fill: #111827; text-anchor: middle; dominant-baseline: central; letter-spacing: 0.3px; }
+                .rel-diamond { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2.2; }
+                .rel-text { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+                .attr-oval { fill: #ffffff; stroke: #475569; stroke-width: 1.5; }
+                .attr-oval-fk { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; stroke-dasharray: 4 2; }
+                .attr-text { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10.5px; font-weight: 600; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
+                .attr-pk { text-decoration: underline; font-weight: 800; fill: #000000; }
+                .attr-fk { font-weight: 700; fill: #1d4ed8; }
+                .card-text { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11px; font-weight: 800; fill: #0f172a; }
+                .conn-line { stroke: #334155; stroke-width: 1.6; fill: none; }
+            </style>
+            <rect width="2350" height="1750" fill="#ffffff"/>
+
+            <!-- ==================== CONEXIONES ENTRE ENTIDADES Y ROMBOS ==================== -->
+            <!-- 1. ROLES (240,170) - Tiene (500,170) - USERS (800,170) -->
+            <line x1="315" y1="170" x2="450" y2="170" class="conn-line"/>
+            <line x1="550" y1="170" x2="725" y2="170" class="conn-line"/>
+            <text x="500" y="122" text-anchor="middle" class="card-text">1:N</text>
+            <text x="335" y="160" class="card-text">(1,1)</text>
+            <text x="688" y="160" class="card-text">(0,n)</text>
+
+            <!-- 2. USERS (800,170) - Es (800,330) - CLIENTES (800,490) -->
+            <line x1="800" y1="195" x2="800" y2="290" class="conn-line"/>
+            <line x1="800" y1="370" x2="800" y2="465" class="conn-line"/>
+            <text x="860" y="334" class="card-text">1:1</text>
+            <text x="810" y="220" class="card-text">(1,1)</text>
+            <text x="810" y="448" class="card-text">(0,1)</text>
+
+            <!-- 3. CLIENTES (800,490) - Posee (500,490) - EQUIPOS (240,490) -->
+            <line x1="725" y1="490" x2="550" y2="490" class="conn-line"/>
+            <line x1="450" y1="490" x2="315" y2="490" class="conn-line"/>
+            <text x="500" y="442" text-anchor="middle" class="card-text">1:N</text>
+            <text x="688" y="480" class="card-text">(1,1)</text>
+            <text x="335" y="480" class="card-text">(1,n)</text>
+
+            <!-- 4. EQUIPOS (240,490) - Ingresa (240,700) - ORDEN_SERVICIOS (240,930) -->
+            <line x1="240" y1="515" x2="240" y2="660" class="conn-line"/>
+            <line x1="240" y1="740" x2="240" y2="905" class="conn-line"/>
+            <text x="300" y="704" class="card-text">1:N</text>
+            <text x="250" y="542" class="card-text">(1,1)</text>
+            <text x="250" y="888" class="card-text">(1,n)</text>
+
+            <!-- 5. USERS (875,180) - Atiende/Recepciona (1120,760) - ORDEN_SERVICIOS (330,915) -->
+            <polyline points="875,180 1120,180 1120,720" class="conn-line"/>
+            <polyline points="1120,800 1120,915 330,915" class="conn-line"/>
+            <text x="1180" y="764" class="card-text">1:N</text>
+            <text x="905" y="170" class="card-text">(1,1)</text>
+            <text x="360" y="905" class="card-text">(0,n)</text>
+
+            <!-- 6. ORDEN_SERVICIOS (285,905) - Documenta (460,730) - EVIDENCIA_INGRESOS (680,730) -->
+            <polyline points="285,905 285,730 410,730" class="conn-line"/>
+            <line x1="510" y1="730" x2="600" y2="730" class="conn-line"/>
+            <text x="460" y="682" text-anchor="middle" class="card-text">1:N</text>
+            <text x="295" y="885" class="card-text">(1,1)</text>
+            <text x="562" y="720" class="card-text">(0,n)</text>
+
+            <!-- 7. ORDEN_SERVICIOS (330,930) - Dictamina (520,930) - DIAGNOSTICOS (760,930) -->
+            <line x1="330" y1="930" x2="470" y2="930" class="conn-line"/>
+            <line x1="570" y1="930" x2="685" y2="930" class="conn-line"/>
+            <text x="520" y="882" text-anchor="middle" class="card-text">1:N</text>
+            <text x="350" y="920" class="card-text">(1,1)</text>
+            <text x="648" y="920" class="card-text">(0,n)</text>
+
+            <!-- 8. ORDEN_SERVICIOS (330,945) - Presupuesta (520,1130) - COTIZACIONS (760,1130) -->
+            <polyline points="315,955 315,1130 470,1130" class="conn-line"/>
+            <line x1="570" y1="1130" x2="685" y2="1130" class="conn-line"/>
+            <text x="520" y="1082" text-anchor="middle" class="card-text">1:N</text>
+            <text x="325" y="982" class="card-text">(1,1)</text>
+            <text x="648" y="1120" class="card-text">(0,n)</text>
+
+            <!-- 9. COTIZACIONS (835,1130) - Desglosa (1030,1130) - DETALLE_COTIZACIONS (1290,1130) -->
+            <line x1="835" y1="1130" x2="980" y2="1130" class="conn-line"/>
+            <line x1="1080" y1="1130" x2="1205" y2="1130" class="conn-line"/>
+            <text x="1030" y="1082" text-anchor="middle" class="card-text">1:N</text>
+            <text x="855" y="1120" class="card-text">(1,1)</text>
+            <text x="1168" y="1120" class="card-text">(1,n)</text>
+
+            <!-- 10. DETALLE_COTIZACIONS (1375,1130) - Incluye (1570,1130) - REFACCIONS (1820,1130) -->
+            <line x1="1375" y1="1130" x2="1520" y2="1130" class="conn-line"/>
+            <line x1="1620" y1="1130" x2="1745" y2="1130" class="conn-line"/>
+            <text x="1570" y="1082" text-anchor="middle" class="card-text">N:1</text>
+            <text x="1395" y="1120" class="card-text">(0,n)</text>
+            <text x="1708" y="1120" class="card-text">(1,1)</text>
+
+            <!-- 11. ORDEN_SERVICIOS (280,955) - Utiliza (480,1330) - PRESTAMO_HERRAMIENTAS (760,1330) -->
+            <polyline points="280,955 280,1330 430,1330" class="conn-line"/>
+            <line x1="530" y1="1330" x2="670" y2="1330" class="conn-line"/>
+            <text x="480" y="1282" text-anchor="middle" class="card-text">1:N</text>
+            <text x="290" y="982" class="card-text">(1,1)</text>
+            <text x="632" y="1320" class="card-text">(0,n)</text>
+
+            <!-- 12. PRESTAMO_HERRAMIENTAS (850,1330) - Asigna (1060,1330) - HERRAMIENTAS (1320,1330) -->
+            <line x1="850" y1="1330" x2="1010" y2="1330" class="conn-line"/>
+            <line x1="1110" y1="1330" x2="1245" y2="1330" class="conn-line"/>
+            <text x="1060" y="1282" text-anchor="middle" class="card-text">N:1</text>
+            <text x="870" y="1320" class="card-text">(0,n)</text>
+            <text x="1208" y="1320" class="card-text">(1,1)</text>
+
+            <!-- 13. ORDEN_SERVICIOS (240,955) - Liquida (240,1220) - TICKET_PAGOS (240,1480) -->
+            <line x1="240" y1="955" x2="240" y2="1180" class="conn-line"/>
+            <line x1="240" y1="1260" x2="240" y2="1455" class="conn-line"/>
+            <text x="300" y="1224" class="card-text">1:1</text>
+            <text x="250" y="982" class="card-text">(1,1)</text>
+            <text x="250" y="1438" class="card-text">(0,1)</text>
+
+            <!-- 14. ORDEN_SERVICIOS (200,955) - Respalda (480,1530) - GARANTIAS (760,1530) -->
+            <polyline points="200,955 200,1530 430,1530" class="conn-line"/>
+            <line x1="530" y1="1530" x2="685" y2="1530" class="conn-line"/>
+            <text x="480" y="1482" text-anchor="middle" class="card-text">1:N</text>
+            <text x="210" y="982" class="card-text">(1,1)</text>
+            <text x="648" y="1520" class="card-text">(0,n)</text>
+
+            <!-- 15. USERS (875,160) - Audita (1360,160) - HISTORIAL_ESTADOS (1820,160) -->
+            <line x1="875" y1="160" x2="1310" y2="160" class="conn-line"/>
+            <line x1="1410" y1="160" x2="1735" y2="160" class="conn-line"/>
+            <text x="1360" y="112" text-anchor="middle" class="card-text">1:N</text>
+            <text x="895" y="150" class="card-text">(1,1)</text>
+            <text x="1698" y="150" class="card-text">(0,n)</text>
+
+            <!-- 16. USERS (875,170) - Autoriza (1360,420) - APROBACION_ADMINS (1820,420) -->
+            <polyline points="875,170 1180,170 1180,420 1310,420" class="conn-line"/>
+            <line x1="1410" y1="420" x2="1735" y2="420" class="conn-line"/>
+            <text x="1360" y="372" text-anchor="middle" class="card-text">1:N</text>
+            <text x="1190" y="405" class="card-text">(1,1)</text>
+            <text x="1698" y="410" class="card-text">(0,n)</text>
+
+            <!-- ==================== ENTIDADES Y SUS ÓVALOS (PK SUBRAYADA + FK AZUL) ==================== -->
+
+            <!-- 1. ROLES (165, 145, 150x50) -->
+            <line x1="165" y1="155" x2="95" y2="120" class="conn-line"/>
+            <line x1="165" y1="170" x2="90" y2="170" class="conn-line"/>
+            <line x1="165" y1="185" x2="95" y2="220" class="conn-line"/>
+            <ellipse cx="60" cy="112" rx="44" ry="17" class="attr-oval"/><text x="60" y="112" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="55" cy="170" rx="48" ry="17" class="attr-oval"/><text x="55" y="170" class="attr-text">nombre (UK)</text>
+            <ellipse cx="60" cy="228" rx="50" ry="17" class="attr-oval"/><text x="60" y="228" class="attr-text">descripcion</text>
+            <rect x="165" y="145" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="240" y="170" class="entity-text">ROLES</text>
+
+            <!-- 2. USERS (725, 145, 150x50) -->
+            <line x1="745" y1="145" x2="700" y2="75" class="conn-line"/>
+            <line x1="780" y1="145" x2="780" y2="60" class="conn-line"/>
+            <line x1="815" y1="145" x2="860" y2="75" class="conn-line"/>
+            <line x1="855" y1="145" x2="945" y2="95" class="conn-line"/>
+            <ellipse cx="690" cy="58" rx="45" ry="17" class="attr-oval"/><text x="690" y="58" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="780" cy="42" rx="52" ry="17" class="attr-oval-fk"/><text x="780" y="42" class="attr-text attr-fk">role_id (FK)</text>
+            <ellipse cx="870" cy="58" rx="48" ry="17" class="attr-oval"/><text x="870" y="58" class="attr-text">email (UK)</text>
+            <ellipse cx="965" cy="85" rx="48" ry="17" class="attr-oval"/><text x="965" y="85" class="attr-text">name / activo</text>
+            <rect x="725" y="145" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="800" y="170" class="entity-text">USERS</text>
+
+            <!-- 3. CLIENTES (725, 465, 150x50) -->
+            <line x1="875" y1="472" x2="945" y2="440" class="conn-line"/>
+            <line x1="875" y1="490" x2="950" y2="490" class="conn-line"/>
+            <line x1="875" y1="508" x2="945" y2="540" class="conn-line"/>
+            <ellipse cx="995" cy="435" rx="46" ry="17" class="attr-oval"/><text x="995" y="435" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="1005" cy="490" rx="52" ry="17" class="attr-oval-fk"/><text x="1005" y="490" class="attr-text attr-fk">user_id (FK)</text>
+            <ellipse cx="1005" cy="545" rx="64" ry="17" class="attr-oval"/><text x="1005" y="545" class="attr-text">aplica_descuento</text>
+            <rect x="725" y="465" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="800" y="490" class="entity-text">CLIENTES</text>
+
+            <!-- 4. EQUIPOS (165, 465, 150x50) -->
+            <line x1="165" y1="472" x2="100" y2="435" class="conn-line"/>
+            <line x1="165" y1="485" x2="95" y2="485" class="conn-line"/>
+            <line x1="165" y1="498" x2="100" y2="535" class="conn-line"/>
+            <line x1="185" y1="515" x2="135" y2="585" class="conn-line"/>
+            <ellipse cx="60" cy="428" rx="44" ry="17" class="attr-oval"/><text x="60" y="428" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="52" cy="485" rx="54" ry="17" class="attr-oval-fk"/><text x="52" y="485" class="attr-text attr-fk">cliente_id (FK)</text>
+            <ellipse cx="58" cy="542" rx="56" ry="17" class="attr-oval"/><text x="58" y="542" class="attr-text">num_serie (UK)</text>
+            <ellipse cx="115" cy="602" rx="56" ry="17" class="attr-oval"/><text x="115" y="602" class="attr-text">marca / modelo</text>
+            <rect x="165" y="465" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="240" y="490" class="entity-text">EQUIPOS</text>
+
+            <!-- 5. ORDEN_SERVICIOS (150, 905, 180x50) -->
+            <line x1="150" y1="912" x2="92" y2="855" class="conn-line"/>
+            <line x1="150" y1="922" x2="88" y2="905" class="conn-line"/>
+            <line x1="150" y1="932" x2="88" y2="955" class="conn-line"/>
+            <line x1="150" y1="942" x2="92" y2="1005" class="conn-line"/>
+            <line x1="165" y1="955" x2="105" y2="1055" class="conn-line"/>
+            <ellipse cx="54" cy="845" rx="44" ry="16" class="attr-oval"/><text x="54" y="845" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="50" cy="900" rx="52" ry="16" class="attr-oval-fk"/><text x="50" y="900" class="attr-text attr-fk">equipo_id (FK)</text>
+            <ellipse cx="50" cy="955" rx="56" ry="16" class="attr-oval-fk"/><text x="50" y="955" class="attr-text attr-fk">recepcion_id (FK)</text>
+            <ellipse cx="54" cy="1010" rx="54" ry="16" class="attr-oval-fk"/><text x="54" y="1010" class="attr-text attr-fk">tecnico_id (FK)</text>
+            <ellipse cx="82" cy="1065" rx="66" ry="16" class="attr-oval"/><text x="82" y="1065" class="attr-text">codigo / estado / total</text>
+            <rect x="150" y="905" width="180" height="50" rx="4" class="entity-rect"/>
+            <text x="240" y="930" class="entity-text">ORDEN_SERVICIOS</text>
+
+            <!-- 6. EVIDENCIA_INGRESOS (600, 705, 175x50) -->
+            <line x1="775" y1="715" x2="840" y2="690" class="conn-line"/>
+            <line x1="775" y1="730" x2="845" y2="730" class="conn-line"/>
+            <line x1="775" y1="745" x2="840" y2="770" class="conn-line"/>
+            <ellipse cx="890" cy="685" rx="44" ry="16" class="attr-oval"/><text x="890" y="685" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="912" cy="730" rx="66" ry="16" class="attr-oval-fk"/><text x="912" y="730" class="attr-text attr-fk">orden_servicio_id (FK)</text>
+            <ellipse cx="898" cy="775" rx="54" ry="16" class="attr-oval"/><text x="898" y="775" class="attr-text">ruta_imagen</text>
+            <rect x="600" y="705" width="175" height="50" rx="4" class="entity-rect"/>
+            <text x="687" y="730" class="entity-text">EVIDENCIA_INGRESOS</text>
+
+            <!-- 7. DIAGNOSTICOS (685, 905, 150x50) -->
+            <line x1="835" y1="912" x2="900" y2="880" class="conn-line"/>
+            <line x1="835" y1="925" x2="905" y2="925" class="conn-line"/>
+            <line x1="835" y1="938" x2="905" y2="970" class="conn-line"/>
+            <line x1="820" y1="955" x2="890" y2="1015" class="conn-line"/>
+            <ellipse cx="945" cy="875" rx="44" ry="16" class="attr-oval"/><text x="945" y="875" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="972" cy="925" rx="66" ry="16" class="attr-oval-fk"/><text x="972" y="925" class="attr-text attr-fk">orden_servicio_id (FK)</text>
+            <ellipse cx="962" cy="975" rx="54" ry="16" class="attr-oval-fk"/><text x="962" y="975" class="attr-text attr-fk">tecnico_id (FK)</text>
+            <ellipse cx="945" cy="1020" rx="62" ry="16" class="attr-oval"/><text x="945" y="1020" class="attr-text">hallazgos / solucion</text>
+            <rect x="685" y="905" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="760" y="930" class="entity-text">DIAGNOSTICOS</text>
+
+            <!-- 8. COTIZACIONS (685, 1105, 150x50) -->
+            <line x1="715" y1="1155" x2="685" y2="1205" class="conn-line"/>
+            <line x1="760" y1="1155" x2="760" y2="1215" class="conn-line"/>
+            <line x1="805" y1="1155" x2="835" y2="1205" class="conn-line"/>
+            <ellipse cx="665" cy="1220" rx="44" ry="16" class="attr-oval"/><text x="665" y="1220" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="765" cy="1232" rx="66" ry="16" class="attr-oval-fk"/><text x="765" y="1232" class="attr-text attr-fk">orden_servicio_id (FK)</text>
+            <ellipse cx="870" cy="1215" rx="56" ry="16" class="attr-oval"/><text x="870" y="1215" class="attr-text">subtotal / estado</text>
+            <rect x="685" y="1105" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="760" y="1130" class="entity-text">COTIZACIONS</text>
+
+            <!-- 9. DETALLE_COTIZACIONS (1205, 1105, 170x50) -->
+            <line x1="1235" y1="1105" x2="1205" y2="1045" class="conn-line"/>
+            <line x1="1290" y1="1105" x2="1290" y2="1035" class="conn-line"/>
+            <line x1="1345" y1="1105" x2="1375" y2="1045" class="conn-line"/>
+            <line x1="1290" y1="1155" x2="1290" y2="1205" class="conn-line"/>
+            <ellipse cx="1195" cy="1028" rx="44" ry="16" class="attr-oval"/><text x="1195" y="1028" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="1290" cy="1015" rx="58" ry="16" class="attr-oval-fk"/><text x="1290" y="1015" class="attr-text attr-fk">cotizacion_id (FK)</text>
+            <ellipse cx="1395" cy="1028" rx="56" ry="16" class="attr-oval-fk"/><text x="1395" y="1028" class="attr-text attr-fk">refaccion_id (FK)</text>
+            <ellipse cx="1290" cy="1222" rx="60" ry="16" class="attr-oval"/><text x="1290" y="1222" class="attr-text">cantidad / subtotal</text>
+            <rect x="1205" y="1105" width="170" height="50" rx="4" class="entity-rect"/>
+            <text x="1290" y="1130" class="entity-text">DETALLE_COTIZACIONS</text>
+
+            <!-- 10. REFACCIONS (1745, 1105, 150x50) -->
+            <line x1="1895" y1="1115" x2="1955" y2="1085" class="conn-line"/>
+            <line x1="1895" y1="1130" x2="1960" y2="1130" class="conn-line"/>
+            <line x1="1895" y1="1145" x2="1955" y2="1175" class="conn-line"/>
+            <ellipse cx="2005" cy="1080" rx="44" ry="16" class="attr-oval"/><text x="2005" y="1080" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="2015" cy="1130" rx="54" ry="16" class="attr-oval"/><text x="2015" y="1130" class="attr-text">nombre / marca</text>
+            <ellipse cx="2015" cy="1180" rx="58" ry="16" class="attr-oval"/><text x="2015" y="1180" class="attr-text">precio / stock</text>
+            <rect x="1745" y="1105" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="1820" y="1130" class="entity-text">REFACCIONS</text>
+
+            <!-- 11. PRESTAMO_HERRAMIENTAS (670, 1305, 180x50) -->
+            <line x1="700" y1="1355" x2="665" y2="1405" class="conn-line"/>
+            <line x1="745" y1="1355" x2="745" y2="1415" class="conn-line"/>
+            <line x1="790" y1="1355" x2="825" y2="1405" class="conn-line"/>
+            <line x1="835" y1="1355" x2="905" y2="1395" class="conn-line"/>
+            <ellipse cx="645" cy="1420" rx="44" ry="16" class="attr-oval"/><text x="645" y="1420" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="750" cy="1432" rx="64" ry="16" class="attr-oval-fk"/><text x="750" y="1432" class="attr-text attr-fk">orden_servicio_id (FK)</text>
+            <ellipse cx="865" cy="1418" rx="60" ry="16" class="attr-oval-fk"/><text x="865" y="1418" class="attr-text attr-fk">herramienta_id (FK)</text>
+            <ellipse cx="955" cy="1395" rx="54" ry="16" class="attr-oval-fk"/><text x="955" y="1395" class="attr-text attr-fk">tecnico_id (FK)</text>
+            <rect x="670" y="1305" width="180" height="50" rx="4" class="entity-rect"/>
+            <text x="760" y="1330" class="entity-text">PRESTAMO_HERRAMIENTAS</text>
+
+            <!-- 12. HERRAMIENTAS (1245, 1305, 150x50) -->
+            <line x1="1395" y1="1315" x2="1455" y2="1285" class="conn-line"/>
+            <line x1="1395" y1="1330" x2="1460" y2="1330" class="conn-line"/>
+            <line x1="1395" y1="1345" x2="1455" y2="1375" class="conn-line"/>
+            <ellipse cx="1505" cy="1280" rx="44" ry="16" class="attr-oval"/><text x="1505" y="1280" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="1515" cy="1330" rx="54" ry="16" class="attr-oval"/><text x="1515" y="1330" class="attr-text">nombre / serie</text>
+            <ellipse cx="1520" cy="1380" rx="64" ry="16" class="attr-oval"/><text x="1520" y="1380" class="attr-text">stock_total / disp</text>
+            <rect x="1245" y="1305" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="1320" y="1330" class="entity-text">HERRAMIENTAS</text>
+
+            <!-- 13. TICKET_PAGOS (165, 1455, 150x50) -->
+            <line x1="165" y1="1470" x2="100" y2="1445" class="conn-line"/>
+            <line x1="165" y1="1490" x2="100" y2="1515" class="conn-line"/>
+            <line x1="190" y1="1505" x2="140" y2="1565" class="conn-line"/>
+            <ellipse cx="56" cy="1440" rx="44" ry="16" class="attr-oval"/><text x="56" y="1440" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="58" cy="1520" rx="64" ry="16" class="attr-oval-fk"/><text x="58" y="1520" class="attr-text attr-fk">orden_servicio_id (FK)</text>
+            <ellipse cx="115" cy="1580" rx="64" ry="16" class="attr-oval"/><text x="115" y="1580" class="attr-text">total_pagar / metodo</text>
+            <rect x="165" y="1455" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="240" y="1480" class="entity-text">TICKET_PAGOS</text>
+
+            <!-- 14. GARANTIAS (685, 1505, 150x50) -->
+            <line x1="835" y1="1512" x2="900" y2="1485" class="conn-line"/>
+            <line x1="835" y1="1525" x2="905" y2="1525" class="conn-line"/>
+            <line x1="835" y1="1538" x2="905" y2="1565" class="conn-line"/>
+            <line x1="820" y1="1555" x2="885" y2="1605" class="conn-line"/>
+            <line x1="760" y1="1555" x2="760" y2="1615" class="conn-line"/>
+            <ellipse cx="950" cy="1480" rx="52" ry="16" class="attr-oval"/><text x="950" y="1480" class="attr-text attr-pk">id (PK) / folio</text>
+            <ellipse cx="962" cy="1525" rx="54" ry="16" class="attr-oval-fk"/><text x="962" y="1525" class="attr-text attr-fk">orden_id (FK)</text>
+            <ellipse cx="965" cy="1568" rx="54" ry="16" class="attr-oval-fk"/><text x="965" y="1568" class="attr-text attr-fk">cliente_id (FK)</text>
+            <ellipse cx="945" cy="1612" rx="54" ry="16" class="attr-oval-fk"/><text x="945" y="1612" class="attr-text attr-fk">equipo_id (FK)</text>
+            <ellipse cx="760" cy="1632" rx="64" ry="16" class="attr-oval"/><text x="760" y="1632" class="attr-text">fecha_inicio / fin</text>
+            <rect x="685" y="1505" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="760" y="1530" class="entity-text">GARANTIAS</text>
+
+            <!-- 15. HISTORIAL_ESTADOS (1735, 135, 170x50) -->
+            <line x1="1905" y1="142" x2="1965" y2="110" class="conn-line"/>
+            <line x1="1905" y1="155" x2="1970" y2="155" class="conn-line"/>
+            <line x1="1905" y1="168" x2="1970" y2="200" class="conn-line"/>
+            <line x1="1885" y1="185" x2="1950" y2="245" class="conn-line"/>
+            <ellipse cx="2015" cy="105" rx="44" ry="16" class="attr-oval"/><text x="2015" y="105" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="2035" cy="155" rx="66" ry="16" class="attr-oval-fk"/><text x="2035" y="155" class="attr-text attr-fk">orden_servicio_id (FK)</text>
+            <ellipse cx="2030" cy="205" rx="56" ry="16" class="attr-oval-fk"/><text x="2030" y="205" class="attr-text attr-fk">usuario_id (FK)</text>
+            <ellipse cx="2010" cy="252" rx="58" ry="16" class="attr-oval"/><text x="2010" y="252" class="attr-text">modulo / estado</text>
+            <rect x="1735" y="135" width="170" height="50" rx="4" class="entity-rect"/>
+            <text x="1820" y="160" class="entity-text">HISTORIAL_ESTADOS</text>
+
+            <!-- 16. APROBACION_ADMINS (1735, 395, 170x50) -->
+            <line x1="1905" y1="402" x2="1965" y2="370" class="conn-line"/>
+            <line x1="1905" y1="415" x2="1970" y2="415" class="conn-line"/>
+            <line x1="1905" y1="428" x2="1970" y2="460" class="conn-line"/>
+            <line x1="1885" y1="445" x2="1950" y2="505" class="conn-line"/>
+            <ellipse cx="2015" cy="365" rx="44" ry="16" class="attr-oval"/><text x="2015" y="365" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="2025" cy="415" rx="52" ry="16" class="attr-oval-fk"/><text x="2025" y="415" class="attr-text attr-fk">admin_id (FK)</text>
+            <ellipse cx="2035" cy="465" rx="66" ry="16" class="attr-oval-fk"/><text x="2035" y="465" class="attr-text attr-fk">orden_servicio_id (FK)</text>
+            <ellipse cx="2010" cy="512" rx="58" ry="16" class="attr-oval"/><text x="2010" y="512" class="attr-text">tipo / estado</text>
+            <rect x="1735" y="395" width="170" height="50" rx="4" class="entity-rect"/>
+            <text x="1820" y="420" class="entity-text">APROBACION_ADMINS</text>
+
+            <!-- 17. INVENTARIO (1745, 730, 150x50) - Catálogo General de Almacén -->
+            <line x1="1895" y1="738" x2="1955" y2="705" class="conn-line"/>
+            <line x1="1895" y1="755" x2="1960" y2="755" class="conn-line"/>
+            <line x1="1895" y1="772" x2="1955" y2="805" class="conn-line"/>
+            <ellipse cx="2005" cy="700" rx="44" ry="16" class="attr-oval"/><text x="2005" y="700" class="attr-text attr-pk">id (PK)</text>
+            <ellipse cx="2015" cy="755" rx="54" ry="16" class="attr-oval"/><text x="2015" y="755" class="attr-text">nombre / tipo</text>
+            <ellipse cx="2025" cy="810" rx="66" ry="16" class="attr-oval"/><text x="2025" y="810" class="attr-text">stock_actual / minimo</text>
+            <rect x="1745" y="730" width="150" height="50" rx="4" class="entity-rect"/>
+            <text x="1820" y="755" class="entity-text">INVENTARIO</text>
+
+            <!-- ==================== ROMBOS DE RELACIÓN ==================== -->
+            <polygon points="500,130 550,170 500,210 450,170" class="rel-diamond"/><text x="500" y="170" class="rel-text">Tiene</text>
+            <polygon points="800,290 850,330 800,370 750,330" class="rel-diamond"/><text x="800" y="330" class="rel-text">Es</text>
+            <polygon points="500,450 550,490 500,530 450,490" class="rel-diamond"/><text x="500" y="490" class="rel-text">Posee</text>
+            <polygon points="240,660 290,700 240,740 190,700" class="rel-diamond"/><text x="240" y="700" class="rel-text">Ingresa</text>
+            <polygon points="1120,720 1170,760 1120,800 1070,760" class="rel-diamond"/><text x="1120" y="760" class="rel-text">Atiende</text>
+            <polygon points="460,690 510,730 460,770 410,730" class="rel-diamond"/><text x="460" y="730" class="rel-text">Documenta</text>
+            <polygon points="520,890 570,930 520,970 470,930" class="rel-diamond"/><text x="520" y="930" class="rel-text">Dictamina</text>
+            <polygon points="520,1090 570,1130 520,1170 470,1130" class="rel-diamond"/><text x="520" y="1130" class="rel-text">Cotiza</text>
+            <polygon points="1030,1090 1080,1130 1030,1170 980,1130" class="rel-diamond"/><text x="1030" y="1130" class="rel-text">Desglosa</text>
+            <polygon points="1570,1090 1620,1130 1570,1170 1520,1130" class="rel-diamond"/><text x="1570" y="1130" class="rel-text">Incluye</text>
+            <polygon points="480,1290 530,1330 480,1370 430,1330" class="rel-diamond"/><text x="480" y="1330" class="rel-text">Utiliza</text>
+            <polygon points="1060,1290 1110,1330 1060,1370 1010,1330" class="rel-diamond"/><text x="1060" y="1330" class="rel-text">Asigna</text>
+            <polygon points="240,1180 290,1220 240,1260 190,1220" class="rel-diamond"/><text x="240" y="1220" class="rel-text">Liquida</text>
+            <polygon points="480,1490 530,1530 480,1570 430,1530" class="rel-diamond"/><text x="480" y="1530" class="rel-text">Respalda</text>
+            <polygon points="1360,120 1410,160 1360,200 1310,160" class="rel-diamond"/><text x="1360" y="160" class="rel-text">Audita</text>
+            <polygon points="1360,380 1410,420 1360,460 1310,420" class="rel-diamond"/><text x="1360" y="420" class="rel-text">Autoriza</text>
+        </svg>
+    </div>
+
+    <script>
+        function downloadSVG() {
+            const svg = document.getElementById('erSvg');
+            const source = new XMLSerializer().serializeToString(svg);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
+            a.download = 'diagrama_er_chen_completo_soportec.svg';
+            a.click();
+        }
+        function downloadPNG() {
+            const svg = document.getElementById('erSvg');
+            const scale = 2;
+            const canvas = document.createElement('canvas');
+            canvas.width = 2350 * scale;
+            canvas.height = 1750 * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const svgStr = new XMLSerializer().serializeToString(svg);
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const a = document.createElement('a');
+                a.download = 'diagrama_er_chen_completo_soportec.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            };
+            img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
+        }
+    </script>
+</body>
+</html>
