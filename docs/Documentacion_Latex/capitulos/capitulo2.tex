@@ -1,685 +1,580 @@
 \chapter{Marco teórico}
 
-En este capítulo se presentan los fundamentos teóricos y tecnológicos que permiten comprender los conceptos utilizados durante el desarrollo del sistema. Se abordan los sistemas de información, el desarrollo de aplicaciones web y las herramientas que intervienen en la construcción de este tipo de soluciones.
+En este capítulo se presentan los fundamentos teóricos relacionados con los sistemas de información y el desarrollo de aplicaciones web. Se abordan los principales conceptos, tecnologías y herramientas que permiten comprender los elementos que intervienen en la creación, administración y despliegue de este tipo de sistemas.
 
-Asimismo, se explican los fundamentos de los frameworks y de Laravel, el modelado de sistemas mediante diagramas, el control de versiones y la contenerización. Finalmente, se describen los conceptos relacionados con el despliegue y el alojamiento web.
-
-Estos temas proporcionan la base conceptual necesaria para comprender la estructura tecnológica y las herramientas empleadas en el desarrollo de TecnoFix Solutions.
+Estos conocimientos sirven como base para comprender el desarrollo del sistema, cuya implementación se describe en el capítulo siguiente.
 
 \section{Sistemas de información}
 
-Un sistema de información es un conjunto organizado de elementos que permite recopilar, procesar, almacenar y distribuir información para apoyar las actividades y la toma de decisiones de una organización. Estos elementos incluyen personas, procedimientos, datos y recursos tecnológicos que trabajan de manera relacionada para transformar los datos en información útil \cite{openstax_fis11, uaeh_sistemas_info}.
+Los sistemas de información permiten recopilar, almacenar, procesar y distribuir datos para apoyar las actividades de una organización. Están conformados por distintos elementos que trabajan de manera conjunta para facilitar el manejo de la información, mejorar la coordinación de los procesos y apoyar la toma de decisiones.
 
-Su funcionamiento comprende distintas actividades. La entrada permite recopilar los datos; el procesamiento los organiza y transforma; el almacenamiento conserva los registros para su consulta; y la salida presenta la información obtenida. Además, la retroalimentación permite revisar los resultados y realizar ajustes cuando es necesario. Estas actividades contribuyen a mantener la información organizada y disponible para los usuarios.
+A continuación, se describen sus elementos, funciones, principales tipos y su importancia dentro de las organizaciones.
 
-Entre sus principales características se encuentran la integración de datos, la precisión, la disponibilidad y la capacidad de proporcionar información útil. Sus componentes también cumplen funciones específicas: las personas utilizan el sistema, los procedimientos establecen cómo se realizan las actividades, los datos representan los registros de la organización y los recursos tecnológicos permiten procesar, almacenar y consultar la información \cite{openstax_fis11, uaeh_sistemas_info}.
+\subsection{Elementos de los sistemas de información}
 
-La importancia de los sistemas de información radica en que facilitan la organización de los datos, el seguimiento de las actividades y la consulta de información necesaria para tomar decisiones. En el contexto de los servicios técnicos, permiten mantener registros relacionados con los clientes, los equipos recibidos y las órdenes de servicio, así como consultar información sobre los diagnósticos y el estado de las reparaciones. De esta manera, contribuyen a mejorar la coordinación de las actividades y a reducir la duplicidad de registros \cite{openstax_fis11, uaeh_sistemas_info}.
+Los sistemas de información están integrados por cinco elementos principales que trabajan de manera conjunta para permitir su funcionamiento: hardware, software, datos, personas y procedimientos. Cada uno cumple una función específica y su interacción permite administrar la información de manera organizada~\cite{openstax_fis11}.
+
+\begin{itemize}
+    \item \textbf{Hardware:} comprende los componentes físicos utilizados para ejecutar el sistema, como computadoras, servidores, dispositivos de almacenamiento y equipos de red.
+    \item \textbf{Software:} incluye los programas y aplicaciones que permiten realizar operaciones, procesar información y facilitar la interacción con los usuarios.
+    \item \textbf{Datos:} son los hechos y registros que se recopilan y almacenan para posteriormente procesarlos y convertirlos en información útil.
+    \item \textbf{Personas:} son quienes utilizan, administran, desarrollan o mantienen el sistema. Su participación permite introducir, consultar y aprovechar la información.
+    \item \textbf{Procedimientos:} corresponden al conjunto de instrucciones, reglas y actividades que establecen cómo debe utilizarse el sistema y cómo se deben gestionar sus recursos e información.
+\end{itemize}
+
+La integración de estos elementos permite que un sistema de información funcione correctamente, ya que la tecnología proporciona los medios para procesar los datos, mientras que las personas y los procedimientos orientan su utilización de acuerdo con las necesidades de la organización.
+
+\subsection{Funciones de los sistemas de información}
+
+Los sistemas de información realizan diferentes funciones que permiten administrar los datos y convertirlos en información útil para una organización. Estas funciones se desarrollan mediante un proceso continuo que comprende la recopilación, el almacenamiento, el procesamiento y la distribución de la información~\cite{openstax_fis11}.
+
+\begin{itemize}
+    \item \textbf{Recopilación de datos:} consiste en obtener y registrar información proveniente de distintas fuentes, como formularios, documentos, transacciones o registros de usuarios.
+    \item \textbf{Almacenamiento:} permite conservar los datos de manera organizada para facilitar su consulta y utilización posterior.
+    \item \textbf{Procesamiento:} comprende las operaciones que transforman los datos en información útil, mediante cálculos, clasificaciones, búsquedas y análisis.
+    \item \textbf{Distribución de información:} consiste en presentar y compartir los resultados obtenidos con las personas que necesitan consultarlos para realizar sus actividades.
+\end{itemize}
+
+Estas funciones permiten mantener la información disponible y organizada, facilitar el seguimiento de las actividades y proporcionar datos que contribuyen al funcionamiento de una organización.
+
+\subsection{Clasificación de los sistemas de información}
+
+Los sistemas de información se pueden clasificar de acuerdo con las actividades que realizan y el nivel de la organización al que brindan apoyo. Esta clasificación permite distinguir los sistemas destinados a gestionar las operaciones diarias de aquellos que proporcionan información para supervisar actividades y apoyar la toma de decisiones~\cite{openstax_fis_pdf}.
+
+Entre los principales tipos se encuentran:
+
+\begin{itemize}
+    \item \textbf{Sistemas de procesamiento de transacciones (TPS):} registran y procesan las operaciones cotidianas de una organización, como ventas, pagos, pedidos, facturación y movimientos de inventario. Su finalidad es mantener un registro preciso de las actividades operativas.
+    \item \textbf{Sistemas de información administrativa (MIS):} recopilan y organizan datos de las operaciones para generar reportes que facilitan la supervisión y el control de las actividades. Por ejemplo, pueden presentar informes de ventas, gastos o existencias disponibles.
+    \item \textbf{Sistemas de apoyo a la toma de decisiones (DSS):} proporcionan herramientas para analizar información, comparar alternativas y evaluar posibles resultados. Se utilizan principalmente para atender situaciones que requieren analizar diferentes opciones antes de tomar una decisión.
+\end{itemize}
+
+Aunque estos sistemas tienen propósitos distintos, pueden complementarse dentro de una organización. La información generada durante las operaciones puede utilizarse para elaborar reportes administrativos y realizar análisis que faciliten la toma de decisiones~\cite{openstax_fis_pdf}.
+
+\subsection{Importancia de los sistemas de información en las organizaciones}
+
+Los sistemas de información son importantes para las organizaciones porque facilitan la administración de sus recursos y actividades mediante el uso adecuado de los datos. Su incorporación contribuye a mejorar la eficiencia operativa, la comunicación entre las áreas y la toma de decisiones~\cite{libretexts_is11}.
+
+Entre sus principales beneficios se encuentran:
+
+\begin{itemize}
+    \item \textbf{Organización de la información:} permite centralizar y mantener disponibles los datos relacionados con las actividades de la organización, facilitando su consulta y seguimiento.
+    \item \textbf{Optimización de procesos:} ayuda a reducir tareas manuales, evitar la duplicación de actividades y agilizar operaciones cotidianas.
+    \item \textbf{Apoyo a la toma de decisiones:} proporciona información organizada y actualizada que permite identificar necesidades, evaluar resultados y planificar acciones.
+    \item \textbf{Mejora de la comunicación:} facilita el intercambio de información entre las distintas áreas y contribuye a coordinar sus actividades.
+\end{itemize}
+
+En conjunto, estos beneficios permiten que las organizaciones desarrollen sus actividades de manera más ordenada, aprovechen mejor sus recursos y respondan con mayor facilidad a sus necesidades operativas y administrativas~\cite{libretexts_is11}.
 
 \section{Desarrollo web}
 
-El desarrollo web es el proceso mediante el cual se diseñan, construyen y mantienen sitios y aplicaciones que funcionan a través de internet o de una red. Este proceso comprende la planificación de las funciones, la elaboración de las interfaces, la programación de la lógica de funcionamiento, la organización de los datos y la verificación de la solución.
+El desarrollo web comprende los procesos y tecnologías utilizados para crear aplicaciones y sitios accesibles mediante navegadores de internet. Para ello, intervienen diferentes componentes que permiten construir interfaces, procesar información, administrar datos y establecer la comunicación entre usuarios y servidores~\cite{mdn_web_dev_es}.
 
-A diferencia de una página que únicamente presenta información, una aplicación web puede permitir que los usuarios realicen operaciones, registren datos y consulten información de acuerdo con sus permisos. Para lograrlo, se utilizan diferentes tecnologías que trabajan de manera conjunta y permiten construir soluciones adaptadas a las necesidades de una organización.
+A continuación, se presentan los principales fundamentos y herramientas relacionados con el desarrollo de aplicaciones web, desde su ciclo de vida hasta su despliegue.
 
 \subsection{Ciclo de vida del desarrollo web}
 
-El desarrollo de una aplicación web requiere organizar distintas actividades para pasar de la identificación de una necesidad a una solución funcional. Este proceso comprende varias etapas que permiten establecer qué se construirá, cómo se implementará y qué aspectos deben verificarse antes de su puesta en funcionamiento.
+El ciclo de vida del desarrollo web comprende las etapas que permiten organizar la creación de una aplicación, desde la identificación de una necesidad hasta su publicación y mantenimiento. Estas etapas proporcionan una guía para establecer los objetivos, definir las características del sistema, desarrollar sus componentes y comprobar que funcione correctamente~\cite{ibm_sdlc_es}.
 
-Aunque las etapas pueden variar según las características del proyecto, generalmente se consideran las siguientes:
-
-\begin{itemize}
-    \item \textbf{Análisis de requerimientos:} se identifican las necesidades de los usuarios y se establecen las funciones que deberá cumplir la aplicación.
-    \item \textbf{Diseño:} se define la estructura de la solución, la organización de la información y la apariencia de las interfaces.
-    \item \textbf{Desarrollo:} se implementan las funciones mediante lenguajes de programación y herramientas tecnológicas.
-    \item \textbf{Pruebas:} se comprueba que las funciones operen de acuerdo con los requerimientos y se identifican errores que deben corregirse.
-    \item \textbf{Despliegue:} se prepara la aplicación para que pueda utilizarse en el entorno donde estará disponible.
-    \item \textbf{Mantenimiento:} se realizan correcciones, actualizaciones y ajustes conforme surgen nuevas necesidades.
-\end{itemize}
-
-Estas etapas permiten organizar el proceso de construcción de una aplicación y verificar que las funciones implementadas respondan a los requerimientos establecidos.
-
-\subsection{Frontend}
-
-El frontend es la parte de una aplicación web con la que interactúa directamente el usuario. Comprende los elementos visuales y los controles que permiten consultar información, introducir datos y realizar acciones dentro de la plataforma. Su desarrollo considera tanto la presentación del contenido como la organización de los componentes y la facilidad de uso. Para construir esta parte se utilizan principalmente HTML, CSS y JavaScript, tecnologías que trabajan de manera complementaria para dar estructura, apariencia e interactividad a las páginas web \cite{mdn_html_es, mdn_css_es, mdn_js_es}.
-
-HTML (HyperText Markup Language) es un lenguaje de marcado que permite estructurar el contenido de una página web. Mediante sus elementos se pueden organizar encabezados, párrafos, listas, tablas, imágenes, enlaces y formularios. También permite utilizar etiquetas semánticas que describen la función de las distintas secciones de una página, lo que facilita la comprensión de su estructura por parte de los navegadores y otras herramientas \cite{mdn_html_es}.
-
-CSS (Cascading Style Sheets) es un lenguaje de hojas de estilo utilizado para definir la presentación visual de los documentos HTML. Permite establecer colores, tipografías, tamaños, márgenes, espacios, alineación y distribución de los elementos. Además, ofrece recursos para organizar los componentes de una interfaz y adaptar su apariencia a diferentes dispositivos y tamaños de pantalla \cite{mdn_css_es}.
-
-JavaScript es un lenguaje de programación que permite incorporar comportamiento e interactividad a las páginas web. Se utiliza para responder a las acciones del usuario, validar información, mostrar mensajes, actualizar elementos y controlar determinados procesos desde el navegador. De esta manera, complementa la estructura proporcionada por HTML y la presentación definida mediante CSS \cite{mdn_js_es}.
-
-Una parte importante de la interacción con las páginas web es el Document Object Model (DOM), que representa la estructura de un documento HTML mediante objetos que pueden ser consultados y modificados con JavaScript. Esto permite acceder a elementos de la página, cambiar su contenido, modificar atributos y responder a eventos, como presionar un botón o completar un campo de un formulario. Por medio del DOM es posible actualizar partes de la interfaz conforme a las acciones realizadas por el usuario \cite{mdn_js_es}.
-
-Los formularios también son elementos fundamentales del frontend, ya que permiten recopilar información mediante campos de texto, listas de selección, botones y otros controles. Se utilizan en operaciones como el registro de usuarios, el inicio de sesión y la captura de datos. Además, pueden incorporar validaciones en el navegador para comprobar que los campos obligatorios estén completos y que los datos tengan un formato adecuado antes de enviarlos para su procesamiento.
-
-En el diseño de interfaces se consideran dos conceptos relacionados: la interfaz de usuario (UI) y la experiencia de usuario (UX). La interfaz de usuario comprende los elementos visuales con los que una persona interactúa, como menús, botones, formularios y tablas. Por otra parte, la experiencia de usuario se relaciona con la facilidad, claridad y comodidad durante el uso de la aplicación. Por ello, es importante mantener una distribución coherente, utilizar elementos comprensibles y facilitar la localización de las funciones principales.
-
-Otro aspecto relevante es el diseño responsivo, que permite adaptar la presentación de una aplicación a diferentes tamaños de pantalla, como computadoras, tabletas y teléfonos móviles. Para conseguirlo se emplean técnicas de diseño flexible, unidades relativas y reglas CSS que modifican la distribución de los elementos según las características del dispositivo. Esto permite conservar la legibilidad del contenido y facilitar el uso de la aplicación desde distintos medios \cite{mdn_css_es}.
-
-En conjunto, HTML, CSS y JavaScript permiten construir interfaces que organizan la información y facilitan la interacción con las funciones de una aplicación web. Su correcta integración contribuye a que los usuarios puedan realizar operaciones de manera clara y acceder a la información que necesitan.
-
-\subsection{Backend}
-
-El backend es la parte de una aplicación web encargada de procesar la información y ejecutar las operaciones necesarias para su funcionamiento. Sus actividades se realizan principalmente en el servidor y no son visibles directamente para el usuario. Su propósito es recibir las solicitudes enviadas desde la interfaz, procesar los datos, aplicar las reglas de negocio y generar las respuestas correspondientes.
-
-A diferencia del frontend, que se ocupa de presentar la información y permitir la interacción, el backend se encarga de realizar las operaciones internas de la aplicación. Por ejemplo, cuando un usuario registra un equipo, el servidor recibe los datos del formulario, verifica que cumplan con las condiciones establecidas y ejecuta las operaciones necesarias para guardar el registro.
-
-Entre las principales responsabilidades del backend se encuentran las siguientes:
+Las principales etapas son:
 
 \begin{itemize}
-    \item \textbf{Procesamiento de solicitudes:} recibe las peticiones realizadas desde el navegador y determina qué operación debe ejecutarse.
-    \item \textbf{Aplicación de reglas de negocio:} verifica que las operaciones cumplan con las condiciones establecidas para el funcionamiento del sistema.
-    \item \textbf{Validación de información:} comprueba que los datos recibidos tengan el formato requerido y cumplan con las condiciones necesarias antes de procesarlos.
-    \item \textbf{Autenticación y autorización:} permite verificar la identidad de los usuarios y controlar el acceso a las funciones de acuerdo con los permisos asignados.
-    \item \textbf{Gestión de datos:} realiza operaciones para registrar, consultar, modificar y eliminar información almacenada en la base de datos.
-    \item \textbf{Generación de respuestas:} devuelve los resultados de las operaciones para que puedan presentarse en la interfaz de la aplicación.
+    \item \textbf{Análisis:} consiste en identificar las necesidades de los usuarios, establecer los objetivos y determinar los requisitos funcionales y no funcionales que debe cumplir la aplicación.
+    \item \textbf{Diseño:} define la estructura de la aplicación, su arquitectura, la organización de los datos y la apariencia de las interfaces.
+    \item \textbf{Desarrollo:} comprende la programación de los componentes de la aplicación, tanto de la parte visual como de la lógica que procesa la información.
+    \item \textbf{Pruebas:} permiten verificar el funcionamiento de los componentes, identificar errores y comprobar que la aplicación cumpla con los requisitos establecidos.
+    \item \textbf{Implementación:} consiste en preparar y publicar la aplicación en un entorno de producción para que pueda ser utilizada por sus usuarios.
+    \item \textbf{Mantenimiento:} comprende las actividades posteriores a la publicación, como corregir errores, actualizar componentes y realizar mejoras para conservar el funcionamiento de la aplicación.
 \end{itemize}
 
-Para desarrollar el backend se utilizan lenguajes de programación que permiten ejecutar instrucciones en el servidor. Uno de ellos es PHP (PHP: Hypertext Preprocessor), un lenguaje de código abierto especialmente orientado al desarrollo web. Su ejecución se realiza en el servidor, por lo que permite generar contenido dinámico, procesar formularios, administrar cookies y sesiones, así como establecer comunicación con diferentes sistemas gestores de bases de datos \cite{php_intro_es}.
+Estas etapas pueden desarrollarse de manera secuencial o mediante ciclos de trabajo en los que algunas actividades se repiten conforme surgen ajustes o nuevas necesidades. Su aplicación permite mantener una organización durante el desarrollo y reducir problemas antes de que la aplicación esté disponible para los usuarios~\cite{ibm_sdlc_es}.
 
-PHP también permite trabajar con distintos paradigmas de programación y utilizar extensiones que amplían sus capacidades. Entre sus características se encuentra la posibilidad de generar respuestas en diferentes formatos, como HTML, JSON y XML, lo que facilita el intercambio de información con otros componentes y servicios de software \cite{php_intro_es}.
+\subsection{Desarrollo frontend}
 
-En conjunto, el backend permite que una aplicación web procese las operaciones solicitadas por los usuarios y mantenga el control sobre la información y las reglas que determinan su funcionamiento. Su integración con el frontend hace posible que las acciones realizadas desde la interfaz produzcan resultados y que la información se mantenga organizada y disponible.
-
-\subsection{Comunicación web: HTTP, HTTPS y API}
-
-La comunicación web permite el intercambio de información entre los navegadores, los servidores y otros componentes de software. Para realizar este intercambio se utilizan protocolos y mecanismos que establecen cómo se envían las solicitudes, cómo se procesan y de qué manera se entregan las respuestas. Entre los principales se encuentran HTTP, HTTPS y las interfaces de programación de aplicaciones (API).
-
-HTTP (Hypertext Transfer Protocol) es un protocolo utilizado para transferir información en la web. Establece un modelo de comunicación en el que un cliente, generalmente un navegador, envía una solicitud a un servidor y este devuelve una respuesta. Mediante este mecanismo es posible solicitar páginas, enviar información de formularios y consultar recursos disponibles en una aplicación web \cite{mdn_web_works}.
-
-Las solicitudes HTTP utilizan diferentes métodos que indican la operación que se desea realizar. Entre los más comunes se encuentran:
+El desarrollo frontend comprende la creación de los elementos visuales e interactivos de una aplicación web, es decir, aquellos con los que el usuario tiene contacto directo mediante el navegador. Su propósito es presentar la información de manera clara, facilitar la navegación y permitir la interacción con las distintas funcionalidades del sistema. Para ello, se utilizan principalmente HTML, CSS y JavaScript~\cite{mdn_web_dev_es}.
 
 \begin{itemize}
-    \item \textbf{GET:} permite solicitar información o consultar un recurso.
-    \item \textbf{POST:} se utiliza para enviar información al servidor.
-    \item \textbf{PUT:} permite actualizar un recurso.
-    \item \textbf{PATCH:} se utiliza para realizar modificaciones parciales.
-    \item \textbf{DELETE:} solicita la eliminación de un recurso.
+    \item \textbf{HTML (\textit{HyperText Markup Language}):} es un lenguaje de marcado que permite definir la estructura y el contenido de una página web mediante elementos como encabezados, párrafos, imágenes, enlaces, tablas y formularios.
+    \item \textbf{CSS (\textit{Cascading Style Sheets}):} es un lenguaje de estilos utilizado para definir la apariencia visual de los elementos HTML. Permite establecer colores, tipografías, tamaños, espacios, distribución y otros aspectos visuales de una página.
+    \item \textbf{JavaScript:} es un lenguaje de programación que permite incorporar interactividad y comportamientos dinámicos. Se utiliza para validar formularios, responder a las acciones del usuario, actualizar contenido y controlar elementos de la interfaz.
 \end{itemize}
 
-Después de procesar una solicitud, el servidor devuelve una respuesta que incluye un código de estado. Estos códigos permiten identificar el resultado de la operación. Por ejemplo, el código 200 indica que la solicitud se realizó correctamente, el 404 señala que el recurso solicitado no fue encontrado y el 500 representa un error interno del servidor \cite{mdn_web_works}.
+Además de estas tecnologías, el desarrollo frontend considera dos aspectos importantes en la construcción de interfaces:
 
-HTTPS (Hypertext Transfer Protocol Secure) es la versión segura de HTTP. Su funcionamiento incorpora el protocolo TLS (Transport Layer Security), que protege la información intercambiada entre el navegador y el servidor mediante cifrado. Esto ayuda a evitar que terceros puedan leer o modificar los datos durante su transmisión. También permite verificar la identidad del servidor mediante certificados digitales \cite{mdn_web_works}.
+\begin{itemize}
+    \item \textbf{Interfaz de usuario (UI):} se refiere a los elementos visuales y controles mediante los cuales una persona interactúa con una aplicación, como botones, menús, formularios, tablas y ventanas.
+    \item \textbf{Experiencia de usuario (UX):} comprende la percepción y facilidad de uso que experimenta una persona al interactuar con una aplicación. Considera aspectos como la navegación, accesibilidad, organización de la información y facilidad para completar tareas~\cite{mdn_design_dev}.
+\end{itemize}
 
-El uso de HTTPS es especialmente importante en aplicaciones que manejan información de usuarios, credenciales y otros datos que requieren protección. Por esta razón, su implementación contribuye a mantener la confidencialidad e integridad de la información durante la comunicación web \cite{mdn_web_works}.
+Otro principio importante es el \textbf{diseño responsivo (\textit{responsive})}, que permite adaptar la distribución y presentación de los elementos de una página a diferentes tamaños de pantalla, como computadoras, tabletas y teléfonos móviles. Para conseguirlo se utilizan técnicas como diseños flexibles, unidades relativas y consultas de medios (\textit{media queries}) en CSS~\cite{mdn_responsive_design}.
 
-Por otra parte, una API (Application Programming Interface) es una interfaz que establece un conjunto de reglas para que diferentes programas o componentes de software puedan comunicarse entre sí. Define las operaciones disponibles, la información que puede solicitarse y la forma en que deben intercambiarse los datos. De esta manera, permite integrar funcionalidades sin que una aplicación necesite conocer todos los detalles internos de la otra \cite{mdn_web_standards}.
+La combinación de estos elementos permite desarrollar interfaces funcionales, accesibles y adaptables, facilitando que los usuarios interactúen con las aplicaciones web desde distintos dispositivos.
 
-En el desarrollo web, las API permiten que una aplicación solicite información o utilice servicios proporcionados por otro componente o sistema. Estas interfaces pueden intercambiar datos mediante formatos estructurados, como JSON, que facilita la organización y el procesamiento de la información. Algunas API utilizan HTTP para transmitir sus solicitudes y respuestas \cite{mdn_web_standards}.
+\subsection{Desarrollo backend}
 
-En conjunto, HTTP y HTTPS establecen los mecanismos para la comunicación web, mientras que las API permiten definir cómo interactúan diferentes componentes de software. Estos elementos son fundamentales para comprender el intercambio de información y la integración de servicios en las aplicaciones web.
+El desarrollo backend comprende la programación de los procesos que se ejecutan en el servidor y que permiten gestionar la información y las operaciones de una aplicación web. A diferencia del frontend, que se encarga de la interacción visual, el backend procesa las solicitudes de los usuarios, aplica las reglas del sistema y establece la comunicación con las bases de datos~\cite{mdn_web_dev_es}.
 
-\subsection{Bases de datos relacionales y SQL}
+Para desarrollar esta parte de una aplicación se utilizan lenguajes de programación del lado del servidor, los cuales permiten ejecutar instrucciones, procesar información y generar respuestas a las solicitudes recibidas. Entre los más utilizados se encuentran:
 
-Una base de datos es un conjunto organizado de información que se almacena de manera estructurada para facilitar su consulta, administración y actualización. En las aplicaciones web se utiliza para conservar los datos que se generan durante su funcionamiento, como la información de los usuarios, los registros y las operaciones realizadas.
+\begin{itemize}
+    \item \textbf{PHP:} es un lenguaje de programación diseñado para el desarrollo web del lado del servidor. Permite generar contenido dinámico, procesar formularios, administrar sesiones y comunicarse con bases de datos.
+    \item \textbf{Python:} es un lenguaje de propósito general que también se utiliza en aplicaciones web para gestionar procesos, manejar información y desarrollar servicios mediante herramientas especializadas.
+    \item \textbf{Java:} es un lenguaje de programación orientado a objetos utilizado para construir aplicaciones y servicios web que requieren estructuras organizadas y capacidad de adaptación a diferentes necesidades.
+    \item \textbf{JavaScript con Node.js:} permite ejecutar JavaScript fuera del navegador, principalmente en el servidor, para desarrollar aplicaciones, procesar solicitudes y construir servicios web.
+\end{itemize}
 
-Existen diferentes modelos para organizar y almacenar la información. Entre los más utilizados se encuentran las bases de datos relacionales y las no relacionales. La diferencia principal entre ambas se encuentra en la forma en que estructuran los datos y establecen relaciones entre ellos.
+Independientemente del lenguaje utilizado, el backend realiza distintas funciones necesarias para el funcionamiento de una aplicación:
+
+\begin{itemize}
+    \item \textbf{Procesamiento de solicitudes:} recibe las peticiones enviadas desde el navegador y determina las operaciones que deben ejecutarse.
+    \item \textbf{Lógica de negocio:} aplica las reglas y condiciones que determinan cómo deben realizarse las operaciones de la aplicación.
+    \item \textbf{Validación y tratamiento de información:} comprueba que los datos recibidos cumplan con los requisitos establecidos antes de procesarlos o almacenarlos.
+    \item \textbf{Administración de sesiones:} permite mantener información relacionada con la interacción de los usuarios durante el uso de la aplicación.
+\end{itemize}
+
+En conjunto, el backend permite ejecutar las operaciones internas de una aplicación web, gestionar sus datos y garantizar que las solicitudes de los usuarios sean atendidas de acuerdo con las reglas establecidas.
+
+\subsection{Comunicación entre cliente y servidor}
+
+La comunicación entre cliente y servidor permite el intercambio de información necesario para el funcionamiento de una aplicación web. En este modelo, el cliente generalmente corresponde al navegador que utiliza una persona, mientras que el servidor recibe las solicitudes, procesa la información y devuelve una respuesta. Esta interacción permite consultar páginas, enviar formularios y realizar operaciones dentro de una aplicación~\cite{mdn_client_server}.
+
+Uno de los principales protocolos utilizados para establecer esta comunicación es \textbf{HTTP (\textit{Hypertext Transfer Protocol})}, que define la manera en que se intercambian las solicitudes y respuestas entre clientes y servidores. Su versión segura, \textbf{HTTPS}, incorpora mecanismos de cifrado mediante TLS para proteger la información transmitida durante la comunicación~\cite{mdn_http_overview}.
+
+El intercambio de información mediante HTTP se desarrolla principalmente a través de dos elementos:
+
+\begin{itemize}
+    \item \textbf{Solicitud (\textit{Request}):} es el mensaje que envía el cliente al servidor para solicitar un recurso o realizar una operación. Incluye información como la dirección del recurso, el método de petición y, cuando corresponde, los datos que se desean enviar.
+    \item \textbf{Respuesta (\textit{Response}):} es el mensaje que devuelve el servidor después de procesar la solicitud. Contiene un código de estado que indica el resultado de la operación y, cuando corresponde, la información solicitada o el resultado del procesamiento.
+\end{itemize}
+
+Para indicar el tipo de operación que se desea realizar, HTTP utiliza diferentes métodos, entre los más comunes se encuentran~\cite{mdn_http_methods}:
+
+\begin{itemize}
+    \item \textbf{GET:} permite solicitar y consultar información de un recurso.
+    \item \textbf{POST:} permite enviar información al servidor, generalmente para crear un nuevo registro o ejecutar una operación.
+    \item \textbf{PUT:} permite reemplazar la información de un recurso existente.
+    \item \textbf{PATCH:} permite modificar parcialmente un recurso.
+    \item \textbf{DELETE:} permite solicitar la eliminación de un recurso.
+\end{itemize}
+
+Además, las aplicaciones web pueden utilizar \textbf{API (\textit{Application Programming Interface})}, que son interfaces que permiten la comunicación e intercambio de información entre diferentes aplicaciones o componentes de software. Por ejemplo, una aplicación puede utilizar una API para consultar información de otro servicio o enviar datos sin necesidad de acceder directamente a su estructura interna.
+
+Para intercambiar información mediante estas interfaces se utiliza frecuentemente \textbf{JSON (\textit{JavaScript Object Notation})}, un formato ligero de representación de datos organizado mediante pares de clave y valor. Su estructura facilita el envío y la recepción de información entre diferentes tecnologías y lenguajes de programación~\cite{mdn_working_json}.
+
+En conjunto, estos mecanismos permiten que los componentes de una aplicación web intercambien información de manera estructurada, facilitando la ejecución de operaciones y la integración con otros servicios.
+
+\subsection{Bases de datos}
+
+Las bases de datos son conjuntos organizados de información que se almacenan de manera estructurada para facilitar su consulta, modificación y administración. Se utilizan en diferentes tipos de aplicaciones para conservar registros y mantener disponible la información necesaria para realizar sus operaciones.
+
+Para gestionar estos datos se utilizan sistemas gestores de bases de datos (SGBD), que proporcionan herramientas para crear, organizar, consultar y controlar la información almacenada. Existen diferentes tipos de bases de datos, principalmente relacionales y no relacionales, cuyas características y formas de organización responden a distintas necesidades~\cite{oracle_que_es_bd}.
 
 \subsubsection{Bases de datos relacionales}
 
-Una base de datos relacional es un modelo de almacenamiento que organiza la información mediante tablas compuestas por filas y columnas. Cada tabla representa un conjunto de datos relacionados con un elemento o concepto, mientras que las columnas definen las características que se desean almacenar y las filas contienen los registros correspondientes.
+Las bases de datos relacionales organizan la información mediante tablas que permiten establecer relaciones entre diferentes conjuntos de datos. Este modelo facilita almacenar información de manera estructurada, mantener la consistencia de los registros y realizar consultas que relacionan datos de distintas tablas~\cite{postgres_constraints}.
 
-Este modelo utiliza estructuras definidas para organizar la información y permite establecer relaciones entre diferentes tablas. Para ello, emplea claves primarias (Primary Key), que identifican de manera única cada registro, y claves foráneas (Foreign Key), que hacen referencia a registros de otras tablas. Estas claves permiten relacionar la información y mantener su integridad \cite{mysql_refman}.
-
-Entre sus principales características se encuentran:
+Su estructura se compone de los siguientes elementos:
 
 \begin{itemize}
-    \item \textbf{Estructura organizada:} la información se almacena en tablas con campos previamente definidos.
-    \item \textbf{Relaciones entre tablas:} permite vincular registros mediante claves primarias y foráneas.
-    \item \textbf{Integridad de los datos:} establece restricciones para mantener la coherencia de la información.
-    \item \textbf{Consultas relacionadas:} permite recuperar información de varias tablas mediante consultas.
-    \item \textbf{Uso de SQL:} utiliza este lenguaje para definir estructuras y administrar los datos.
+    \item \textbf{Tablas:} organizan la información de acuerdo con una categoría o entidad, como usuarios, productos, clientes u órdenes.
+    \item \textbf{Registros:} representan cada elemento almacenado en una tabla. Por ejemplo, una fila puede contener los datos correspondientes a un cliente.
+    \item \textbf{Campos:} son las columnas que definen las características de cada registro, como nombre, dirección, correo electrónico o fecha de registro.
+    \item \textbf{Clave primaria (\textit{Primary Key}):} es un campo o conjunto de campos que identifica de manera única cada registro de una tabla.
+    \item \textbf{Clave foránea (\textit{Foreign Key}):} es un campo que establece una relación con la clave primaria de otra tabla, permitiendo asociar información entre ellas.
 \end{itemize}
 
-Algunos ejemplos de sistemas gestores de bases de datos relacionales son MySQL, PostgreSQL, Oracle Database y Microsoft SQL Server \cite{mysql_refman}.
+Las relaciones entre tablas permiten organizar la información sin necesidad de repetir todos los datos en cada registro. Entre las más comunes se encuentran uno a uno, uno a muchos y muchos a muchos, según la cantidad de registros que pueden asociarse entre las tablas~\cite{postgres_constraints}.
+
+Para administrar este tipo de bases de datos se utilizan diferentes sistemas gestores de bases de datos (SGBD). Entre los más conocidos se encuentran:
+
+\begin{itemize}
+    \item \textbf{MySQL:} es un sistema gestor de bases de datos relacional de código abierto que permite almacenar, consultar y administrar información mediante SQL. Se utiliza ampliamente en aplicaciones y servicios web~\cite{mysql_refman}.
+    \item \textbf{PostgreSQL:} es un sistema gestor relacional de código abierto que ofrece funciones avanzadas para administrar datos, establecer relaciones y aplicar restricciones de integridad~\cite{postgres_doc}.
+    \item \textbf{MariaDB:} es un sistema gestor relacional de código abierto que mantiene compatibilidad con MySQL en diversos aspectos y proporciona herramientas para administrar bases de datos~\cite{mariadb_doc}.
+    \item \textbf{Microsoft SQL Server:} es un sistema gestor desarrollado por Microsoft que permite almacenar, consultar y administrar información mediante herramientas y servicios integrados~\cite{ms_sql_server_doc}.
+\end{itemize}
+
+Estos gestores permiten trabajar con información organizada en tablas y establecer relaciones entre ellas. La elección depende de las características de la aplicación, los requerimientos de almacenamiento y las necesidades de administración de los datos.
 
 \subsubsection{Bases de datos no relacionales}
 
-Una base de datos no relacional es un modelo de almacenamiento que no organiza necesariamente la información mediante tablas relacionadas. También se conoce como NoSQL, término que hace referencia a Not Only SQL (no solamente SQL). Este tipo de bases de datos utiliza diferentes estructuras para almacenar la información y ofrece mayor flexibilidad en la forma de organizar los registros \cite{mysql_refman}.
+Las bases de datos no relacionales, también conocidas como NoSQL, son sistemas que permiten almacenar y administrar información sin depender exclusivamente de la estructura tradicional de tablas y relaciones. Su organización puede adaptarse a diferentes tipos de datos y necesidades de almacenamiento, por lo que se utilizan en aplicaciones que requieren flexibilidad y capacidad para manejar grandes volúmenes de información~\cite{mongodb_nosql}.
 
-A diferencia del modelo relacional, las bases de datos no relacionales pueden almacenar información mediante documentos, pares de clave y valor, columnas o estructuras de grafos. Esto permite adaptar la organización de los datos a las características de cada aplicación.
-
-Entre sus principales características se encuentran:
+A diferencia de las bases de datos relacionales, pueden organizar la información mediante distintos modelos:
 
 \begin{itemize}
-    \item \textbf{Estructura flexible:} permite almacenar registros con diferentes atributos, dependiendo del modelo utilizado.
-    \item \textbf{Diversidad de modelos:} utiliza distintas formas de organizar la información según las necesidades de la aplicación.
-    \item \textbf{Escalabilidad:} algunos sistemas permiten distribuir los datos entre varios servidores para atender mayores volúmenes de información.
-    \item \textbf{Adaptabilidad:} facilita trabajar con información semiestructurada o con estructuras que cambian con frecuencia.
-    \item \textbf{Modelos de consulta variados:} cada sistema utiliza sus propios mecanismos para almacenar, consultar y modificar los datos.
+    \item \textbf{Documentos:} almacenan información en documentos estructurados, generalmente mediante formatos como JSON o BSON. Cada documento puede contener diferentes campos y estructuras. Un ejemplo es MongoDB.
+    \item \textbf{Clave-valor:} organizan los datos mediante una clave única asociada a un valor, lo que permite realizar búsquedas y recuperaciones rápidas. Redis es un ejemplo de este modelo.
+    \item \textbf{Columnas:} almacenan y organizan la información mediante familias de columnas, lo que facilita distribuir grandes cantidades de datos entre diferentes servidores. Apache Cassandra utiliza este modelo.
+    \item \textbf{Grafos:} representan la información mediante nodos y relaciones, lo que permite identificar conexiones entre diferentes elementos. Neo4j es un ejemplo de este tipo de base de datos~\cite{mongodb_nosql, cassandra_data_models}.
 \end{itemize}
 
-Entre los principales tipos de bases de datos no relacionales se encuentran:
+Entre los gestores más conocidos se encuentran:
 
 \begin{itemize}
-    \item \textbf{Documentales:} almacenan información en documentos, generalmente con estructuras similares a JSON. Un ejemplo es MongoDB.
-    \item \textbf{Clave-valor:} organizan los datos mediante una clave que permite identificar y recuperar un valor asociado. Un ejemplo es Redis.
-    \item \textbf{Orientadas a columnas:} almacenan información mediante familias de columnas, lo que permite organizar grandes volúmenes de datos. Un ejemplo es Apache Cassandra.
-    \item \textbf{Orientadas a grafos:} representan la información mediante nodos y relaciones, por lo que resultan útiles para almacenar datos con conexiones complejas. Un ejemplo es Neo4j \cite{mysql_refman}.
+    \item \textbf{MongoDB:} gestor orientado a documentos que permite almacenar información en estructuras BSON y realizar consultas sobre sus campos.
+    \item \textbf{Redis:} sistema de almacenamiento en memoria que utiliza principalmente el modelo clave-valor y se emplea para operaciones de acceso rápido a los datos.
+    \item \textbf{Apache Cassandra:} sistema distribuido orientado a columnas, diseñado para administrar grandes volúmenes de información en múltiples servidores.
 \end{itemize}
 
-\subsubsection{Diferencias entre bases de datos relacionales y no relacionales}
-
-Aunque ambos modelos permiten almacenar y consultar información, presentan diferencias en su estructura y funcionamiento.
-
-\begin{table}[H]
-\centering
-\caption{\textbf{Diferencias entre bases de datos relacionales y no relacionales}}
-\label{tab:relacional_nosql}
-\small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|p{2.5cm}|X|X|}
-\hline
-\textbf{Característica} & \textbf{Relacional} & \textbf{No relacional} \\ \hline
-Organización & Tablas con filas y columnas. & Documentos, pares clave-valor, columnas o grafos. \\ \hline
-Estructura & Generalmente definida mediante un esquema. & Puede utilizar esquemas flexibles. \\ \hline
-Relaciones & Se establecen mediante claves primarias y foráneas. & Se representan de acuerdo con el modelo utilizado. \\ \hline
-Consultas & Utiliza principalmente SQL. & Depende del sistema gestor. \\ \hline
-Ejemplos & MySQL, PostgreSQL y SQL Server. & MongoDB, Redis, Cassandra y Neo4j. \\ \hline
-Uso habitual & Información estructurada que requiere relaciones entre registros. & Información que requiere estructuras flexibles o modelos de almacenamiento específicos. \\ \hline
-\end{tabularx}
-\end{table}
-
-La elección entre ambos modelos depende de las características de la información, las necesidades de la aplicación y la manera en que se requiere consultar los datos \cite{mysql_refman}.
-
-\subsubsection{Sistema gestor de bases de datos y SQL}
-
-Un Sistema Gestor de Bases de Datos (SGBD) es un software encargado de permitir la creación, organización, consulta y administración de la información almacenada. Algunos gestores trabajan con el modelo relacional, como MySQL, mientras que otros utilizan modelos no relacionales, como MongoDB.
-
-MySQL es un sistema gestor de bases de datos relacional que permite almacenar información en tablas relacionadas y administrar los registros mediante instrucciones SQL. Su utilización facilita la organización de los datos y su consulta desde aplicaciones web \cite{mysql_refman}.
-
-SQL (Structured Query Language) es un lenguaje utilizado para comunicarse con las bases de datos relacionales. Mediante sus instrucciones es posible definir estructuras, consultar información y realizar operaciones sobre los registros almacenados. Entre sus instrucciones se encuentran CREATE, para crear estructuras; SELECT, para consultar información; INSERT, para agregar registros; UPDATE, para modificar datos; y DELETE, para eliminar registros \cite{mysql_pk}.
-
-La utilización de SQL permite realizar consultas sobre una o varias tablas, establecer condiciones para obtener información específica y combinar registros relacionados. Esto facilita la recuperación de datos y permite que las aplicaciones web accedan a la información que necesitan durante su funcionamiento.
-
-En el sistema de TecnoFix Solutions se utiliza MySQL para almacenar y organizar la información relacionada con los clientes, equipos, órdenes de servicio y demás registros necesarios para las actividades del taller. Su modelo relacional permite vincular estos datos mediante claves y relaciones, facilitando su consulta y manteniendo la correspondencia entre los registros.
-
-\subsection{Operaciones CRUD y normalización}
-
-Las operaciones CRUD y la normalización son conceptos importantes en el diseño y funcionamiento de las bases de datos relacionales. Las operaciones CRUD permiten administrar los registros almacenados, mientras que la normalización ayuda a organizar la información para reducir duplicidades y mantener su consistencia.
-
-\subsubsection{Operaciones CRUD}
-
-CRUD es un acrónimo formado por las palabras Create (crear), Read (leer), Update (actualizar) y Delete (eliminar). Representa las cuatro operaciones básicas que permiten administrar la información almacenada en una base de datos. Estas acciones se utilizan en las aplicaciones web para agregar nuevos registros, consultar datos existentes, modificar información y eliminar registros cuando sea necesario \cite{mysql_refman}.
-
-Las cuatro operaciones se describen de la siguiente manera:
-
-\begin{itemize}
-    \item \textbf{Create (crear):} permite agregar nuevos registros a la base de datos. Por ejemplo, registrar un nuevo cliente o incorporar un equipo al sistema. En SQL se utiliza principalmente la instrucción INSERT.
-    \item \textbf{Read (leer):} permite consultar y recuperar información almacenada. Por ejemplo, visualizar los datos de un cliente o consultar una orden de servicio. En SQL se utiliza la instrucción SELECT.
-    \item \textbf{Update (actualizar):} permite modificar los datos de un registro existente. Por ejemplo, corregir el número telefónico de un cliente o actualizar la información de una orden. En SQL se utiliza la instrucción UPDATE.
-    \item \textbf{Delete (eliminar):} permite retirar registros de la base de datos cuando ya no son necesarios o cuando su eliminación está autorizada. En SQL se utiliza la instrucción DELETE.
-\end{itemize}
-
-Estas operaciones permiten administrar la información durante las distintas etapas de su almacenamiento. En una aplicación web, normalmente se ejecutan mediante las funciones del sistema, que validan los datos y los permisos del usuario antes de realizar los cambios correspondientes \cite{mysql_refman}.
+Estos sistemas ofrecen diferentes alternativas para almacenar y consultar información, especialmente cuando las aplicaciones requieren estructuras flexibles, distribución de datos o características específicas de rendimiento. La elección depende del tipo de información y de las necesidades del sistema~\cite{mongodb_nosql, cassandra_data_models}.
 
 \subsubsection{Normalización de bases de datos}
 
-La normalización es un proceso de organización de la información dentro de una base de datos relacional. Su propósito es reducir la duplicidad de datos, evitar inconsistencias y establecer una estructura adecuada mediante la división de la información en tablas relacionadas. Para ello, se aplican reglas conocidas como formas normales, que establecen condiciones que deben cumplir las tablas \cite{elmasri2016fundamentals}.
+La normalización es un proceso que permite organizar la información de una base de datos relacional mediante la distribución adecuada de los datos en diferentes tablas. Su finalidad es reducir la duplicidad de información, evitar inconsistencias y facilitar el mantenimiento de los registros. Para ello, se aplican reglas conocidas como formas normales, que establecen condiciones para estructurar las tablas correctamente~\cite{mysql_database_design}.
 
-Entre las formas normales más utilizadas se encuentran las siguientes:
+Entre las principales formas normales se encuentran:
 
 \begin{itemize}
-    \item \textbf{Primera forma normal (1FN):} establece que cada campo debe contener un único valor y que no deben existir grupos de datos repetidos dentro de una misma fila. Por ejemplo, los números telefónicos de un cliente no deberían almacenarse juntos en un solo campo, sino organizarse de acuerdo con la estructura definida para esos registros.
-    \item \textbf{Segunda forma normal (2FN):} requiere que la tabla cumpla con la primera forma normal y que cada atributo que no forme parte de la clave dependa de la clave primaria completa. Su propósito es evitar que ciertos datos dependan únicamente de una parte de una clave compuesta.
-    \item \textbf{Tercera forma normal (3FN):} requiere que la tabla cumpla con la segunda forma normal y que los atributos que no son clave dependan directamente de la clave primaria, sin depender de otros atributos que tampoco sean claves. Esto ayuda a evitar información redundante y dependencias innecesarias \cite{elmasri2016fundamentals}.
+    \item \textbf{Primera forma normal (1FN):} establece que cada campo debe contener un solo valor y que no deben existir grupos de datos repetidos dentro de una misma tabla.
+    \item \textbf{Segunda forma normal (2FN):} requiere que la tabla cumpla con la primera forma normal y que cada atributo que no forme parte de la clave dependa de la totalidad de la clave primaria, evitando dependencias parciales.
+    \item \textbf{Tercera forma normal (3FN):} establece que la tabla debe cumplir con la segunda forma normal y que los atributos que no forman parte de la clave primaria no dependan de otros atributos que tampoco sean clave.
 \end{itemize}
 
-La aplicación de estas reglas permite distribuir la información en tablas relacionadas, en lugar de almacenar todos los datos en una sola estructura. Por ejemplo, en un sistema de gestión de talleres, los datos de los clientes pueden mantenerse en una tabla independiente y relacionarse con los equipos registrados y las órdenes de servicio mediante identificadores. De esta manera, la información del cliente no necesita repetirse en cada registro relacionado.
+La aplicación de estas reglas permite construir estructuras de datos más organizadas, reducir problemas al insertar, actualizar o eliminar registros y mantener la integridad de la información almacenada~\cite{mysql_database_design}.
 
-La normalización contribuye a mantener la integridad de los datos y facilita las operaciones de inserción, actualización y eliminación. También permite que la estructura de la base de datos sea más clara y sencilla de mantener conforme aumenta la cantidad de información almacenada \cite{elmasri2016fundamentals}.
+\subsubsection{Lenguaje SQL}
 
-En conjunto, las operaciones CRUD permiten administrar los registros, mientras que la normalización establece criterios para organizarlos adecuadamente. Ambos conceptos contribuyen al funcionamiento de las aplicaciones que utilizan bases de datos relacionales.
+SQL (\textit{Structured Query Language}) es un lenguaje utilizado para administrar y consultar información almacenada en bases de datos relacionales. Permite definir estructuras, recuperar registros y realizar modificaciones en los datos mediante instrucciones que facilitan la interacción con los sistemas gestores de bases de datos~\cite{mysql_sql_statements}.
 
-\subsection{Seguridad web y control de acceso basado en roles}
+Entre sus principales operaciones se encuentran:
 
-La seguridad web comprende las medidas y mecanismos utilizados para proteger las aplicaciones, la información y los recursos disponibles en internet frente a accesos no autorizados, modificaciones indebidas y otras amenazas. Su aplicación permite proteger los datos almacenados y controlar las acciones que pueden realizar los usuarios dentro de una plataforma.
+\begin{itemize}
+    \item \textbf{Consulta (\texttt{SELECT}):} permite recuperar información almacenada en una o varias tablas, aplicando condiciones para obtener resultados específicos.
+    \item \textbf{Inserción (\texttt{INSERT}):} permite agregar nuevos registros a una tabla.
+    \item \textbf{Actualización (\texttt{UPDATE}):} modifica los valores de los registros existentes de acuerdo con las condiciones establecidas.
+    \item \textbf{Eliminación (\texttt{DELETE}):} permite eliminar registros de una tabla según los criterios indicados.
+\end{itemize}
 
-Entre los aspectos importantes de la seguridad web se encuentran la autenticación, la autorización y el control de acceso. Estos mecanismos trabajan de manera complementaria para verificar la identidad de los usuarios y limitar el uso de las funciones de acuerdo con los permisos establecidos \cite{owasp_authorization}.
+Además de estas operaciones, SQL incluye instrucciones para crear y modificar estructuras de bases de datos, definir restricciones y establecer relaciones entre tablas. Su utilización facilita la administración de la información y permite realizar operaciones de manera organizada mediante consultas e instrucciones específicas~\cite{mysql_sql_statements}.
 
-\subsubsection{Autenticación}
+\subsection{Gestión de datos}
 
-La autenticación es el proceso mediante el cual una aplicación verifica la identidad de una persona que intenta acceder al sistema. Generalmente, se realiza mediante credenciales, como un nombre de usuario y una contraseña. Cuando los datos proporcionados son correctos, la aplicación permite iniciar una sesión y reconoce al usuario durante su interacción con la plataforma \cite{owasp_authentication}.
+La gestión de datos comprende las prácticas y operaciones utilizadas para recopilar, organizar, almacenar, modificar y mantener la información dentro de una aplicación. Su propósito es conservar los datos disponibles, confiables y consistentes durante su utilización~\cite{oracle_data_management}.
 
-Este mecanismo permite distinguir entre usuarios registrados y visitantes que no han iniciado sesión. Además, contribuye a proteger las secciones que requieren identificación para acceder a información o realizar determinadas operaciones.
+Entre sus aspectos principales se encuentran las operaciones CRUD, que permiten administrar los registros, y los mecanismos de integridad de datos, que ayudan a mantener su exactitud y consistencia.
 
-\subsubsection{Autorización}
+\subsubsection{Operaciones CRUD}
 
-La autorización es el proceso que determina qué recursos y funciones puede utilizar un usuario después de haber sido identificado. A diferencia de la autenticación, que comprueba la identidad, la autorización establece los límites de acceso de acuerdo con los permisos asignados \cite{owasp_authorization}.
+Las operaciones CRUD representan las cuatro acciones básicas que permiten administrar la información almacenada en una aplicación: crear, consultar, actualizar y eliminar registros. Su nombre proviene de las iniciales de los términos en inglés \textit{Create}, \textit{Read}, \textit{Update} y \textit{Delete}. Estas operaciones se utilizan en diferentes sistemas para gestionar la información durante su ciclo de uso~\cite{oracle_crud}.
 
-Por ejemplo, dentro de una aplicación de gestión, un administrador puede tener autorización para administrar cuentas y supervisar las operaciones, mientras que otros usuarios solamente pueden acceder a las funciones relacionadas con sus responsabilidades.
+Sus principales operaciones son:
+
+\begin{itemize}
+    \item \textbf{Crear (\textit{Create}):} permite registrar nueva información, como agregar un usuario, cliente, producto o servicio.
+    \item \textbf{Leer (\textit{Read}):} permite consultar y recuperar los registros almacenados para mostrar su contenido o utilizarlo en otras operaciones.
+    \item \textbf{Actualizar (\textit{Update}):} permite modificar la información existente cuando se requiere corregir o cambiar algún dato.
+    \item \textbf{Eliminar (\textit{Delete}):} permite retirar registros de la información disponible cuando dejan de ser necesarios o corresponde darlos de baja.
+\end{itemize}
+
+Estas operaciones constituyen una base para la administración de información en aplicaciones web, ya que permiten realizar las acciones habituales sobre los registros de manera organizada~\cite{oracle_crud}.
+
+\subsubsection{Integridad de datos}
+
+La integridad de datos comprende las condiciones y mecanismos que permiten mantener la exactitud, validez y consistencia de la información almacenada en una base de datos. Su finalidad es evitar registros incorrectos, incompletos o contradictorios durante las operaciones de consulta y modificación~\cite{oracle_data_integrity}.
+
+Para conservar esta integridad se utilizan diferentes restricciones y mecanismos de control, entre los que destacan:
+
+\begin{itemize}
+    \item \textbf{Integridad de entidad:} garantiza que cada registro pueda identificarse de manera única mediante una clave primaria, evitando identificadores duplicados o valores nulos en dicho campo.
+    \item \textbf{Integridad referencial:} mantiene la coherencia entre los registros relacionados de diferentes tablas mediante claves foráneas, evitando referencias a registros inexistentes.
+    \item \textbf{Integridad de dominio:} establece las condiciones que deben cumplir los valores de un campo, como el tipo de dato, el formato o los valores permitidos.
+    \item \textbf{Restricciones de validación:} permiten establecer condiciones adicionales para aceptar o rechazar información, como campos obligatorios, límites numéricos o formatos específicos.
+\end{itemize}
+
+La aplicación de estos mecanismos ayuda a conservar la confiabilidad de la información y evita inconsistencias que podrían afectar las operaciones de una aplicación~\cite{oracle_data_integrity}.
+
+\subsection{Seguridad en aplicaciones web}
+
+La seguridad en aplicaciones web comprende las medidas y mecanismos utilizados para proteger la información, controlar el acceso y prevenir acciones que puedan comprometer el funcionamiento de un sistema. Su aplicación permite reducir riesgos relacionados con el acceso no autorizado, la exposición de datos y la alteración de información~\cite{owasp_wstg}.
+
+Entre sus principales elementos se encuentran la autenticación, la autorización, el control de acceso basado en roles y las medidas de protección frente a vulnerabilidades.
+
+\subsubsection{Autenticación y autorización}
+
+La autenticación y la autorización son mecanismos utilizados para administrar el acceso a una aplicación web y proteger sus recursos~\cite{owasp_authentication}.
+
+\begin{itemize}
+    \item \textbf{Autenticación:} consiste en comprobar la identidad de un usuario mediante credenciales, como un nombre de usuario, correo electrónico y contraseña. También puede utilizar mecanismos adicionales, como códigos de verificación o autenticación multifactor.
+    \item \textbf{Autorización:} establece los permisos que tiene un usuario para acceder a determinadas secciones, consultar información o ejecutar operaciones dentro de la aplicación.
+\end{itemize}
+
+Una vez autenticado, el usuario puede mantener su acceso mediante una sesión, que permite conservar información relacionada con su interacción con el sistema durante un periodo determinado. La administración de estas sesiones debe contemplar mecanismos para evitar que otras personas puedan utilizarlas sin autorización~\cite{owasp_session}.
+
+La aplicación de estos mecanismos permite proteger los recursos del sistema y limitar el acceso a las funciones disponibles según los permisos establecidos.
 
 \subsubsection{Control de acceso basado en roles (RBAC)}
 
-El control de acceso basado en roles (RBAC, Role-Based Access Control) es un modelo de seguridad que permite administrar los permisos mediante roles asignados a los usuarios. En lugar de establecer permisos individualmente para cada persona, se definen roles que agrupan las funciones que pueden realizar sus integrantes \cite{owasp_authorization}.
+El control de acceso basado en roles, conocido como RBAC (\textit{Role-Based Access Control}), es un modelo de seguridad que permite administrar los permisos de los usuarios mediante la asignación de roles. En lugar de establecer permisos individuales para cada cuenta, estos se agrupan de acuerdo con las funciones que desempeñan los usuarios dentro de una organización~\cite{nist_rbac}.
 
-Este modelo considera tres elementos principales:
-
-\begin{itemize}
-    \item \textbf{Usuarios:} personas que tienen una cuenta y acceden a la aplicación.
-    \item \textbf{Roles:} categorías que agrupan las responsabilidades y funciones de los usuarios.
-    \item \textbf{Permisos:} autorizaciones que determinan qué acciones pueden realizarse sobre los recursos del sistema.
-\end{itemize}
-
-La relación entre estos elementos permite asignar uno o varios roles a los usuarios y establecer qué operaciones están permitidas para cada uno. De esta manera, el acceso a las funciones se organiza de acuerdo con las responsabilidades establecidas dentro de una organización \cite{owasp_authorization}.
-
-Para implementar un control de acceso adecuado, es importante aplicar el principio de mínimo privilegio, que consiste en otorgar a cada usuario únicamente los permisos necesarios para realizar sus actividades. Asimismo, las autorizaciones deben verificarse en el servidor para evitar que un usuario pueda acceder a funciones restringidas mediante modificaciones realizadas desde el navegador \cite{owasp_authorization}.
-
-En el sistema de TecnoFix Solutions, el control de acceso se organiza mediante cinco perfiles: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil cuenta con funciones relacionadas con sus responsabilidades dentro del taller. Esta distribución permite limitar el acceso a las diferentes operaciones y mantener una separación entre las actividades administrativas, técnicas y las consultas disponibles para los clientes.
-
-En conjunto, la autenticación, la autorización y el control de acceso basado en roles permiten proteger los recursos de una aplicación web y organizar las funciones disponibles para cada usuario. Su implementación contribuye a mantener un acceso controlado a la información y a las operaciones del sistema.
-
-\section{Frameworks y Laravel}
-
-\subsection{Concepto de framework}
-
-Un framework, también conocido como marco de trabajo, es un conjunto de herramientas, componentes y estructuras de software que proporciona una base para desarrollar aplicaciones. Su propósito es facilitar el trabajo de programación mediante funcionalidades previamente establecidas, evitando que los desarrolladores tengan que construir desde cero todos los elementos necesarios para un proyecto.
-
-Los frameworks proporcionan una estructura para organizar el código y establecen ciertas convenciones que orientan la manera de desarrollar una aplicación. Dependiendo de su propósito, pueden incluir herramientas para administrar solicitudes, gestionar información, construir interfaces, validar datos y organizar los diferentes componentes del software.
-
-A diferencia de una biblioteca, que proporciona funciones específicas que el programador utiliza cuando las necesita, un framework establece una estructura general de funcionamiento dentro de la cual se desarrolla la aplicación. Esto permite mantener una organización más uniforme y facilita la integración de sus componentes.
-
-Entre las principales características de los frameworks se encuentran:
+Este modelo se compone de tres elementos principales:
 
 \begin{itemize}
-    \item \textbf{Estructura de desarrollo:} proporcionan una organización inicial de archivos, carpetas y componentes para construir una aplicación.
-    \item \textbf{Reutilización de código:} incluyen funciones y herramientas que pueden utilizarse en diferentes partes del proyecto.
-    \item \textbf{Convenciones:} establecen criterios para organizar y desarrollar el código de manera consistente.
-    \item \textbf{Mantenimiento:} facilitan la identificación y modificación de los componentes de una aplicación.
-    \item \textbf{Seguridad:} algunos incorporan mecanismos para validar información, controlar accesos y proteger determinadas operaciones.
-    \item \textbf{Extensibilidad:} permiten incorporar componentes adicionales para ampliar las funcionalidades de la aplicación.
+    \item \textbf{Usuarios:} personas que tienen una cuenta y necesitan acceder a los recursos de una aplicación.
+    \item \textbf{Roles:} categorías que agrupan las funciones y responsabilidades de los usuarios, como administrador, técnico o supervisor.
+    \item \textbf{Permisos:} autorizaciones que determinan las acciones que pueden realizarse, como consultar, registrar, modificar o eliminar información.
 \end{itemize}
 
-El uso de un framework puede facilitar el desarrollo de software al proporcionar herramientas que resuelven tareas comunes y una estructura que ayuda a mantener organizado el proyecto. Sin embargo, su utilización también requiere comprender su funcionamiento y seguir las convenciones establecidas para aprovechar sus características.
+La asignación de roles permite establecer diferentes niveles de acceso dentro de una aplicación. Por ejemplo, un administrador puede contar con permisos para gestionar usuarios y configuraciones, mientras que otros perfiles pueden acceder únicamente a las funciones relacionadas con sus responsabilidades.
 
-En el desarrollo web existen frameworks orientados al frontend y al backend, así como soluciones que integran herramientas para ambas partes. Su elección depende de las características del proyecto, las tecnologías utilizadas y las necesidades que se desean atender.
+Este modelo facilita la administración de los accesos, evita la asignación desorganizada de permisos y contribuye a mantener un control adecuado sobre las operaciones disponibles para cada usuario~\cite{nist_rbac}.
 
-En este contexto, los frameworks web representan una herramienta de apoyo para construir aplicaciones organizadas y mantenibles. Su estructura permite desarrollar las diferentes funciones de una plataforma siguiendo criterios comunes, lo que facilita el trabajo durante su implementación y mantenimiento \cite{laravel_doc}.
+\subsection{Frameworks para el desarrollo web}
 
-\subsection{Tipos y características de los frameworks}
+Los frameworks son conjuntos de herramientas, bibliotecas y componentes que proporcionan una estructura para facilitar la creación de aplicaciones web. Su utilización permite organizar el código, reutilizar funcionalidades y reducir el tiempo necesario para desarrollar determinados elementos de una aplicación~\cite{mdn_client_frameworks}.
 
-Los frameworks de desarrollo web pueden clasificarse de acuerdo con la parte de una aplicación en la que intervienen y las funciones que proporcionan. De manera general, se distinguen tres tipos: frontend, backend y full stack. Cada uno ofrece herramientas para trabajar con diferentes componentes de una aplicación y puede utilizarse de acuerdo con las necesidades del proyecto \cite{mdn_web_standards}.
+Existen frameworks con distintos enfoques y propósitos, algunos orientados a la construcción de interfaces visuales y otros al desarrollo de procesos internos y servicios del servidor. Entre sus características se encuentran la reutilización de código, la organización del proyecto y la disponibilidad de componentes que facilitan las tareas de desarrollo.
 
-\subsubsection{Frameworks frontend}
+\subsubsection{Características y ventajas de los frameworks}
 
-Los frameworks frontend están orientados al desarrollo de la parte visual de una aplicación web, es decir, los elementos con los que interactúa directamente el usuario. Proporcionan estructuras y componentes que facilitan la creación de interfaces, la organización del contenido y la incorporación de funciones interactivas.
+Los frameworks ofrecen diferentes características que permiten organizar y facilitar el desarrollo de aplicaciones web. Entre las principales se encuentran:
 
-Entre sus características se encuentran la reutilización de componentes, la administración de elementos de la interfaz y la adaptación de las páginas a diferentes dispositivos. Algunos ejemplos son Angular y Vue.js, que ofrecen herramientas para construir interfaces y aplicaciones que se ejecutan en el navegador \cite{mdn_web_standards}.
+\begin{itemize}
+    \item \textbf{Estructura del proyecto:} proporcionan una organización definida para distribuir los archivos, componentes y recursos de una aplicación, lo que facilita su desarrollo y comprensión.
+    \item \textbf{Reutilización de código:} permiten utilizar componentes, bibliotecas y funcionalidades existentes en diferentes partes del proyecto, evitando desarrollar repetidamente soluciones similares.
+    \item \textbf{Herramientas integradas:} incorporan recursos que facilitan tareas comunes, como la administración de rutas, la validación de información, la conexión con bases de datos y la construcción de interfaces.
+    \item \textbf{Mantenimiento:} favorecen la organización del código y permiten realizar modificaciones de manera más ordenada, especialmente cuando una aplicación aumenta en tamaño y complejidad.
+    \item \textbf{Productividad:} reducen el tiempo necesario para desarrollar determinadas funcionalidades al proporcionar soluciones y componentes previamente establecidos.
+\end{itemize}
 
-\subsubsection{Frameworks backend}
+Estas características contribuyen a desarrollar aplicaciones más organizadas y facilitan su evolución. Sin embargo, la elección de un framework depende de las necesidades del proyecto, las tecnologías disponibles y los conocimientos del equipo de desarrollo~\cite{mdn_client_frameworks}.
 
-Los frameworks backend se utilizan para desarrollar la parte interna de una aplicación web, que se ejecuta principalmente en el servidor. Proporcionan herramientas para procesar solicitudes, aplicar reglas de negocio, administrar sesiones, controlar el acceso de los usuarios y comunicarse con las bases de datos.
+\subsubsection{Ejemplos de frameworks para el desarrollo web}
 
-Entre sus características se encuentran la organización de la lógica de la aplicación, la gestión de rutas, la validación de información y la integración con sistemas de almacenamiento. Algunos ejemplos son Laravel, desarrollado para PHP; Django, para Python; y Express, utilizado con Node.js \cite{mdn_web_works}.
+Existen diferentes frameworks y herramientas que facilitan la creación de aplicaciones web. Cada uno ofrece características particulares y se utiliza de acuerdo con las necesidades del proyecto, el lenguaje de programación y el tipo de aplicación que se desea desarrollar.
 
-\subsubsection{Frameworks full stack}
+Entre los más conocidos se encuentran los siguientes:
 
-Los frameworks full stack proporcionan herramientas para desarrollar e integrar tanto la parte visual como la lógica del servidor dentro de una misma estructura de trabajo. Su objetivo es facilitar la construcción de aplicaciones completas, permitiendo trabajar con diferentes componentes sin tener que organizar cada parte de manera independiente.
+\begin{itemize}
+    \item \textbf{Angular:} es un framework desarrollado por Google que permite construir aplicaciones web mediante componentes. Integra herramientas para administrar la navegación, los formularios y la comunicación entre los distintos elementos de una aplicación~\cite{angular_doc}.
+    \item \textbf{React:} es una biblioteca de JavaScript desarrollada por Meta que permite construir interfaces mediante componentes reutilizables. Aunque suele mencionarse junto con los frameworks, técnicamente es una biblioteca que puede complementarse con otras herramientas para desarrollar aplicaciones completas~\cite{react_doc}.
+    \item \textbf{Vue.js:} es un framework progresivo de JavaScript que facilita la creación de interfaces mediante componentes. Puede incorporarse gradualmente en proyectos existentes o utilizarse para desarrollar aplicaciones completas~\cite{vue_doc}.
+    \item \textbf{Symfony:} es un framework de PHP que proporciona componentes y herramientas para desarrollar aplicaciones web. Permite organizar el código y trabajar con funcionalidades como rutas, controladores y plantillas~\cite{symfony_doc}.
+    \item \textbf{Django:} es un framework de Python orientado al desarrollo de aplicaciones web. Incluye herramientas para administrar bases de datos, usuarios, formularios y otras funciones comunes~\cite{django_doc}.
+    \item \textbf{Bootstrap:} es un conjunto de herramientas para diseñar interfaces web. Ofrece componentes prediseñados, como botones, formularios, menús y ventanas modales, además de un sistema de cuadrícula que facilita la adaptación de las páginas a diferentes tamaños de pantalla~\cite{bootstrap_doc}.
+    \item \textbf{Tailwind CSS:} es un framework de CSS que permite construir interfaces mediante clases de utilidad directamente en los elementos HTML. Proporciona clases para establecer propiedades como colores, dimensiones, espacios y distribución de los elementos~\cite{tailwind_doc}.
+\end{itemize}
 
-Entre sus características se encuentran la integración de funciones del frontend y backend, la administración de rutas, el procesamiento de información y la conexión con bases de datos. Algunos ejemplos son Next.js, que utiliza React como base, y Ruby on Rails, que integra herramientas para desarrollar aplicaciones web completas \cite{mdn_web_standards}.
+Estas herramientas ofrecen distintas alternativas para desarrollar aplicaciones e interfaces web. La elección depende de las características del proyecto y de las necesidades de desarrollo. Algunas proporcionan estructuras para construir aplicaciones completas, mientras que otras se enfocan principalmente en la creación y presentación de interfaces.
 
-\subsubsection{Diferencias entre los tipos de frameworks}
+\subsubsection{Laravel}
 
-Aunque los tres tipos se utilizan para desarrollar aplicaciones web, se distinguen por el área en la que concentran sus funciones.
-
-\begin{table}[H]
-\centering
-\caption{\textbf{Tipos de frameworks web}}
-\label{tab:tipos_frameworks}
-\small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{|p{2.5cm}|X|X|}
-\hline
-\textbf{Tipo} & \textbf{Función principal} & \textbf{Ejemplos} \\ \hline
-Frontend & Construcción de interfaces y elementos visuales. & Angular, Vue.js. \\ \hline
-Backend & Procesamiento de datos y lógica del servidor. & Laravel, Django, Express. \\ \hline
-Full stack & Integración del frontend y backend. & Next.js, Ruby on Rails. \\ \hline
-\end{tabularx}
-\end{table}
-
-La elección de un framework depende de los requerimientos de la aplicación, los conocimientos del equipo de desarrollo y las tecnologías que se utilizarán. También es posible combinar herramientas de diferentes tipos para construir una solución que responda a las necesidades del proyecto.
-
-En el caso de TecnoFix Solutions, se utiliza Laravel como framework principal para el desarrollo del sistema web. Su función se concentra en el procesamiento de las operaciones, la administración de la información y la comunicación entre los distintos componentes de la aplicación. Sus características y herramientas se describen en los siguientes apartados.
-
-\subsection{Laravel y sus características principales}
-
-Laravel es un framework de código abierto desarrollado para crear aplicaciones web utilizando el lenguaje de programación PHP. Proporciona una estructura de trabajo y herramientas que facilitan la organización del código, el procesamiento de solicitudes, la administración de información y la implementación de diferentes funciones dentro de una aplicación \cite{laravel_doc}.
-
-Su propósito es simplificar las tareas comunes del desarrollo web mediante componentes integrados y convenciones que permiten mantener una estructura organizada. Además, cuenta con documentación oficial y una comunidad de desarrolladores que contribuyen a su mantenimiento y evolución.
+Laravel es un framework de código abierto desarrollado en PHP que facilita la creación de aplicaciones web mediante una estructura organizada y herramientas integradas. Su propósito es simplificar tareas habituales del desarrollo, como la administración de rutas, el procesamiento de solicitudes, la interacción con bases de datos y la generación de interfaces~\cite{laravel_doc}.
 
 Entre sus principales características se encuentran:
 
 \begin{itemize}
-    \item \textbf{Código abierto:} permite utilizar y modificar el framework de acuerdo con las condiciones de su licencia.
-    \item \textbf{Sistema de rutas:} permite definir las direcciones de la aplicación y establecer qué función debe ejecutarse cuando un usuario accede a ellas.
-    \item \textbf{Eloquent ORM:} facilita la interacción con las bases de datos mediante modelos que representan las tablas y sus relaciones.
-    \item \textbf{Sistema de plantillas Blade:} permite construir las interfaces mediante archivos que combinan HTML con instrucciones propias de Laravel.
-    \item \textbf{Middleware:} permite filtrar y revisar las solicitudes antes de que lleguen a las funciones principales de la aplicación.
-    \item \textbf{Autenticación y autorización:} proporciona herramientas para identificar usuarios y controlar el acceso a determinados recursos.
-    \item \textbf{Validación de datos:} permite establecer condiciones para comprobar que la información recibida cumpla con los requisitos definidos.
-    \item \textbf{Migraciones:} facilitan la creación y modificación de la estructura de las bases de datos mediante archivos que registran los cambios realizados.
+    \item \textbf{Estructura de proyecto:} organiza los archivos y componentes de la aplicación en directorios específicos, lo que facilita la distribución y administración del código.
+    \item \textbf{Rutas:} permiten definir las direcciones de la aplicación y establecer qué función o controlador atenderá cada solicitud. Se configuran principalmente en archivos ubicados en el directorio \texttt{routes}~\cite{laravel_routing}.
+    \item \textbf{Middleware:} permite establecer filtros que se ejecutan durante el procesamiento de las solicitudes. Se utiliza para realizar comprobaciones y aplicar condiciones antes de permitir que una solicitud continúe~\cite{laravel_middleware}.
+    \item \textbf{Eloquent ORM:} facilita la interacción con bases de datos mediante modelos que representan las tablas y sus registros. Permite consultar y administrar información sin tener que escribir manualmente todas las instrucciones SQL.
+    \item \textbf{Blade:} es el motor de plantillas de Laravel y permite construir las vistas mediante archivos que combinan HTML con directivas propias del framework. También facilita la reutilización de elementos visuales.
+    \item \textbf{Artisan:} es una herramienta de línea de comandos que permite ejecutar tareas relacionadas con la administración y desarrollo de la aplicación, como generar controladores, modelos y migraciones.
 \end{itemize}
 
-Estas características permiten desarrollar aplicaciones web con una estructura organizada y facilitan tareas relacionadas con el procesamiento de información, la seguridad y la administración de los datos \cite{laravel_doc}.
+Estas herramientas permiten organizar las diferentes partes de una aplicación y facilitan su desarrollo. Además, Laravel proporciona una estructura que puede trabajar junto con el patrón de arquitectura Modelo-Vista-Controlador (MVC), el cual se explica en el siguiente apartado~\cite{laravel_structure}.
 
-Laravel 13 es la versión del framework utilizada en el desarrollo de TecnoFix Solutions. Su implementación permite organizar las funciones del sistema, procesar las solicitudes realizadas por los usuarios y establecer la comunicación con la base de datos MySQL. Además, proporciona herramientas para administrar las rutas, validar la información y controlar el acceso a las diferentes funciones de la plataforma.
+\subsubsection{Arquitectura Modelo-Vista-Controlador (MVC)}
 
-En conjunto, Laravel ofrece una base de desarrollo que facilita la construcción y el mantenimiento de aplicaciones web. Su integración con PHP y las herramientas que proporciona permiten implementar soluciones que se adaptan a las necesidades de cada proyecto.
+El patrón Modelo-Vista-Controlador (MVC) es una arquitectura de software que organiza una aplicación en tres componentes principales: modelo, vista y controlador. Esta separación permite distribuir las responsabilidades del sistema y facilita la organización del código, así como su modificación y mantenimiento~\cite{mdn_mvc}.
 
-\subsection{Arquitectura Modelo-Vista-Controlador (MVC)}
-
-El Modelo-Vista-Controlador (MVC) es un patrón de arquitectura de software que permite organizar una aplicación mediante la separación de sus responsabilidades en tres componentes principales: modelo, vista y controlador. Su propósito es mantener diferenciada la administración de los datos, la presentación de la información y el procesamiento de las solicitudes realizadas por los usuarios.
-
-Esta separación facilita la organización del código, permite identificar la función de cada componente y simplifica las tareas de mantenimiento y modificación de una aplicación. El patrón MVC se utiliza en diferentes tecnologías de desarrollo web, entre ellas Laravel, que proporciona herramientas para trabajar con cada uno de sus componentes \cite{laravel_lifecycle}.
-
-Los tres elementos que conforman este patrón son:
-
-\subsubsection{Modelo (Model)}
-
-El modelo representa la parte encargada de administrar los datos de la aplicación y establecer la interacción con la base de datos. Se ocupa de realizar operaciones para consultar, registrar, modificar y eliminar información, además de representar las relaciones existentes entre los datos.
-
-En Laravel, los modelos se implementan mediante clases PHP y pueden utilizar Eloquent ORM para interactuar con las tablas de la base de datos. Por ejemplo, un modelo de cliente permite acceder a los registros correspondientes y realizar operaciones sobre ellos \cite{laravel_database}.
-
-\subsubsection{Vista (View)}
-
-La vista es el componente encargado de presentar la información al usuario mediante una interfaz gráfica. Contiene los elementos visuales de la aplicación, como formularios, tablas, botones, menús y mensajes, que permiten consultar información e interactuar con las funciones disponibles.
-
-En Laravel, las vistas se desarrollan principalmente mediante el motor de plantillas Blade y se almacenan en el directorio \texttt{resources/views}. Estas pueden recibir información desde los controladores para mostrar los datos correspondientes en la interfaz \cite{laravel_doc}.
-
-\subsubsection{Controlador (Controller)}
-
-El controlador funciona como intermediario entre las solicitudes del usuario, los modelos y las vistas. Su responsabilidad es recibir las peticiones, determinar qué proceso debe ejecutarse, coordinar la interacción con los modelos y devolver una respuesta adecuada.
-
-En Laravel, los controladores se implementan mediante clases PHP y se almacenan normalmente en el directorio \texttt{app/Http/Controllers}. Por ejemplo, un controlador de clientes puede atender las solicitudes relacionadas con el registro, consulta, actualización y eliminación de información \cite{laravel_lifecycle}.
-
-\subsubsection{Funcionamiento del patrón MVC}
-
-El funcionamiento del patrón MVC se basa en la colaboración entre sus tres componentes. Cuando un usuario realiza una acción desde la interfaz, se genera una solicitud que es atendida por la aplicación. El controlador procesa dicha solicitud y, cuando es necesario, utiliza el modelo para consultar o modificar la información almacenada. Posteriormente, el controlador puede enviar los resultados a una vista para presentar la respuesta al usuario.
-
-De manera general, el proceso comprende las siguientes etapas:
-
-\begin{enumerate}
-    \item El usuario realiza una acción desde la interfaz de la aplicación.
-    \item La solicitud llega al controlador correspondiente.
-    \item El controlador determina la operación que debe realizarse y solicita al modelo la información necesaria.
-    \item El modelo interactúa con la base de datos y devuelve los resultados.
-    \item El controlador recibe la información y la envía a la vista correspondiente.
-    \item La vista presenta los resultados al usuario.
-\end{enumerate}
-
-Esta organización permite mantener separadas las responsabilidades de cada componente y facilita la modificación de una parte de la aplicación sin afectar directamente a las demás.
-
-En el sistema de TecnoFix Solutions, el patrón MVC se utiliza para organizar el código de la aplicación. Los modelos permiten administrar la información almacenada en MySQL, las vistas presentan las interfaces con las que interactúan los usuarios y los controladores procesan las solicitudes relacionadas con las funciones del sistema.
-
-En conclusión, el patrón Modelo-Vista-Controlador proporciona una estructura que facilita la organización y el mantenimiento de las aplicaciones web. Su utilización en Laravel permite distribuir las responsabilidades del sistema y mantener una separación entre la información, la presentación y el procesamiento de las operaciones.
-
-\section{Modelado y diagramas del sistema}
-
-\subsection{Diagrama de contexto}
-
-El diagrama de contexto es una representación gráfica que permite mostrar un sistema de manera general y establecer los límites de su funcionamiento. Su propósito es identificar el sistema principal, los actores externos que interactúan con él y el intercambio de información que existe entre ambos.
-
-Este tipo de diagrama presenta una visión general de la solución sin profundizar en sus procesos internos ni en los detalles de su implementación. Por lo general, representa el sistema mediante un elemento central y utiliza conexiones para mostrar las entradas y salidas de información entre este y las entidades externas.
-
-Entre sus principales elementos se encuentran:
+Los componentes que conforman esta arquitectura son:
 
 \begin{itemize}
-    \item \textbf{Sistema:} representa la aplicación o solución que se desea describir.
-    \item \textbf{Entidades externas:} corresponden a las personas, organizaciones o sistemas que interactúan con la aplicación.
-    \item \textbf{Flujos de información:} muestran los datos que se intercambian entre el sistema y las entidades externas.
+    \item \textbf{Modelo:} representa los datos y las reglas relacionadas con la información de la aplicación. Se encarga de gestionar los datos y establecer las operaciones necesarias para consultarlos o modificarlos.
+    \item \textbf{Vista:} corresponde a la parte visual con la que interactúa el usuario. Presenta la información y los elementos de la interfaz, como formularios, tablas, botones y mensajes.
+    \item \textbf{Controlador:} recibe las solicitudes del usuario, coordina las operaciones necesarias y establece qué información debe procesarse o mostrarse mediante la vista.
 \end{itemize}
 
-El diagrama de contexto facilita la comprensión del alcance de un sistema, permite identificar quiénes interactúan con él y ayuda a establecer qué información se intercambia. Por ello, se utiliza durante el análisis y diseño de aplicaciones para obtener una visión general de la solución antes de estudiar sus procesos internos \cite{sei_software_arch}.
+La separación de estos componentes permite mantener una organización más clara dentro del desarrollo de una aplicación. De esta manera, los cambios en la presentación pueden realizarse sin modificar directamente la administración de los datos, mientras que las operaciones internas pueden ajustarse sin alterar necesariamente la interfaz.
 
-\subsection{Diagrama de casos de uso}
+La utilización de MVC facilita la separación de responsabilidades dentro del proyecto, permite trabajar con componentes organizados y contribuye a que las modificaciones y pruebas se realicen de manera independiente. Esto favorece la comprensión del código y el mantenimiento de las aplicaciones web~\cite{mdn_mvc}.
 
-El diagrama de casos de uso es una representación gráfica utilizada para describir las funciones que ofrece un sistema desde la perspectiva de sus usuarios. Forma parte del Lenguaje Unificado de Modelado (UML) y permite identificar las interacciones entre los actores externos y las funcionalidades disponibles en una aplicación.
+\subsection{Control de versiones en el desarrollo web}
 
-Este diagrama se compone principalmente de los siguientes elementos:
+El control de versiones es un conjunto de prácticas y herramientas que permite registrar los cambios realizados en los archivos de un proyecto a lo largo de su desarrollo. Su utilización facilita la recuperación de versiones anteriores, el seguimiento de modificaciones y la colaboración entre varias personas que trabajan en un mismo proyecto.
+
+Estos sistemas permiten conservar un historial de los cambios y organizar el trabajo mediante diferentes versiones o ramas. Entre las herramientas más utilizadas se encuentran Git, Subversion (SVN) y Mercurial, así como plataformas de alojamiento de repositorios, como GitHub, que facilitan el almacenamiento y la colaboración en proyectos de software~\cite{github_about_git_es}.
+
+\subsubsection{Sistemas de control de versiones}
+
+Los sistemas de control de versiones son herramientas que permiten registrar y administrar los cambios realizados en los archivos de un proyecto. Se clasifican principalmente según la forma en que almacenan y comparten el historial de modificaciones. Entre sus principales tipos se encuentran los siguientes:
 
 \begin{itemize}
-    \item \textbf{Actores:} representan a las personas, organizaciones o sistemas externos que interactúan con la aplicación. No necesariamente corresponden a usuarios humanos.
-    \item \textbf{Casos de uso:} representan las funciones o servicios que el sistema proporciona para satisfacer una necesidad de un actor.
-    \item \textbf{Límite del sistema:} delimita las funciones que forman parte de la aplicación y las diferencia de los elementos externos.
-    \item \textbf{Relaciones:} indican la comunicación entre los actores y los casos de uso, así como las relaciones de inclusión, extensión o generalización que pueden existir.
+    \item \textbf{Sistemas locales:} almacenan el historial de cambios directamente en el equipo del desarrollador. Permiten recuperar versiones anteriores de los archivos, pero presentan limitaciones cuando varias personas necesitan trabajar en el mismo proyecto.
+    \item \textbf{Sistemas centralizados:} mantienen un repositorio principal en un servidor al que acceden los integrantes del equipo. Cada usuario obtiene los archivos necesarios y envía sus modificaciones al repositorio central. Un ejemplo es Subversion (SVN).
+    \item \textbf{Sistemas distribuidos:} proporcionan a cada desarrollador una copia completa del repositorio, incluido su historial de cambios. Esto permite trabajar localmente sin depender constantemente de una conexión con el servidor y sincronizar las modificaciones posteriormente. Algunos ejemplos son Git y Mercurial.
 \end{itemize}
 
-Las relaciones de inclusión (include) permiten representar una función que se utiliza obligatoriamente como parte de otro caso de uso. Por su parte, las relaciones de extensión (extend) muestran un comportamiento adicional que se incorpora bajo determinadas condiciones. La generalización permite representar elementos que comparten características y mantienen una relación de especialización.
+La principal diferencia entre estos sistemas se encuentra en la ubicación y distribución del historial de versiones. Mientras los sistemas locales y centralizados dependen de un almacenamiento específico, los distribuidos mantienen copias completas del repositorio en los equipos de los participantes, lo que facilita el trabajo independiente y la colaboración~\cite{git_about_vc, atlassian_vcs_types}.
 
-La utilidad de este diagrama consiste en facilitar la identificación de los requisitos funcionales, delimitar las responsabilidades del sistema y mostrar de manera comprensible las funciones disponibles para cada actor. También sirve como referencia durante el diseño y las pruebas, ya que permite relacionar las necesidades de los usuarios con las operaciones que debe ofrecer la aplicación \cite{mdn_mvc}.
+\subsubsection{Git}
 
-\subsection{Diagramas de actividades}
+Git es un sistema de control de versiones distribuido y de código abierto que permite registrar los cambios realizados en los archivos de un proyecto. Facilita el seguimiento de las modificaciones, la recuperación de versiones anteriores y el trabajo colaborativo entre desarrolladores~\cite{chacon_progit}.
 
-Los diagramas de actividades son representaciones gráficas utilizadas en UML para describir el flujo de trabajo de un proceso o una operación dentro de un sistema. Permiten mostrar la secuencia de acciones, las decisiones que pueden presentarse y las posibles rutas que sigue un procedimiento desde su inicio hasta su finalización.
-
-Entre sus principales elementos se encuentran:
+Entre sus principales elementos y funciones se encuentran:
 
 \begin{itemize}
-    \item \textbf{Nodo inicial:} indica el comienzo del proceso.
-    \item \textbf{Actividades:} representan las tareas o acciones que se realizan.
-    \item \textbf{Flujos de control:} muestran el orden en que se ejecutan las actividades.
-    \item \textbf{Nodos de decisión:} representan puntos en los que el proceso puede continuar por diferentes caminos según una condición.
-    \item \textbf{Nodos de unión:} permiten reunir diferentes rutas del proceso.
-    \item \textbf{Nodo final:} señala la conclusión del flujo de actividades.
-    \item \textbf{Carriles:} permiten organizar las actividades según el responsable o área que las realiza.
+    \item \textbf{Repositorio:} es el espacio donde se almacena el proyecto y su historial de modificaciones. Puede mantenerse en el equipo local o compartirse mediante un servidor remoto.
+    \item \textbf{\textit{Commit}:} representa un registro de los cambios realizados en un momento determinado. Cada \textit{commit} incluye información que permite identificar las modificaciones y consultar su historial.
+    \item \textbf{Ramas (\textit{branches}):} permiten desarrollar funcionalidades o realizar modificaciones de manera independiente, sin alterar directamente la versión principal del proyecto.
+    \item \textbf{Fusión (\textit{merge}):} permite integrar los cambios realizados en diferentes ramas dentro de una misma línea de desarrollo.
+    \item \textbf{Sincronización:} permite intercambiar modificaciones entre repositorios locales y remotos mediante operaciones como \textit{push}, \textit{pull} y \textit{fetch}.
 \end{itemize}
 
-Estos diagramas facilitan la comprensión de los procedimientos, permiten identificar decisiones y ayudan a reconocer la participación de los distintos responsables en un proceso. También son útiles durante el análisis y diseño de sistemas, ya que permiten representar gráficamente cómo deben ejecutarse las operaciones antes de implementarlas \cite{sei_software_arch}.
+Estas funciones permiten mantener un historial organizado del desarrollo y facilitan la integración de cambios realizados por diferentes integrantes~\cite{chacon_progit, git_doc}.
 
-\subsection{Diagramas de estados}
+\subsubsection{GitHub}
 
-Los diagramas de estados son representaciones gráficas de UML que permiten describir los diferentes estados por los que puede pasar un elemento del sistema durante su ciclo de vida. También muestran los eventos o condiciones que provocan el cambio de un estado a otro.
-
-Este tipo de diagrama se compone de los siguientes elementos:
-
-\begin{itemize}
-    \item \textbf{Estado inicial:} indica el punto en el que comienza el ciclo de vida del elemento.
-    \item \textbf{Estados:} representan las diferentes situaciones en las que puede encontrarse un elemento.
-    \item \textbf{Transiciones:} muestran los cambios de un estado a otro.
-    \item \textbf{Eventos:} representan las acciones o situaciones que pueden provocar una transición.
-    \item \textbf{Condiciones de guarda:} establecen requisitos que deben cumplirse para que ocurra una transición.
-    \item \textbf{Estado final:} señala la conclusión del ciclo de vida representado.
-\end{itemize}
-
-Los diagramas de estados permiten comprender cómo cambia el comportamiento de un elemento según los eventos que ocurren durante su funcionamiento. Son útiles para analizar procesos que cuentan con diferentes etapas y condiciones, ya que facilitan la identificación de los cambios permitidos y ayudan a detectar transiciones que no deberían producirse \cite{sei_software_arch}.
-
-\subsection{Diagrama de arquitectura del sistema}
-
-El diagrama de arquitectura del sistema es una representación gráfica que permite mostrar cómo se organiza una aplicación y cuáles son los componentes que participan en su funcionamiento. Su propósito es ofrecer una visión general de la estructura tecnológica, las relaciones entre sus elementos y la manera en que se comunican para realizar las operaciones del sistema.
-
-Dependiendo del nivel de detalle, este diagrama puede incluir los siguientes elementos:
-
-\begin{itemize}
-    \item \textbf{Componentes:} representan las partes principales que conforman la aplicación, como módulos, servicios o unidades de software.
-    \item \textbf{Usuarios o sistemas externos:} muestran los elementos que interactúan con la aplicación.
-    \item \textbf{Bases de datos:} representan los recursos utilizados para almacenar y consultar información.
-    \item \textbf{Conexiones:} indican la comunicación y el intercambio de información entre los componentes.
-    \item \textbf{Infraestructura:} representa los recursos donde se ejecuta la aplicación, como servidores y servicios de alojamiento.
-\end{itemize}
-
-La utilidad de este diagrama consiste en facilitar la comprensión de la estructura general de una aplicación, identificar la relación entre sus componentes y reconocer los recursos necesarios para su funcionamiento. También sirve como apoyo durante el diseño, la implementación y el mantenimiento del sistema, ya que proporciona una referencia visual de su organización tecnológica \cite{sei_software_arch}.
-
-\section{Control de versiones}
-
-El control de versiones es un conjunto de prácticas y herramientas que permite registrar los cambios realizados en los archivos de un proyecto a lo largo del tiempo. Su propósito es mantener un historial de modificaciones, facilitar la recuperación de versiones anteriores y permitir que varias personas colaboren en el desarrollo de un mismo sistema.
-
-Estas herramientas son especialmente útiles en proyectos de software, ya que ayudan a organizar el trabajo, identificar los cambios realizados y mantener un seguimiento de la evolución del código fuente.
-
-\subsection{Git}
-
-Git es un sistema de control de versiones distribuido y de código abierto, diseñado para registrar los cambios realizados en los archivos de un proyecto. Cada integrante puede mantener una copia local del repositorio y trabajar en ella sin depender constantemente de una conexión con un servidor central.
+GitHub es una plataforma de alojamiento de repositorios que utiliza Git para almacenar proyectos y facilitar la colaboración entre desarrolladores. Permite mantener los archivos de una aplicación en un espacio remoto, consultar su historial de modificaciones y compartir el trabajo con otros integrantes de un equipo~\cite{github_repos}.
 
 Entre sus principales características se encuentran:
 
 \begin{itemize}
-    \item \textbf{Registro de cambios:} conserva un historial de las modificaciones realizadas en el proyecto.
-    \item \textbf{Ramas:} permiten desarrollar funciones o realizar modificaciones de manera independiente sin alterar directamente la versión principal.
-    \item \textbf{Integración de cambios:} facilita combinar las modificaciones realizadas en diferentes ramas.
-    \item \textbf{Trabajo local:} permite realizar confirmaciones de cambios (commits) y consultar el historial sin conexión a internet.
-    \item \textbf{Recuperación de versiones:} permite consultar o recuperar estados anteriores del proyecto.
+    \item \textbf{Repositorios remotos:} permiten almacenar los archivos y el historial de versiones de un proyecto en servidores de GitHub, facilitando su acceso desde diferentes equipos.
+    \item \textbf{Colaboración:} permite que varios desarrolladores participen en un mismo proyecto mediante permisos de acceso y repositorios compartidos.
+    \item \textbf{Sincronización:} facilita el intercambio de cambios entre los repositorios locales y remotos mediante las operaciones de Git.
+    \item \textbf{Ramas y solicitudes de cambios (\textit{Pull Requests}):} permiten proponer modificaciones desde una rama independiente y revisar los cambios antes de integrarlos en la rama principal.
+    \item \textbf{Historial de modificaciones:} permite consultar los \textit{commits} realizados y conocer los cambios registrados en los archivos del proyecto.
 \end{itemize}
 
-En un proyecto colaborativo, Git permite que cada integrante trabaje sobre una copia del repositorio y posteriormente comparta sus modificaciones con los demás. Esto ayuda a mantener un historial de trabajo y facilita la integración de las aportaciones realizadas durante el desarrollo \cite{git_doc_es}.
+Estas características facilitan la organización del código fuente y el trabajo colaborativo, además de proporcionar un respaldo remoto del proyecto. GitHub complementa las funciones de Git al ofrecer herramientas para administrar repositorios y coordinar las modificaciones realizadas por los integrantes de un equipo~\cite{github_repos, github_writing_code}.
 
-\subsection{GitHub}
+\subsection{Entornos de desarrollo y tecnologías de virtualización y contenerización}
 
-GitHub es una plataforma de desarrollo colaborativo que permite alojar repositorios Git en servidores remotos y facilitar el trabajo entre diferentes integrantes de un proyecto. Además de almacenar el código fuente, proporciona herramientas para revisar modificaciones, organizar tareas y coordinar la colaboración durante el desarrollo de software.
+Durante el desarrollo de una aplicación web se utilizan diferentes entornos que permiten escribir código, realizar pruebas y ejecutar el sistema para sus usuarios. Estos espacios pueden configurarse mediante herramientas de programación, servidores locales, máquinas virtuales o contenedores, dependiendo de las necesidades del proyecto.
+
+Los entornos permiten separar las actividades de desarrollo y pruebas de aquellas que corresponden a la ejecución del sistema en producción. Asimismo, las tecnologías de virtualización y contenerización facilitan la preparación de espacios de trabajo con configuraciones y recursos específicos~\cite{ms_azure_environments, atlassian_sdlc}.
+
+\subsubsection{Virtualización}
+
+La virtualización es una tecnología que permite crear entornos informáticos virtuales a partir de los recursos de un equipo físico. Mediante esta tecnología es posible ejecutar varios sistemas operativos de manera independiente en una misma computadora, distribuyendo recursos como el procesador, la memoria y el almacenamiento~\cite{redhat_virtualization}.
+
+Su funcionamiento se basa en un componente denominado \textit{hipervisor}, que administra los recursos físicos y permite crear y ejecutar máquinas virtuales. Cada máquina virtual funciona como un equipo independiente y dispone de su propio sistema operativo, aplicaciones y recursos asignados~\cite{vmware_hypervisor}.
 
 Entre sus principales características se encuentran:
 
 \begin{itemize}
-    \item \textbf{Repositorios remotos:} permiten almacenar y compartir los archivos de un proyecto.
-    \item \textbf{Pull requests:} facilitan la revisión y propuesta de cambios antes de integrarlos en una rama.
-    \item \textbf{Issues:} permiten registrar errores, tareas y propuestas de mejora.
-    \item \textbf{Historial de cambios:} facilita consultar las modificaciones realizadas en el repositorio.
-    \item \textbf{Colaboración:} permite que diferentes integrantes participen en un mismo proyecto y compartan sus aportaciones.
+    \item \textbf{Máquinas virtuales:} representan equipos informáticos simulados mediante software, en los que se pueden instalar sistemas operativos y ejecutar aplicaciones.
+    \item \textbf{Aislamiento:} cada máquina virtual funciona de manera independiente, lo que permite mantener separados sus sistemas y aplicaciones.
+    \item \textbf{Asignación de recursos:} permite distribuir la memoria, el almacenamiento y la capacidad de procesamiento del equipo físico entre distintas máquinas virtuales.
+    \item \textbf{Flexibilidad:} facilita la creación de diferentes entornos informáticos sin necesidad de disponer de un equipo físico para cada uno.
 \end{itemize}
 
-GitHub utiliza Git como sistema de control de versiones, pero incorpora herramientas adicionales para administrar proyectos y facilitar la colaboración. Por ello, resulta útil en equipos de desarrollo que necesitan compartir código, revisar modificaciones y mantener organizada la evolución de una aplicación \cite{github_basics_es}.
+Existen diferentes herramientas para implementar esta tecnología. Algunos ejemplos son:
 
-\section{Contenerización y entornos de desarrollo}
+\begin{itemize}
+    \item \textbf{VirtualBox:} es un software de virtualización que permite crear y ejecutar máquinas virtuales en equipos con distintos sistemas operativos. Puede utilizarse para realizar pruebas y trabajar con entornos independientes~\cite{oracle_virtualbox}.
+    \item \textbf{VMware:} ofrece soluciones de virtualización que permiten crear, administrar y ejecutar máquinas virtuales tanto en equipos personales como en infraestructuras empresariales~\cite{vmware_hypervisor}.
+\end{itemize}
 
-Durante el desarrollo de aplicaciones web es necesario contar con un entorno que proporcione los recursos y las herramientas para ejecutar y probar el sistema. Sin embargo, las diferencias entre las configuraciones de los equipos pueden ocasionar problemas de compatibilidad y funcionamiento.
+La virtualización permite aprovechar los recursos de un equipo físico y disponer de diferentes entornos de trabajo. Sin embargo, cada máquina virtual requiere ejecutar un sistema operativo completo, por lo que puede consumir más recursos que otras alternativas, como la contenerización.
 
-La contenerización ofrece una alternativa para organizar las aplicaciones y sus dependencias en entornos aislados, lo que facilita su ejecución y configuración. En esta sección se presentan sus fundamentos, las características de Docker, la configuración mediante Docker Compose y la importancia de los entornos de desarrollo local.
+\subsubsection{Contenerización}
 
-\subsection{Concepto de contenerización}
-
-La contenerización es una tecnología que permite empaquetar una aplicación junto con las bibliotecas, dependencias y archivos necesarios para su funcionamiento dentro de una unidad denominada contenedor. Esto permite ejecutar aplicaciones en entornos aislados y mantener una configuración más uniforme, independientemente del equipo o sistema donde se ejecuten.
-
-A diferencia de las máquinas virtuales, que requieren un sistema operativo completo para cada entorno, los contenedores comparten el núcleo del sistema operativo del equipo anfitrión. Por esta razón, suelen utilizar menos recursos y pueden iniciarse con mayor rapidez.
+La contenerización es una tecnología que permite empaquetar una aplicación junto con sus dependencias y configuraciones necesarias para ejecutarla en diferentes entornos. A diferencia de la virtualización, los contenedores comparten el núcleo del sistema operativo del equipo anfitrión, por lo que no necesitan incluir un sistema operativo completo para funcionar~\cite{docker_container}.
 
 Entre sus principales características se encuentran:
 
 \begin{itemize}
-    \item \textbf{Aislamiento:} cada contenedor mantiene separados sus procesos y recursos de otros contenedores.
-    \item \textbf{Portabilidad:} permite trasladar aplicaciones entre diferentes entornos que cuenten con una plataforma compatible.
-    \item \textbf{Consistencia:} conserva las dependencias y configuraciones necesarias para ejecutar la aplicación.
-    \item \textbf{Ligereza:} utiliza menos recursos que una máquina virtual tradicional, debido a que comparte el núcleo del sistema operativo.
-    \item \textbf{Escalabilidad:} facilita crear y ejecutar varias instancias de una aplicación cuando se requiere atender una mayor demanda.
+    \item \textbf{Aislamiento:} cada contenedor ejecuta sus procesos de manera independiente, evitando que las aplicaciones interfieran directamente entre sí.
+    \item \textbf{Portabilidad:} permite trasladar aplicaciones entre diferentes equipos y servidores que dispongan de una plataforma compatible.
+    \item \textbf{Imágenes:} son plantillas que contienen los elementos necesarios para crear contenedores, como archivos de la aplicación, dependencias y configuraciones.
+    \item \textbf{Volúmenes:} permiten conservar información fuera del ciclo de vida del contenedor, evitando que los datos se pierdan cuando este se elimina o se reemplaza.
+    \item \textbf{Redes:} facilitan la comunicación entre contenedores y otros servicios, como bases de datos o aplicaciones externas.
 \end{itemize}
 
-La contenerización facilita el desarrollo, las pruebas y el despliegue de aplicaciones, ya que reduce las diferencias entre los entornos de trabajo. De esta manera, los desarrolladores pueden preparar una configuración que posteriormente se utilice en otros equipos o servidores \cite{docker_container}.
+Una de las herramientas más utilizadas para implementar esta tecnología es \textbf{Docker}, una plataforma que permite crear, ejecutar y administrar contenedores. Mediante sus comandos es posible construir imágenes, iniciar contenedores, consultar su estado y administrar los recursos necesarios para ejecutar una aplicación~\cite{docker_overview}.
 
-\subsection{Docker}
+Docker también incorpora \textbf{Docker Compose}, una herramienta que permite definir y administrar aplicaciones compuestas por varios contenedores mediante un archivo de configuración. De esta manera, es posible establecer los servicios que necesita una aplicación, sus redes, volúmenes y parámetros de ejecución, facilitando su puesta en marcha de manera conjunta~\cite{docker_compose_doc}.
 
-Docker es una plataforma de código abierto que permite desarrollar, distribuir y ejecutar aplicaciones mediante tecnologías de contenerización. Proporciona herramientas para preparar y administrar los recursos necesarios para ejecutar una aplicación, así como organizar los servicios que forman parte de un entorno de trabajo \cite{docker_image}.
-
-\subsubsection{Arquitectura y componentes de Docker}
-
-Docker utiliza una arquitectura cliente-servidor en la que sus componentes trabajan de manera conjunta para administrar los recursos de la plataforma. Entre sus principales elementos se encuentran:
-
-\begin{itemize}
-    \item \textbf{Docker Engine:} es el motor principal que permite construir y ejecutar aplicaciones mediante Docker.
-    \item \textbf{Docker Daemon:} es el servicio encargado de administrar imágenes, contenedores, redes y volúmenes.
-    \item \textbf{Docker CLI:} es la interfaz de línea de comandos que permite ejecutar instrucciones y comunicarse con Docker Engine.
-    \item \textbf{Docker API:} proporciona una interfaz para que otras aplicaciones y herramientas puedan comunicarse con el motor de Docker.
-    \item \textbf{Docker Hub:} es un servicio en línea que permite almacenar, consultar y compartir imágenes.
-\end{itemize}
-
-Estos componentes permiten preparar y administrar los recursos necesarios para ejecutar las aplicaciones mediante instrucciones realizadas desde la terminal o herramientas compatibles \cite{docker_image}.
-
-\subsubsection{Configuración de Docker}
-
-La configuración de Docker comprende la preparación de los archivos y parámetros necesarios para construir y ejecutar una aplicación. Para ello, se pueden utilizar diferentes herramientas y archivos que permiten definir las características del entorno de ejecución.
-
-Uno de los elementos principales es el archivo Dockerfile, que contiene las instrucciones para construir una imagen. En él se especifican aspectos como la imagen base, el directorio de trabajo, los archivos que se incorporarán, las dependencias que deben instalarse y el comando que se ejecutará al iniciar la aplicación.
-
-Entre sus instrucciones más utilizadas se encuentran:
-
-\begin{itemize}
-    \item \textbf{FROM:} establece la imagen base que se utilizará.
-    \item \textbf{WORKDIR:} define el directorio de trabajo dentro de la imagen.
-    \item \textbf{COPY:} copia archivos y directorios al entorno de construcción.
-    \item \textbf{RUN:} ejecuta instrucciones durante la construcción de la imagen.
-    \item \textbf{EXPOSE:} documenta el puerto que utiliza la aplicación.
-    \item \textbf{CMD:} establece el comando predeterminado que se ejecutará al iniciar el contenedor.
-\end{itemize}
-
-Cuando una aplicación necesita varios servicios, como un servidor web y una base de datos, también se puede utilizar Docker Compose. Esta herramienta permite definir su configuración en un archivo \texttt{compose.yaml}, donde se especifican las imágenes, los puertos, las variables de entorno, las redes, los volúmenes y las dependencias entre servicios \cite{docker_compose_doc}.
-
-\subsubsection{Administración de Docker}
-
-Una vez preparada la configuración, Docker permite administrar los recursos desde la terminal mediante diferentes comandos. Algunos de los más utilizados son:
-
-\begin{itemize}
-    \item \textbf{\texttt{docker build}:} construye una imagen a partir de un Dockerfile.
-    \item \textbf{\texttt{docker run}:} crea y ejecuta un contenedor a partir de una imagen.
-    \item \textbf{\texttt{docker ps}:} muestra los contenedores en ejecución.
-    \item \textbf{\texttt{docker images}:} muestra las imágenes disponibles.
-    \item \textbf{\texttt{docker stop}:} detiene un contenedor en ejecución.
-    \item \textbf{\texttt{docker start}:} inicia un contenedor detenido.
-    \item \textbf{\texttt{docker pull}:} descarga una imagen desde un registro.
-    \item \textbf{\texttt{docker compose up}:} inicia los servicios definidos en un archivo de configuración.
-\end{itemize}
-
-Estos comandos permiten realizar operaciones relacionadas con la construcción de imágenes, la ejecución de aplicaciones y la administración de sus recursos \cite{docker_image, docker_compose_doc}.
-
-En el desarrollo de aplicaciones web, Docker facilita la preparación y administración de los entornos necesarios para ejecutar un proyecto. Su configuración permite organizar las dependencias y los servicios de una aplicación, lo que ayuda a mantener condiciones de trabajo consistentes durante el desarrollo y las pruebas.
-
-\section{Despliegue y alojamiento web}
+La contenerización facilita la ejecución de aplicaciones en entornos controlados y reproducibles. También permite administrar por separado los servicios que componen un sistema, lo que contribuye a simplificar su configuración y distribución~\cite{docker_container, docker_overview, docker_compose_doc}.
 
 \subsection{Despliegue de aplicaciones web}
 
-El despliegue de una aplicación web es el proceso mediante el cual se prepara y publica una solución para que pueda utilizarse desde internet. Este procedimiento implica trasladar los archivos y componentes del proyecto a un entorno de alojamiento, configurar los servicios necesarios y comprobar que la aplicación funcione correctamente. Su propósito es permitir que los usuarios accedan a la plataforma mediante un navegador \cite{google_cloud_hosting}.
+El despliegue de aplicaciones web comprende las actividades necesarias para publicar un sistema en un servidor y permitir que los usuarios accedan a él mediante internet. Este proceso requiere seleccionar una infraestructura de alojamiento, configurar un dominio y preparar los servicios necesarios para que la aplicación funcione correctamente~\cite{mdn_publish_es}.
 
-\subsubsection{Alojamiento web}
+Existen diferentes alternativas para publicar aplicaciones, desde servicios gratuitos con funciones limitadas hasta infraestructuras de pago que ofrecen mayores recursos y posibilidades de configuración. La elección depende de las características del sistema, sus requerimientos técnicos, la cantidad de usuarios y los recursos disponibles~\cite{mdn_publish_es}.
 
-El alojamiento web, también conocido como web hosting, es un servicio que proporciona los recursos necesarios para almacenar y ejecutar sitios y aplicaciones web. Estos recursos pueden incluir espacio de almacenamiento, capacidad de procesamiento, bases de datos y herramientas para administrar la aplicación.
+En los siguientes apartados se describen los principales tipos de alojamiento, la administración de dominios, los servidores web, las plataformas de infraestructura y las etapas generales del despliegue.
 
-Existen diferentes modalidades de alojamiento, entre las que se encuentran:
+\subsubsection{Tipos de alojamiento e infraestructura}
+
+El alojamiento web es el servicio que proporciona espacio y recursos en un servidor para almacenar y ejecutar los archivos de un sitio o aplicación web. Existen diferentes modalidades de alojamiento, cuyas características varían según los recursos disponibles, el nivel de administración y el control que se tiene sobre el servidor~\cite{aws_web_hosting}.
+
+Entre los principales tipos se encuentran:
 
 \begin{itemize}
-    \item \textbf{Alojamiento compartido:} varios sitios web utilizan los recursos de un mismo servidor. Es una alternativa para proyectos que no requieren una configuración especializada.
-    \item \textbf{Servidor privado virtual (VPS):} proporciona un entorno virtual con recursos asignados y mayor control sobre su configuración.
-    \item \textbf{Servidor dedicado:} ofrece un servidor físico destinado exclusivamente a un cliente.
-    \item \textbf{Alojamiento en la nube:} utiliza recursos de infraestructura en la nube para ejecutar aplicaciones y permite adaptar la capacidad disponible según las necesidades del proyecto.
+    \item \textbf{Alojamiento compartido:} consiste en alojar varios sitios web en un mismo servidor, cuyos recursos, como memoria, almacenamiento y procesamiento, son compartidos. Generalmente tiene un costo menor y resulta adecuado para sitios informativos, blogs y pequeños negocios. Sin embargo, ofrece menos control sobre la configuración del servidor y sus recursos pueden verse afectados por la actividad de otros sitios.
+    \item \textbf{Servidor privado virtual (VPS):} consiste en dividir un servidor físico en varios entornos virtuales independientes. Cada uno dispone de recursos asignados y permite instalar y configurar software de acuerdo con las necesidades de la aplicación. Ofrece mayor control que el alojamiento compartido, aunque requiere conocimientos para administrar el servidor.
+    \item \textbf{Servidor dedicado:} proporciona un servidor físico de uso exclusivo para una organización o proyecto. Permite controlar sus recursos y configuración, por lo que puede utilizarse en aplicaciones que requieren mayor capacidad de procesamiento, almacenamiento o personalización. Su costo y administración suelen ser mayores.
+    \item \textbf{Alojamiento en la nube:} utiliza recursos de infraestructura proporcionados mediante plataformas de computación en la nube. Permite ajustar la capacidad de procesamiento, almacenamiento y otros servicios según las necesidades de la aplicación. Puede utilizarse para proyectos que requieren flexibilidad y crecimiento de recursos.
 \end{itemize}
 
-La elección del servicio depende de factores como los recursos requeridos, el presupuesto, las tecnologías utilizadas y el volumen de usuarios esperado \cite{google_cloud_hosting, google_cloud_server_hosting}.
+Además de la infraestructura, los servicios de alojamiento pueden ofrecer planes gratuitos o de pago:
+
+\begin{itemize}
+    \item \textbf{Alojamiento gratuito:} permite publicar sitios web sin contratar un plan mensual. Algunos servicios, como GitHub Pages, están orientados a sitios estáticos que utilizan HTML, CSS y JavaScript. Sus funciones y recursos son limitados y no permiten ejecutar directamente aplicaciones con lenguajes del lado del servidor, como PHP~\cite{github_pages}.
+    \item \textbf{Alojamiento de pago:} ofrece diferentes capacidades de almacenamiento, procesamiento, memoria y transferencia de datos, según el plan contratado. Puede incluir bases de datos, compatibilidad con lenguajes de programación del servidor, certificados de seguridad, copias de respaldo y asistencia técnica. Sus características dependen del proveedor y del tipo de servicio~\cite{aws_web_hosting}.
+\end{itemize}
+
+La elección del alojamiento debe considerar los requerimientos técnicos de la aplicación, los recursos necesarios y las posibilidades de crecimiento. Por ejemplo, un sitio informativo puede funcionar mediante alojamiento estático, mientras que un sistema que requiere procesamiento en el servidor, autenticación y conexión con bases de datos necesita una infraestructura compatible con esas funciones. En el caso de una aplicación desarrollada con Laravel y MySQL, es necesario contar con soporte para PHP y bases de datos, por lo que un servicio de alojamiento estático gratuito no sería suficiente.
+
+\subsubsection{Dominios y DNS}
+
+Un dominio es el nombre que permite identificar un sitio o aplicación web en internet, facilitando que los usuarios accedan a él sin necesidad de escribir directamente la dirección IP del servidor donde se encuentra alojado. Está compuesto por diferentes partes, como el nombre elegido y una extensión, por ejemplo, \texttt{.com}, \texttt{.org} o \texttt{.net}~\cite{icann_dns_es}.
+
+Los dominios cumplen una función importante en la identificación y localización de los sitios web. Para utilizarlos es necesario registrarlos mediante un proveedor autorizado y configurar los registros correspondientes para establecer su relación con el servidor de alojamiento.
+
+El Sistema de Nombres de Dominio (DNS) es el mecanismo encargado de traducir los nombres de dominio en direcciones IP. Cuando un usuario introduce una dirección en el navegador, se realiza una consulta DNS para localizar la dirección del servidor al que debe enviarse la solicitud~\cite{ms_dns_architecture}.
+
+Entre los registros DNS más utilizados se encuentran:
+
+\begin{itemize}
+    \item \textbf{Registro A:} relaciona un dominio con una dirección IPv4.
+    \item \textbf{Registro AAAA:} relaciona un dominio con una dirección IPv6.
+    \item \textbf{Registro CNAME:} permite establecer un alias que apunta a otro nombre de dominio.
+    \item \textbf{Registro MX:} especifica los servidores encargados de recibir el correo electrónico de un dominio.
+    \item \textbf{Registro NS:} identifica los servidores DNS responsables de administrar la información del dominio.
+\end{itemize}
+
+La relación entre el dominio y el alojamiento se establece mediante la configuración de los registros DNS. De esta manera, cuando una persona introduce el nombre del sitio en su navegador, el sistema DNS permite localizar el servidor correspondiente y dirigir la conexión hacia él. Esto hace posible utilizar un nombre sencillo para acceder a una aplicación alojada en una infraestructura específica~\cite{icann_dns_es, ms_dns_architecture}.
 
 \subsubsection{Servidores web}
 
-Un servidor web es el software encargado de recibir solicitudes de los navegadores y entregar los recursos correspondientes, como páginas HTML, imágenes, hojas de estilo y otros archivos. En las aplicaciones dinámicas también puede trabajar junto con un entorno de ejecución y una base de datos para procesar información y generar respuestas de acuerdo con las solicitudes de los usuarios \cite{mdn_client_server}.
+Un servidor web es un software encargado de recibir solicitudes de los navegadores y proporcionar los recursos correspondientes, como páginas HTML, imágenes, archivos y otros contenidos de una aplicación. También puede trabajar junto con otros servicios para procesar solicitudes y entregar respuestas~\cite{mdn_web_server_es}.
 
-Entre los servidores web más conocidos se encuentran Apache HTTP Server y Nginx. Ambos permiten atender solicitudes y entregar contenido web, aunque cuentan con características y opciones de configuración diferentes \cite{mdn_client_server}.
-
-\subsubsection{Dominios y sistema DNS}
-
-Un dominio es un nombre que permite identificar un sitio o aplicación en internet mediante una dirección fácil de recordar. Está compuesto por un nombre y una extensión, como .com, .org o .mx. Su función es facilitar el acceso a los recursos publicados en la web sin que los usuarios tengan que recordar una dirección IP \cite{google_cloud_hosting}.
-
-El Sistema de Nombres de Dominio (DNS) permite relacionar los nombres de dominio con las direcciones IP de los servidores correspondientes. Cuando una persona introduce un dominio en el navegador, se realiza una consulta DNS para localizar el servidor al que debe dirigirse la solicitud. Este procedimiento se conoce como resolución de nombres \cite{google_cloud_hosting}.
-
-\subsubsection{HTTPS y certificados digitales}
-
-Los certificados digitales permiten verificar que un servidor está autorizado para utilizar un dominio determinado. Son emitidos por autoridades de certificación y se utilizan para acreditar la identidad del sitio web ante los navegadores.
-
-Durante la configuración de un sitio web, es necesario asociar un certificado válido con el dominio correspondiente. Esto permite que los usuarios accedan a la plataforma mediante una conexión protegida y evita que el navegador muestre advertencias relacionadas con certificados no válidos \cite{mdn_web_works}.
-
-\subsubsection{Despliegue en la nube}
-
-El despliegue en la nube consiste en utilizar infraestructura y servicios disponibles a través de internet para alojar y ejecutar aplicaciones. Este modelo permite utilizar recursos de almacenamiento, procesamiento, redes y bases de datos sin que sea necesario disponer de toda la infraestructura física propia \cite{google_cloud_hosting}.
-
-Para publicar una aplicación web en este entorno se realizan actividades como las siguientes:
+Entre sus principales funciones se encuentran:
 
 \begin{itemize}
-    \item Preparar los archivos y dependencias necesarios para ejecutar la aplicación.
-    \item Configurar el entorno de alojamiento y los servicios requeridos.
-    \item Establecer la conexión con la base de datos.
-    \item Configurar el dominio y los registros DNS.
-    \item Habilitar HTTPS mediante un certificado digital.
-    \item Publicar la aplicación y realizar pruebas para comprobar su funcionamiento.
+    \item \textbf{Recepción de solicitudes:} recibe las peticiones enviadas por los navegadores y otros clientes.
+    \item \textbf{Entrega de recursos:} proporciona los archivos solicitados cuando se encuentran disponibles en el servidor.
+    \item \textbf{Procesamiento de solicitudes:} puede trabajar con lenguajes y servicios del lado del servidor para generar contenido dinámico.
+    \item \textbf{Administración de conexiones:} gestiona las conexiones de los usuarios y distribuye las solicitudes recibidas.
 \end{itemize}
 
-Estas actividades permiten verificar que la aplicación esté disponible y que sus componentes puedan comunicarse correctamente. También es necesario considerar el mantenimiento, las actualizaciones y las copias de respaldo para conservar su funcionamiento \cite{google_cloud_hosting}.
+Entre los servidores web más utilizados se encuentran:
 
-En conjunto, el despliegue permite que una aplicación web pase de un entorno de desarrollo a uno disponible para sus usuarios. Para conseguirlo, se requiere integrar el alojamiento, los servidores, los dominios y los mecanismos de comunicación segura en una infraestructura compatible con las características del proyecto.
+\begin{itemize}
+    \item \textbf{Apache HTTP Server:} es un servidor web de código abierto que permite alojar sitios y aplicaciones web. Cuenta con una estructura modular que facilita la incorporación de funcionalidades y opciones de configuración~\cite{apache_httpd_doc}.
+    \item \textbf{Nginx:} es un servidor web de código abierto que también puede funcionar como proxy inverso y balanceador de carga. Está diseñado para atender múltiples conexiones simultáneas y distribuir solicitudes entre diferentes servicios~\cite{nginx_doc}.
+\end{itemize}
 
-\subsection{Hostinger}
+La elección de un servidor web depende de las características de la aplicación, los recursos disponibles y las necesidades de configuración de la infraestructura. Tanto Apache como Nginx pueden utilizarse para publicar aplicaciones web y trabajar junto con tecnologías de procesamiento del lado del servidor.
 
-Hostinger es un proveedor de servicios de alojamiento web que permite publicar sitios y aplicaciones en internet. Entre sus servicios se encuentran el almacenamiento de archivos, la administración de dominios, la gestión de bases de datos y la configuración de entornos de ejecución para aplicaciones web. También proporciona un panel de administración desde el cual se pueden gestionar diferentes aspectos del servicio contratado \cite{hostinger_setup}.
+\subsubsection{Plataformas y proveedores de infraestructura}
 
-La plataforma permite configurar diferentes versiones de PHP, administrar bases de datos y consultar parámetros relacionados con el entorno de ejecución. Estas opciones facilitan la preparación del alojamiento de acuerdo con los requisitos de cada aplicación \cite{hostinger_laravel}.
+Existen diferentes empresas y plataformas que ofrecen servicios para alojar aplicaciones web y proporcionar los recursos necesarios para su funcionamiento. Estas soluciones pueden incluir almacenamiento, capacidad de procesamiento, bases de datos, administración de servidores y herramientas para publicar aplicaciones.
 
-Para el proyecto TecnoFix Solutions se utilizó el plan Premium de Hostinger, contratado para alojar el sistema y permitir su acceso mediante internet. La configuración del proyecto considera PHP 8.4 y la conexión con la base de datos MySQL, de acuerdo con las tecnologías utilizadas durante su desarrollo.
+Cada proveedor ofrece diferentes modalidades de servicio, por lo que su elección depende de las tecnologías utilizadas, los recursos requeridos, el presupuesto y el nivel de administración que necesita el proyecto.
+
+Entre los proveedores y plataformas más conocidos se encuentran:
+
+\begin{itemize}
+    \item \textbf{Hostinger:} es un proveedor de alojamiento web que ofrece planes compartidos, alojamiento en la nube y servidores privados virtuales (VPS). Sus servicios permiten publicar sitios y aplicaciones desarrolladas con PHP, además de utilizar bases de datos MySQL. Los planes compartidos y de alojamiento en la nube ofrecen una administración simplificada, mientras que los VPS proporcionan mayor control sobre la configuración del servidor~\cite{hostinger_languages}.
+    \item \textbf{Amazon Web Services (AWS):} es una plataforma de servicios en la nube que proporciona infraestructura para alojar aplicaciones de diferentes tamaños. Entre sus servicios se encuentra Amazon EC2, que permite crear servidores virtuales con recursos configurables, y Amazon Lightsail, que ofrece una alternativa simplificada para implementar sitios y aplicaciones web. Es adecuado para proyectos que requieren flexibilidad, escalabilidad y acceso a diferentes servicios de infraestructura~\cite{aws_compute_decision}.
+    \item \textbf{Google Cloud:} es una plataforma de computación en la nube que proporciona servicios para desarrollar, ejecutar y administrar aplicaciones. Entre sus alternativas se encuentra Cloud Run, que permite publicar aplicaciones mediante contenedores y ajustar automáticamente los recursos según las solicitudes recibidas. También ofrece servicios de infraestructura para proyectos que necesitan configuraciones más específicas~\cite{gcloud_cloud_run}.
+    \item \textbf{Vercel:} es una plataforma orientada principalmente al despliegue de sitios y aplicaciones web modernas. Facilita la publicación de proyectos mediante la integración con repositorios de Git y proporciona funciones para ejecutar código del lado del servidor. Aunque se utiliza principalmente con tecnologías como JavaScript y frameworks como Next.js, también permite desplegar aplicaciones desarrolladas con PHP mediante contenedores Docker y configuraciones específicas. Para estos casos, puede requerirse una base de datos y almacenamiento externos~\cite{vercel_deployments, vercel_laravel_docker}.
+\end{itemize}
+
+En general, estas plataformas ofrecen distintas alternativas de alojamiento. Hostinger proporciona opciones de alojamiento web y VPS; AWS y Google Cloud ofrecen infraestructura y servicios en la nube con diferentes niveles de configuración, mientras que Vercel se especializa en facilitar el despliegue de aplicaciones web modernas. La selección debe considerar la compatibilidad con las tecnologías del proyecto y los recursos necesarios para mantener su funcionamiento.

@@ -238,6 +238,7 @@
       \strng{authornamehash}{958fd1d1699cbc3a1e96692dbf30b72e}
       \strng{authorfullhash}{958fd1d1699cbc3a1e96692dbf30b72e}
       \strng{authorfullhashraw}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \field{extraname}{1}
       \field{sortinit}{7}
       \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
@@ -254,39 +255,175 @@
       \verb https://openstax.org/books/foundations-information-systems/pages/1-1-introduction-to-information-systems
       \endverb
     \endentry
-    \entry{uaeh_sistemas_info}{online}{}{}
+    \entry{openstax_fis_pdf}{online}{}{}
       \name{author}{1}{}{%
-        {{hash=a5315f55947f092e27a77e82960b1150}{%
-           family={{Universidad Autónoma del Estado de Hidalgo}},
-           familyi={U\bibinitperiod}}}%
+        {{hash=958fd1d1699cbc3a1e96692dbf30b72e}{%
+           family={{OpenStax}},
+           familyi={O\bibinitperiod}}}%
       }
-      \strng{namehash}{a5315f55947f092e27a77e82960b1150}
-      \strng{fullhash}{a5315f55947f092e27a77e82960b1150}
-      \strng{fullhashraw}{a5315f55947f092e27a77e82960b1150}
-      \strng{bibnamehash}{a5315f55947f092e27a77e82960b1150}
-      \strng{authorbibnamehash}{a5315f55947f092e27a77e82960b1150}
-      \strng{authornamehash}{a5315f55947f092e27a77e82960b1150}
-      \strng{authorfullhash}{a5315f55947f092e27a77e82960b1150}
-      \strng{authorfullhashraw}{a5315f55947f092e27a77e82960b1150}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \list{organization}{1}{%
+        {Foundations of Information Systems, Rice University}%
+      }
+      \strng{namehash}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \strng{fullhash}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \strng{fullhashraw}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \strng{bibnamehash}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \strng{authorbibnamehash}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \strng{authornamehash}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \strng{authorfullhash}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \strng{authorfullhashraw}{958fd1d1699cbc3a1e96692dbf30b72e}
+      \field{extraname}{2}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Boletín Científico de Ciencias Económico Administrativas}
-      \field{number}{5}
-      \field{title}{Sistemas de información en las organizaciones}
-      \field{urlday}{16}
+      \field{title}{Types of Information Systems}
+      \field{urlday}{29}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://www.uaeh.edu.mx/scige/boletin/icea/n5/e9
+      \verb https://assets.openstax.org/oscms-prodcms/media/documents/Foundations_of_Information_Systems_-_WEB_oNlbGYl.pdf
       \endverb
       \verb{url}
-      \verb https://www.uaeh.edu.mx/scige/boletin/icea/n5/e9
+      \verb https://assets.openstax.org/oscms-prodcms/media/documents/Foundations_of_Information_Systems_-_WEB_oNlbGYl.pdf
       \endverb
     \endentry
-    \entry{mdn_html_es}{online}{}{}
+    \entry{libretexts_is11}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ebe8213dcca2609382555797f21e0b07}{%
+           family={{Workforce LibreTexts}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Foundations of Information Systems, OpenStax}%
+      }
+      \strng{namehash}{ebe8213dcca2609382555797f21e0b07}
+      \strng{fullhash}{ebe8213dcca2609382555797f21e0b07}
+      \strng{fullhashraw}{ebe8213dcca2609382555797f21e0b07}
+      \strng{bibnamehash}{ebe8213dcca2609382555797f21e0b07}
+      \strng{authorbibnamehash}{ebe8213dcca2609382555797f21e0b07}
+      \strng{authornamehash}{ebe8213dcca2609382555797f21e0b07}
+      \strng{authorfullhash}{ebe8213dcca2609382555797f21e0b07}
+      \strng{authorfullhashraw}{ebe8213dcca2609382555797f21e0b07}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{1.1: Introduction to Information Systems}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://workforce.libretexts.org/Bookshelves/Information_Technology/Information_Systems/Foundations_of_Information_Systems_(OpenStax)/01:_Fundamentals_of_Information_Systems/1.01:_Introduction_to_Information_Systems
+      \endverb
+      \verb{url}
+      \verb https://workforce.libretexts.org/Bookshelves/Information_Technology/Information_Systems/Foundations_of_Information_Systems_(OpenStax)/01:_Fundamentals_of_Information_Systems/1.01:_Introduction_to_Information_Systems
+      \endverb
+    \endentry
+    \entry{mdn_web_dev_es}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eace3534eb86e51f9a1db37427425ce9}{%
+           family={{MDN Web Docs}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Mozilla}%
+      }
+      \strng{namehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{bibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorbibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authornamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Aprende desarrollo web}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://developer.mozilla.org/es/docs/Learn_web_development
+      \endverb
+      \verb{url}
+      \verb https://developer.mozilla.org/es/docs/Learn_web_development
+      \endverb
+    \endentry
+    \entry{ibm_sdlc_es}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=cbf44511d041dc6d1dd73cc0c033122c}{%
+           family={{IBM}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {IBM Think}%
+      }
+      \strng{namehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{bibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorbibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authornamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{¿}Qué es el ciclo de vida del desarrollo de software (SDLC)?}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ibm.com/mx-es/think/topics/sdlc
+      \endverb
+      \verb{url}
+      \verb https://www.ibm.com/mx-es/think/topics/sdlc
+      \endverb
+    \endentry
+    \entry{mdn_design_dev}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eace3534eb86e51f9a1db37427425ce9}{%
+           family={{MDN Web Docs}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Mozilla}%
+      }
+      \strng{namehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{bibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorbibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authornamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Design for developers}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Design_for_developers
+      \endverb
+      \verb{url}
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Design_for_developers
+      \endverb
+    \endentry
+    \entry{mdn_responsive_design}{online}{}{}
       \name{author}{1}{}{%
         {{hash=fd2e1bf0766fdefa8b13261277cd4f7e}{%
            family={{Mozilla Developer Network}},
@@ -305,19 +442,19 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{HTML: Lenguaje de etiquetas de hipertexto}
+      \field{title}{Responsive web design}
       \field{urlday}{16}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://developer.mozilla.org/es/docs/Web/HTML
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
       \endverb
       \verb{url}
-      \verb https://developer.mozilla.org/es/docs/Web/HTML
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
       \endverb
     \endentry
-    \entry{mdn_css_es}{online}{}{}
+    \entry{mdn_client_server}{online}{}{}
       \name{author}{1}{}{%
         {{hash=fd2e1bf0766fdefa8b13261277cd4f7e}{%
            family={{Mozilla Developer Network}},
@@ -332,23 +469,23 @@
       \strng{authorfullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \strng{authorfullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{CSS: Hojas de Estilo en Cascada}
+      \field{title}{Client-server overview}
       \field{urlday}{16}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://developer.mozilla.org/es/docs/Web/CSS
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview
       \endverb
       \verb{url}
-      \verb https://developer.mozilla.org/es/docs/Web/CSS
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview
       \endverb
     \endentry
-    \entry{mdn_js_es}{online}{}{}
+    \entry{mdn_http_overview}{online}{}{}
       \name{author}{1}{}{%
         {{hash=fd2e1bf0766fdefa8b13261277cd4f7e}{%
            family={{Mozilla Developer Network}},
@@ -363,112 +500,144 @@
       \strng{authorfullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \strng{authorfullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \field{extraname}{3}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{JavaScript}
-      \field{urlday}{16}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://developer.mozilla.org/es/docs/Web/JavaScript
-      \endverb
-      \verb{url}
-      \verb https://developer.mozilla.org/es/docs/Web/JavaScript
-      \endverb
-    \endentry
-    \entry{php_intro_es}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=88c62f57edcf8266d56364a67ae4acb6}{%
-           family={{PHP Documentation Group}},
-           familyi={P\bibinitperiod}}}%
-      }
-      \strng{namehash}{88c62f57edcf8266d56364a67ae4acb6}
-      \strng{fullhash}{88c62f57edcf8266d56364a67ae4acb6}
-      \strng{fullhashraw}{88c62f57edcf8266d56364a67ae4acb6}
-      \strng{bibnamehash}{88c62f57edcf8266d56364a67ae4acb6}
-      \strng{authorbibnamehash}{88c62f57edcf8266d56364a67ae4acb6}
-      \strng{authornamehash}{88c62f57edcf8266d56364a67ae4acb6}
-      \strng{authorfullhash}{88c62f57edcf8266d56364a67ae4acb6}
-      \strng{authorfullhashraw}{88c62f57edcf8266d56364a67ae4acb6}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{{¿}Qué es PHP y qué puede hacer?}
-      \field{urlday}{16}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.php.net/manual/es/introduction.php
-      \endverb
-      \verb{url}
-      \verb https://www.php.net/manual/es/introduction.php
-      \endverb
-    \endentry
-    \entry{mdn_web_works}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=fd2e1bf0766fdefa8b13261277cd4f7e}{%
-           family={{Mozilla Developer Network}},
-           familyi={M\bibinitperiod}}}%
-      }
-      \strng{namehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{fullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{fullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{bibnamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authorbibnamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authornamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authorfullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authorfullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \field{extraname}{4}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Cómo funciona la web}
-      \field{urlday}{16}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works
-      \endverb
-      \verb{url}
-      \verb https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works
-      \endverb
-    \endentry
-    \entry{mdn_web_standards}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=fd2e1bf0766fdefa8b13261277cd4f7e}{%
-           family={{Mozilla Developer Network}},
-           familyi={M\bibinitperiod}}}%
-      }
-      \strng{namehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{fullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{fullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{bibnamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authorbibnamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authornamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authorfullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \strng{authorfullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \field{extraname}{5}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{El modelo de los estándares web}
-      \field{urlday}{16}
+      \field{title}{Overview of HTTP}
+      \field{urlday}{18}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model
+      \verb https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
       \endverb
       \verb{url}
-      \verb https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model
+      \verb https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+      \endverb
+    \endentry
+    \entry{mdn_http_methods}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eace3534eb86e51f9a1db37427425ce9}{%
+           family={{MDN Web Docs}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Mozilla}%
+      }
+      \strng{namehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{bibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorbibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authornamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \field{extraname}{3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{HTTP request methods}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+      \endverb
+      \verb{url}
+      \verb https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+      \endverb
+    \endentry
+    \entry{mdn_working_json}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eace3534eb86e51f9a1db37427425ce9}{%
+           family={{MDN Web Docs}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Mozilla}%
+      }
+      \strng{namehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{bibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorbibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authornamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \field{extraname}{4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Working with JSON}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON
+      \endverb
+      \verb{url}
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON
+      \endverb
+    \endentry
+    \entry{oracle_que_es_bd}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=30162ed78b6c10f731411f2fc440c24f}{%
+           family={{Oracle}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{bibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorbibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Oracle}
+      \field{title}{{¿}Qué es una base de datos?}
+    \endentry
+    \entry{postgres_constraints}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=36423acfb135ffe286ea438eafcb0bc6}{%
+           family={{PostgreSQL Global Development Group}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {PostgreSQL Documentation}%
+      }
+      \strng{namehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{fullhash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{fullhashraw}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{bibnamehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authorbibnamehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authornamehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authorfullhash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authorfullhashraw}{36423acfb135ffe286ea438eafcb0bc6}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Constraints}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.postgresql.org/docs/current/ddl-constraints.html
+      \endverb
+      \verb{url}
+      \verb https://www.postgresql.org/docs/current/ddl-constraints.html
       \endverb
     \endentry
     \entry{mysql_refman}{online}{}{}
@@ -485,7 +654,7 @@
       \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
       \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
       \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
-      \field{extraname}{1}
+      \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -502,7 +671,139 @@
       \verb https://dev.mysql.com/doc/refman/8.4/en/
       \endverb
     \endentry
-    \entry{mysql_pk}{online}{}{}
+    \entry{postgres_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=36423acfb135ffe286ea438eafcb0bc6}{%
+           family={{PostgreSQL Global Development Group}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {PostgreSQL}%
+      }
+      \strng{namehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{fullhash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{fullhashraw}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{bibnamehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authorbibnamehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authornamehash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authorfullhash}{36423acfb135ffe286ea438eafcb0bc6}
+      \strng{authorfullhashraw}{36423acfb135ffe286ea438eafcb0bc6}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{PostgreSQL Documentation}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.postgresql.org/docs/
+      \endverb
+      \verb{url}
+      \verb https://www.postgresql.org/docs/
+      \endverb
+    \endentry
+    \entry{mariadb_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=1dc102a68b76700cdc02f1d7a578b433}{%
+           family={{MariaDB Foundation}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {MariaDB}%
+      }
+      \strng{namehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{fullhash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{fullhashraw}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{bibnamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorbibnamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authornamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorfullhash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorfullhashraw}{1dc102a68b76700cdc02f1d7a578b433}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{MariaDB Documentation}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://mariadb.com/kb/en/
+      \endverb
+      \verb{url}
+      \verb https://mariadb.com/kb/en/
+      \endverb
+    \endentry
+    \entry{ms_sql_server_doc}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=140864078aeca1c7c35b4beb33c53c34}{%
+           family={{Microsoft}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{fullhash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{fullhashraw}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{bibnamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorbibnamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authornamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorfullhash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorfullhashraw}{140864078aeca1c7c35b4beb33c53c34}
+      \field{extraname}{1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Microsoft Learn}
+      \field{title}{SQL Server Documentation}
+    \endentry
+    \entry{mongodb_nosql}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=206e3718af092fd1d12f80cae771ccac}{%
+           family={{MongoDB}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{206e3718af092fd1d12f80cae771ccac}
+      \strng{fullhash}{206e3718af092fd1d12f80cae771ccac}
+      \strng{fullhashraw}{206e3718af092fd1d12f80cae771ccac}
+      \strng{bibnamehash}{206e3718af092fd1d12f80cae771ccac}
+      \strng{authorbibnamehash}{206e3718af092fd1d12f80cae771ccac}
+      \strng{authornamehash}{206e3718af092fd1d12f80cae771ccac}
+      \strng{authorfullhash}{206e3718af092fd1d12f80cae771ccac}
+      \strng{authorfullhashraw}{206e3718af092fd1d12f80cae771ccac}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{MongoDB Documentation}
+      \field{title}{What Is NoSQL?}
+    \endentry
+    \entry{cassandra_data_models}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=8b499b5be8914246b406785e1327dbb3}{%
+           family={{Apache Software Foundation}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{fullhash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{fullhashraw}{8b499b5be8914246b406785e1327dbb3}
+      \strng{bibnamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorbibnamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authornamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorfullhash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorfullhashraw}{8b499b5be8914246b406785e1327dbb3}
+      \field{extraname}{1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Apache Cassandra Documentation}
+      \field{title}{Data Models}
+    \endentry
+    \entry{mysql_database_design}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=30162ed78b6c10f731411f2fc440c24f}{%
            family={{Oracle}},
@@ -516,63 +817,122 @@
       \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
       \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
       \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
-      \field{extraname}{2}
+      \field{extraname}{3}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{MySQL 8.4 Reference Manual: PRIMARY KEY and UNIQUE Index Constraints}
-      \field{urlday}{16}
+      \field{howpublished}{MySQL 8.4 Reference Manual}
+      \field{title}{Database Design}
+    \endentry
+    \entry{mysql_sql_statements}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=30162ed78b6c10f731411f2fc440c24f}{%
+           family={{Oracle}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {MySQL Documentation}%
+      }
+      \strng{namehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{bibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorbibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \field{extraname}{4}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{MySQL 8.4 Reference Manual: SQL Statements}
+      \field{urlday}{29}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://dev.mysql.com/doc/refman/8.4/en/constraint-primary-key.html
+      \verb https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html
       \endverb
       \verb{url}
-      \verb https://dev.mysql.com/doc/refman/8.4/en/constraint-primary-key.html
+      \verb https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html
       \endverb
     \endentry
-    \entry{elmasri2016fundamentals}{book}{}{}
-      \name{author}{2}{}{%
-        {{hash=c7e2fe1a0e649bf469f3feb7c5aa840d}{%
-           family={Elmasri},
-           familyi={E\bibinitperiod},
-           given={Ramez},
-           giveni={R\bibinitperiod}}}%
-        {{hash=4ae94109c6efa1688beb655559324ba2}{%
-           family={Navathe},
-           familyi={N\bibinitperiod},
-           given={Shamkant\bibnamedelima B.},
-           giveni={S\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+    \entry{oracle_data_management}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=30162ed78b6c10f731411f2fc440c24f}{%
+           family={{Oracle}},
+           familyi={O\bibinitperiod}}}%
       }
-      \list{location}{1}{%
-        {Boston, MA, EE. UU.}%
-      }
-      \list{publisher}{1}{%
-        {Pearson}%
-      }
-      \strng{namehash}{2e8829be23557c692dac07b198a7df6e}
-      \strng{fullhash}{2e8829be23557c692dac07b198a7df6e}
-      \strng{fullhashraw}{2e8829be23557c692dac07b198a7df6e}
-      \strng{bibnamehash}{2e8829be23557c692dac07b198a7df6e}
-      \strng{authorbibnamehash}{2e8829be23557c692dac07b198a7df6e}
-      \strng{authornamehash}{2e8829be23557c692dac07b198a7df6e}
-      \strng{authorfullhash}{2e8829be23557c692dac07b198a7df6e}
-      \strng{authorfullhashraw}{2e8829be23557c692dac07b198a7df6e}
+      \strng{namehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{bibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorbibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \field{extraname}{5}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{edition}{7}
-      \field{title}{Fundamentals of Database Systems}
-      \field{year}{2016}
+      \field{howpublished}{Oracle}
+      \field{title}{What Is Data Management?}
     \endentry
-    \entry{owasp_authorization}{online}{}{}
+    \entry{oracle_crud}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=30162ed78b6c10f731411f2fc440c24f}{%
+           family={{Oracle}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{bibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorbibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \field{extraname}{6}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Oracle Database Documentation}
+      \field{title}{CRUD Operations}
+    \endentry
+    \entry{oracle_data_integrity}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=30162ed78b6c10f731411f2fc440c24f}{%
+           family={{Oracle}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{bibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorbibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \field{extraname}{7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Oracle Database Concepts}
+      \field{title}{Data Integrity}
+    \endentry
+    \entry{owasp_wstg}{online}{}{}
       \name{author}{1}{}{%
         {{hash=b0d7a4bf1a0878d4e92cdd7461e48710}{%
            family={{OWASP Foundation}},
            familyi={O\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {OWASP}%
       }
       \strng{namehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{fullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
@@ -583,21 +943,20 @@
       \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \field{extraname}{1}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Authorization Cheat Sheet}
-      \field{urlday}{10}
-      \field{urlmonth}{11}
+      \field{title}{OWASP Web Security Testing Guide}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
-      \field{year}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+      \verb https://owasp.org/www-project-web-security-testing-guide/
       \endverb
       \verb{url}
-      \verb https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+      \verb https://owasp.org/www-project-web-security-testing-guide/
       \endverb
     \endentry
     \entry{owasp_authentication}{online}{}{}
@@ -615,8 +974,8 @@
       \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
       \field{extraname}{2}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Authentication Cheat Sheet}
@@ -630,6 +989,333 @@
       \endverb
       \verb{url}
       \verb https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+      \endverb
+    \endentry
+    \entry{owasp_session}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b0d7a4bf1a0878d4e92cdd7461e48710}{%
+           family={{OWASP Foundation}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{fullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{fullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{bibnamehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authorbibnamehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authornamehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \field{extraname}{3}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Session Management Cheat Sheet}
+      \field{urlday}{16}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+      \endverb
+      \verb{url}
+      \verb https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+      \endverb
+    \endentry
+    \entry{nist_rbac}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ef9cb61878e61d434507444346b29d1a}{%
+           family={{National Institute of Standards and Technology}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{fullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \strng{bibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorbibnamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authornamehash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhash}{ef9cb61878e61d434507444346b29d1a}
+      \strng{authorfullhashraw}{ef9cb61878e61d434507444346b29d1a}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Role Based Access Control (RBAC)}
+      \field{urlday}{18}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://csrc.nist.gov/projects/role-based-access-control
+      \endverb
+      \verb{url}
+      \verb https://csrc.nist.gov/projects/role-based-access-control
+      \endverb
+    \endentry
+    \entry{mdn_client_frameworks}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eace3534eb86e51f9a1db37427425ce9}{%
+           family={{MDN Web Docs}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Mozilla}%
+      }
+      \strng{namehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{bibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorbibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authornamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \field{extraname}{5}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Introduction to client-side frameworks}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction
+      \endverb
+      \verb{url}
+      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction
+      \endverb
+    \endentry
+    \entry{angular_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=8b36e9207c24c76e6719268e49201d94}{%
+           family={{Google}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Angular Documentation}%
+      }
+      \strng{namehash}{8b36e9207c24c76e6719268e49201d94}
+      \strng{fullhash}{8b36e9207c24c76e6719268e49201d94}
+      \strng{fullhashraw}{8b36e9207c24c76e6719268e49201d94}
+      \strng{bibnamehash}{8b36e9207c24c76e6719268e49201d94}
+      \strng{authorbibnamehash}{8b36e9207c24c76e6719268e49201d94}
+      \strng{authornamehash}{8b36e9207c24c76e6719268e49201d94}
+      \strng{authorfullhash}{8b36e9207c24c76e6719268e49201d94}
+      \strng{authorfullhashraw}{8b36e9207c24c76e6719268e49201d94}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{What is Angular?}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://angular.dev/docs
+      \endverb
+      \verb{url}
+      \verb https://angular.dev/docs
+      \endverb
+    \endentry
+    \entry{react_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b6755d218d5f4e1cef9cce9cc39aeda9}{%
+           family={{Meta}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {React Documentation}%
+      }
+      \strng{namehash}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \strng{fullhash}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \strng{fullhashraw}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \strng{bibnamehash}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \strng{authorbibnamehash}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \strng{authornamehash}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \strng{authorfullhash}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \strng{authorfullhashraw}{b6755d218d5f4e1cef9cce9cc39aeda9}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{React}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://react.dev/
+      \endverb
+      \verb{url}
+      \verb https://react.dev/
+      \endverb
+    \endentry
+    \entry{vue_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=f776d8fe3f0de8f24cfb91291b8a64b4}{%
+           family={{Vue.js}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Vue.js Documentation}%
+      }
+      \strng{namehash}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \strng{fullhash}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \strng{fullhashraw}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \strng{bibnamehash}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \strng{authorbibnamehash}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \strng{authornamehash}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \strng{authorfullhash}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \strng{authorfullhashraw}{f776d8fe3f0de8f24cfb91291b8a64b4}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Introduction}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vuejs.org/guide/introduction.html
+      \endverb
+      \verb{url}
+      \verb https://vuejs.org/guide/introduction.html
+      \endverb
+    \endentry
+    \entry{symfony_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=878d66f98b73e26b50c1392e7ee12ad9}{%
+           family={{Symfony}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Symfony}%
+      }
+      \strng{namehash}{878d66f98b73e26b50c1392e7ee12ad9}
+      \strng{fullhash}{878d66f98b73e26b50c1392e7ee12ad9}
+      \strng{fullhashraw}{878d66f98b73e26b50c1392e7ee12ad9}
+      \strng{bibnamehash}{878d66f98b73e26b50c1392e7ee12ad9}
+      \strng{authorbibnamehash}{878d66f98b73e26b50c1392e7ee12ad9}
+      \strng{authornamehash}{878d66f98b73e26b50c1392e7ee12ad9}
+      \strng{authorfullhash}{878d66f98b73e26b50c1392e7ee12ad9}
+      \strng{authorfullhashraw}{878d66f98b73e26b50c1392e7ee12ad9}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Symfony Documentation}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://symfony.com/doc
+      \endverb
+      \verb{url}
+      \verb https://symfony.com/doc
+      \endverb
+    \endentry
+    \entry{django_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=f831bff1f5132f6edd2ec0e00e5b9af9}{%
+           family={{Django Software Foundation}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Django Documentation}%
+      }
+      \strng{namehash}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \strng{fullhash}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \strng{fullhashraw}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \strng{bibnamehash}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \strng{authorbibnamehash}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \strng{authornamehash}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \strng{authorfullhash}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \strng{authorfullhashraw}{f831bff1f5132f6edd2ec0e00e5b9af9}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Django at a glance}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.djangoproject.com/en/5.2/intro/overview/
+      \endverb
+      \verb{url}
+      \verb https://docs.djangoproject.com/en/5.2/intro/overview/
+      \endverb
+    \endentry
+    \entry{bootstrap_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=6699fc2680f2601917ba69358414fa51}{%
+           family={{Bootstrap}},
+           familyi={B\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Bootstrap Documentation}%
+      }
+      \strng{namehash}{6699fc2680f2601917ba69358414fa51}
+      \strng{fullhash}{6699fc2680f2601917ba69358414fa51}
+      \strng{fullhashraw}{6699fc2680f2601917ba69358414fa51}
+      \strng{bibnamehash}{6699fc2680f2601917ba69358414fa51}
+      \strng{authorbibnamehash}{6699fc2680f2601917ba69358414fa51}
+      \strng{authornamehash}{6699fc2680f2601917ba69358414fa51}
+      \strng{authorfullhash}{6699fc2680f2601917ba69358414fa51}
+      \strng{authorfullhashraw}{6699fc2680f2601917ba69358414fa51}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Get started with Bootstrap}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://getbootstrap.com/docs/5.3/getting-started/introduction/
+      \endverb
+      \verb{url}
+      \verb https://getbootstrap.com/docs/5.3/getting-started/introduction/
+      \endverb
+    \endentry
+    \entry{tailwind_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=aaae461b6cfd057ce0433100e5c15ce9}{%
+           family={{Tailwind CSS}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Tailwind CSS Documentation}%
+      }
+      \strng{namehash}{aaae461b6cfd057ce0433100e5c15ce9}
+      \strng{fullhash}{aaae461b6cfd057ce0433100e5c15ce9}
+      \strng{fullhashraw}{aaae461b6cfd057ce0433100e5c15ce9}
+      \strng{bibnamehash}{aaae461b6cfd057ce0433100e5c15ce9}
+      \strng{authorbibnamehash}{aaae461b6cfd057ce0433100e5c15ce9}
+      \strng{authornamehash}{aaae461b6cfd057ce0433100e5c15ce9}
+      \strng{authorfullhash}{aaae461b6cfd057ce0433100e5c15ce9}
+      \strng{authorfullhashraw}{aaae461b6cfd057ce0433100e5c15ce9}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Installation}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tailwindcss.com/docs/installation/framework-guides
+      \endverb
+      \verb{url}
+      \verb https://tailwindcss.com/docs/installation/framework-guides
       \endverb
     \endentry
     \entry{laravel_doc}{online}{}{}
@@ -647,8 +1333,8 @@
       \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
       \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
       \field{extraname}{1}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Laravel 13.x Documentation}
@@ -664,11 +1350,14 @@
       \verb https://laravel.com/docs/13.x
       \endverb
     \endentry
-    \entry{laravel_lifecycle}{online}{}{}
+    \entry{laravel_routing}{online}{}{}
       \name{author}{1}{}{%
         {{hash=a5c95b86291ea299fcbe64458ed12702}{%
            family={{Laravel}},
            familyi={L\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Laravel 13.x Documentation}%
       }
       \strng{namehash}{a5c95b86291ea299fcbe64458ed12702}
       \strng{fullhash}{a5c95b86291ea299fcbe64458ed12702}
@@ -679,23 +1368,23 @@
       \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
       \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
       \field{extraname}{2}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Request Lifecycle}
-      \field{urlday}{16}
+      \field{title}{Routing}
+      \field{urlday}{29}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://laravel.com/php/docs/13.x/lifecycle
+      \verb https://laravel.com/docs/13.x/routing
       \endverb
       \verb{url}
-      \verb https://laravel.com/php/docs/13.x/lifecycle
+      \verb https://laravel.com/docs/13.x/routing
       \endverb
     \endentry
-    \entry{laravel_database}{online}{}{}
+    \entry{laravel_middleware}{online}{}{}
       \name{author}{1}{}{%
         {{hash=a5c95b86291ea299fcbe64458ed12702}{%
            family={{Laravel}},
@@ -714,47 +1403,50 @@
       \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Database: Getting Started}
-      \field{urlday}{10}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{year}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://laravel.com/docs/13.x/database
-      \endverb
-      \verb{url}
-      \verb https://laravel.com/docs/13.x/database
-      \endverb
-    \endentry
-    \entry{sei_software_arch}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=4bdefadede1269b3dbd8d06311b1e5b1}{%
-           family={{Software Engineering Institute, Carnegie Mellon University}},
-           familyi={S\bibinitperiod}}}%
-      }
-      \strng{namehash}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \strng{fullhash}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \strng{fullhashraw}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \strng{bibnamehash}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \strng{authorbibnamehash}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \strng{authornamehash}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \strng{authorfullhash}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \strng{authorfullhashraw}{4bdefadede1269b3dbd8d06311b1e5b1}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Software Architecture}
+      \field{title}{Middleware -- Laravel 13.x Documentation}
       \field{urlday}{16}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://www.sei.cmu.edu/software-architecture/
+      \verb https://laravel.com/php/docs/13.x/middleware
       \endverb
       \verb{url}
-      \verb https://www.sei.cmu.edu/software-architecture/
+      \verb https://laravel.com/php/docs/13.x/middleware
+      \endverb
+    \endentry
+    \entry{laravel_structure}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=a5c95b86291ea299fcbe64458ed12702}{%
+           family={{Laravel}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Laravel 13.x Documentation}%
+      }
+      \strng{namehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{fullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{bibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorbibnamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authornamehash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhash}{a5c95b86291ea299fcbe64458ed12702}
+      \strng{authorfullhashraw}{a5c95b86291ea299fcbe64458ed12702}
+      \field{extraname}{4}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Directory Structure}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://laravel.com/docs/13.x/structure
+      \endverb
+      \verb{url}
+      \verb https://laravel.com/docs/13.x/structure
       \endverb
     \endentry
     \entry{mdn_mvc}{online}{}{}
@@ -771,9 +1463,9 @@
       \strng{authornamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \strng{authorfullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \strng{authorfullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \field{extraname}{6}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{extraname}{4}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{MVC}
@@ -788,37 +1480,7 @@
       \verb https://developer.mozilla.org/en-US/docs/Glossary/MVC
       \endverb
     \endentry
-    \entry{git_doc_es}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=0bcc70105ad279503e31fe7b3f47b665}{%
-           family={{Git}},
-           familyi={G\bibinitperiod}}}%
-      }
-      \strng{namehash}{0bcc70105ad279503e31fe7b3f47b665}
-      \strng{fullhash}{0bcc70105ad279503e31fe7b3f47b665}
-      \strng{fullhashraw}{0bcc70105ad279503e31fe7b3f47b665}
-      \strng{bibnamehash}{0bcc70105ad279503e31fe7b3f47b665}
-      \strng{authorbibnamehash}{0bcc70105ad279503e31fe7b3f47b665}
-      \strng{authornamehash}{0bcc70105ad279503e31fe7b3f47b665}
-      \strng{authorfullhash}{0bcc70105ad279503e31fe7b3f47b665}
-      \strng{authorfullhashraw}{0bcc70105ad279503e31fe7b3f47b665}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Git Documentation}
-      \field{urlday}{16}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://git-scm.com/docs/git/es.html
-      \endverb
-      \verb{url}
-      \verb https://git-scm.com/docs/git/es.html
-      \endverb
-    \endentry
-    \entry{github_basics_es}{online}{}{}
+    \entry{github_about_git_es}{online}{}{}
       \name{author}{1}{}{%
         {{hash=d3b7c913cd04ebfec0e9ec32cb6fd58c}{%
            family={{GitHub}},
@@ -832,21 +1494,300 @@
       \strng{authornamehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
       \strng{authorfullhash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
       \strng{authorfullhashraw}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Aspectos básicos de Git}
+      \field{title}{Acerca de Git}
       \field{urlday}{16}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://docs.github.com/es/get-started/git-basics
+      \verb https://docs.github.com/es/get-started/using-git/about-git
       \endverb
       \verb{url}
-      \verb https://docs.github.com/es/get-started/git-basics
+      \verb https://docs.github.com/es/get-started/using-git/about-git
       \endverb
+    \endentry
+    \entry{git_about_vc}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=0bcc70105ad279503e31fe7b3f47b665}{%
+           family={{Git}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{fullhash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{fullhashraw}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{bibnamehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authorbibnamehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authornamehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authorfullhash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authorfullhashraw}{0bcc70105ad279503e31fe7b3f47b665}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Pro Git}
+      \field{title}{About Version Control}
+    \endentry
+    \entry{atlassian_vcs_types}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a8fd8cd0b6d2cfda939a8ef257e60192}{%
+           family={{Atlassian}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{bibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorbibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authornamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Bitbucket Cloud Documentation}
+      \field{title}{Types of version control}
+    \endentry
+    \entry{chacon_progit}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=8f4ee0c97dee95179ce1e79e846dd298}{%
+           family={Chacon},
+           familyi={C\bibinitperiod},
+           given={Scott},
+           giveni={S\bibinitperiod}}}%
+        {{hash=50418136ff59fed99760e32ba5613c51}{%
+           family={Straub},
+           familyi={S\bibinitperiod},
+           given={Ben},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Apress}%
+      }
+      \strng{namehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{fullhash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{fullhashraw}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{bibnamehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authorbibnamehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authornamehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authorfullhash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authorfullhashraw}{1764b95256df68c84d8a593fc2dfa143}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Pro Git}
+      \field{urlday}{18}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://git-scm.com/book/en/v2
+      \endverb
+      \verb{url}
+      \verb https://git-scm.com/book/en/v2
+      \endverb
+    \endentry
+    \entry{git_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=0bcc70105ad279503e31fe7b3f47b665}{%
+           family={{Git}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{fullhash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{fullhashraw}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{bibnamehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authorbibnamehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authornamehash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authorfullhash}{0bcc70105ad279503e31fe7b3f47b665}
+      \strng{authorfullhashraw}{0bcc70105ad279503e31fe7b3f47b665}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Git Documentation}
+      \field{urlday}{10}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://git-scm.com/doc
+      \endverb
+      \verb{url}
+      \verb https://git-scm.com/doc
+      \endverb
+    \endentry
+    \entry{github_repos}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=1bff645e70f77b50981aead7bcc51327}{%
+           family={{GitHub Docs}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{1bff645e70f77b50981aead7bcc51327}
+      \strng{fullhash}{1bff645e70f77b50981aead7bcc51327}
+      \strng{fullhashraw}{1bff645e70f77b50981aead7bcc51327}
+      \strng{bibnamehash}{1bff645e70f77b50981aead7bcc51327}
+      \strng{authorbibnamehash}{1bff645e70f77b50981aead7bcc51327}
+      \strng{authornamehash}{1bff645e70f77b50981aead7bcc51327}
+      \strng{authorfullhash}{1bff645e70f77b50981aead7bcc51327}
+      \strng{authorfullhashraw}{1bff645e70f77b50981aead7bcc51327}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{About repositories}
+      \field{urlday}{10}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+      \endverb
+      \verb{url}
+      \verb https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+      \endverb
+    \endentry
+    \entry{github_writing_code}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=d3b7c913cd04ebfec0e9ec32cb6fd58c}{%
+           family={{GitHub}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{fullhash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{fullhashraw}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{bibnamehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authorbibnamehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authornamehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authorfullhash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authorfullhashraw}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{GitHub Docs}
+      \field{title}{Writing code for a project}
+    \endentry
+    \entry{ms_azure_environments}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=140864078aeca1c7c35b4beb33c53c34}{%
+           family={{Microsoft}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{fullhash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{fullhashraw}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{bibnamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorbibnamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authornamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorfullhash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorfullhashraw}{140864078aeca1c7c35b4beb33c53c34}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Azure Cloud Adoption Framework}
+      \field{title}{Environments}
+    \endentry
+    \entry{atlassian_sdlc}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a8fd8cd0b6d2cfda939a8ef257e60192}{%
+           family={{Atlassian}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{fullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{bibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorbibnamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authornamehash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhash}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \strng{authorfullhashraw}{a8fd8cd0b6d2cfda939a8ef257e60192}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Information Technology}
+      \field{title}{Atlassian SDLC}
+    \endentry
+    \entry{redhat_virtualization}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=a82007c47b25723539a00ff94e8b3d27}{%
+           family={{Red Hat}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{a82007c47b25723539a00ff94e8b3d27}
+      \strng{fullhash}{a82007c47b25723539a00ff94e8b3d27}
+      \strng{fullhashraw}{a82007c47b25723539a00ff94e8b3d27}
+      \strng{bibnamehash}{a82007c47b25723539a00ff94e8b3d27}
+      \strng{authorbibnamehash}{a82007c47b25723539a00ff94e8b3d27}
+      \strng{authornamehash}{a82007c47b25723539a00ff94e8b3d27}
+      \strng{authorfullhash}{a82007c47b25723539a00ff94e8b3d27}
+      \strng{authorfullhashraw}{a82007c47b25723539a00ff94e8b3d27}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Red Hat}
+      \field{title}{Understanding virtualization}
+    \endentry
+    \entry{vmware_hypervisor}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=56079badd056a19303cc26e6a4fcc7e0}{%
+           family={{VMware}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{56079badd056a19303cc26e6a4fcc7e0}
+      \strng{fullhash}{56079badd056a19303cc26e6a4fcc7e0}
+      \strng{fullhashraw}{56079badd056a19303cc26e6a4fcc7e0}
+      \strng{bibnamehash}{56079badd056a19303cc26e6a4fcc7e0}
+      \strng{authorbibnamehash}{56079badd056a19303cc26e6a4fcc7e0}
+      \strng{authornamehash}{56079badd056a19303cc26e6a4fcc7e0}
+      \strng{authorfullhash}{56079badd056a19303cc26e6a4fcc7e0}
+      \strng{authorfullhashraw}{56079badd056a19303cc26e6a4fcc7e0}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{VMware}
+      \field{title}{What is a Hypervisor?}
+    \endentry
+    \entry{oracle_virtualbox}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=30162ed78b6c10f731411f2fc440c24f}{%
+           family={{Oracle}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{fullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{bibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorbibnamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authornamehash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhash}{30162ed78b6c10f731411f2fc440c24f}
+      \strng{authorfullhashraw}{30162ed78b6c10f731411f2fc440c24f}
+      \field{extraname}{8}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Oracle VM VirtualBox}
+      \field{title}{Virtualization}
     \endentry
     \entry{docker_container}{online}{}{}
       \name{author}{1}{}{%
@@ -863,8 +1804,8 @@
       \strng{authorfullhash}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \strng{authorfullhashraw}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \field{extraname}{1}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{What is a container?}
@@ -879,7 +1820,7 @@
       \verb https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
       \endverb
     \endentry
-    \entry{docker_image}{online}{}{}
+    \entry{docker_overview}{online}{}{}
       \name{author}{1}{}{%
         {{hash=c5fd214cdd0d2b3b4272e73b022ba5c2}{%
            family={{Docker}},
@@ -894,20 +1835,20 @@
       \strng{authorfullhash}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \strng{authorfullhashraw}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \field{extraname}{2}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{What is an image?}
-      \field{urlday}{16}
+      \field{title}{Docker overview}
+      \field{urlday}{18}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/
+      \verb https://docs.docker.com/get-started/docker-overview/
       \endverb
       \verb{url}
-      \verb https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/
+      \verb https://docs.docker.com/get-started/docker-overview/
       \endverb
     \endentry
     \entry{docker_compose_doc}{online}{}{}
@@ -925,8 +1866,8 @@
       \strng{authorfullhash}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \strng{authorfullhashraw}{c5fd214cdd0d2b3b4272e73b022ba5c2}
       \field{extraname}{3}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Docker Compose}
@@ -941,69 +1882,134 @@
       \verb https://docs.docker.com/compose/
       \endverb
     \endentry
-    \entry{google_cloud_hosting}{online}{}{}
+    \entry{mdn_publish_es}{misc}{}{}
       \name{author}{1}{}{%
-        {{hash=57f3af2a3d1051c172ab3c3db7d5409d}{%
-           family={{Google Cloud}},
-           familyi={G\bibinitperiod}}}%
+        {{hash=eace3534eb86e51f9a1db37427425ce9}{%
+           family={{MDN Web Docs}},
+           familyi={M\bibinitperiod}}}%
       }
-      \strng{namehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{fullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{fullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{bibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authorbibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authornamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authorfullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authorfullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{namehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{fullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{bibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorbibnamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authornamehash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhash}{eace3534eb86e51f9a1db37427425ce9}
+      \strng{authorfullhashraw}{eace3534eb86e51f9a1db37427425ce9}
+      \field{extraname}{6}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Mozilla}
+      \field{title}{Publicar tu sitio web}
+    \endentry
+    \entry{aws_web_hosting}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
       \field{extraname}{1}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Website hosting}
-      \field{urlday}{16}
+      \field{title}{What is Web Hosting?}
+      \field{urlday}{18}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://docs.cloud.google.com/architecture/web-serving-overview
+      \verb https://aws.amazon.com/what-is/web-hosting/
       \endverb
       \verb{url}
-      \verb https://docs.cloud.google.com/architecture/web-serving-overview
+      \verb https://aws.amazon.com/what-is/web-hosting/
       \endverb
     \endentry
-    \entry{google_cloud_server_hosting}{online}{}{}
+    \entry{github_pages}{misc}{}{}
       \name{author}{1}{}{%
-        {{hash=57f3af2a3d1051c172ab3c3db7d5409d}{%
-           family={{Google Cloud}},
+        {{hash=d3b7c913cd04ebfec0e9ec32cb6fd58c}{%
+           family={{GitHub}},
            familyi={G\bibinitperiod}}}%
       }
-      \strng{namehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{fullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{fullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{bibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authorbibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authornamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authorfullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \strng{authorfullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
-      \field{extraname}{2}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \strng{namehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{fullhash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{fullhashraw}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{bibnamehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authorbibnamehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authornamehash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authorfullhash}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \strng{authorfullhashraw}{d3b7c913cd04ebfec0e9ec32cb6fd58c}
+      \field{extraname}{3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{What is server hosting?}
-      \field{urlday}{16}
+      \field{howpublished}{GitHub Docs}
+      \field{title}{What is GitHub Pages?}
+    \endentry
+    \entry{icann_dns_es}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=9b5b285c8eb718a68fa0a4863368d9ca}{%
+           family={{ICANN}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \strng{fullhash}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \strng{fullhashraw}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \strng{bibnamehash}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \strng{authorbibnamehash}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \strng{authornamehash}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \strng{authorfullhash}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \strng{authorfullhashraw}{9b5b285c8eb718a68fa0a4863368d9ca}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{El Sistema de Nombres de Dominio}
+      \field{urlday}{18}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://cloud.google.com/discover/what-is-server-hosting
+      \verb https://www.icann.org/resources/pages/dns-2022-09-13-es
       \endverb
       \verb{url}
-      \verb https://cloud.google.com/discover/what-is-server-hosting
+      \verb https://www.icann.org/resources/pages/dns-2022-09-13-es
       \endverb
     \endentry
-    \entry{mdn_client_server}{online}{}{}
+    \entry{ms_dns_architecture}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=140864078aeca1c7c35b4beb33c53c34}{%
+           family={{Microsoft}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{fullhash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{fullhashraw}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{bibnamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorbibnamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authornamehash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorfullhash}{140864078aeca1c7c35b4beb33c53c34}
+      \strng{authorfullhashraw}{140864078aeca1c7c35b4beb33c53c34}
+      \field{extraname}{3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Microsoft Learn}
+      \field{title}{DNS Architecture in Windows Server}
+    \endentry
+    \entry{mdn_web_server_es}{online}{}{}
       \name{author}{1}{}{%
         {{hash=fd2e1bf0766fdefa8b13261277cd4f7e}{%
            family={{Mozilla Developer Network}},
@@ -1017,84 +2023,198 @@
       \strng{authornamehash}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \strng{authorfullhash}{fd2e1bf0766fdefa8b13261277cd4f7e}
       \strng{authorfullhashraw}{fd2e1bf0766fdefa8b13261277cd4f7e}
-      \field{extraname}{7}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{extraname}{5}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Client-server overview}
-      \field{urlday}{16}
+      \field{title}{{¿}Qué es un servidor web?}
+      \field{urlday}{18}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview
+      \verb https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server
       \endverb
       \verb{url}
-      \verb https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview
+      \verb https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server
       \endverb
     \endentry
-    \entry{hostinger_setup}{online}{}{}
+    \entry{apache_httpd_doc}{online}{}{}
       \name{author}{1}{}{%
-        {{hash=0dba66df0251ce6d68ca1403576644ee}{%
-           family={{Hostinger}},
-           familyi={H\bibinitperiod}}}%
+        {{hash=8b499b5be8914246b406785e1327dbb3}{%
+           family={{Apache Software Foundation}},
+           familyi={A\bibinitperiod}}}%
       }
-      \strng{namehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{fullhash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{fullhashraw}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{bibnamehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authorbibnamehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authornamehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authorfullhash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authorfullhashraw}{0dba66df0251ce6d68ca1403576644ee}
-      \field{extraname}{1}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{How to set up a hosting plan in Hostinger}
-      \field{urlday}{16}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.hostinger.com/support/6926920-how-to-set-up-a-hosting-plan-in-hostinger/
-      \endverb
-      \verb{url}
-      \verb https://www.hostinger.com/support/6926920-how-to-set-up-a-hosting-plan-in-hostinger/
-      \endverb
-    \endentry
-    \entry{hostinger_laravel}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=0dba66df0251ce6d68ca1403576644ee}{%
-           family={{Hostinger}},
-           familyi={H\bibinitperiod}}}%
-      }
-      \strng{namehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{fullhash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{fullhashraw}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{bibnamehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authorbibnamehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authornamehash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authorfullhash}{0dba66df0251ce6d68ca1403576644ee}
-      \strng{authorfullhashraw}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{namehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{fullhash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{fullhashraw}{8b499b5be8914246b406785e1327dbb3}
+      \strng{bibnamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorbibnamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authornamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorfullhash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorfullhashraw}{8b499b5be8914246b406785e1327dbb3}
       \field{extraname}{2}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{How to deploy a Laravel app on Hostinger}
-      \field{urlday}{16}
+      \field{title}{Apache HTTP Server Documentation}
+      \field{urlday}{18}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://www.hostinger.com/support/6152127-how-to-deploy-laravel-at-hostinger/
+      \verb https://httpd.apache.org/docs/
       \endverb
       \verb{url}
-      \verb https://www.hostinger.com/support/6152127-how-to-deploy-laravel-at-hostinger/
+      \verb https://httpd.apache.org/docs/
       \endverb
+    \endentry
+    \entry{nginx_doc}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=62e0b5b350c9e3d2c19aa801d9442ba9}{%
+           family={{Nginx}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Nginx}%
+      }
+      \strng{namehash}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \strng{fullhash}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \strng{fullhashraw}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \strng{bibnamehash}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \strng{authorbibnamehash}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \strng{authornamehash}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \strng{authorfullhash}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \strng{authorfullhashraw}{62e0b5b350c9e3d2c19aa801d9442ba9}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Nginx Documentation}
+      \field{urlday}{29}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://nginx.org/en/docs/
+      \endverb
+      \verb{url}
+      \verb https://nginx.org/en/docs/
+      \endverb
+    \endentry
+    \entry{hostinger_languages}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=0dba66df0251ce6d68ca1403576644ee}{%
+           family={{Hostinger}},
+           familyi={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{fullhash}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{fullhashraw}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{bibnamehash}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{authorbibnamehash}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{authornamehash}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{authorfullhash}{0dba66df0251ce6d68ca1403576644ee}
+      \strng{authorfullhashraw}{0dba66df0251ce6d68ca1403576644ee}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Hostinger Help Center}
+      \field{title}{Which programming languages and frameworks are supported at Hostinger?}
+    \endentry
+    \entry{aws_compute_decision}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \field{extraname}{2}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{AWS Decision Guides}
+      \field{title}{Amazon Lightsail, AWS Elastic Beanstalk, or Amazon EC2?}
+    \endentry
+    \entry{gcloud_cloud_run}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=57f3af2a3d1051c172ab3c3db7d5409d}{%
+           family={{Google Cloud}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{fullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{fullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{bibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authorbibnamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authornamehash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authorfullhash}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \strng{authorfullhashraw}{57f3af2a3d1051c172ab3c3db7d5409d}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Google Cloud}
+      \field{title}{Cloud Run}
+    \endentry
+    \entry{vercel_deployments}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=dc173d57136dbe619cbccee88ee6421c}{%
+           family={{Vercel}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{fullhash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{fullhashraw}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{bibnamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorbibnamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authornamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorfullhash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorfullhashraw}{dc173d57136dbe619cbccee88ee6421c}
+      \field{extraname}{1}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Vercel Documentation}
+      \field{title}{Deployments}
+    \endentry
+    \entry{vercel_laravel_docker}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=dc173d57136dbe619cbccee88ee6421c}{%
+           family={{Vercel}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{fullhash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{fullhashraw}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{bibnamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorbibnamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authornamehash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorfullhash}{dc173d57136dbe619cbccee88ee6421c}
+      \strng{authorfullhashraw}{dc173d57136dbe619cbccee88ee6421c}
+      \field{extraname}{2}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{3}
+      \field{howpublished}{Vercel Knowledge Base}
+      \field{month}{9}
+      \field{title}{Deploy Laravel on Vercel with Docker}
+      \field{year}{2026}
+      \field{dateera}{ce}
     \endentry
   \enddatalist
 \endrefsection

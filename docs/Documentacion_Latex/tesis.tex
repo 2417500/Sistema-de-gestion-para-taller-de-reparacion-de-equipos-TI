@@ -9,6 +9,7 @@
 \usepackage{setspace}
 \usepackage{float}
 \usepackage{graphicx}
+\graphicspath{{imagenes/}{imagenes/evidencias/}}
 \usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor = blue]{hyperref}
 \usepackage[left=2.54cm, right=2.54cm, top=2.54cm, bottom=2.54cm]{geometry}
 
@@ -37,7 +38,7 @@
 \usepackage{textcomp}
 \raggedbottom
 
-\usepackage[backend=biber,style=ieee, sorting=none, style=numeric]{biblatex}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \bibliography{Referencias}
 \AtBeginBibliography{\raggedright}
 
@@ -133,15 +134,20 @@
 \vspace*{1.0cm}
 \textbf{DIRECTOR DE MEMORIA}\\
 \vspace*{0.5cm}
-\textbf{Mtro(a).}\\
+\textbf{Mtro.}\\
 \textbf{Angel Salazar Alvarez}\\
+\vspace*{1.0cm}
+\textbf{ASESOR EMPRESARIAL}\\
+\vspace*{0.5cm}
+\textbf{Ing.}\\
+\textbf{Jorge Alfonso Mandujano Moreno}\\
 \vspace*{1.5cm}
 TEXCOCO, EDO. MÉX. \hfill ENERO 2027
 \end{center}
 \end{minipage}
 \end{titlepage}
 \justifying
-\spacing{1.5}   
+\onehalfspacing
 \pagenumbering{Roman} \setcounter{page}{2}
 \input{capitulos/_autorizacion}
 \newpage
@@ -175,15 +181,15 @@ TEXCOCO, EDO. MÉX. \hfill ENERO 2027
 \chapter*{Introducción}
 \addcontentsline{toc}{chapter}{Introducción}
 
-Los talleres dedicados a la reparación de equipos de Tecnologías de la Información (TI) realizan actividades que requieren organización y coordinación, desde la recepción de los dispositivos hasta la conclusión del servicio. Durante este proceso se genera información relacionada con los clientes, los equipos y los trabajos realizados, por lo que mantener registros ordenados resulta importante para consultar antecedentes, dar continuidad a las solicitudes y coordinar las tareas del personal.
+Los talleres dedicados a la reparación de equipos de Tecnologías de la Información (TI) realizan diversas actividades que requieren coordinación y control, como la recepción de dispositivos, el diagnóstico de fallas, la elaboración de cotizaciones, la reparación y la entrega de los equipos. Estas actividades generan información que debe organizarse y conservarse para facilitar el seguimiento de los servicios y mantener la continuidad de la atención.
 
-En este contexto, el uso de herramientas digitales permite mejorar la administración de la información y reducir las dificultades que pueden presentarse cuando los registros se encuentran dispersos o no existe un mecanismo centralizado para consultarlos. La incorporación de sistemas de información en este tipo de establecimientos representa una alternativa para organizar sus operaciones y facilitar el acceso a los datos necesarios durante la atención de los servicios.
+Cuando los registros se administran mediante diferentes medios o herramientas independientes, resulta más complicado localizar antecedentes, conocer el estado de una reparación y mantener actualizada la información. Ante estas situaciones, los sistemas web representan una alternativa para centralizar los datos y facilitar su consulta desde distintos dispositivos con acceso a internet.
 
-El proyecto se desarrolla en TecnoFix Solutions, un taller de reparación de equipos TI en el que se identificó la necesidad de mejorar la organización de sus actividades administrativas y técnicas. Entre las principales dificultades se encuentran la dispersión de la información, el seguimiento de las órdenes de servicio y la consulta del historial de los clientes y sus equipos. Esta situación puede complicar la continuidad de los trabajos y la coordinación entre las personas que participan en el proceso de reparación.
+El presente proyecto se desarrolla en TecnoFix Solutions, un taller dedicado a la reparación y el mantenimiento de equipos TI. En esta organización se identifican dificultades relacionadas con la dispersión de los registros, el seguimiento de las órdenes de servicio y la consulta del historial de los clientes y sus equipos. Estas condiciones afectan la coordinación de las actividades administrativas y técnicas, así como la continuidad de los servicios.
 
-Ante esta problemática, se planteó como objetivo desarrollar un sistema de gestión que permitiera organizar la información y apoyar los procesos de operación del taller. El proyecto comprende el análisis de las necesidades del establecimiento, el diseño de la solución, su implementación y la puesta en funcionamiento de este sistema. Su alcance considera la integración de los procesos necesarios para administrar los servicios de reparación, así como el acceso a la información de acuerdo con las responsabilidades de los usuarios.
+Para atender estas necesidades, se desarrolla un sistema web de gestión que organiza los procesos del taller y considera las responsabilidades de los diferentes perfiles de usuario. La solución utiliza Laravel 13 y PHP 8.4, con MySQL como sistema gestor de bases de datos y el patrón arquitectónico Modelo-Vista-Controlador (MVC). Su implementación permite centralizar la información y facilitar el seguimiento de las actividades relacionadas con la atención de los equipos.
 
-La presente memoria se estructura en cinco capítulos que abordan los antecedentes y fundamentos teóricos del proyecto, el proceso de desarrollo del sistema, los resultados obtenidos y las conclusiones derivadas de su implementación.
+La presente memoria se organiza en cinco capítulos. El primero expone los antecedentes, el planteamiento del problema, la justificación, los objetivos, los usuarios beneficiados, el alcance y las limitaciones del proyecto. El segundo presenta los fundamentos teóricos y tecnológicos relacionados con el desarrollo del sistema. El tercero describe el análisis, el diseño y la implementación de la solución. El cuarto presenta los resultados obtenidos y las pruebas realizadas para verificar su funcionamiento. Finalmente, el quinto expone las conclusiones, el cumplimiento de los objetivos, las limitaciones identificadas y las recomendaciones.
 
 \include{capitulos/capitulo1}
 \include{capitulos/capitulo2}
@@ -200,15 +206,109 @@ La presente memoria se estructura en cinco capítulos que abordan los antecedent
 \chapter*{Anexos}
 \addcontentsline{toc}{chapter}{Anexos}
 
-\section*{Anexo A. Evidencia del acta constitutiva del proyecto}
+\section*{Anexo A. Diagrama de casos de uso}
 \phantomsection
-\label{anexo:acta-constitutiva}
-\addcontentsline{toc}{section}{Anexo A. Evidencia del acta constitutiva del proyecto}
+\makeatletter\def\@currentlabel{A}\makeatother
+\label{anexo:casos-uso}
+\addcontentsline{toc}{section}{Anexo A. Diagrama de casos de uso}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.24\textwidth]{imagenes/evidencias/qr-acta-constitutiva.png}
-    \caption{Código QR para consultar el acta constitutiva del proyecto.}
+    \includegraphics[width=0.95\textwidth]{imagenes/evidencias/diagrama-casos-uso.png}
+    \caption{Diagrama de casos de uso del sistema TecnoFix Solutions.}
+    \label{fig:anexo_casos_uso}
+\end{figure}
+
+\section*{Anexo B. Diagrama de contexto}
+\phantomsection
+\makeatletter\def\@currentlabel{B}\makeatother
+\label{anexo:contexto}
+\addcontentsline{toc}{section}{Anexo B. Diagrama de contexto}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/evidencias/diagrama-contexto.png}
+    \caption{Diagrama de contexto del sistema TecnoFix Solutions.}
+    \label{fig:anexo_contexto}
+\end{figure}
+
+\section*{Anexo C. Diagrama de estados de la orden de servicio}
+\phantomsection
+\makeatletter\def\@currentlabel{C}\makeatother
+\label{anexo:estados}
+\addcontentsline{toc}{section}{Anexo C. Diagrama de estados de la orden de servicio}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/evidencias/Diagrama_estados_orden.png}
+    \caption{Diagrama de estados de la orden de servicio.}
+    \label{fig:anexo_estados_orden}
+\end{figure}
+
+\section*{Anexo D. Diagramas de actividades}
+\phantomsection
+\makeatletter\def\@currentlabel{D}\makeatother
+\label{anexo:actividades}
+\addcontentsline{toc}{section}{Anexo D. Diagramas de actividades}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/Diagrama_actividad_recepcion_registro.png}
+    \caption{Diagrama de actividad del proceso de recepción y registro de equipos.}
+    \label{fig:anexo_actividad_recepcion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/Diagrama_actividad_diagnostico_cotizacion.png}
+    \caption{Diagrama de actividad del proceso de diagnóstico y cotización.}
+    \label{fig:anexo_actividad_diagnostico}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/Diagrama _actividad_reparacion_entrega.png}
+    \caption{Diagrama de actividad del proceso de reparación y entrega.}
+    \label{fig:anexo_actividad_reparacion}
+\end{figure}
+
+\section*{Anexo E. Diagrama de la arquitectura MVC}
+\phantomsection
+\makeatletter\def\@currentlabel{E}\makeatother
+\label{anexo:arquitectura-mvc}
+\addcontentsline{toc}{section}{Anexo E. Diagrama de la arquitectura MVC}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/evidencias/arquitectura-mvc.png}
+    \caption{Diagrama de la arquitectura Modelo-Vista-Controlador (MVC) aplicada en Laravel.}
+    \label{fig:anexo_arquitectura_mvc}
+\end{figure}
+
+\section*{Anexo F. Diagrama entidad-relación}
+\phantomsection
+\makeatletter\def\@currentlabel{F}\makeatother
+\label{anexo:entidad-relacion}
+\addcontentsline{toc}{section}{Anexo F. Diagrama entidad-relación}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/evidencias/DiagramaEntidad-Relacion.jpeg}
+    \caption{Diagrama entidad-relación de la base de datos de TecnoFix Solutions.}
+    \label{fig:anexo_entidad_relacion}
+\end{figure}
+
+\section*{Anexo G. Diagrama de despliegue}
+\phantomsection
+\makeatletter\def\@currentlabel{G}\makeatother
+\label{anexo:despliegue}
+\addcontentsline{toc}{section}{Anexo G. Diagrama de despliegue}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/evidencias/diagrama-despliegue.png}
+    \caption{Diagrama de despliegue del sistema TecnoFix Solutions.}
+    \label{fig:anexo_despliegue}
 \end{figure}
 
 \end{document}

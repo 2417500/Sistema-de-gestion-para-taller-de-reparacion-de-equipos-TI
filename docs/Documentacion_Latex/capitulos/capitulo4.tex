@@ -1,114 +1,157 @@
 \chapter{Resultados}
-\enlargethispage{2cm}
 
-\section{Presentación general de los resultados}
+En este capítulo se presentan los resultados obtenidos con la implementación de TecnoFix Solutions. Se describe el funcionamiento de las interfaces y los módulos que integran el sistema, considerando las operaciones disponibles para cada perfil de usuario y su contribución a las actividades del taller.
 
-Como resultado del proyecto, se obtuvo TecnoFix Solutions, un sistema web destinado a apoyar la administración de las actividades de un taller de reparación de equipos de Tecnologías de la Información. La aplicación permite centralizar la información relacionada con los clientes, equipos, órdenes de servicio y operaciones necesarias para dar seguimiento a las reparaciones.
+Asimismo, se presentan las comprobaciones realizadas para verificar el funcionamiento de las principales operaciones, el cumplimiento de los permisos establecidos y la disponibilidad del sistema en los entornos local y de producción.
 
-El sistema integra cinco perfiles de usuario: Administrador, Recepción, Técnico, Almacén y Cliente. Cada uno dispone de funciones de acuerdo con sus responsabilidades, lo que permite organizar las actividades del taller y mantener separados los accesos a los distintos módulos.
+\section{Presentación del sistema desarrollado}
 
-Entre los resultados obtenidos se encuentran el sitio público, la administración de usuarios, el registro de clientes y equipos, la gestión de órdenes de servicio, los diagnósticos, las cotizaciones, el seguimiento de reparaciones, el control de inventario, los pagos, las entregas y las garantías. También se incorporaron herramientas para consultar reportes, recibir notificaciones y mantener un registro de las actividades realizadas.
+Como resultado del proyecto se obtiene TecnoFix Solutions, una aplicación web que permite centralizar la información y las operaciones relacionadas con la atención de equipos en un taller de reparación de TI.
 
-La aplicación fue desarrollada con Laravel 13 y PHP 8.4, utiliza MySQL para almacenar la información y cuenta con una versión publicada en Hostinger mediante el dominio tecnofix.online.
+El sistema cuenta con una sección pública en la que los visitantes pueden consultar información general del taller y acceder a las opciones de registro e inicio de sesión. El registro público permite crear cuentas con el perfil de Cliente, mientras que las cuentas de los usuarios internos son administradas por el Administrador.
 
-En los siguientes apartados se presentan los resultados de los módulos que conforman el sistema, acompañados de capturas de sus interfaces para mostrar las funciones disponibles y la organización de la aplicación.
+Una vez que ingresan al sistema, los usuarios acceden a interfaces organizadas de acuerdo con su perfil. Cada espacio de trabajo presenta las opciones correspondientes a las actividades que puede realizar el usuario, considerando los permisos establecidos para Administrador, Recepción, Técnico, Almacén y Cliente.
 
-\section{Sitio público y acceso al sistema}
+La aplicación reúne las funciones de gestión de clientes y equipos, registro y seguimiento de órdenes de servicio, diagnósticos, cotizaciones, reparaciones, inventario, pagos, entregas y garantías. Esta organización permite mantener relacionada la información generada durante la atención de cada equipo y facilitar su consulta de acuerdo con las responsabilidades de cada perfil.
 
-El sitio público de TecnoFix Solutions constituye el punto de entrada para las personas interesadas en los servicios del taller. Desde esta sección se presenta información general de la organización, los servicios que ofrece y los medios disponibles para establecer contacto.
+En las siguientes secciones se presentan los resultados y el funcionamiento de los módulos que integran el sistema, así como las interfaces correspondientes a sus principales operaciones. Las Figuras~\ref{fig:vista_publica} y~\ref{fig:acceso_sistema} muestran la página pública principal y la pantalla de inicio de sesión.
 
-La interfaz incluye opciones para iniciar sesión y crear una cuenta. El registro está dirigido a los clientes externos, a quienes el sistema asigna automáticamente el perfil Cliente. Por otra parte, el acceso del personal interno se realiza mediante cuentas creadas por el Administrador.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/VistaPaginaPublica.jpeg}
+    \caption{Sitio público de TecnoFix Solutions}
+    \label{fig:vista_publica}
+\end{figure}
 
-Una vez iniciada la sesión, cada usuario accede a las opciones correspondientes a su perfil. Esta organización permite separar las funciones públicas de las operaciones internas del taller y facilita el acceso a los módulos disponibles para cada tipo de usuario.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/acceso-sistema.png}
+    \caption{Pantalla de inicio de sesión y acceso al sistema}
+    \label{fig:acceso_sistema}
+\end{figure}
 
-\section{Administración de usuarios y control de acceso}
+\section{Resultados y funcionamiento de los módulos}
 
-El módulo de administración de usuarios permite gestionar las cuentas que tienen acceso a TecnoFix Solutions. A través de este apartado, el Administrador puede registrar al personal interno, consultar las cuentas existentes y realizar las modificaciones necesarias para mantener actualizada la información de los usuarios.
+En esta sección se presentan los módulos que integran TecnoFix Solutions y las funciones disponibles en cada uno. Se describe su funcionamiento mediante las interfaces implementadas, mostrando cómo se llevan a cabo las operaciones relacionadas con la administración de clientes y equipos, la atención de órdenes de servicio y las demás actividades del taller.
 
-El sistema contempla diferentes perfiles de acceso: Administrador, Recepción, Técnico, Almacén y Cliente. Cada perfil cuenta con permisos relacionados con sus responsabilidades dentro del taller, por lo que las opciones disponibles varían según el tipo de usuario que haya iniciado sesión.
+\subsection{Gestión de clientes y equipos}
 
-La creación de cuentas se realiza de dos maneras. Las cuentas del personal interno son registradas exclusivamente por el Administrador, quien asigna el perfil correspondiente. En cambio, las personas externas pueden crear su propia cuenta desde el sitio público y el sistema les asigna automáticamente el perfil Cliente.
+Este módulo permite administrar la información de los usuarios y mantener el registro de los equipos que ingresan al taller. Las operaciones se realizan de acuerdo con los permisos asignados a cada perfil.
 
-Esta organización permite controlar quién puede acceder a los módulos y mantener una separación entre las actividades administrativas, operativas y las funciones disponibles para los clientes.
+El registro de cuentas de clientes se realiza mediante la opción de registro público, mientras que las cuentas de los usuarios internos son creadas por el Administrador. Una vez que cuentan con acceso al sistema, todos los usuarios pueden actualizar su propia información, con excepción del correo electrónico y el rol asignado, cuya modificación corresponde exclusivamente al Administrador.
 
-\section{Gestión de clientes y recepción de equipos}
+Por otra parte, el perfil de Recepción se encarga de registrar los equipos que ingresan al taller e incorporar sus características, accesorios y condiciones físicas. También adjunta las evidencias correspondientes para documentar el estado en que se recibe cada dispositivo. Esta información permite identificar los equipos y relacionarlos con las órdenes de servicio correspondientes.
 
-El módulo de gestión de clientes y recepción de equipos permite registrar y consultar la información de las personas que solicitan los servicios de reparación, así como los dispositivos que ingresan al taller.
+El Administrador cuenta con permisos para gestionar y supervisar la información registrada, mientras que el Cliente puede consultar los datos de su cuenta y los equipos asociados a ella. De esta manera, el módulo mantiene organizada la información necesaria para iniciar y dar seguimiento a los servicios solicitados.
 
-En este apartado se concentra la información de los clientes y sus equipos, lo que facilita identificar a quién pertenece cada dispositivo y mantener un registro de los servicios solicitados. Durante la recepción se registran los datos correspondientes al equipo, como su tipo, marca, modelo y descripción del problema reportado.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/VistaRecepcion.jpeg}
+    \caption{Vista del módulo de Recepción para clientes, equipos y órdenes de servicio}
+    \label{fig:vista_recepcion}
+\end{figure}
 
-La información recopilada sirve como punto de partida para generar una orden de servicio y continuar con las etapas posteriores del proceso de reparación. De esta manera, el taller dispone de un registro organizado de los clientes, los equipos recibidos y las solicitudes de atención.
+\subsection{\'Ordenes de servicio}
 
-\section{Diagnóstico técnico y elaboración de cotizaciones}
+El módulo de órdenes de servicio permite registrar y administrar los servicios solicitados por los clientes, manteniendo organizada la información relacionada con la recepción de los equipos y el seguimiento de cada trabajo. Cada orden cuenta con un folio de identificación que facilita su consulta y permite relacionarla con los registros generados durante el proceso de atención.
 
-Este módulo permite documentar la revisión técnica de los equipos recibidos y registrar las posibles soluciones para atender los problemas identificados. El Técnico puede consultar la información del equipo y de la orden de servicio para realizar el diagnóstico correspondiente.
+Los perfiles de Recepción y Administrador pueden registrar órdenes de servicio. Recepción realiza esta operación a partir de la solicitud del cliente y de los equipos recibidos en el taller, incorporando la información correspondiente al cliente, los dispositivos y sus condiciones de recepción. Cada orden contempla normalmente un solo equipo; cuando se requiere incluir varios dispositivos en una misma orden, es necesaria la autorización previa del Administrador.
 
-A partir de la revisión, se elabora una cotización en la que se especifican los conceptos relacionados con la reparación y su costo. Esta información se presenta al cliente para que pueda conocer el trabajo propuesto y decidir si acepta o rechaza el servicio.
+El Administrador puede consultar, supervisar y gestionar las órdenes de servicio de acuerdo con sus permisos. Por su parte, los técnicos pueden consultar las órdenes disponibles y seleccionar libremente aquellas que desean atender. Cuando un técnico toma una orden, queda registrado como responsable de dar seguimiento a las actividades de diagnóstico y reparación. Por tanto, la selección de órdenes no depende de una asignación realizada por Recepción o por otro usuario.
 
-El registro del diagnóstico y de las cotizaciones permite conservar la información de cada revisión y dar continuidad a la orden de servicio. Asimismo, facilita la comunicación entre el personal técnico, Recepción y el cliente durante esta etapa del proceso.
+El Cliente puede consultar la información y el avance de sus propias órdenes mediante su cuenta, sin realizar directamente su registro. Además, el módulo mantiene relacionados los registros de diagnóstico, cotizaciones, reparaciones, incidencias, pagos y entregas con la orden correspondiente. Esto permite consultar la información generada durante la atención y dar seguimiento a cada servicio.
 
-\section{Gestión y seguimiento de reparaciones}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/VistaCliente.jpeg}
+    \caption{Vista del portal privado del Cliente para seguimiento de órdenes}
+    \label{fig:vista_cliente}
+\end{figure}
 
-El módulo de gestión y seguimiento de reparaciones permite consultar y actualizar el estado de las órdenes de servicio durante el proceso de atención de los equipos. A través de este apartado, el personal del taller puede dar continuidad a los trabajos, desde que se autoriza la reparación hasta que se encuentra lista para su entrega.
+\subsection{Diagnósticos y cotizaciones}
 
-El Técnico puede registrar los avances y las actividades realizadas durante la reparación, manteniendo actualizada la información de cada orden. Esto permite conocer el estado del trabajo y conservar un historial de los cambios relacionados con el servicio.
+El módulo de diagnósticos y cotizaciones permite registrar los resultados de la revisión técnica de los equipos y elaborar propuestas de reparación a partir de las fallas identificadas. La información registrada se relaciona con la orden de servicio correspondiente, lo que permite conservar los datos generados durante esta etapa de atención.
 
-Por su parte, Recepción puede consultar el progreso de las órdenes para dar seguimiento a los servicios solicitados. El cliente también puede revisar la información disponible sobre el estado de su equipo desde su cuenta.
+El perfil de Técnico es responsable de realizar y documentar el diagnóstico del equipo, registrando las fallas detectadas, las observaciones y las recomendaciones necesarias. A partir de esta información, elabora las cotizaciones correspondientes, en las que se incluyen los conceptos del servicio, como la mano de obra y las refacciones requeridas, así como sus importes, la vigencia y la información de la propuesta.
 
-De esta manera, el módulo facilita la coordinación entre el personal del taller y los clientes, además de mantener organizada la información correspondiente a cada reparación.
+Una vez elaborada la cotización, el Cliente puede consultarla y registrar su respuesta de aprobación o rechazo. Esta decisión queda relacionada con la orden de servicio y conserva la fecha correspondiente; en caso de rechazo, también se registra el motivo. Cuando se requiere modificar una propuesta, se genera una nueva versión para mantener el historial de las cotizaciones anteriores.
 
-\section{Administración de inventario, refacciones y herramientas}
+Por su parte, el Administrador puede consultar y supervisar la información de los diagnósticos y las cotizaciones de acuerdo con los permisos de su perfil. De esta manera, el módulo permite dar seguimiento a las propuestas de reparación y conservar un registro de las decisiones tomadas por los clientes.
 
-El módulo de inventario permite llevar un control de las refacciones y herramientas utilizadas en las actividades del taller. Desde este apartado, el personal autorizado puede consultar los artículos registrados, revisar sus existencias y mantener actualizada la información del inventario.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/Vistatecnico.jpeg}
+    \caption{Vista del módulo Técnico para diagnóstico, cotizaciones y reparaciones}
+    \label{fig:vista_tecnico}
+\end{figure}
 
-También se registran los movimientos relacionados con las entradas y salidas de artículos, lo que permite conocer los cambios en las cantidades disponibles. Esta información resulta útil para identificar los recursos utilizados durante las reparaciones y supervisar las existencias del taller.
+\subsection{Reparaciones e incidencias}
 
-El perfil de Almacén se encarga de las actividades relacionadas con el control de estos recursos, mientras que el personal correspondiente puede consultar la información necesaria para dar continuidad a los servicios.
+El módulo de reparaciones e incidencias permite documentar las actividades realizadas durante la atención técnica de los equipos, así como registrar situaciones que puedan modificar o retrasar el desarrollo de un servicio. La información se mantiene relacionada con la orden correspondiente para conservar un seguimiento de los trabajos realizados.
 
-Con este módulo, TecnoFix Solutions dispone de un registro organizado de sus refacciones y herramientas, facilitando su administración y seguimiento.
+El perfil de Técnico es responsable de registrar las actividades de reparación, las observaciones y los avances obtenidos durante el trabajo. Asimismo, puede documentar incidencias cuando se presentan problemas o circunstancias que afectan el desarrollo de la orden, dejando constancia de la situación y de la información relacionada.
 
-\section{Gestión de pagos, entregas y garantías}
+El Administrador puede consultar y supervisar la información de las reparaciones e incidencias, de acuerdo con los permisos establecidos. Por su parte, Recepción puede consultar los avances necesarios para dar seguimiento a la atención del cliente.
 
-Este módulo reúne las funciones relacionadas con el registro de los pagos, la entrega de los equipos reparados y el seguimiento de las garantías correspondientes a los servicios realizados.
+Mediante este módulo se mantiene un registro de las actividades técnicas y de las incidencias asociadas a cada orden, lo que permite consultar su evolución y disponer de información para las etapas posteriores del servicio. La operación de este módulo se integra en la interfaz técnica mostrada en la Figura~\ref{fig:vista_tecnico}.
 
-En el apartado de pagos se registra la información de las transacciones asociadas a las órdenes de servicio, lo que permite consultar los importes y el estado de los pagos. Por otra parte, la gestión de entregas permite dar seguimiento a los equipos que han concluido su proceso de reparación y se encuentran listos para ser devueltos a sus propietarios.
+\subsection{Inventario y herramientas}
 
-El sistema también contempla el registro de garantías vinculadas con los servicios realizados, lo que permite consultar la información correspondiente cuando el cliente necesita dar seguimiento a una reparación dentro del periodo establecido.
+El módulo de inventario y herramientas permite administrar los recursos utilizados durante las actividades de reparación. En él se mantiene un registro de las refacciones, herramientas y movimientos relacionados con su disponibilidad, lo que facilita la consulta de los recursos necesarios para atender las órdenes de servicio.
 
-En conjunto, estas funciones permiten mantener organizada la información de la etapa final del servicio y conservar un registro de los pagos, las entregas y las garantías de TecnoFix Solutions.
+El perfil de Almacén es responsable de registrar y actualizar la información de las refacciones y herramientas, así como de documentar sus entradas, salidas y demás movimientos de inventario. También gestiona las reservas de refacciones y los préstamos de herramientas solicitados para los trabajos de reparación.
 
-\section{Portal privado del cliente}
+Por su parte, el Técnico puede solicitar las refacciones y herramientas que necesita para realizar sus actividades. Almacén revisa estas solicitudes y registra su autorización o rechazo, según la disponibilidad de los recursos. El Administrador puede consultar y supervisar la información del inventario, además de intervenir en las operaciones que requieran autorización de acuerdo con sus permisos.
 
-El portal privado del cliente permite consultar información relacionada con los servicios solicitados a TecnoFix Solutions. Al ingresar con su cuenta, cada cliente puede acceder a las opciones disponibles para dar seguimiento a sus equipos y órdenes de servicio.
+Mediante este módulo se mantiene organizada la información de los recursos del taller y se facilita el seguimiento de su disponibilidad y utilización durante los servicios.
 
-Desde este espacio es posible consultar el estado de las reparaciones, revisar los diagnósticos y las cotizaciones correspondientes, así como acceder a la información de los pagos, las entregas y las garantías asociadas a sus servicios.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/VistaAlmacen.jpeg}
+    \caption{Vista del módulo de Almacén e inventario}
+    \label{fig:vista_almacen}
+\end{figure}
 
-El portal concentra la información de cada cliente en un espacio privado, de modo que pueda mantenerse informado sobre el proceso de atención de sus equipos sin necesidad de acceder a los módulos destinados al personal interno del taller.
+\subsection{Pagos, entregas y garantías}
 
-\section{Reportes, notificaciones y bitácora}
+El módulo de pagos, entregas y garantías permite documentar las operaciones económicas relacionadas con los servicios y conservar la información correspondiente a la entrega de los equipos. Estas operaciones se vinculan con las órdenes de servicio para mantener un registro de los pagos realizados y de las condiciones en las que concluye cada atención.
 
-Este apartado reúne las herramientas que permiten consultar información sobre las operaciones del taller, mantener informados a los usuarios y llevar un registro de las actividades realizadas en el sistema.
+El perfil de Recepción es responsable de registrar los anticipos, pagos parciales y liquidaciones correspondientes a los servicios, así como de documentar la entrega de los equipos al cliente. Durante estas operaciones se incorpora la información necesaria para identificar los pagos y conservar los comprobantes correspondientes. La plantilla de la nota definitiva de entrega generada en formato PDF se presenta en la Figura~\ref{fig:cod_nota_entrega} del Capítulo 3.
 
-El módulo de reportes permite consultar información relacionada con las órdenes de servicio, las cotizaciones, los movimientos de inventario, los pagos y las garantías. Estos datos ofrecen una visión general de las operaciones y facilitan la supervisión de las actividades de TecnoFix Solutions.
+Por su parte, el Técnico participa en el registro de las pruebas finales realizadas al equipo, dejando constancia de los resultados obtenidos antes de su entrega. Cuando el servicio cuenta con una garantía, su información se relaciona con la orden de servicio para facilitar su consulta y seguimiento. El Cliente puede consultar la información de sus pagos y garantías desde su cuenta y participar en la revisión y recepción del equipo.
 
-Por otra parte, las notificaciones permiten comunicar acontecimientos relacionados con los procesos del sistema a los usuarios correspondientes. Su finalidad es mantenerlos informados sobre las actividades que requieren su atención y facilitar el seguimiento de los servicios.
+El Administrador puede consultar y supervisar los registros relacionados con los pagos, las entregas y las garantías, de acuerdo con los permisos de su perfil. De esta manera, el módulo permite conservar la información de las operaciones económicas y dar seguimiento a la conclusión de los servicios.
 
-Finalmente, la bitácora conserva un historial de las acciones relevantes realizadas dentro de la aplicación, incluyendo información sobre los usuarios responsables y las fechas de las operaciones. Esto permite consultar los movimientos registrados y dar seguimiento a las actividades realizadas en los distintos módulos.
+\subsection{Administración de usuarios}
 
-\section{Resultados del despliegue del sistema}
+El módulo de administración de usuarios permite gestionar las cuentas de acceso al sistema y controlar las opciones disponibles para cada perfil. Su propósito es mantener organizada la información de los usuarios y establecer los permisos necesarios para que puedan realizar las actividades correspondientes a sus responsabilidades dentro del taller.
 
-Como resultado del despliegue, TecnoFix Solutions cuenta con una versión publicada en internet, a la que se puede acceder mediante el dominio del proyecto. Esto permite consultar la aplicación desde un navegador sin necesidad de ejecutarla en el entorno local de desarrollo.
+El perfil de \textbf{Administrador} es responsable de crear las cuentas de los usuarios internos, consultar y gestionar los registros, así como asignar y modificar los roles correspondientes. También puede supervisar la información de las cuentas y controlar el acceso a las distintas funciones del sistema, de acuerdo con los permisos establecidos. Las cuentas de los clientes se generan mediante el registro público disponible en la aplicación.
 
-La publicación del sistema representa la disponibilidad de la solución en un entorno de producción, donde se encuentran integrados sus componentes principales y la conexión con la base de datos. De esta manera, la aplicación puede utilizarse fuera del entorno de desarrollo.
+Todos los usuarios pueden consultar y actualizar la información de su propia cuenta, con excepción del correo electrónico y el rol asignado. La modificación de estos datos corresponde exclusivamente al Administrador. Una vez que ingresan al sistema, los perfiles de Recepción, Técnico y Almacén acceden a las opciones relacionadas con sus actividades, mientras que el Cliente consulta la información vinculada con su cuenta y sus servicios.
 
-Después de su publicación, se continuó con la revisión de su funcionamiento para identificar y corregir algunos problemas presentados en el entorno de producción. Estas actividades forman parte de los ajustes realizados para mantener la disponibilidad y el funcionamiento adecuado del sistema.
+Mediante este módulo se centraliza la gestión de las cuentas y se organiza el acceso a las funciones del sistema según el rol asignado a cada usuario, contribuyendo al control de las operaciones realizadas en TecnoFix Solutions.
 
-\section{Verificación del funcionamiento del sistema}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/VistaAdmin.jpeg}
+    \caption{Vista del panel de administración de usuarios y supervisión}
+    \label{fig:vista_admin}
+\end{figure}
 
-La verificación del funcionamiento tiene como propósito comprobar que las principales funciones de TecnoFix Solutions respondan de acuerdo con los requerimientos y las reglas de negocio establecidos durante el desarrollo.
+\section{Pruebas del funcionamiento del sistema}
 
-Para ello, se contempla revisar los procesos relacionados con el registro y acceso de usuarios, la administración de clientes y equipos, la creación y actualización de órdenes de servicio, la elaboración de cotizaciones, el control de inventario y el seguimiento de los pagos y las entregas.
+Con el propósito de comprobar el funcionamiento de TecnoFix Solutions, se realizan pruebas sobre las principales operaciones de la aplicación. Estas permiten verificar el registro y la consulta de información, el seguimiento de las órdenes de servicio, el acceso a las funciones según los roles asignados y el comportamiento de los módulos implementados.
 
-También se considera necesario comprobar que los permisos de cada perfil correspondan con sus responsabilidades y que la información registrada pueda consultarse correctamente en los módulos correspondientes.
+Durante las pruebas funcionales se comprueba el registro de órdenes de servicio y el seguimiento de los equipos, así como la elaboración de diagnósticos y cotizaciones. También se verifica que los clientes puedan aprobar o rechazar las propuestas, que los técnicos registren los avances de las reparaciones y que las operaciones de inventario y pagos se realicen correctamente. Asimismo, se revisa que cada perfil tenga acceso a las funciones correspondientes a sus permisos.
 
-Los resultados de estas verificaciones permitirán identificar posibles errores y determinar si las funciones implementadas cumplen con lo establecido para el sistema. Las pruebas realizadas y sus respectivos resultados se documentarán mediante tablas y evidencias en este apartado.
+Por otra parte, se verifica que la aplicación se ejecute correctamente en los entornos local y de producción. En el primero se comprueba el funcionamiento de los servicios configurados mediante Docker (Figura~\ref{fig:docker_funcionamiento}) y la conexión con la base de datos. En producción se revisa el acceso al sistema mediante el dominio \texttt{tecnofix.online}, la disponibilidad de las interfaces y la ejecución de las operaciones principales desde el servidor de alojamiento (Figura~\ref{fig:evidencia_despliegue}).
+
+Estas pruebas permiten identificar posibles errores durante la ejecución, comprobar que las operaciones respondan a las condiciones establecidas y verificar que TecnoFix Solutions se encuentre disponible para su utilización.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/evidencias/evidencia-despliegue-hostinger.png}
+    \caption{Evidencia del despliegue del sistema en Hostinger}
+    \label{fig:evidencia_despliegue}
+\end{figure}

@@ -2,6 +2,36 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Archivos de migraciones de la base de datos}}{46}{figure.caption.33}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Carga inicial de roles del sistema en \texttt {DatabaseSeeder.php}}}{46}{figure.caption.34}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Código de la vista pública de TecnoFix Solutions}}{48}{figure.caption.35}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Código de la vista del módulo Administrador}}{49}{figure.caption.36}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Código de la vista del módulo Recepción}}{49}{figure.caption.37}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Código de la vista del módulo Técnico}}{50}{figure.caption.38}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Código de la vista del módulo Almacén}}{50}{figure.caption.39}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Código de la vista del portal privado del Cliente}}{51}{figure.caption.40}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Código de la plantilla de nota de entrega en formato PDF}}{51}{figure.caption.41}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Configuración del servidor web Nginx en el entorno Docker local}}{52}{figure.caption.42}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Contenedores del entorno local en funcionamiento con Docker}}{53}{figure.caption.43}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Middleware de verificación de roles (\texttt {RoleMiddleware.php})}}{54}{figure.caption.44}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Middleware de restricción de acceso por roles (\texttt {CheckRole.php})}}{54}{figure.caption.45}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Código de la vista de inicio de sesión}}{55}{figure.caption.46}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Sitio público de TecnoFix Solutions}}{57}{figure.caption.47}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Pantalla de inicio de sesión y acceso al sistema}}{57}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Vista del módulo de Recepción para clientes, equipos y órdenes de servicio}}{58}{figure.caption.49}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Vista del portal privado del Cliente para seguimiento de órdenes}}{59}{figure.caption.50}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Vista del módulo Técnico para diagnóstico, cotizaciones y reparaciones}}{60}{figure.caption.51}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Vista del módulo de Almacén e inventario}}{62}{figure.caption.52}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Vista del panel de administración de usuarios y supervisión}}{63}{figure.caption.53}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Evidencia del despliegue del sistema en Hostinger}}{64}{figure.caption.54}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Código QR para consultar el acta constitutiva del proyecto.}}{91}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Diagrama de casos de uso del sistema TecnoFix Solutions.}}{76}{figure.caption.61}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Diagrama de contexto del sistema TecnoFix Solutions.}}{77}{figure.caption.64}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Diagrama de estados de la orden de servicio.}}{78}{figure.caption.67}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Diagrama de actividad del proceso de recepción y registro de equipos.}}{79}{figure.caption.70}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Diagrama de actividad del proceso de diagnóstico y cotización.}}{80}{figure.caption.71}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Diagrama de actividad del proceso de reparación y entrega.}}{81}{figure.caption.72}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Diagrama de la arquitectura Modelo-Vista-Controlador (MVC) aplicada en Laravel.}}{82}{figure.caption.75}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Diagrama entidad-relación de la base de datos de TecnoFix Solutions.}}{83}{figure.caption.78}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Diagrama de despliegue del sistema TecnoFix Solutions.}}{84}{figure.caption.81}%
