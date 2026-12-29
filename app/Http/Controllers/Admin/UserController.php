@@ -32,7 +32,7 @@ class UserController extends Controller
     public function create()
     {
         $roles = Role::whereIn('nombre', self::ROLES_OPERATIVOS)->get();
-        return view('admin.usuarios.create', compact('roles'));
+        return view('admin.users.create', compact('roles'));
     }
 
     public function store(Request $request)
