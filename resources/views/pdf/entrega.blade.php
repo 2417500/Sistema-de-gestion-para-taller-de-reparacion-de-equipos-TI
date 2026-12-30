@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -23,10 +23,10 @@
 </head>
 <body>
     <div class="header">
-        <div class="title">SOPORTEC - LIQUIDACION Y CONFORMIDAD</div>
+        <div class="title">SOPORTEC - LIQUIDACIÓN Y CONFORMIDAD</div>
         <div>Ticket Definitivo de Entrega</div>
-        <strong>CODIGO DE ORDEN: {{ $orden->codigo_servicio }}</strong><br>
-        <small>Fecha Entrega: {{ date('Y-m-d H:i') }}</small>
+        <strong>CÓDIGO DE ORDEN: {{ $orden->codigo_servicio }}</strong><br>
+        <small>Fecha de Entrega: {{ date('Y-m-d H:i') }}</small>
     </div>
 
     <div class="section">
@@ -36,11 +36,11 @@
     </div>
 
     <div class="section">
-        <div class="section-title">DESGLOSE DE REFACCIONES E INSUMOS INSTALADOS</div>
+        <div class="section-title">Desglose de Refacciones e Insumos Instalados</div>
         <table class="table">
             <thead>
                 <tr>
-                    <th>Refaccion / Insumo</th>
+                    <th>Refacción / Insumo</th>
                     <th>Cant.</th>
                     <th class="text-right">Precio Unitario</th>
                 </tr>
@@ -53,9 +53,17 @@
                         <td class="text-right">${{ number_format($ref->precio_unitario, 2) }} MXN</td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="3">Servicio de mantenimiento / reparacion general.</td>
-                    </tr>
+                    @if(($orden->costo_refacciones ?? 0) > 0)
+                        <tr>
+                            <td>Refacciones e insumos generales de reparación</td>
+                            <td>1</td>
+                            <td class="text-right">${{ number_format($orden->costo_refacciones, 2) }} MXN</td>
+                        </tr>
+                    @else
+                        <tr>
+                            <td colspan="3">Servicio de mantenimiento / reparación general (sin refacciones adicionales).</td>
+                        </tr>
+                    @endif
                 @endforelse
             </tbody>
         </table>
@@ -98,12 +106,12 @@
     </div>
 
     <div class="section">
-        <div class="section-title">POLIZA Y COBERTURA DE GARANTIA OFICIAL</div>
+        <div class="section-title">Póliza y Cobertura de Garantía Oficial</div>
         <div class="warranty-box">
-            <strong>FOLIO DE GARANTIA:</strong> {{ $garantia->folio ?? ('GAR-' . date('Y') . '-' . str_pad($orden->id, 4, '0', STR_PAD_LEFT)) }}
-            | <strong>COBERTURA:</strong> {{ $garantia->dias_garantia ?? 90 }} DIAS NATURALES<br>
+            <strong>FOLIO DE GARANTÍA:</strong> {{ $garantia->folio ?? ('GAR-' . date('Y') . '-' . str_pad($orden->id, 4, '0', STR_PAD_LEFT)) }}
+            | <strong>COBERTURA:</strong> {{ $garantia->dias_garantia ?? 90 }} DÍAS NATURALES<br>
             <strong>VIGENCIA:</strong> Del {{ $garantia->fecha_inicio ?? date('Y-m-d') }} al <strong>{{ $garantia->fecha_fin ?? date('Y-m-d', strtotime('+90 days')) }}</strong><br>
-            Cubre defectos de mano de obra y refacciones instaladas en esta orden. No aplica por danos fisicos, humedad o intervencion externa.
+            Cubre defectos de mano de obra y refacciones instaladas en esta orden. No aplica por daños físicos, humedad o intervención externa.
         </div>
     </div>
 
@@ -119,13 +127,13 @@
 
     @if(is_array($fotosSalida) && count($fotosSalida) > 0)
         <div class="section" style="margin-top: 22px; border-bottom: none;">
-            <div class="section-title">Evidencia Fotografica de Entrega / Reparado</div>
+            <div class="section-title">Evidencia Fotográfica de Entrega / Reparado</div>
             <div class="grid-fotos">
                 @foreach($fotosSalida as $foto)
                     @php
-                        $path = (function($f) { $base = realpath(storage_path('app/public')); $real = ($base && is_string($f)) ? realpath($base . DIRECTORY_SEPARATOR . ltrim($f, '/\')) : false; return ($real && str_starts_with($real, $base . DIRECTORY_SEPARATOR) && in_array(@mime_content_type($real), ['image/jpeg', 'image/png', 'image/webp', 'image/gif'], true)) ? $real : ''; })($foto);
+                        $path = (function($f) { $base = realpath(storage_path('app/public')); $real = ($base && is_string($f)) ? realpath($base . DIRECTORY_SEPARATOR . ltrim($f, '/\\')) : false; return ($real && str_starts_with($real, $base . DIRECTORY_SEPARATOR) && in_array(@mime_content_type($real), ['image/jpeg', 'image/png', 'image/webp', 'image/gif'], true)) ? $real : ''; })($foto);
                         $base64 = '';
-                        if (file_exists($path)) {
+                        if ($path && file_exists($path)) {
                             $type = pathinfo($path, PATHINFO_EXTENSION);
                             $data = file_get_contents($path);
                             $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
