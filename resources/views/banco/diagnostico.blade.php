@@ -1,4 +1,4 @@
-@extends('layouts.private')
+﻿@extends('layouts.private')
 
 @section('title', 'Hoja de Diagnóstico')
 @section('page-title', 'Banco Técnico // Hoja de Trabajo')
@@ -46,7 +46,7 @@
                 </div>
             </div>
 
-            <!-- SELECTOR DE ALMACÉN & REFACCIONES -->
+            <!-- SELECTOR DE ALMACÉN & REFACCIONES (CON BUSCADOR) -->
             <div class="bg-[#16181f] p-4 rounded border border-[#2d3038] space-y-4">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#2d3038] pb-2">
                     <h3 class="text-[#ffb800] font-bold uppercase">Solicitud de Refacciones a Almacén:</h3>
@@ -54,19 +54,63 @@
                         + AGREGAR OTRA REFACCIÓN
                     </button>
                 </div>
-                
+
                 <div id="contenedor_refacciones" class="space-y-3">
-                    <div class="fila-refaccion grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                        <div class="sm:col-span-8">
-                            <label class="block text-[#8a8e9b] mb-1 font-bold uppercase">Refacción requerida:</label>
-                            <select name="items_id[]" onchange="calcularTotal()" class="select_item w-full bg-[#0d0f12] border border-[#2d3038] rounded p-2.5 text-white focus:border-[#ffb800]">
-                                <option value="" data-precio="0">-- Sin refacción física adicional --</option>
+                    <div class="fila-refaccion grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+                        <div class="sm:col-span-8 relative">
+                            <label class="block text-[#8a8e9b] mb-1 font-bold uppercase">Buscar y seleccionar refacción:</label>
+
+                            <!-- Valores ocultos para el servidor y el cálculo total -->
+                            <input type="hidden" name="items_id[]" class="input_item_id" value="">
+                            <input type="hidden" class="input_item_precio" value="0">
+
+                            <!-- Caja de búsqueda -->
+                            <div class="flex gap-2">
+                                <input type="text"
+                                       autocomplete="off"
+                                       placeholder="Escribe nombre o tipo (ej. pantalla, ssd, pasta)..."
+                                       class="input_busqueda_r w-full bg-[#0d0f12] border border-[#2d3038] rounded p-2.5 text-white focus:border-[#ffb800] outline-none">
+                                <button type="button"
+                                        onclick="limpiarSeleccionRefaccion(this)"
+                                        class="btn_limpiar_r hidden px-3 bg-[#1a1c23] text-[#ffb800] border border-[#2d3038] hover:border-[#ffb800] rounded text-xs font-bold uppercase whitespace-nowrap">
+                                    CAMBIAR
+                                </button>
+                            </div>
+
+                            <!-- Etiqueta de refacción seleccionada -->
+                            <div class="seleccion_actual hidden mt-1.5 text-xs text-emerald-400 font-bold"></div>
+
+                            <!-- Lista de coincidencias con botón SELECCIONAR -->
+                            <div class="resultados_busqueda hidden absolute z-30 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-[#0d0f12] border border-[#ffb800]/50 rounded shadow-xl divide-y divide-[#2d3038]">
                                 @foreach($inventario ?? [] as $item)
-                                    <option value="{{ $item->id }}" data-precio="{{ $item->precio_unitario }}">
-                                        [{{ strtoupper($item->tipo) }}] {{ $item->nombre }} (Stock: {{ $item->stock_actual }}) - ${{ number_format($item->precio_unitario, 2) }} MXN
-                                    </option>
+                                    <div class="opcion_r p-2.5 flex items-center justify-between gap-2 hover:bg-[#16181f] transition-colors"
+                                         data-id="{{ $item->id }}"
+                                         data-nombre="{{ $item->nombre }}"
+                                         data-tipo="{{ strtoupper($item->tipo) }}"
+                                         data-stock="{{ $item->stock_actual }}"
+                                         data-precio="{{ $item->precio_unitario }}"
+                                         data-search="{{ strtolower($item->tipo . ' ' . $item->nombre) }}">
+                                        <div class="min-w-0">
+                                            <div class="text-white font-bold text-xs truncate">
+                                                [{{ strtoupper($item->tipo) }}] {{ $item->nombre }}
+                                            </div>
+                                            <div class="text-[#8a8e9b] text-[11px]">
+                                                Stock: <span class="text-emerald-400 font-bold">{{ $item->stock_actual }}</span>
+                                                 | 
+                                                Precio: <span class="text-[#ffb800] font-bold">${{ number_format($item->precio_unitario, 2) }} MXN</span>
+                                            </div>
+                                        </div>
+                                        <button type="button"
+                                                onclick="seleccionarRefaccion(this)"
+                                                class="px-3 py-1 bg-[#ffb800] text-[#0d0f12] hover:bg-white font-bold text-[11px] uppercase rounded whitespace-nowrap transition-colors">
+                                            SELECCIONAR
+                                        </button>
+                                    </div>
                                 @endforeach
-                            </select>
+                                <div class="sin_coincidencias hidden p-3 text-center text-[#8a8e9b] text-xs uppercase">
+                                    Sin coincidencias en el almacén.
+                                </div>
+                            </div>
                         </div>
 
                         <div class="sm:col-span-3">
@@ -74,7 +118,7 @@
                             <input type="number" name="cantidades_items[]" value="1" min="1" oninput="calcularTotal()" class="cant_item w-full bg-[#0d0f12] border border-[#2d3038] rounded p-2.5 text-white focus:border-[#ffb800]">
                         </div>
 
-                        <div class="sm:col-span-1 text-right">
+                        <div class="sm:col-span-1 text-right sm:pt-6">
                             <button type="button" onclick="eliminarFila(this)" class="btn_eliminar hidden w-full py-2.5 bg-red-500/20 text-red-400 border border-red-500/40 rounded hover:bg-red-500/30 font-bold">
                                 ✕
                             </button>
@@ -116,18 +160,91 @@
 </div>
 
 <script>
+    const normalizarTexto = (txt) => (txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    function vincularBuscadorRefaccion(fila) {
+        const input = fila.querySelector('.input_busqueda_r');
+        const lista = fila.querySelector('.resultados_busqueda');
+        const opciones = Array.from(fila.querySelectorAll('.opcion_r'));
+        const sinRes = fila.querySelector('.sin_coincidencias');
+
+        const filtrar = () => {
+            const q = normalizarTexto(input.value.trim());
+            let visibles = 0;
+
+            opciones.forEach(op => {
+                const match = q === '' || normalizarTexto(op.dataset.search).includes(q);
+                op.classList.toggle('hidden', !match);
+                if (match) visibles++;
+            });
+
+            sinRes.classList.toggle('hidden', visibles > 0);
+            lista.classList.remove('hidden');
+        };
+
+        input.addEventListener('focus', () => {
+            if (!input.readOnly) filtrar();
+        });
+        input.addEventListener('input', filtrar);
+    }
+
+    function seleccionarRefaccion(btn) {
+        const opcion = btn.closest('.opcion_r');
+        const fila = btn.closest('.fila-refaccion');
+
+        fila.querySelector('.input_item_id').value = opcion.dataset.id;
+        fila.querySelector('.input_item_precio').value = opcion.dataset.precio;
+
+        const input = fila.querySelector('.input_busqueda_r');
+        input.value = `[${opcion.dataset.tipo}] ${opcion.dataset.nombre}`;
+        input.readOnly = true;
+
+        const precioFormateado = parseFloat(opcion.dataset.precio || 0).toFixed(2);
+        const tag = fila.querySelector('.seleccion_actual');
+        tag.textContent = `SELECCIONADA: [${opcion.dataset.tipo}] ${opcion.dataset.nombre} (Stock: ${opcion.dataset.stock}) - $${precioFormateado} MXN`;
+        tag.classList.remove('hidden');
+
+        fila.querySelector('.btn_limpiar_r').classList.remove('hidden');
+        fila.querySelector('.resultados_busqueda').classList.add('hidden');
+
+        calcularTotal();
+    }
+
+    function limpiarSeleccionRefaccion(btn) {
+        const fila = btn.closest('.fila-refaccion');
+        fila.querySelector('.input_item_id').value = '';
+        fila.querySelector('.input_item_precio').value = '0';
+
+        const input = fila.querySelector('.input_busqueda_r');
+        input.value = '';
+        input.readOnly = false;
+        input.focus();
+
+        fila.querySelector('.seleccion_actual').classList.add('hidden');
+        btn.classList.add('hidden');
+
+        calcularTotal();
+    }
+
+    // Cerrar dropdown si el usuario hace clic fuera
+    document.addEventListener('click', (e) => {
+        document.querySelectorAll('.fila-refaccion').forEach(fila => {
+            if (!fila.contains(e.target)) {
+                fila.querySelector('.resultados_busqueda').classList.add('hidden');
+            }
+        });
+    });
+
     function calcularTotal() {
         let totalRefacciones = 0;
         const filas = document.querySelectorAll('.fila-refaccion');
 
         filas.forEach(fila => {
-            const select = fila.querySelector('.select_item');
-            const cantInput = fila.querySelector('.cant_item');
-            const opcion = select.options[select.selectedIndex];
-            const precio = parseFloat(opcion.getAttribute('data-precio') || 0);
-            const cantidad = parseInt(cantInput.value || 0);
+            const itemId = fila.querySelector('.input_item_id').value;
+            const precio = parseFloat(fila.querySelector('.input_item_precio').value || 0);
+            const cantidad = parseInt(fila.querySelector('.cant_item').value || 0);
 
-            if (select.value !== '') {
+            if (itemId !== '') {
                 totalRefacciones += (precio * cantidad);
             }
         });
@@ -146,11 +263,21 @@
         const primeraFila = contenedor.querySelector('.fila-refaccion');
         const nuevaFila = primeraFila.cloneNode(true);
 
-        nuevaFila.querySelector('.select_item').selectedIndex = 0;
+        nuevaFila.querySelector('.input_item_id').value = '';
+        nuevaFila.querySelector('.input_item_precio').value = '0';
+
+        const input = nuevaFila.querySelector('.input_busqueda_r');
+        input.value = '';
+        input.readOnly = false;
+
+        nuevaFila.querySelector('.seleccion_actual').classList.add('hidden');
+        nuevaFila.querySelector('.btn_limpiar_r').classList.add('hidden');
+        nuevaFila.querySelector('.resultados_busqueda').classList.add('hidden');
         nuevaFila.querySelector('.cant_item').value = 1;
         nuevaFila.querySelector('.btn_eliminar').classList.remove('hidden');
 
         contenedor.appendChild(nuevaFila);
+        vincularBuscadorRefaccion(nuevaFila);
         calcularTotal();
     });
 
@@ -181,6 +308,9 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', calcularTotal);
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.fila-refaccion').forEach(vincularBuscadorRefaccion);
+        calcularTotal();
+    });
 </script>
 @endsection

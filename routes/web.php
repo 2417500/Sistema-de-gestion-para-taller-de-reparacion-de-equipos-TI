@@ -1215,7 +1215,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->orderBy('prestamos_herramientas.id', 'desc')
             ->get();
 
-        return view('banco.herramientas', compact('catHerramientas', 'misPrestamos'));
+        $misRefacciones = DB::table('solicitudes_repuestos')
+            ->join('inventario', 'solicitudes_repuestos.item_id', '=', 'inventario.id')
+            ->leftJoin('orden_servicios', 'solicitudes_repuestos.orden_id', '=', 'orden_servicios.id')
+            ->where('solicitudes_repuestos.tecnico_id', Auth::id())
+            ->whereNotIn('solicitudes_repuestos.estado', ['RECHAZADO', 'CANCELADO', 'RECIBIDO_CONSUMO'])
+            ->select(
+                'solicitudes_repuestos.*',
+                'inventario.nombre as refaccion_nombre',
+                'orden_servicios.codigo_servicio'
+            )
+            ->orderBy('solicitudes_repuestos.id', 'desc')
+            ->get();
+
+        return view('banco.herramientas', compact('catHerramientas', 'misPrestamos', 'misRefacciones'));
     })->name('banco.herramientas');
 
     Route::post('/banco-tecnico/herramientas/solicitar', function () use ($obtenerRolNormalizado) {
@@ -1264,6 +1277,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
         }
         return back()->with('success', '¡Herramientas recibidas! Ahora las tienes en uso.');
     })->name('banco.herramientas.recibir');
+
+    Route::post('/banco-tecnico/refacciones/recibir/{id}', function ($id) use ($obtenerRolNormalizado) {
+        if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }
+        $updatedRef = DB::table('solicitudes_repuestos')
+            ->where('id', $id)
+            ->where('tecnico_id', Auth::id())
+            ->whereIn('estado', ['PENDIENTE', 'APROBADO', 'ENVIADO_TECNICO', 'DESPACHADO'])
+            ->update([
+                'estado' => 'RECIBIDO_CONSUMO',
+                'updated_at' => now()
+            ]);
+        if (!$updatedRef) {
+            return back()->with('error', 'Esta refacción ya fue recibida o no está disponible.');
+        }
+        return back()->with('success', '¡Refacción recibida! Queda registrada para consumo en la orden (no se devuelve).');
+    })->name('banco.refacciones.recibir');
 
     Route::post('/banco-tecnico/herramientas/devolver/{id}', function ($id) use ($obtenerRolNormalizado) {
         if (!in_array($obtenerRolNormalizado(), ['admin', 'administrador', 'tecnico'])) { abort(403); }

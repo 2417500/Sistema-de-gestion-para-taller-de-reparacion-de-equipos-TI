@@ -124,67 +124,118 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-[#182238] text-white uppercase text-xs border-b border-[#2d3038]">
-                        <th class="p-3">HERRAMIENTA</th>
-                        <th class="p-3">CANTIDAD</th>
-                        <th class="p-3">ESTADO ACTUAL</th>
-                        <th class="p-3 text-right">ACCIONES TÉCNICO</th>
+                        <th class="p-3">ARTÍCULO / TIPO</th>
+                        <th class="p-3 whitespace-nowrap">CANTIDAD</th>
+                        <th class="p-3 whitespace-nowrap">ESTADO ACTUAL</th>
+                        <th class="p-3 text-right whitespace-nowrap">ACCIONES TÉCNICO</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#2d3038] text-white">
-                    @forelse($misPrestamos as $p)
+                    {{-- 1. HERRAMIENTAS (SE PRESTAN Y SE DEVUELVEN) --}}
+                    @foreach($misPrestamos as $p)
                         <tr class="hover:bg-[#16181f]/50 transition-colors">
-                            <td class="p-3 text-white font-bold">{{ $p->herramienta_nombre }}
+                            <td class="p-3 text-white font-bold">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-950/70 text-blue-300 border border-blue-500/40 rounded uppercase whitespace-nowrap">HERRAMIENTA</span>
+                                    <span>{{ $p->herramienta_nombre }}</span>
                                     @if(!empty($p->numero_serie_asignado))
-                                        <span class="ml-2 inline-block px-2 py-0.5 text-[10px] font-bold bg-[#ffb800]/15 text-[#ffb800] border border-[#ffb800]/40 rounded">
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-[#ffb800]/15 text-[#ffb800] border border-[#ffb800]/40 rounded whitespace-nowrap">
                                             {{ $p->numero_serie_asignado }}
                                         </span>
-                                    @endif</td>
-                            <td class="p-3 text-[#ffb800] font-bold">{{ $p->cantidad }} pza(s)</td>
-                            <td class="p-3">
+                                    @endif
+                                </div>
+                            </td>
+                            <td class="p-3 text-[#ffb800] font-bold whitespace-nowrap">{{ $p->cantidad }} pza(s)</td>
+                            <td class="p-3 whitespace-nowrap">
                                 @if($p->estado === 'PENDIENTE_ADMIN')
-                                    <span class="px-2 py-0.5 bg-amber-950/60 border border-amber-500/50 text-amber-400 text-xs uppercase font-bold rounded">ESPERANDO APROBACIÓN ADMIN</span>
+                                    <span class="inline-block px-2.5 py-1 bg-amber-950/60 border border-amber-500/50 text-amber-400 text-xs uppercase font-bold rounded whitespace-nowrap">ESPERANDO APROBACIÓN ADMIN</span>
                                 @elseif($p->estado === 'AUTORIZADO_ADMIN')
-                                    <span class="px-2 py-0.5 bg-blue-950/60 border border-blue-500/50 text-blue-400 text-xs uppercase font-bold rounded">AUTORIZADO / EN ESPERA DE ALMACÉN</span>
+                                    <span class="inline-block px-2.5 py-1 bg-blue-950/60 border border-blue-500/50 text-blue-400 text-xs uppercase font-bold rounded whitespace-nowrap">AUTORIZADO / ESPERA ALMACÉN</span>
                                 @elseif($p->estado === 'ENVIADO_TECNICO')
-                                    <span class="px-2 py-0.5 bg-indigo-950/60 border border-indigo-500/50 text-indigo-400 text-xs uppercase font-bold rounded">ENVIADO POR ALMACÉN</span>
+                                    <span class="inline-block px-2.5 py-1 bg-indigo-950/60 border border-indigo-500/50 text-indigo-400 text-xs uppercase font-bold rounded whitespace-nowrap">ENVIADO POR ALMACÉN</span>
                                 @elseif($p->estado === 'EN_USO')
-                                    <span class="px-2 py-0.5 bg-emerald-950/60 border border-emerald-500/50 text-emerald-400 text-xs uppercase font-bold rounded">HERRAMIENTA EN USO</span>
+                                    <span class="inline-block px-2.5 py-1 bg-emerald-950/60 border border-emerald-500/50 text-emerald-400 text-xs uppercase font-bold rounded whitespace-nowrap">HERRAMIENTA EN USO</span>
                                 @endif
                             </td>
-                            <td class="p-3 flex gap-2 justify-end">
-                                <!-- BOTÓN 1: RECIBIR HERRAMIENTAS -->
-                                @if($p->estado === 'ENVIADO_TECNICO')
-                                    <form action="{{ route('banco.herramientas.recibir', $p->id) }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1 text-xs uppercase rounded transition-colors">
+                            <td class="p-3 whitespace-nowrap">
+                                <div class="flex gap-2 justify-end items-center">
+                                    @if($p->estado === 'ENVIADO_TECNICO')
+                                        <form action="{{ route('banco.herramientas.recibir', $p->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 text-xs uppercase rounded transition-colors whitespace-nowrap">
+                                                RECIBIR HERRAMIENTAS
+                                            </button>
+                                        </form>
+                                    @else
+                                        <button disabled class="bg-[#1a1c23] text-[#5c606e] font-bold px-3 py-1.5 text-xs uppercase border border-[#2d3038] rounded cursor-not-allowed whitespace-nowrap">
                                             RECIBIR HERRAMIENTAS
                                         </button>
-                                    </form>
-                                @else
-                                    <button disabled class="bg-[#1a1c23] text-[#5c606e] font-bold px-3 py-1 text-xs uppercase border border-[#2d3038] rounded cursor-not-allowed">
-                                        RECIBIR HERRAMIENTAS
-                                    </button>
-                                @endif
+                                    @endif
 
-                                <!-- BOTÓN 2: REGRESAR HERRAMIENTAS -->
-                                @if($p->estado === 'EN_USO')
-                                    <button type="button"
-                                            onclick="abrirModalDevolucion('{{ route('banco.herramientas.devolver', $p->id) }}', '{{ addslashes($p->herramienta_nombre) }}')"
-                                            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1 text-xs uppercase rounded transition-colors">
-                                        REGRESAR HERRAMIENTAS
-                                    </button>
-                                @else
-                                    <button disabled class="bg-[#1a1c23] text-[#5c606e] font-bold px-3 py-1 text-xs uppercase border border-[#2d3038] rounded cursor-not-allowed">
-                                        REGRESAR HERRAMIENTAS
-                                    </button>
-                                @endif
+                                    @if($p->estado === 'EN_USO')
+                                        <button type="button"
+                                                onclick="abrirModalDevolucion('{{ route('banco.herramientas.devolver', $p->id) }}', '{{ addslashes($p->herramienta_nombre) }}')"
+                                                class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 text-xs uppercase rounded transition-colors whitespace-nowrap">
+                                            REGRESAR HERRAMIENTAS
+                                        </button>
+                                    @else
+                                        <button disabled class="bg-[#1a1c23] text-[#5c606e] font-bold px-3 py-1.5 text-xs uppercase border border-[#2d3038] rounded cursor-not-allowed whitespace-nowrap">
+                                            REGRESAR HERRAMIENTAS
+                                        </button>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="p-6 text-center text-[#8a8e9b] uppercase">No tienes peticiones activas de herramientas.</td>
+                    @endforeach
+
+                    {{-- 2. REFACCIONES (CONSUMO EN ORDEN, NO SE DEVUELVEN) --}}
+                    @foreach($misRefacciones as $r)
+                        <tr class="hover:bg-[#16181f]/50 transition-colors">
+                            <td class="p-3 text-white font-bold">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2 py-0.5 text-[10px] font-bold bg-purple-950/70 text-purple-300 border border-purple-500/40 rounded uppercase whitespace-nowrap">REFACCIÓN</span>
+                                    <span>{{ $r->refaccion_nombre }}</span>
+                                    @if(!empty($r->codigo_servicio))
+                                        <span class="px-2 py-0.5 text-[10px] font-bold bg-[#1a1c23] text-[#8a8e9b] border border-[#2d3038] rounded whitespace-nowrap">
+                                            {{ $r->codigo_servicio }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td class="p-3 text-[#ffb800] font-bold whitespace-nowrap">{{ $r->cantidad }} pza(s)</td>
+                            <td class="p-3 whitespace-nowrap">
+                                @if(in_array($r->estado, ['PENDIENTE', 'APROBADO', 'ENVIADO_TECNICO', 'DESPACHADO']))
+                                    <span class="inline-block px-2.5 py-1 bg-indigo-950/60 border border-indigo-500/50 text-indigo-400 text-xs uppercase font-bold rounded whitespace-nowrap">{{ $r->estado }}</span>
+                                @elseif($r->estado === 'RECIBIDO_CONSUMO')
+                                    <span class="inline-block px-2.5 py-1 bg-emerald-950/60 border border-emerald-500/50 text-emerald-400 text-xs uppercase font-bold rounded whitespace-nowrap">RECIBIDA / EN EQUIPO</span>
+                                @else
+                                    <span class="inline-block px-2.5 py-1 bg-[#1a1c23] border border-[#2d3038] text-[#8a8e9b] text-xs uppercase font-bold rounded whitespace-nowrap">{{ $r->estado }}</span>
+                                @endif
+                            </td>
+                            <td class="p-3 whitespace-nowrap">
+                                <div class="flex gap-2 justify-end items-center">
+                                    @if(in_array($r->estado, ['PENDIENTE', 'APROBADO', 'ENVIADO_TECNICO', 'DESPACHADO']))
+                                        <form action="{{ route('banco.refacciones.recibir', $r->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 text-xs uppercase rounded transition-colors whitespace-nowrap">
+                                                RECIBIR REFACCIÓN
+                                            </button>
+                                        </form>
+                                    @else
+                                        <button disabled class="bg-[#1a1c23] text-[#5c606e] font-bold px-3 py-1.5 text-xs uppercase border border-[#2d3038] rounded cursor-not-allowed whitespace-nowrap">
+                                            REFACCIÓN RECIBIDA
+                                        </button>
+                                    @endif
+                                </div>
+                            </td>
                         </tr>
-                    @endforelse
+                    @endforeach
+
+                    @if($misPrestamos->isEmpty() && $misRefacciones->isEmpty())
+                        <tr>
+                            <td colspan="4" class="p-6 text-center text-[#8a8e9b] uppercase">No tienes peticiones activas de herramientas ni refacciones.</td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
         </div>

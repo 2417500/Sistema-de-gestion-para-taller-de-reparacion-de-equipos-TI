@@ -58,6 +58,7 @@ class UserController extends Controller
         $user->password = Hash::make($request->password);
         $user->role_id = (int) $request->role_id;
         $user->activo = true;
+        $user->email_verified_at = now();
         $user->save();
 
         return redirect()->route('admin.personal')
